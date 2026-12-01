@@ -92,35 +92,41 @@ export function buildNotes(specs: NoteSpec[], defaultRefs: Reference[]): { lesso
       updatedAt: D,
     });
 
-    (s.qs ?? []).forEach((q, i) => {
-      const base = {
-        id: `q-${s.id}-${i + 1}`,
-        nodeIds: [s.id],
-        skill: q.skill ?? 'concept',
-        difficulty: q.d ?? 2,
-        stem: q.stem,
-        solution: q.sol,
-        concept: q.concept,
-        misconception: q.mis,
-        provenance: 'authored' as const,
-      };
-      if (q.opts) {
-        // Authors list the correct option first; a fixed per-question shuffle spreads answers across positions.
-        const order = shuffleOrder(q.opts.length, base.id);
-        const opts = order.map((k) => q.opts![k]);
-        const correctPos = order.indexOf(q.correct ?? 0);
-        questions.push({
-          ...base,
-          type: 'mcq',
-          options: opts.map(([text, why], k) => ({ id: LETTERS[k], text, why })),
-          correctOptionId: LETTERS[correctPos],
-        });
-      } else {
-        questions.push({ ...base, type: 'numeric', answer: q.num ?? 0, tolerance: q.tol ?? 0, unit: q.unit });
-      }
-    });
+    (s.qs ?? []).forEach((q, i) => questions.push(buildQuestion(s.id, `q-${s.id}-${i + 1}`, q)));
   }
   return { lessons, questions };
+}
+
+/** Extra questions for topics whose note already exists, keyed by node id. Ids are `q-<node>-<tag><i>`; each batch uses its own tag. */
+export function buildExtraQuestions(byNode: Record<string, QSpec[]>, tag = 'm'): Question[] {
+  return Object.entries(byNode).flatMap(([nodeId, qs]) => qs.map((q, i) => buildQuestion(nodeId, `q-${nodeId}-${tag}${i + 1}`, q)));
+}
+
+function buildQuestion(nodeId: string, id: string, q: QSpec): Question {
+  const base = {
+    id,
+    nodeIds: [nodeId],
+    skill: q.skill ?? 'concept',
+    difficulty: q.d ?? 2,
+    stem: q.stem,
+    solution: q.sol,
+    concept: q.concept,
+    misconception: q.mis,
+    provenance: 'authored' as const,
+  };
+  if (q.opts) {
+    // Authors list the correct option first; a fixed per-question shuffle spreads answers across positions.
+    const order = shuffleOrder(q.opts.length, base.id);
+    const opts = order.map((k) => q.opts![k]);
+    const correctPos = order.indexOf(q.correct ?? 0);
+    return {
+      ...base,
+      type: 'mcq',
+      options: opts.map(([text, why], k) => ({ id: LETTERS[k], text, why })),
+      correctOptionId: LETTERS[correctPos],
+    };
+  }
+  return { ...base, type: 'numeric', answer: q.num ?? 0, tolerance: q.tol ?? 0, unit: q.unit };
 }
 
 /** Deterministic permutation of 0..n-1 derived from a string. */

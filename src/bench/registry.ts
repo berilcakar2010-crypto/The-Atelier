@@ -1,0 +1,45 @@
+/**
+ * Every topic bench, turned into a laboratory entry with id `bench-<nodeId>`.
+ * Benches are linked to their topic by the seed, and shown in the topic's
+ * Visual exploration tab and in the Laboratory's topic-bench index.
+ */
+import type { EmblemKey } from '../domain/types';
+import type { Discipline, SimulationMeta } from '../sims/types';
+import { BIO_BENCHES } from './specs/bio';
+import { CALC_BENCHES_1 } from './specs/calc1';
+import { CALC_BENCHES_2 } from './specs/calc2';
+import { CALC_BENCHES_3 } from './specs/calc3';
+import { STATS_BENCHES_1 } from './specs/stats1';
+import { STATS_BENCHES_2 } from './specs/stats2';
+import { makeBench } from './TopicBench';
+import type { BenchSpec } from './types';
+
+export const BENCH_SPECS: BenchSpec[] = [...BIO_BENCHES, ...CALC_BENCHES_1, ...CALC_BENCHES_2, ...CALC_BENCHES_3, ...STATS_BENCHES_1, ...STATS_BENCHES_2];
+
+export const benchId = (nodeId: string) => `bench-${nodeId}`;
+
+const DISC: Record<string, [Discipline, EmblemKey]> = { bio: ['Biology', 'microscope'], calc: ['Mathematics', 'curve'], stats: ['Statistics', 'bell'] };
+
+export const BENCH_SIMS: SimulationMeta[] = BENCH_SPECS.map((b) => {
+  const [discipline, emblem] = DISC[b.id.split('-')[0]] ?? ['Biology', 'flasks'];
+  const kinds = [...new Set(b.rounds.map((r) => r.kind))];
+  return {
+    id: benchId(b.id),
+    title: b.title,
+    discipline,
+    emblem,
+    summary: b.intro,
+    researchQuestion: `Can you use the ideas of this topic with your hands: ${b.rounds.length} rounds (${kinds.join(', ')}).`,
+    hypothesisPrompt: 'Predict which round will be hardest before you start.',
+    independent: 'Your choices in each round.',
+    dependent: 'Round scores and the bench medal.',
+    controlled: 'The same cards and targets each play (cards reshuffle).',
+    procedure: b.rounds.map((r) => r.prompt.split('\n')[0]),
+    assumptions: ['A practice bench, not a model of a real experiment: it checks that you can sort, sequence, match and tune the ideas of this topic. Tune rounds use idealised textbook models.'],
+    component: makeBench(b),
+    handsOn: true,
+  };
+});
+
+/** Node id → bench simulation id, for the seed. */
+export const BENCH_LINKS: Record<string, string> = Object.fromEntries(BENCH_SPECS.map((b) => [b.id, benchId(b.id)]));

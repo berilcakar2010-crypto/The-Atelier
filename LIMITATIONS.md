@@ -6,12 +6,12 @@ An honest list of what this version does, partly does, and does not do.
 - Ten navigation sections, all functional (see README).
 - Any-subject curriculum management with a six-level hierarchy and prerequisites.
 - Evidence-based mastery with configurable criteria.
-- Five hands-on practicals and five explorer simulations, assessment sessions with feedback, notebook, library, analytics.
+- Five hands-on practicals, five explorer simulations and a topic bench game for every topic in all three subjects, assessment sessions with feedback, notebook, library, analytics.
 - Local persistence, full backup / restore, per-subject export / import, undo.
 
 ## Partial
-- **Lesson content.** Five topics have full lessons with figures and guided activities (derivative definition, Riemann sums, enzyme catalysis, CLT, confidence intervals). Every other topic has a shorter study note (core idea, key terms, a quick check and one or two questions). These notes are a starting point, not a replacement for a textbook: they have no figures, and most topics have only one or two assessment items, which is not yet enough to reach Mastered without writing more questions.
-- **Question bank.** 32 items across the three subjects; most topics have none yet.
+- **Lesson content.** Five topics have full lessons with figures and guided activities (derivative definition, Riemann sums, enzyme catalysis, CLT, confidence intervals). Every other topic has a shorter study note (core idea, key terms, a quick check). These notes are a starting point, not a replacement for a textbook, and they have no figures.
+- **Question bank and benches.** Every topic in AP Biology, AP Calculus BC and AP Statistics has a topic bench and at least four questions with a transfer or interpretation item, so every topic can reach Mastered. Statistics questions avoid p-values from t and χ² tables, which need software; they ask for test statistics, degrees of freedom and z-based probabilities instead. New subjects you create start with whatever questions you add.
 - **Explanation grading.** Free-text explanations are self-assessed against a rubric; there is no automatic evaluation.
 - **Mobile layout.** Usable, but the learning-path graph is best on a wide screen.
 - **Bundle size.** One JavaScript chunk (~740 KB); not yet code-split.

@@ -2,6 +2,29 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 0.6.0 — 2026-12-01 (Statistics)
+
+### Added
+- A topic bench for every AP Statistics topic (80). New slider rounds: drag a cut-off along a normal or χ² curve until a tail holds a target area (percentiles, p-values, critical values), dial a sample size until a standard error, margin of error or power hits a target while the sampling distribution narrows, and tilt a line through (x̄, ȳ) until the sum of squared residuals is smallest.
+- 232 new Statistics questions. Every Statistics topic now has at least four independent questions, including a transfer or interpretation item. Numeric answers are computed in code from the data in the question.
+- Tests now cover all three subjects: every topic has a bench, a lesson, four or more questions and a transfer item, and reaches Mastered for a simulated learner.
+
+## 0.5.0 — 2026-12-01 (Calculus)
+
+### Added
+- A topic bench for every AP Calculus BC topic (116). Maths benches add three new kinds of slider round: slide a point along a graph to an answer (a root, an extremum, an inflection point, the Mean Value Theorem point), tilt a line until it is tangent, and drag an endpoint until an area or accumulation hits a target. Others build Riemann sums, Euler paths, partial sums, Taylor polynomials, slope fields and polar sweeps live as you move the slider.
+- About 360 new Calculus questions. Every Calculus topic now has at least four independent questions, including a transfer or interpretation item. Numeric answers are computed in code (closed forms, Simpson's rule, Euler steps, partial sums), and non-integer answers state the decimal places expected.
+- Tests now cover Calculus too: every topic has a bench, a lesson, four or more questions and a transfer item, and reaches Mastered for a simulated learner; every round is well formed and winnable.
+
+## 0.4.0 — 2026-12-01 (Biology)
+
+### Added
+- Topic benches: a short hands-on game for every AP Biology topic (65). Each bench has three rounds of sorting cards into bins, putting steps in order, matching pairs, picking every correct card, or tuning a slider until a measured quantity hits a target, often with a live graph. Rounds are scored, explained afterwards, and give a bronze, silver or gold medal. Benches open first in each topic's Visual exploration tab, and the Laboratory lists them by unit with your medals.
+- AP Biology 7.11 Extinction, which was missing, with a study note, quick check and four questions. Later Unit 7 topics are renumbered 7.12 and 7.13; their ids are unchanged, so progress is kept.
+- 126 new Biology questions. Every Biology topic now has at least four independent questions, including at least one transfer or interpretation item, so Mastered needs the full four correct answers, a transfer item and a delayed retention check.
+- Content pack 4: saved data gains the new topic (placed after Speciation), the new questions and the benches, without overwriting your edits or your own topic numbering.
+- Tests: every Biology topic has a bench, a lesson, four or more questions and a transfer item; a simulated learner reaches Mastered on each topic, and answering only two questions does not; every bench round is well formed and winnable (a perfect score is reachable on each slider and the start position does not already win); the Extinction merge for older saves.
+
 ## 0.3.0 — 2026-12-01
 
 ### Added

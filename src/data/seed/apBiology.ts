@@ -259,8 +259,10 @@ export const apBiology: CourseSpec = {
         '7.8|Continuing Evolution',
         '7.9|Phylogeny',
         '7.10|Speciation',
-        '7.11|Variations in Populations',
-        '7.12|Origins of Life on Earth',
+        { t: '7.11|Extinction', id: 'bio-u7-extinction' },
+        // Ids keep their original slugs so saved progress still matches after renumbering.
+        { t: '7.12|Variations in Populations', id: 'bio-u7-7-11' },
+        { t: '7.13|Origins of Life on Earth', id: 'bio-u7-7-12' },
       ],
     },
     {

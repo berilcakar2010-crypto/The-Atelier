@@ -9,6 +9,7 @@ import { DerivativeExplorer } from './DerivativeExplorer';
 import { EnzymeKinetics } from './EnzymeKinetics';
 import { RiemannSum } from './RiemannSum';
 import type { SimulationMeta } from './types';
+import { BENCH_SIMS } from '../bench/registry';
 import { BeadSampling } from '../practicals/experiments/beads';
 import { CatalaseFoam } from '../practicals/experiments/catalase';
 import { FillingFlask } from '../practicals/experiments/flask';
@@ -190,4 +191,5 @@ const EXPLORERS: SimulationMeta[] = [
 
 export const SIMULATIONS: SimulationMeta[] = [...PRACTICALS, ...EXPLORERS];
 
-export const SIM_BY_ID: Record<string, SimulationMeta> = Object.fromEntries(SIMULATIONS.map((s) => [s.id, s]));
+/** Every simulation, including the per-topic benches (which are listed separately in the Laboratory). */
+export const SIM_BY_ID: Record<string, SimulationMeta> = Object.fromEntries([...SIMULATIONS, ...BENCH_SIMS].map((s) => [s.id, s]));
