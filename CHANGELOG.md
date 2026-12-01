@@ -2,6 +2,15 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 0.4.0 — 2026-12-01 (Biology)
+
+### Added
+- Topic benches: a short hands-on game for every AP Biology topic (65). Each bench has three rounds of sorting cards into bins, putting steps in order, matching pairs, picking every correct card, or tuning a slider until a measured quantity hits a target, often with a live graph. Rounds are scored, explained afterwards, and give a bronze, silver or gold medal. Benches open first in each topic's Visual exploration tab, and the Laboratory lists them by unit with your medals.
+- AP Biology 7.11 Extinction, which was missing, with a study note, quick check and four questions. Later Unit 7 topics are renumbered 7.12 and 7.13; their ids are unchanged, so progress is kept.
+- 126 new Biology questions. Every Biology topic now has at least four independent questions, including at least one transfer or interpretation item, so Mastered needs the full four correct answers, a transfer item and a delayed retention check.
+- Content pack 4: saved data gains the new topic (placed after Speciation), the new questions and the benches, without overwriting your edits or your own topic numbering.
+- Tests: every Biology topic has a bench, a lesson, four or more questions and a transfer item; a simulated learner reaches Mastered on each topic, and answering only two questions does not; every bench round is well formed and winnable (a perfect score is reachable on each slider and the start position does not already win); the Extinction merge for older saves.
+
 ## 0.3.0 — 2026-12-01
 
 ### Added

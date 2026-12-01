@@ -1,4 +1,6 @@
-import { buildNotes } from './build';
+import { buildExtraQuestions, buildNotes } from './build';
+import { bioQ1 } from './bioQ1';
+import { bioQ2, extinctionNote } from './bioQ2';
 import { bioA } from './bioA';
 import { bioB } from './bioB';
 import { calcA } from './calcA';
@@ -15,11 +17,14 @@ const CALC_REFS = [
 const STATS_REFS = [{ id: 'ref-os-stats', title: 'Introductory Statistics 2e', author: 'OpenStax', url: 'https://openstax.org/details/books/introductory-statistics-2e' }];
 
 /** Every note spec, exported for tests. */
-export const ALL_NOTE_SPECS = [...bioA, ...bioB, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB];
+export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB];
 
-const bio = buildNotes([...bioA, ...bioB], BIO_REFS);
+const bio = buildNotes([...bioA, ...bioB, extinctionNote], BIO_REFS);
+/** Extra questions that bring every topic to at least four, with a transfer item. */
+export const EXTRA_QUESTION_SPECS = { ...bioQ1, ...bioQ2 };
+const extra = buildExtraQuestions(EXTRA_QUESTION_SPECS);
 const calc = buildNotes([...calcA, ...calcB, ...calcC], CALC_REFS);
 const stats = buildNotes([...statsA, ...statsB], STATS_REFS);
 
 export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons];
-export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions];
+export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...extra];

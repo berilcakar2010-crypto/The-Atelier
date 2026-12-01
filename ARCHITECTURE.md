@@ -48,3 +48,7 @@ UI event → `mutate(draft => …)` → new state (structuredClone) → slices p
 ## Practicals
 
 A practical is data, not a page: a list of conditions, a list of step factories `(ctx) => Step` and an `outcome(ctx)`. Steps are built when reached, so a later step (e.g. reading a balance) can show a value computed from earlier technique (the length you cut, whether you tared). `makePractical` turns that definition into an ordinary simulation component, so it plugs into the registry, topic links and notebook like any other lab. Runs are kept in `localStorage` under `atelier.practical.<id>` as a per-browser convenience; the durable record is the notebook entry.
+
+## Topic benches
+
+Every topic gets a bench: a short game defined purely as data in `src/bench/specs/<subject>.ts` (`BenchSpec`: a few rounds of `sort`, `order`, `match`, `pick` or `tune`). `src/bench/TopicBench.tsx` plays any spec with tap-only controls, so a topic gains a game by adding data, not a component. `src/bench/registry.ts` turns each spec into a simulation with id `bench-<nodeId>`; these are in `SIM_BY_ID` but not in the main laboratory list, and the seed links each one first in its topic's `simulationIds`. Medals are kept per browser in `atelier.bench.<nodeId>`. `src/tests/benches.test.ts` checks every spec is well formed and winnable.

@@ -6,11 +6,12 @@ import { apStatistics } from './apStatistics';
 import { seedLessons } from './lessons';
 import { seedQuestions } from './questions';
 import { SIM_LINKS } from './links';
+import { BENCH_LINKS } from '../../bench/registry';
 import { noteLessons, noteQuestions } from './notes';
 
 export const SCHEMA_VERSION = 1;
 /** Bump whenever built-in lessons, questions or links are added. */
-export const CONTENT_PACK = 3;
+export const CONTENT_PACK = 4;
 
 export const DEFAULT_MASTERY: MasteryCriteria = {
   minIndependent: 4,
@@ -49,6 +50,11 @@ export function createSeedState(): AppState {
     const n = nodes[nid];
     if (n) n.simulationIds = [...new Set([...n.simulationIds, ...sims])];
   }
+  // Each topic's own bench comes first in its Visual exploration tab.
+  for (const [nid, bench] of Object.entries(BENCH_LINKS)) {
+    const n = nodes[nid];
+    if (n) n.simulationIds = [bench, ...n.simulationIds.filter((s) => s !== bench)];
+  }
   for (const l of allLessons) {
     const n = nodes[l.nodeId];
     if (n && !n.lessonId) {
@@ -82,15 +88,35 @@ export function createSeedState(): AppState {
   };
 }
 
+/** Topic codes renumbered in later packs: id → [old code, new code]. Applied only if the learner kept the old code. */
+const CODE_RENAMES: Record<ID, [string, string]> = {
+  'bio-u7-7-11': ['7.11', '7.12'],
+  'bio-u7-7-12': ['7.12', '7.13'],
+};
+
 /**
  * Merges built-in content added since the learner's data was saved: new
- * lessons, questions and simulation links. Never overwrites anything that
- * already exists, so the learner's own edits are kept.
+ * topics, lessons, questions and simulation links. Never overwrites anything
+ * that already exists, so the learner's own edits are kept.
  */
-export function applySeedPack(state: AppState, seed: AppState = createSeedState()): { lessons: number; questions: number } {
+export function applySeedPack(state: AppState, seed: AppState = createSeedState()): { lessons: number; questions: number; topics: number } {
   let lessons = 0;
   let questions = 0;
+  let topics = 0;
   const nodes = state.curriculum.nodes;
+
+  // New topics: add under their parent, right after the sibling they follow in the seed.
+  for (const sn of Object.values(seed.curriculum.nodes)) {
+    if (nodes[sn.id] || !sn.parentId || !nodes[sn.parentId]) continue;
+    const parent = nodes[sn.parentId];
+    const seedSiblings = seed.curriculum.nodes[sn.parentId]?.childIds ?? [];
+    const before = seedSiblings.slice(0, seedSiblings.indexOf(sn.id)).reverse().find((id) => parent.childIds.includes(id));
+    const at = before ? parent.childIds.indexOf(before) + 1 : 0;
+    parent.childIds.splice(at, 0, sn.id);
+    nodes[sn.id] = { ...structuredClone(sn), lessonId: undefined, questionIds: [], prerequisiteIds: sn.prerequisiteIds.filter((id) => nodes[id]) };
+    topics++;
+  }
+  for (const [id, [from, to]] of Object.entries(CODE_RENAMES)) if (nodes[id]?.code === from) nodes[id].code = to;
   for (const l of Object.values(seed.content.lessons)) {
     const n = nodes[l.nodeId];
     if (!n || state.content.lessons[l.id]) continue;
@@ -110,8 +136,13 @@ export function applySeedPack(state: AppState, seed: AppState = createSeedState(
   for (const sn of Object.values(seed.curriculum.nodes)) {
     const n = nodes[sn.id];
     if (!n) continue;
-    for (const sim of sn.simulationIds) if (!n.simulationIds.includes(sim)) n.simulationIds.push(sim);
+    for (const sim of sn.simulationIds) {
+      if (n.simulationIds.includes(sim)) continue;
+      // A topic's own bench leads its exploration tab, as it does in a fresh install.
+      if (sim.startsWith('bench-')) n.simulationIds.unshift(sim);
+      else n.simulationIds.push(sim);
+    }
   }
   state.content.pack = CONTENT_PACK;
-  return { lessons, questions };
+  return { lessons, questions, topics };
 }

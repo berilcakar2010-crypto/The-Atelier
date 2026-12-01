@@ -1,13 +1,15 @@
 import { Emblem, Flasks } from '../components/illustrations/Emblems';
 import { SimulationBench } from '../components/SimulationBench';
 import { PageHeader } from '../components/ui';
-import { nodeLabel } from '../engine/curriculum';
+import { isStudyNode, nodeLabel, subjectNodesInOrder } from '../engine/curriculum';
+import { benchMedal } from '../bench/TopicBench';
 import { href, type Route } from '../lib/router';
 import { SIM_BY_ID, SIMULATIONS } from '../sims/registry';
 import type { Discipline } from '../sims/types';
 import { useStore } from '../store/store';
 import { bestMedal } from '../practicals/PracticalLab';
 
+const STARS = { gold: '★★★', silver: '★★☆', bronze: '★☆☆', none: '☆☆☆' } as const;
 const MEDAL_LABEL = { gold: '★★★ best run', silver: '★★☆ best run', bronze: '★☆☆ best run', none: '☆☆☆ best run' };
 
 /** Planned laboratories, shown honestly as not yet built. */
@@ -16,6 +18,15 @@ const PLANNED: Record<Discipline, string[]> = {
   Mathematics: ['Function plotter with custom input', 'Series convergence explorer', 'Parametric curve explorer', 'Polar coordinate explorer', 'Slope fields & Euler’s method'],
   Statistics: ['Probability experiments', 'Distribution explorer', 'Hypothesis-testing environment', 'Regression & residual analysis'],
 };
+
+function isUnder(nodes: Record<string, { parentId: string | null }>, id: string, ancestor: string): boolean {
+  let cur = nodes[id]?.parentId ?? null;
+  while (cur) {
+    if (cur === ancestor) return true;
+    cur = nodes[cur]?.parentId ?? null;
+  }
+  return false;
+}
 
 export function Laboratory({ route }: { route: Route }) {
   const { state } = useStore();
@@ -79,6 +90,44 @@ export function Laboratory({ route }: { route: Route }) {
           Step-by-step bench games that work with touch. Aim for three stars: careless technique gives careless data.
         </p>
         <div className="grid cols-2">{SIMULATIONS.filter((s) => s.handsOn).map(card)}</div>
+      </section>
+      <section className="stack">
+        <h2 style={{ marginBottom: 0 }}>Topic benches</h2>
+        <p className="small muted" style={{ margin: 0 }}>
+          Every topic has its own short bench game: sort, sequence, match, spot and tune. Open a unit to find a topic.
+        </p>
+        {state.curriculum.subjectOrder.map((sid) => {
+          const subject = state.curriculum.subjects[sid];
+          const ordered = subjectNodesInOrder(state.curriculum, sid);
+          const units = ordered.filter((n) => n.kind === 'unit');
+          return (
+            <div key={sid} className="panel">
+              <h3 style={{ marginTop: 0 }}>{subject?.name}</h3>
+              {units.map((u) => {
+                const topics = ordered.filter((n) => isStudyNode(n) && isUnder(state.curriculum.nodes, n.id, u.id) && n.simulationIds.some((x) => x.startsWith('bench-')));
+                if (!topics.length) return null;
+                return (
+                  <details key={u.id} className="tb-unit">
+                    <summary>
+                      {nodeLabel(u)} <span className="tiny muted">({topics.length})</span>
+                    </summary>
+                    <ul className="tb-index">
+                      {topics.map((t) => {
+                        const bid = t.simulationIds.find((x) => x.startsWith('bench-'))!;
+                        const m = benchMedal(t.id);
+                        return (
+                          <li key={t.id}>
+                            <a href={href('lab', bid)}>{nodeLabel(t)}</a> {m && <span className="tiny" style={{ color: 'var(--burgundy)' }}>{STARS[m]}</span>}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
+                );
+              })}
+            </div>
+          );
+        })}
       </section>
       {disciplines.map((d) => (
         <section key={d} className="stack">
