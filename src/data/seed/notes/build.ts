@@ -6,7 +6,7 @@
  * few assessment questions. Provenance is always "authored": written for
  * The Atelier and checked, but not reviewed by an independent expert.
  */
-import type { GuidedStep, Lesson, LessonBlock, Question, Reference, Skill } from '../../../domain/types';
+import type { FigureKey, GuidedStep, Lesson, LessonBlock, Question, Reference, Skill } from '../../../domain/types';
 
 export interface CheckSpec {
   p: string;
@@ -39,6 +39,10 @@ export interface NoteSpec {
   id: string;
   title: string;
   core: string;
+  /** Illustration plates shown after the core idea: [figure, caption]. */
+  figures?: [FigureKey, string][];
+  /** Safety notice shown before the core idea (poisonous plants, herbal medicines). */
+  safety?: string;
   terms?: [string, string][];
   math?: [string, string?][];
   example?: { title: string; q: string; a: string };
@@ -57,7 +61,10 @@ export function buildNotes(specs: NoteSpec[], defaultRefs: Reference[]): { lesso
   const lessons: Lesson[] = [];
   const questions: Question[] = [];
   for (const s of specs) {
-    const blocks: LessonBlock[] = [{ type: 'heading', text: 'Core idea' }, { type: 'text', md: s.core }];
+    const blocks: LessonBlock[] = [];
+    if (s.safety) blocks.push({ type: 'safety', md: s.safety });
+    blocks.push({ type: 'heading', text: 'Core idea' }, { type: 'text', md: s.core });
+    for (const [figure, caption] of s.figures ?? []) blocks.push({ type: 'figure', figure, caption });
     if (s.terms?.length) {
       blocks.push({ type: 'heading', text: 'Key terms' });
       for (const [term, md] of s.terms) blocks.push({ type: 'definition', term, md });

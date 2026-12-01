@@ -70,7 +70,8 @@ export type EmblemKey =
   | 'curve'
   | 'bell'
   | 'compass'
-  | 'book';
+  | 'book'
+  | 'leaf';
 
 export interface Subject {
   id: ID;
@@ -158,7 +159,25 @@ export type FigureKey =
   | 'secant-tangent'
   | 'riemann-plate'
   | 'sampling-plate'
-  | 'membrane';
+  | 'membrane'
+  | 'plant-habit'
+  | 'plant-cell'
+  | 'tissue-systems'
+  | 'root-section'
+  | 'stem-sections'
+  | 'leaf-section'
+  | 'stomata'
+  | 'flower-section'
+  | 'seed-fruit'
+  | 'transport-plate'
+  | 'land-plant-tree'
+  | 'life-cycle'
+  | 'pathways-plate'
+  | 'foxglove'
+  | 'willow'
+  | 'belladonna'
+  | 'poppy-capsule'
+  | 'lookalikes';
 
 export type LessonBlock =
   | { type: 'heading'; text: string }
@@ -171,6 +190,8 @@ export type LessonBlock =
   | { type: 'advanced'; title: string; md: string }
   | { type: 'figure'; figure: FigureKey; caption: string }
   | { type: 'assumption'; md: string }
+  /** Safety notice, e.g. on poisonous plants: educational content, not medical advice. */
+  | { type: 'safety'; md: string }
   | { type: 'connection'; md: string; nodeIds: ID[] };
 
 export interface GuidedStep {

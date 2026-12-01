@@ -986,6 +986,15 @@ input[type='range'] {
   padding: 0.6rem 1rem;
   background: var(--sage-wash);
 }
+.block-safety {
+  border: 1px solid var(--wine);
+  border-left-width: 4px;
+  padding: 0.6rem 1rem;
+  background: rgba(116, 49, 61, 0.06);
+}
+.block-safety .block-label {
+  color: var(--wine);
+}
 .block-advanced {
   border: 1px dashed var(--rule-strong);
   padding: 0.2rem 1rem;

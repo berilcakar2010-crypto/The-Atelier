@@ -9,7 +9,8 @@ src/
   domain/types.ts      Domain model: subjects, curriculum nodes, lessons, questions,
                        attempts, progress, notebook, library, drafts, settings.
   data/                Seed content. build.ts turns compact outline specs into nodes;
-                       seed/ holds the three AP structures, lessons and questions.
+                       seed/ holds the three AP structures and Botanics, with
+                       their lessons and questions.
   engine/              Pure functions, no React:
     curriculum.ts        tree queries, add/move/archive, prerequisites, cycle checks
     mastery.ts           derives a mastery state per node from evidence + criteria
@@ -48,6 +49,12 @@ UI event → `mutate(draft => …)` → new state (structuredClone) → slices p
 ## Practicals
 
 A practical is data, not a page: a list of conditions, a list of step factories `(ctx) => Step` and an `outcome(ctx)`. Steps are built when reached, so a later step (e.g. reading a balance) can show a value computed from earlier technique (the length you cut, whether you tared). `makePractical` turns that definition into an ordinary simulation component, so it plugs into the registry, topic links and notebook like any other lab. Runs are kept in `localStorage` under `atelier.practical.<id>` as a per-browser convenience; the durable record is the notebook entry.
+
+## Subjects as data
+
+A built-in subject is one `CourseSpec` (`src/data/seed/<subject>.ts`), a set of `NoteSpec`s under `seed/notes/` and a set of `BenchSpec`s under `bench/specs/`. Adding one — Botanics was added this way — means writing those three files, listing the course in `createSeedState`, the notes in `seed/notes/index.ts` and the benches in `bench/registry.ts`, adding the subject's id prefix to `COMPLETE` in `tests/benches.test.ts`, and bumping `CONTENT_PACK`. No page, route or component changes. `applySeedPack` copies a whole new subject (tree, lessons, questions and benches) into saved data without touching the learner's own subjects or edits.
+
+Lesson blocks are a closed union in `domain/types.ts`. Botanics added one, `safety`, rendered as a bordered notice and emitted first on every lesson whose `NoteSpec` sets `safety`. Figure keys are a closed union too: `components/illustrations/Figures.tsx` dispatches the original plates and falls through to `PlantFigures.tsx` for the eighteen botanical ones.
 
 ## Topic benches
 

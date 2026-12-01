@@ -268,6 +268,45 @@ export function Book(p: P) {
   );
 }
 
+/** A botanical sprig: stem, veined leaves, a hatched bud and a single flower. */
+export function Leaf(p: P) {
+  const leafAt = (x: number, y: number, rot: number, len: number, fill: string) => (
+    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+      <path d={`M0 0 C${len * 0.25} ${-len * 0.28} ${len * 0.7} ${-len * 0.3} ${len} 0 C${len * 0.7} ${len * 0.3} ${len * 0.25} ${len * 0.28} 0 0 Z`} fill={fill} strokeWidth="2" />
+      <path d={`M0 0 L${len * 0.95} 0`} strokeWidth="1.2" />
+      {[0.25, 0.45, 0.65].map((t) => (
+        <g key={t}>
+          <path d={`M${len * t} 0 q${len * 0.08} ${-len * 0.1} ${len * 0.18} ${-len * 0.16}`} strokeWidth="0.8" />
+          <path d={`M${len * t} 0 q${len * 0.08} ${len * 0.1} ${len * 0.18} ${len * 0.16}`} strokeWidth="0.8" />
+        </g>
+      ))}
+    </g>
+  );
+  return (
+    <Svg vb="0 0 160 200" {...p}>
+      <ellipse cx="80" cy="192" rx="40" ry="4" fill="url(#stipple)" opacity="0.5" />
+      <g filter="url(#rough)" fill="none" stroke={INK} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M80 190 C78 150 86 110 80 70 C76 46 82 30 88 20" strokeWidth="2.6" />
+        <path d="M83 188 C81 150 89 110 83 70" strokeWidth="0.9" opacity="0.6" />
+        {leafAt(80, 160, -150, 52, 'url(#hatch-light)')}
+        {leafAt(82, 130, -25, 56, 'url(#hatch-sage)')}
+        {leafAt(81, 100, -160, 46, 'url(#hatch-sage)')}
+        {leafAt(80, 76, -30, 40, 'url(#hatch-light)')}
+        {/* flower */}
+        <g transform="translate(88 20)">
+          {[0, 72, 144, 216, 288].map((a) => (
+            <path key={a} transform={`rotate(${a})`} d="M0 0 C-7 -6 -6 -17 0 -19 C6 -17 7 -6 0 0 Z" fill="url(#hatch-burgundy)" strokeWidth="1.6" />
+          ))}
+          <circle r="4" fill="url(#crosshatch)" strokeWidth="1.4" />
+        </g>
+        {/* bud */}
+        <path d="M80 70 q-14 -6 -22 -22" strokeWidth="1.6" />
+        <path d="M58 48 c-6 -4 -6 -12 0 -16 c6 4 6 12 0 16 Z" fill="url(#hatch)" strokeWidth="1.5" />
+      </g>
+    </Svg>
+  );
+}
+
 export function Emblem({ kind, ...p }: P & { kind: EmblemKey }) {
   switch (kind) {
     case 'atom':
@@ -284,9 +323,11 @@ export function Emblem({ kind, ...p }: P & { kind: EmblemKey }) {
       return <BellPlate {...p} />;
     case 'compass':
       return <Compass {...p} />;
+    case 'leaf':
+      return <Leaf {...p} />;
     default:
       return <Book {...p} />;
   }
 }
 
-export const EMBLEM_KEYS: EmblemKey[] = ['atom', 'flasks', 'microscope', 'helix', 'curve', 'bell', 'compass', 'book'];
+export const EMBLEM_KEYS: EmblemKey[] = ['atom', 'flasks', 'microscope', 'helix', 'curve', 'bell', 'compass', 'book', 'leaf'];
