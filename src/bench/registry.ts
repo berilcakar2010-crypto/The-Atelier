@@ -9,10 +9,12 @@ import { BIO_BENCHES } from './specs/bio';
 import { CALC_BENCHES_1 } from './specs/calc1';
 import { CALC_BENCHES_2 } from './specs/calc2';
 import { CALC_BENCHES_3 } from './specs/calc3';
+import { STATS_BENCHES_1 } from './specs/stats1';
+import { STATS_BENCHES_2 } from './specs/stats2';
 import { makeBench } from './TopicBench';
 import type { BenchSpec } from './types';
 
-export const BENCH_SPECS: BenchSpec[] = [...BIO_BENCHES, ...CALC_BENCHES_1, ...CALC_BENCHES_2, ...CALC_BENCHES_3];
+export const BENCH_SPECS: BenchSpec[] = [...BIO_BENCHES, ...CALC_BENCHES_1, ...CALC_BENCHES_2, ...CALC_BENCHES_3, ...STATS_BENCHES_1, ...STATS_BENCHES_2];
 
 export const benchId = (nodeId: string) => `bench-${nodeId}`;
 

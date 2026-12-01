@@ -2,6 +2,13 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 0.6.0 — 2026-12-01 (Statistics)
+
+### Added
+- A topic bench for every AP Statistics topic (80). New slider rounds: drag a cut-off along a normal or χ² curve until a tail holds a target area (percentiles, p-values, critical values), dial a sample size until a standard error, margin of error or power hits a target while the sampling distribution narrows, and tilt a line through (x̄, ȳ) until the sum of squared residuals is smallest.
+- 232 new Statistics questions. Every Statistics topic now has at least four independent questions, including a transfer or interpretation item. Numeric answers are computed in code from the data in the question.
+- Tests now cover all three subjects: every topic has a bench, a lesson, four or more questions and a transfer item, and reaches Mastered for a simulated learner.
+
 ## 0.5.0 — 2026-12-01 (Calculus)
 
 ### Added

@@ -5,6 +5,8 @@ import { calcQ1 } from './calcQ1';
 import { calcQ2 } from './calcQ2';
 import { calcQ3 } from './calcQ3';
 import { calcQ4 } from './calcQ4';
+import { statsQ1 } from './statsQ1';
+import { statsQ2 } from './statsQ2';
 import { bioA } from './bioA';
 import { bioB } from './bioB';
 import { calcA } from './calcA';
@@ -25,7 +27,7 @@ export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...ca
 
 const bio = buildNotes([...bioA, ...bioB, extinctionNote], BIO_REFS);
 /** Extra questions that bring every topic to at least four, with a transfer item. */
-export const EXTRA_QUESTION_SPECS = { ...bioQ1, ...bioQ2, ...calcQ1, ...calcQ2, ...calcQ3 };
+export const EXTRA_QUESTION_SPECS = { ...bioQ1, ...bioQ2, ...calcQ1, ...calcQ2, ...calcQ3, ...statsQ1, ...statsQ2 };
 const extra = [...buildExtraQuestions(EXTRA_QUESTION_SPECS), ...buildExtraQuestions(calcQ4, 't')];
 const calc = buildNotes([...calcA, ...calcB, ...calcC], CALC_REFS);
 const stats = buildNotes([...statsA, ...statsB], STATS_REFS);
