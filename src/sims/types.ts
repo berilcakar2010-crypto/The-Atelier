@@ -18,7 +18,7 @@ export interface SimProps {
   onRecord: (r: SimRecord) => void;
 }
 
-export type Discipline = 'Biology' | 'Botany' | 'Mathematics' | 'Statistics';
+export type Discipline = 'Biology' | 'Botany' | 'Mathematics' | 'Statistics' | 'Philosophy';
 
 export interface SimulationMeta {
   id: string;

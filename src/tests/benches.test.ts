@@ -12,7 +12,7 @@ const seed = createSeedState();
 const nodes = seed.curriculum.nodes;
 
 /** Subjects whose topics have all been brought up to the full standard. */
-const COMPLETE = ['bio', 'calc', 'stats', 'bot'];
+const COMPLETE = ['bio', 'calc', 'stats', 'bot', 'phil'];
 const leaves = Object.values(nodes).filter((n) => n.childIds.length === 0 && n.parentId && COMPLETE.some((p) => n.id.startsWith(`${p}-`)));
 
 describe('every topic is complete and masterable', () => {

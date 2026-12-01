@@ -1227,6 +1227,11 @@ table.data th:first-child {
   max-height: 260px;
   overflow-y: auto;
 }
+/* Tables written into lessons (glossaries, timelines) are content: show them in full. */
+.table-scroll.md-table-wrap {
+  max-height: none;
+  overflow-y: visible;
+}
 
 .lab-card {
   display: grid;

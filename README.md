@@ -30,13 +30,13 @@ One-time setup: in the repository's **Settings → Pages**, set **Source** to **
 - **My Academy**: create, edit, archive, import and export subjects; editable hierarchy Subject → Course → Unit → Chapter → Topic → Subtopic; outline-to-draft review queue.
 - **Learning Paths**: interactive prerequisite graph per subject, coloured by mastery state.
 - **Study Room**: a reusable lesson interface (Theory, Visual exploration, Guided practice, Independent practice) with a lesson editor. Every topic has at least a study note; five have full lessons.
-- **Laboratory**: a topic bench (a short sorting, ordering, matching or slider game) for every Biology, Calculus, Statistics and Botanics topic, five hands-on practicals played step by step (catalase foam, potato osmosis, gel electrophoresis, bead sampling, filling flasks) and five explorers (enzyme kinetics, derivative, Riemann sums, CLT, confidence-interval coverage). All record to the notebook.
+- **Laboratory**: a topic bench (a short sorting, ordering, matching or slider game) for every Biology, Calculus, Statistics, Botanics and Philosophy topic, five hands-on practicals played step by step (catalase foam, potato osmosis, gel electrophoresis, bead sampling, filling flasks) and five explorers (enzyme kinetics, derivative, Riemann sums, CLT, confidence-interval coverage). All record to the notebook.
 - **Assessment Center**: diagnostic, topic and mixed sessions with detailed feedback per answer.
 - **Knowledge Library** and **Research Notebook**: references, definitions and your own notes, linked to topics.
 - **Progress & Analytics**: mastery over time, accuracy by item type, weak spots.
 - **Settings**: configurable mastery criteria, export / restore / reset.
 
-Built-in subjects: AP Biology, AP Calculus BC, AP Statistics and **Botanics** (plant structure and anatomy, physiology, diversity and taxonomy, pharmacognosy, phytopharmacology, and medicinal and poisonous plants). Nothing is hardcoded to them: any subject can be created.
+Built-in subjects: AP Biology, AP Calculus BC, AP Statistics and **Botanics** (plant structure and anatomy, physiology, diversity and taxonomy, pharmacognosy, phytopharmacology, and medicinal and poisonous plants) and **Philosophy** (philosophers and their lives, schools and movements, all the main branches, logic, world traditions, a lexicon and a timeline). Nothing is hardcoded to them: any subject can be created.
 
 Botanics lessons on drugs, pharmacology and toxicology open with a safety notice: the content is educational (identification, chemistry, mechanism, symptoms, history, safety), it is not medical advice, and it gives no preparation, extraction or dosing instructions.
 

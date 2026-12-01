@@ -17,6 +17,11 @@ import { statsB } from './statsB';
 import { botA } from './botA';
 import { botB } from './botB';
 import { botC } from './botC';
+import { philA } from './philA';
+import { philB } from './philB';
+import { philC } from './philC';
+import { philD } from './philD';
+import { PHIL_REFS } from './philKit';
 
 const BIO_REFS = [{ id: 'ref-os-bio-ap', title: 'Biology for AP® Courses', author: 'OpenStax', url: 'https://openstax.org/details/books/biology-ap-courses' }];
 const CALC_REFS = [
@@ -32,7 +37,7 @@ const BOT_REFS = [
 const STATS_REFS = [{ id: 'ref-os-stats', title: 'Introductory Statistics 2e', author: 'OpenStax', url: 'https://openstax.org/details/books/introductory-statistics-2e' }];
 
 /** Every note spec, exported for tests. */
-export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC];
+export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD];
 
 const bio = buildNotes([...bioA, ...bioB, extinctionNote], BIO_REFS);
 /** Extra questions that bring every topic to at least four, with a transfer item. */
@@ -41,6 +46,7 @@ const extra = [...buildExtraQuestions(EXTRA_QUESTION_SPECS), ...buildExtraQuesti
 const calc = buildNotes([...calcA, ...calcB, ...calcC], CALC_REFS);
 const stats = buildNotes([...statsA, ...statsB], STATS_REFS);
 const bot = buildNotes([...botA, ...botB, ...botC], BOT_REFS);
+const phil = buildNotes([...philA, ...philB, ...philC, ...philD], PHIL_REFS);
 
-export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons];
-export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...extra];
+export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons];
+export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...extra];

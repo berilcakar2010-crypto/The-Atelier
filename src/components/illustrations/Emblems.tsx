@@ -307,6 +307,42 @@ export function Leaf(p: P) {
   );
 }
 
+/** The owl of Minerva perched on a closed book: the emblem of philosophy. */
+export function Owl(p: P) {
+  return (
+    <Svg vb="0 0 160 200" {...p}>
+      <ellipse cx="80" cy="192" rx="56" ry="4" fill="url(#stipple)" opacity="0.5" />
+      <g filter="url(#rough)" fill="none" stroke={INK} strokeLinecap="round" strokeLinejoin="round">
+        {/* book */}
+        <path d="M22 160 L138 160 L138 184 L22 184 Z" fill="url(#hatch-burgundy)" strokeWidth="2.2" />
+        <path d="M22 166 H138 M22 172 H138" strokeWidth="0.8" opacity="0.7" />
+        {/* body */}
+        <path d="M80 44 C46 44 36 80 40 112 C44 140 58 158 80 160 C102 158 116 140 120 112 C124 80 114 44 80 44 Z" fill="url(#hatch-light)" strokeWidth="2.4" />
+        {/* ear tufts */}
+        <path d="M52 56 L44 30 L64 48 M108 56 L116 30 L96 48" strokeWidth="2.2" fill="url(#hatch)" />
+        {/* facial discs */}
+        <circle cx="63" cy="76" r="17" fill="#F2EBDD" strokeWidth="1.8" />
+        <circle cx="97" cy="76" r="17" fill="#F2EBDD" strokeWidth="1.8" />
+        <circle cx="63" cy="76" r="7" fill={INK} strokeWidth="1" />
+        <circle cx="97" cy="76" r="7" fill={INK} strokeWidth="1" />
+        <circle cx="65" cy="73" r="2" fill="#F2EBDD" stroke="none" />
+        <circle cx="99" cy="73" r="2" fill="#F2EBDD" stroke="none" />
+        {/* beak */}
+        <path d="M80 86 L74 96 L80 104 L86 96 Z" fill={BURG} strokeWidth="1.4" />
+        {/* breast feathers */}
+        {[112, 124, 136].map((y) =>
+          [62, 74, 86, 98].map((x) => <path key={`${x}-${y}`} d={`M${x - 5} ${y} q5 6 10 0`} strokeWidth="1" />),
+        )}
+        {/* wings */}
+        <path d="M42 96 C30 120 36 146 56 156" strokeWidth="1.8" fill="url(#hatch)" />
+        <path d="M118 96 C130 120 124 146 104 156" strokeWidth="1.8" fill="url(#hatch)" />
+        {/* talons */}
+        <path d="M68 158 v6 M74 158 v6 M86 158 v6 M92 158 v6" strokeWidth="1.6" />
+      </g>
+    </Svg>
+  );
+}
+
 export function Emblem({ kind, ...p }: P & { kind: EmblemKey }) {
   switch (kind) {
     case 'atom':
@@ -325,9 +361,11 @@ export function Emblem({ kind, ...p }: P & { kind: EmblemKey }) {
       return <Compass {...p} />;
     case 'leaf':
       return <Leaf {...p} />;
+    case 'owl':
+      return <Owl {...p} />;
     default:
       return <Book {...p} />;
   }
 }
 
-export const EMBLEM_KEYS: EmblemKey[] = ['atom', 'flasks', 'microscope', 'helix', 'curve', 'bell', 'compass', 'book', 'leaf'];
+export const EMBLEM_KEYS: EmblemKey[] = ['atom', 'flasks', 'microscope', 'helix', 'curve', 'bell', 'compass', 'book', 'leaf', 'owl'];
