@@ -21,6 +21,8 @@ src/
     store.tsx            state, mutate(fn) via structuredClone, undo stack, toasts
     persistence.ts       localStorage slices, schema version, export/import parsing
   sims/                Laboratory simulations + registry (id → component, metadata)
+  practicals/          Hands-on bench games: kit.tsx (step widgets, scoring, runner),
+                       PracticalLab.tsx (conditions, runs, data set), experiments/
   components/          Reusable UI: lesson view/editor, question card/editor,
                        assessment session, guided runner, plots, markdown+KaTeX,
                        engraving illustrations
@@ -42,3 +44,7 @@ src/
 ## Data flow
 
 UI event → `mutate(draft => …)` → new state (structuredClone) → slices persisted → derived views (mastery, recommendations, analytics) recomputed with `useMemo`.
+
+## Practicals
+
+A practical is data, not a page: a list of conditions, a list of step factories `(ctx) => Step` and an `outcome(ctx)`. Steps are built when reached, so a later step (e.g. reading a balance) can show a value computed from earlier technique (the length you cut, whether you tared). `makePractical` turns that definition into an ordinary simulation component, so it plugs into the registry, topic links and notebook like any other lab. Runs are kept in `localStorage` under `atelier.practical.<id>` as a per-browser convenience; the durable record is the notebook entry.

@@ -35,4 +35,6 @@ export interface SimulationMeta {
   /** Simplifications and idealisations the model makes. Always displayed. */
   assumptions: string[];
   component: ComponentType<SimProps>;
+  /** A step-by-step bench game rather than a free-form explorer. */
+  handsOn?: boolean;
 }

@@ -2,6 +2,14 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 0.2.0 — 2026-12-01
+
+### Added
+- Hands-on practicals: step-by-step bench games where every action (pour to a line, hold a water bath in range, grind, drag, time, read an instrument, count) is played with touch or mouse, scored, and fed into the measured result.
+- Five practicals: Catalase Foam Tower, Potato Osmosis, Gel Electrophoresis, Bead Jar Sampling, Filling the Flask. Each builds a data set across runs, with a chart, analysis and notebook export.
+- Content packs: new built-in lessons, questions and lab links are merged into existing saved data on load without overwriting the learner's edits.
+- 8 tests for the practical models and the content-pack merge.
+
 ## 0.1.0 — 2026-12-01
 
 First implementation (spec section 17).

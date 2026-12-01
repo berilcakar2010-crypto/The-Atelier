@@ -9,8 +9,97 @@ import { DerivativeExplorer } from './DerivativeExplorer';
 import { EnzymeKinetics } from './EnzymeKinetics';
 import { RiemannSum } from './RiemannSum';
 import type { SimulationMeta } from './types';
+import { BeadSampling } from '../practicals/experiments/beads';
+import { CatalaseFoam } from '../practicals/experiments/catalase';
+import { FillingFlask } from '../practicals/experiments/flask';
+import { GelElectrophoresis } from '../practicals/experiments/gel';
+import { PotatoOsmosis } from '../practicals/experiments/osmosis';
 
-export const SIMULATIONS: SimulationMeta[] = [
+/** Hands-on bench games: every action is played, scored and turned into data. */
+const PRACTICALS: SimulationMeta[] = [
+  {
+    id: 'catalase-foam',
+    handsOn: true,
+    title: 'Catalase Foam Tower',
+    discipline: 'Biology',
+    emblem: 'flasks',
+    summary: 'Measure peroxide, keep a water bath on temperature, grind potato, time the reaction and measure the foam. Find catalase’s best temperature.',
+    researchQuestion: 'How does temperature affect the activity of catalase from potato?',
+    hypothesisPrompt: 'e.g. "Foam height will rise with temperature up to about 37 °C and then fall, because the enzyme denatures."',
+    independent: 'Water-bath temperature (0–70 °C).',
+    dependent: 'Foam height after 30 s (mm), a proxy for reaction rate.',
+    controlled: 'Volume and concentration of H₂O₂, mass of potato, reaction time.',
+    procedure: ['Put on goggles.', 'Measure 5.0 mL of 3% H₂O₂.', 'Hold the tube in the water bath at the chosen temperature.', 'Grind 1 g of potato and add it.', 'Stop the clock at 30 s and measure the foam.', 'Repeat at other temperatures.'],
+    assumptions: ['Temperature dependence uses the same idealised curve as the Enzyme Activity Bench (optimum 37 °C); real potato catalase differs in detail.', 'Foam height is treated as proportional to oxygen released; real foam collapses and varies.', 'Your technique (volume, temperature control, grinding, timing) changes the result through the model.'],
+    component: CatalaseFoam,
+  },
+  {
+    id: 'potato-osmosis',
+    handsOn: true,
+    title: 'Potato Osmosis',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Cut and weigh potato cores, soak them in sucrose solutions, blot and reweigh. Find the isotonic point and the cells’ water potential.',
+    researchQuestion: 'At what sucrose concentration is there no net movement of water into or out of potato tissue?',
+    hypothesisPrompt: 'e.g. "Cores will gain mass in dilute solutions and lose mass in concentrated ones; the isotonic point will be about 0.3 M."',
+    independent: 'Sucrose concentration (0–0.8 M).',
+    dependent: 'Percentage change in mass.',
+    controlled: 'Core length and diameter, solution volume, soaking time, temperature.',
+    procedure: ['Cut a 3.0 cm core.', 'Tare the balance and weigh the core.', 'Soak it in 20 mL of solution for 30 min.', 'Blot and reweigh.', 'Repeat for each concentration, plot % change and find where the line crosses zero.'],
+    assumptions: ['Mass change is modelled as proportional to the water-potential difference, approached exponentially over time.', 'Tissue water potential is set to −7.35 bar (isotonic ≈ 0.30 M); real potatoes vary.', 'Solute potential uses ψs = −iCRT with i = 1 and T = 295 K.'],
+    component: PotatoOsmosis,
+  },
+  {
+    id: 'gel-electrophoresis',
+    handsOn: true,
+    title: 'Gel Electrophoresis',
+    discipline: 'Biology',
+    emblem: 'helix',
+    summary: 'Cast a gel, place the comb, load DNA with a micropipette, run it and size your fragment against a ladder.',
+    researchQuestion: 'How long is the unknown DNA fragment?',
+    hypothesisPrompt: 'e.g. "My fragment will run between the 1000 and 2000 bp ladder bands."',
+    independent: 'DNA sample.',
+    dependent: 'Migration distance (mm) and estimated size (bp).',
+    controlled: 'Gel concentration, voltage, run length, ladder.',
+    procedure: ['Cast a 1% agarose gel.', 'Place the comb at the negative end.', 'Load the ladder and your sample.', 'Run at 100 V until the dye front reaches the line.', 'Stain, measure distances and size your band from the ladder’s standard curve.'],
+    assumptions: ['Migration distance is modelled as exactly linear in log10(size) relative to the dye front; real gels curve at the extremes.', 'Band intensity drops if the sample is loaded off-target.'],
+    component: GelElectrophoresis,
+  },
+  {
+    id: 'bead-sampling',
+    handsOn: true,
+    title: 'Bead Jar Sampling',
+    discipline: 'Statistics',
+    emblem: 'bell',
+    summary: 'Shake the jar, scoop, count red beads and compute p̂. See sampling variability shrink with n, and see how bad technique creates bias.',
+    researchQuestion: 'How does the variability of p̂ depend on sample size, and what makes p̂ biased?',
+    hypothesisPrompt: 'e.g. "Samples of 50 will give p̂ values closer together than samples of 10."',
+    independent: 'Sample size n; sampling technique.',
+    dependent: 'Sample proportion p̂.',
+    controlled: 'The jar (population proportion p).',
+    procedure: ['Mix the jar.', 'Scoop without looking.', 'Count red beads.', 'Compute p̂.', 'Repeat for different n; add classmates’ samples; reveal p and compare.'],
+    assumptions: ['The jar is large enough that sampling without replacement behaves like independent draws.', 'Poor mixing and non-random choosing shift the chance of drawing red by fixed amounts chosen for teaching.'],
+    component: BeadSampling,
+  },
+  {
+    id: 'filling-flask',
+    handsOn: true,
+    title: 'Filling the Flask',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Predict how fast the water level rises in different vessels, pour at a steady rate, read the graph and do the related-rates calculation.',
+    researchQuestion: 'How does a vessel’s shape determine how fast the water level rises at constant inflow?',
+    hypothesisPrompt: 'e.g. "In the round flask the level will rise slowly around the middle and fastest in the neck."',
+    independent: 'Vessel shape.',
+    dependent: 'Height of water against time; dh/dt.',
+    controlled: 'Inflow rate dV/dt = 20 cm³/s.',
+    procedure: ['Predict the h–t graph.', 'Pour at a steady 20 cm³/s.', 'Find when the level rose fastest.', 'Use dV/dt = A·dh/dt to compute dh/dt at a given depth.'],
+    assumptions: ['Heights come from integrating dh/dt = Q/(πr(h)²) numerically; an unsteady pour adds a wobble to Q.'],
+    component: FillingFlask,
+  },
+];
+
+const EXPLORERS: SimulationMeta[] = [
   {
     id: 'enzyme-kinetics',
     title: 'Enzyme Activity Bench',
@@ -98,5 +187,7 @@ export const SIMULATIONS: SimulationMeta[] = [
     component: CICoverage,
   },
 ];
+
+export const SIMULATIONS: SimulationMeta[] = [...PRACTICALS, ...EXPLORERS];
 
 export const SIM_BY_ID: Record<string, SimulationMeta> = Object.fromEntries(SIMULATIONS.map((s) => [s.id, s]));
