@@ -16,6 +16,14 @@ npm run preview    # serve the production build
 
 The build uses relative paths, so `dist/` can be opened from any static host.
 
+## Open it on a phone or tablet
+
+Every push to `main` is built and published by GitHub Actions (`.github/workflows/pages.yml`) to:
+
+https://berilcakar2010-crypto.github.io/The-Atelier/
+
+One-time setup: in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. Open the link in the tablet's browser and use *Add to Home screen* to get an app icon. Data is stored in that browser only, so use Settings → Export to move it between devices.
+
 ## What is in this first version
 
 - **Overview**: today's recommended work, mastery distribution, due reviews, recent activity.
