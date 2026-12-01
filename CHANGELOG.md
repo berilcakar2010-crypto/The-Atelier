@@ -2,6 +2,21 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 0.8.0 — 2026-12-01 (Philosophy)
+
+### Added
+- **Philosophy**, a fifth built-in subject with nine units and 46 topics: the philosopher’s toolkit (branches, arguments, fallacies, thought experiments); ancient philosophy (Presocratics, Socrates and the Sophists, Plato, Aristotle, Stoics, Epicureans and Sceptics); medieval, Islamic and Renaissance philosophy (Augustine, Boethius, al-Kindi, al-Farabi, Ibn Sina, al-Ghazali, Ibn Rushd, Aquinas, Ockham, Machiavelli, Montaigne); early modern philosophy (rationalists, empiricists, Kant, the social contract); the modern movements (Hegel and Marx, utilitarianism, Schopenhauer, Kierkegaard and Nietzsche, existentialism, phenomenology, analytic philosophy, pragmatism, critical theory to postmodernism); metaphysics, free will, personal identity, knowledge, scepticism, mind and religion; ethics, metaethics, applied ethics, political philosophy and aesthetics; logic, philosophy of science and language, AI, and Chinese and Indian philosophy; and a reference room with a 59-term lexicon (plus Latin phrases) and a timeline of 64 philosophers.
+- Short biographies of the philosophers inside the lessons where their ideas are taught (dates, places, a few facts of life, key works and views).
+- 184 questions (four per topic, each with a transfer item), so every topic can reach Mastered.
+- A topic bench for every Philosophy topic (46): argument workshops, fallacy hunts, philosopher–view matching, sorting ideas into schools, ordering arguments and histories, and slider rounds (Zeno’s paradox, Hume’s turkey, Bentham’s calculus, Singer’s challenge, the ship of Theseus, the difference principle, truth-table size).
+- Twelve engraving-style philosophy plates as original SVG (tree of branches, argument map, the cave, square of opposition, Kant’s grid, dialectic, ship of Theseus, knowledge Venn, theories of mind, trolley, veil of ignorance, timeline) and an owl-of-Minerva emblem.
+- Each lesson cites the Stanford Encyclopedia of Philosophy and Internet Encyclopedia of Philosophy entries it draws on (linked through each encyclopedia’s search), plus standard books.
+- Content pack 6, so Philosophy merges into saved data without losing progress or edits.
+- Tests: `src/tests/philosophy.test.ts` checks the structure, one note per topic, questions and benches, plates, sources, and that named philosophers, schools and branches are covered.
+
+### Changed
+- Tables written into lessons now show in full instead of inside a 260 px scroll box (the lexicon and timeline are long).
+
 ## 0.7.0 — 2026-12-01 (Botanics)
 
 ### Added

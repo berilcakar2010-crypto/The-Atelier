@@ -71,7 +71,8 @@ export type EmblemKey =
   | 'bell'
   | 'compass'
   | 'book'
-  | 'leaf';
+  | 'leaf'
+  | 'owl';
 
 export interface Subject {
   id: ID;
@@ -177,7 +178,19 @@ export type FigureKey =
   | 'willow'
   | 'belladonna'
   | 'poppy-capsule'
-  | 'lookalikes';
+  | 'lookalikes'
+  | 'branches-tree'
+  | 'argument-map'
+  | 'cave-allegory'
+  | 'square-of-opposition'
+  | 'kant-grid'
+  | 'dialectic-triad'
+  | 'ship-theseus'
+  | 'jtb-venn'
+  | 'mind-body'
+  | 'trolley'
+  | 'veil-of-ignorance'
+  | 'philosophers-timeline';
 
 export type LessonBlock =
   | { type: 'heading'; text: string }

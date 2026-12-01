@@ -17,6 +17,7 @@ const PLANNED: Record<Discipline, string[]> = {
   Biology: ['Virtual microscope', 'Photosynthesis (light & CO₂)', 'Cellular respiration', 'Genetics crosses & chi-square', 'Population dynamics'],
   Botany: ['Virtual plant microscope (prepared sections)', 'Transpiration under changing conditions', 'Phloem girdling model', 'Germination and gibberellin assay'],
   Mathematics: ['Function plotter with custom input', 'Series convergence explorer', 'Parametric curve explorer', 'Polar coordinate explorer', 'Slope fields & Euler’s method'],
+  Philosophy: ['Argument-map builder for your own essays', 'Truth-table workbench with custom formulas', 'Debate simulator: defend a view against objections'],
   Statistics: ['Probability experiments', 'Distribution explorer', 'Hypothesis-testing environment', 'Regression & residual analysis'],
 };
 
@@ -57,7 +58,7 @@ export function Laboratory({ route }: { route: Route }) {
     );
   }
 
-  const disciplines: Discipline[] = ['Biology', 'Botany', 'Mathematics', 'Statistics'];
+  const disciplines: Discipline[] = ['Biology', 'Botany', 'Mathematics', 'Statistics', 'Philosophy'];
   const card = (s: (typeof SIMULATIONS)[number]) => {
     const medal = s.handsOn ? bestMedal(s.id) : null;
     return (

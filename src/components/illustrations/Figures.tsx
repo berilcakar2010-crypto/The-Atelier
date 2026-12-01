@@ -4,7 +4,8 @@
  * rather than from arbitrary decoration.
  */
 import type { FigureKey } from '../../domain/types';
-import { PlantFigure } from './PlantFigures';
+import { PlantFigure, PLANT_FIGURE_KEYS } from './PlantFigures';
+import { PhilFigure } from './PhilFigures';
 
 const INK = '#292723';
 const BURG = '#74313D';
@@ -230,6 +231,6 @@ export function Figure({ figure }: { figure: FigureKey }) {
     case 'membrane':
       return <Membrane />;
     default:
-      return <PlantFigure figure={figure} />;
+      return PLANT_FIGURE_KEYS.includes(figure) ? <PlantFigure figure={figure} /> : <PhilFigure figure={figure} />;
   }
 }

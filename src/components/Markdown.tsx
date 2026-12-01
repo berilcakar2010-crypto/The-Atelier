@@ -131,7 +131,7 @@ export function Markdown({ md, className }: { md: string; className?: string }) 
         b.kind === 'math' ? (
           <TeX key={i} tex={b.content as string} display />
         ) : b.kind === 'table' ? (
-          <div key={i} className="table-scroll">
+          <div key={i} className="table-scroll md-table-wrap">
             <table className="data md-table">
               <tbody>
                 {(b.content as string[]).map((row, j) => {

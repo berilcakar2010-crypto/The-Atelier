@@ -4,6 +4,7 @@ import { apBiology } from './apBiology';
 import { apCalculusBC } from './apCalculusBC';
 import { apStatistics } from './apStatistics';
 import { botanics } from './botanics';
+import { philosophy } from './philosophy';
 import { seedLessons } from './lessons';
 import { seedQuestions } from './questions';
 import { SIM_LINKS } from './links';
@@ -12,7 +13,7 @@ import { noteLessons, noteQuestions } from './notes';
 
 export const SCHEMA_VERSION = 1;
 /** Bump whenever built-in lessons, questions or links are added. */
-export const CONTENT_PACK = 5;
+export const CONTENT_PACK = 6;
 
 export const DEFAULT_MASTERY: MasteryCriteria = {
   minIndependent: 4,
@@ -27,7 +28,7 @@ export function createSeedState(): AppState {
   const subjects: Record<ID, Subject> = {};
   const nodes: Record<ID, CurriculumNode> = {};
   const order: ID[] = [];
-  for (const spec of [apBiology, apCalculusBC, apStatistics, botanics]) {
+  for (const spec of [apBiology, apCalculusBC, apStatistics, botanics, philosophy]) {
     const built = buildCourse(spec);
     subjects[built.subject.id] = built.subject;
     Object.assign(nodes, built.nodes);
@@ -107,7 +108,7 @@ export function applySeedPack(state: AppState, seed: AppState = createSeedState(
   let subjects = 0;
   const nodes = state.curriculum.nodes;
 
-  // Whole new built-in subjects (e.g. Botanics in pack 5): copy the subject and
+  // Whole new built-in subjects (Botanics in pack 5, Philosophy in pack 6): copy the subject and
   // its entire tree, and append it after the subjects the learner already has.
   for (const sid of seed.curriculum.subjectOrder) {
     if (state.curriculum.subjects[sid]) continue;
