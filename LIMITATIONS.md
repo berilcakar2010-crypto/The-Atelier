@@ -6,12 +6,12 @@ An honest list of what this version does, partly does, and does not do.
 - Ten navigation sections, all functional (see README).
 - Any-subject curriculum management with a six-level hierarchy and prerequisites.
 - Evidence-based mastery with configurable criteria.
-- Five hands-on practicals, five explorer simulations and a topic bench game for every Biology topic, assessment sessions with feedback, notebook, library, analytics.
+- Five hands-on practicals, five explorer simulations and a topic bench game for every Biology and Calculus topic, assessment sessions with feedback, notebook, library, analytics.
 - Local persistence, full backup / restore, per-subject export / import, undo.
 
 ## Partial
 - **Lesson content.** Five topics have full lessons with figures and guided activities (derivative definition, Riemann sums, enzyme catalysis, CLT, confidence intervals). Every other topic has a shorter study note (core idea, key terms, a quick check). These notes are a starting point, not a replacement for a textbook, and they have no figures.
-- **Question bank and benches.** Every AP Biology topic has a topic bench and at least four questions with a transfer item. AP Calculus BC and AP Statistics topics still have only one or two questions each and no topic bench yet; they are next.
+- **Question bank and benches.** Every AP Biology and AP Calculus BC topic has a topic bench and at least four questions with a transfer item. AP Statistics topics still have only one or two questions each and no topic bench yet; they are next.
 - **Explanation grading.** Free-text explanations are self-assessed against a rubric; there is no automatic evaluation.
 - **Mobile layout.** Usable, but the learning-path graph is best on a wide screen.
 - **Bundle size.** One JavaScript chunk (~740 KB); not yet code-split.

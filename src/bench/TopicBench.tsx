@@ -301,7 +301,7 @@ function TuneRound({ r, locked, onDone }: { r: Extract<Round, { kind: 'tune' }>;
                 {p.series(v).map((pts, k) => (
                   <path key={k} d={pathFrom(pts, s)} fill="none" stroke={k === 0 ? '#292723' : '#858B72'} strokeWidth={k === 0 ? 2 : 1.6} strokeDasharray={k === 0 ? undefined : '4 3'} />
                 ))}
-                {(p.dots?.(v) ?? []).map(([a, b], k) => (
+                {(p.dots?.(v) ?? []).filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b)).map(([a, b], k) => (
                   <circle key={k} cx={s.x(a)} cy={s.y(b)} r="6" fill="#74313D" stroke="#F2EBDD" strokeWidth="1.5" />
                 ))}
               </g>

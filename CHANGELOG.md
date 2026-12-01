@@ -2,6 +2,13 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 0.5.0 — 2026-12-01 (Calculus)
+
+### Added
+- A topic bench for every AP Calculus BC topic (116). Maths benches add three new kinds of slider round: slide a point along a graph to an answer (a root, an extremum, an inflection point, the Mean Value Theorem point), tilt a line until it is tangent, and drag an endpoint until an area or accumulation hits a target. Others build Riemann sums, Euler paths, partial sums, Taylor polynomials, slope fields and polar sweeps live as you move the slider.
+- About 360 new Calculus questions. Every Calculus topic now has at least four independent questions, including a transfer or interpretation item. Numeric answers are computed in code (closed forms, Simpson's rule, Euler steps, partial sums), and non-integer answers state the decimal places expected.
+- Tests now cover Calculus too: every topic has a bench, a lesson, four or more questions and a transfer item, and reaches Mastered for a simulated learner; every round is well formed and winnable.
+
 ## 0.4.0 — 2026-12-01 (Biology)
 
 ### Added
