@@ -10,7 +10,7 @@ An honest list of what this version does, partly does, and does not do.
 - Local persistence, full backup / restore, per-subject export / import, undo.
 
 ## Partial
-- **Lesson content.** Full lessons exist for 5 topics only (derivative definition, Riemann sums, enzyme catalysis, CLT, confidence intervals). Every other topic shows its structure and an empty lesson you can write in the editor.
+- **Lesson content.** Five topics have full lessons with figures and guided activities (derivative definition, Riemann sums, enzyme catalysis, CLT, confidence intervals). Every other topic has a shorter study note (core idea, key terms, a quick check and one or two questions). These notes are a starting point, not a replacement for a textbook: they have no figures, and most topics have only one or two assessment items, which is not yet enough to reach Mastered without writing more questions.
 - **Question bank.** 32 items across the three subjects; most topics have none yet.
 - **Explanation grading.** Free-text explanations are self-assessed against a rubric; there is no automatic evaluation.
 - **Mobile layout.** Usable, but the learning-path graph is best on a wide screen.

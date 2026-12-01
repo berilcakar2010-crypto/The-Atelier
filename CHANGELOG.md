@@ -2,6 +2,15 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 0.3.0 — 2026-12-01
+
+### Added
+- Study notes for every remaining topic: 255 new lessons across AP Biology, AP Calculus BC and AP Statistics (core idea, key terms, formulas, a worked example or common mistake where useful, and a short quick check), plus 319 new assessment items. Every study topic now has a lesson.
+- OpenStax references for each subject (Biology for AP Courses, Calculus Volumes 1–2, Introductory Statistics 2e).
+- Markdown tables and numbered lists in lessons.
+- Content pack 3, so saved data picks up the new notes on next load.
+- 6 tests: notes target real topics without replacing a full lesson, every topic has a lesson, unique question ids with valid answers, answer positions are spread, all maths parses in KaTeX, and no table row is split by a pipe inside maths.
+
 ## 0.2.0 — 2026-12-01
 
 ### Added

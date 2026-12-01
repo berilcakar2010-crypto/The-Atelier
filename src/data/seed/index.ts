@@ -6,10 +6,11 @@ import { apStatistics } from './apStatistics';
 import { seedLessons } from './lessons';
 import { seedQuestions } from './questions';
 import { SIM_LINKS } from './links';
+import { noteLessons, noteQuestions } from './notes';
 
 export const SCHEMA_VERSION = 1;
 /** Bump whenever built-in lessons, questions or links are added. */
-export const CONTENT_PACK = 2;
+export const CONTENT_PACK = 3;
 
 export const DEFAULT_MASTERY: MasteryCriteria = {
   minIndependent: 4,
@@ -31,11 +32,13 @@ export function createSeedState(): AppState {
     order.push(built.subject.id);
   }
 
-  const lessons = Object.fromEntries(seedLessons.map((l) => [l.id, l]));
-  const questions = Object.fromEntries(seedQuestions.map((q) => [q.id, q]));
+  const allLessons = [...seedLessons, ...noteLessons];
+  const allQuestions = [...seedQuestions, ...noteQuestions];
+  const lessons = Object.fromEntries(allLessons.map((l) => [l.id, l]));
+  const questions = Object.fromEntries(allQuestions.map((q) => [q.id, q]));
 
   // Attach question ids to the nodes they assess.
-  for (const q of seedQuestions) {
+  for (const q of allQuestions) {
     for (const nid of q.nodeIds) {
       const n = nodes[nid];
       if (n && !n.questionIds.includes(q.id)) n.questionIds.push(q.id);
@@ -46,7 +49,7 @@ export function createSeedState(): AppState {
     const n = nodes[nid];
     if (n) n.simulationIds = [...new Set([...n.simulationIds, ...sims])];
   }
-  for (const l of seedLessons) {
+  for (const l of allLessons) {
     const n = nodes[l.nodeId];
     if (n && !n.lessonId) {
       n.lessonId = l.id;

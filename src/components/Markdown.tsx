@@ -1,5 +1,6 @@
 /**
- * A deliberately small markdown renderer: paragraphs, "- " lists, **bold**,
+ * A deliberately small markdown renderer: paragraphs, "- " and "1. " lists,
+ * simple | pipe | tables, **bold**,
  * *italic*, `code`, $inline$ and $$display$$ KaTeX. It builds React nodes,
  * so user-authored lesson text can never inject HTML.
  */
@@ -63,7 +64,7 @@ export function Markdown({ md, className }: { md: string; className?: string }) 
   const blocks = useMemo(() => {
     // Pull out display math so blank lines inside it don't split paragraphs.
     const segments = md.split(/(\$\$[\s\S]+?\$\$)/g);
-    const out: { kind: 'p' | 'ul' | 'math'; content: string | string[] }[] = [];
+    const out: { kind: 'p' | 'ul' | 'ol' | 'table' | 'math'; content: string | string[] }[] = [];
     for (const seg of segments) {
       if (seg.startsWith('$$')) {
         out.push({ kind: 'math', content: seg.slice(2, -2) });
@@ -74,6 +75,16 @@ export function Markdown({ md, className }: { md: string; className?: string }) 
         if (!lines.length) continue;
         let buf: string[] = [];
         let list: string[] = [];
+        let olist: string[] = [];
+        let table: string[] = [];
+        const flushO = () => {
+          if (olist.length) out.push({ kind: 'ol', content: olist });
+          olist = [];
+        };
+        const flushT = () => {
+          if (table.length) out.push({ kind: 'table', content: table });
+          table = [];
+        };
         const flushP = () => {
           if (buf.length) out.push({ kind: 'p', content: buf.join(' ') });
           buf = [];
@@ -83,16 +94,32 @@ export function Markdown({ md, className }: { md: string; className?: string }) 
           list = [];
         };
         for (const l of lines) {
-          if (/^\s*[-•]\s+/.test(l)) {
+          if (/^\s*\|/.test(l)) {
             flushP();
+            flushL();
+            flushO();
+            if (!/^\s*\|[\s|:-]+\|\s*$/.test(l)) table.push(l.trim());
+          } else if (/^\s*[-•]\s+/.test(l)) {
+            flushP();
+            flushO();
+            flushT();
             list.push(l.replace(/^\s*[-•]\s+/, ''));
+          } else if (/^\s*\d+\.\s+/.test(l)) {
+            flushP();
+            flushL();
+            flushT();
+            olist.push(l.replace(/^\s*\d+\.\s+/, ''));
           } else {
             flushL();
+            flushO();
+            flushT();
             buf.push(l.trim());
           }
         }
         flushP();
         flushL();
+        flushO();
+        flushT();
       }
     }
     return out;
@@ -103,6 +130,39 @@ export function Markdown({ md, className }: { md: string; className?: string }) 
       {blocks.map((b, i) =>
         b.kind === 'math' ? (
           <TeX key={i} tex={b.content as string} display />
+        ) : b.kind === 'table' ? (
+          <div key={i} className="table-scroll">
+            <table className="data md-table">
+              <tbody>
+                {(b.content as string[]).map((row, j) => {
+                  const cells = row.replace(/^\||\|$/g, '').split('|');
+                  return (
+                    <tr key={j}>
+                      {cells.map((c, k) =>
+                        j === 0 ? (
+                          <th key={k}>
+                            <Inline text={c.trim()} />
+                          </th>
+                        ) : (
+                          <td key={k}>
+                            <Inline text={c.trim()} />
+                          </td>
+                        ),
+                      )}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : b.kind === 'ol' ? (
+          <ol key={i}>
+            {(b.content as string[]).map((li, j) => (
+              <li key={j}>
+                <Inline text={li} />
+              </li>
+            ))}
+          </ol>
         ) : b.kind === 'ul' ? (
           <ul key={i}>
             {(b.content as string[]).map((li, j) => (
