@@ -1,0 +1,33 @@
+# The Atelier
+
+A personal academic learning and experimental research environment: a place to study any subject in depth, explore it visually, experiment with it, and prove understanding through evidence rather than reading.
+
+Visual identity: vintage scientific engraving (copperplate hatching, ruled plates, serif headings) in a burgundy, camel, paper and ink palette.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # development server
+npm test           # engine and seed-content tests (vitest)
+npm run build      # type check + production build into dist/
+npm run preview    # serve the production build
+```
+
+The build uses relative paths, so `dist/` can be opened from any static host.
+
+## What is in this first version
+
+- **Overview**: today's recommended work, mastery distribution, due reviews, recent activity.
+- **My Academy**: create, edit, archive, import and export subjects; editable hierarchy Subject → Course → Unit → Chapter → Topic → Subtopic; outline-to-draft review queue.
+- **Learning Paths**: interactive prerequisite graph per subject, coloured by mastery state.
+- **Study Room**: a reusable lesson interface (Theory, Visual exploration, Guided practice, Independent practice) with a lesson editor.
+- **Laboratory**: five working simulations (enzyme kinetics, derivative explorer, Riemann sums, CLT sampling, confidence-interval coverage) that record trials.
+- **Assessment Center**: diagnostic, topic and mixed sessions with detailed feedback per answer.
+- **Knowledge Library** and **Research Notebook**: references, definitions and your own notes, linked to topics.
+- **Progress & Analytics**: mastery over time, accuracy by item type, weak spots.
+- **Settings**: configurable mastery criteria, export / restore / reset.
+
+Initial subjects: AP Biology, AP Calculus BC, AP Statistics. Nothing is hardcoded to them: any subject can be created.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md), [LIMITATIONS.md](LIMITATIONS.md) and [CHANGELOG.md](CHANGELOG.md).
