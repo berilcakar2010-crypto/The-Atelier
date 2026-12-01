@@ -91,6 +91,13 @@ export function Block({ b }: { b: LessonBlock }) {
           <Markdown md={b.md} />
         </div>
       );
+    case 'safety':
+      return (
+        <div className="block block-safety" role="note">
+          <div className="block-label">Safety note</div>
+          <Markdown md={b.md} />
+        </div>
+      );
     case 'advanced':
       return (
         <details className="block block-advanced">

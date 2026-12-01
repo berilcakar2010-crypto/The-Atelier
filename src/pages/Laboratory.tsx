@@ -15,6 +15,7 @@ const MEDAL_LABEL = { gold: '★★★ best run', silver: '★★☆ best run', 
 /** Planned laboratories, shown honestly as not yet built. */
 const PLANNED: Record<Discipline, string[]> = {
   Biology: ['Virtual microscope', 'Photosynthesis (light & CO₂)', 'Cellular respiration', 'Genetics crosses & chi-square', 'Population dynamics'],
+  Botany: ['Virtual plant microscope (prepared sections)', 'Transpiration under changing conditions', 'Phloem girdling model', 'Germination and gibberellin assay'],
   Mathematics: ['Function plotter with custom input', 'Series convergence explorer', 'Parametric curve explorer', 'Polar coordinate explorer', 'Slope fields & Euler’s method'],
   Statistics: ['Probability experiments', 'Distribution explorer', 'Hypothesis-testing environment', 'Regression & residual analysis'],
 };
@@ -56,7 +57,7 @@ export function Laboratory({ route }: { route: Route }) {
     );
   }
 
-  const disciplines: Discipline[] = ['Biology', 'Mathematics', 'Statistics'];
+  const disciplines: Discipline[] = ['Biology', 'Botany', 'Mathematics', 'Statistics'];
   const card = (s: (typeof SIMULATIONS)[number]) => {
     const medal = s.handsOn ? bestMedal(s.id) : null;
     return (

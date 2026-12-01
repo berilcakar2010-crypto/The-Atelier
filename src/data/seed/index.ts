@@ -3,6 +3,7 @@ import { buildCourse } from '../build';
 import { apBiology } from './apBiology';
 import { apCalculusBC } from './apCalculusBC';
 import { apStatistics } from './apStatistics';
+import { botanics } from './botanics';
 import { seedLessons } from './lessons';
 import { seedQuestions } from './questions';
 import { SIM_LINKS } from './links';
@@ -11,7 +12,7 @@ import { noteLessons, noteQuestions } from './notes';
 
 export const SCHEMA_VERSION = 1;
 /** Bump whenever built-in lessons, questions or links are added. */
-export const CONTENT_PACK = 4;
+export const CONTENT_PACK = 5;
 
 export const DEFAULT_MASTERY: MasteryCriteria = {
   minIndependent: 4,
@@ -26,7 +27,7 @@ export function createSeedState(): AppState {
   const subjects: Record<ID, Subject> = {};
   const nodes: Record<ID, CurriculumNode> = {};
   const order: ID[] = [];
-  for (const spec of [apBiology, apCalculusBC, apStatistics]) {
+  for (const spec of [apBiology, apCalculusBC, apStatistics, botanics]) {
     const built = buildCourse(spec);
     subjects[built.subject.id] = built.subject;
     Object.assign(nodes, built.nodes);
@@ -99,11 +100,26 @@ const CODE_RENAMES: Record<ID, [string, string]> = {
  * topics, lessons, questions and simulation links. Never overwrites anything
  * that already exists, so the learner's own edits are kept.
  */
-export function applySeedPack(state: AppState, seed: AppState = createSeedState()): { lessons: number; questions: number; topics: number } {
+export function applySeedPack(state: AppState, seed: AppState = createSeedState()): { lessons: number; questions: number; topics: number; subjects: number } {
   let lessons = 0;
   let questions = 0;
   let topics = 0;
+  let subjects = 0;
   const nodes = state.curriculum.nodes;
+
+  // Whole new built-in subjects (e.g. Botanics in pack 5): copy the subject and
+  // its entire tree, and append it after the subjects the learner already has.
+  for (const sid of seed.curriculum.subjectOrder) {
+    if (state.curriculum.subjects[sid]) continue;
+    state.curriculum.subjects[sid] = structuredClone(seed.curriculum.subjects[sid]);
+    state.curriculum.subjectOrder.push(sid);
+    for (const sn of Object.values(seed.curriculum.nodes)) {
+      if (sn.subjectId !== sid || nodes[sn.id]) continue;
+      nodes[sn.id] = { ...structuredClone(sn), lessonId: undefined, questionIds: [] };
+      if (sn.childIds.length === 0) topics++;
+    }
+    subjects++;
+  }
 
   // New topics: add under their parent, right after the sibling they follow in the seed.
   for (const sn of Object.values(seed.curriculum.nodes)) {
@@ -144,5 +160,5 @@ export function applySeedPack(state: AppState, seed: AppState = createSeedState(
     }
   }
   state.content.pack = CONTENT_PACK;
-  return { lessons, questions, topics };
+  return { lessons, questions, topics, subjects };
 }

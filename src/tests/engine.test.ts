@@ -16,8 +16,8 @@ describe('seed data integrity', () => {
   const s = createSeedState();
   const nodes = s.curriculum.nodes;
 
-  it('has the three initial subjects', () => {
-    expect(s.curriculum.subjectOrder).toEqual(['bio', 'calc', 'stats']);
+  it('has the four built-in subjects', () => {
+    expect(s.curriculum.subjectOrder).toEqual(['bio', 'calc', 'stats', 'bot']);
   });
 
   it('every prerequisite, child and parent reference resolves', () => {

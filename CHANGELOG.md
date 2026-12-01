@@ -2,6 +2,21 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 0.7.0 — 2026-12-01 (Botanics)
+
+### Added
+- **Botanics**, a fourth built-in subject with seven units and 38 topics: plant cells and tissues; roots, stems, leaves, flowers, fruits and seeds; photosynthesis, transport, nutrition, hormones, tropisms and defences; diversity, reproduction and taxonomy; pharmacognosy (crude drugs, biosynthesis, alkaloids, glycosides, phenolics, terpenoids, quality control); phytopharmacology (plant to medicine, mechanisms, herb–drug interactions, evidence and safety); and medicinal and poisonous plants.
+- A detailed lesson for every Botanics topic, with key terms, worked examples, misconceptions, extensions and a quick check, plus 152 questions (four per topic, each including a transfer or interpretation item), so every topic can reach Mastered.
+- A topic bench for every Botanics topic: 38 new games with sorting, ordering, matching, picking and slider rounds (Rf values, potometer rates, stomatal density, ash values, oil yield, therapeutic index, dose per body mass).
+- Eighteen new engraving-style plates drawn as original SVG: plant cell, whole plant and meristems, tissue systems, root and stem sections, leaf section, guard cells, flower section, seed and fruit types, xylem and phloem transport, the land-plant tree, alternation of generations, biosynthetic routes, foxglove, willow, deadly nightshade, poppy capsule and a look-alike comparison.
+- A `safety` lesson block, shown as a bordered notice. Every pharmacognosy, pharmacology and toxicology lesson opens with it: educational content, not medical advice, with emergency numbers (112; UZEM 114).
+- Content pack 5: `applySeedPack` now merges a whole new built-in subject into saved data, so Botanics appears without losing existing progress or edits.
+- Tests: `src/tests/botanics.test.ts` checks the subject structure, one note per topic, four questions with a transfer item per topic, that every plate referenced exists and is used, that the safety block is first on Units 5–7, and that no lesson contains preparation, extraction or dosing instructions. 655 tests pass.
+
+### Notes
+- Toxic-plant content is limited to identification, mechanism, symptoms, history and safety. It gives no method for preparing, extracting or dosing anything, and no human lethal doses.
+- Sources are cited by name (OpenStax *Biology 2e*, *Raven Biology of Plants*, *Trease and Evans Pharmacognosy*, Heinrich's *Fundamentals of Pharmacognosy and Phytotherapy*, Dewick's *Medicinal Natural Products*, Nelson's *Handbook of Poisonous and Injurious Plants*). Lessons keep the "Authored · not independently verified" label.
+
 ## 0.6.0 — 2026-12-01 (Statistics)
 
 ### Added

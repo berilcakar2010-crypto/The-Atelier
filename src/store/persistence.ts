@@ -49,8 +49,10 @@ export function loadState(): LoadResult {
   state.schemaVersion = SCHEMA_VERSION;
   if (found && (state.content.pack ?? 1) < CONTENT_PACK) {
     const added = applySeedPack(state, seed);
-    if (added.lessons || added.questions || added.topics)
-      warnings.push(`The Atelier has new built-in content: ${added.topics ? `${added.topics} topics, ` : ''}${added.lessons} lessons and ${added.questions} questions.`);
+    if (added.lessons || added.questions || added.topics || added.subjects)
+      warnings.push(
+        `The Atelier has new built-in content: ${added.subjects ? `${added.subjects} new subject${added.subjects === 1 ? '' : 's'}, ` : ''}${added.topics ? `${added.topics} topics, ` : ''}${added.lessons} lessons and ${added.questions} questions.`,
+      );
   }
   return { state, source: found ? 'storage' : 'seed', warnings };
 }

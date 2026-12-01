@@ -11,6 +11,7 @@ const NEW_BLOCK: Record<string, () => LessonBlock> = {
   example: () => ({ type: 'example', title: 'Example', md: '', solution: '' }),
   misconception: () => ({ type: 'misconception', claim: '', md: '' }),
   assumption: () => ({ type: 'assumption', md: '' }),
+  safety: () => ({ type: 'safety', md: '' }),
   advanced: () => ({ type: 'advanced', title: 'Extension', md: '' }),
 };
 
@@ -141,6 +142,7 @@ function BlockFields({ b, onChange }: { b: LessonBlock; onChange: (b: LessonBloc
         </div>
       );
     case 'assumption':
+    case 'safety':
       return ta(b.md, (v) => onChange({ ...b, md: v }), 3);
     case 'advanced':
       return (
