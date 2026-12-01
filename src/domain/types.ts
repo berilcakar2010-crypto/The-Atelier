@@ -424,6 +424,8 @@ export interface CurriculumSlice {
 export interface ContentSlice {
   lessons: Record<ID, Lesson>;
   questions: Record<ID, Question>;
+  /** Version of the built-in content that has been merged into this data. */
+  pack?: number;
 }
 
 export interface ProgressSlice {

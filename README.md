@@ -30,7 +30,7 @@ One-time setup: in the repository's **Settings → Pages**, set **Source** to **
 - **My Academy**: create, edit, archive, import and export subjects; editable hierarchy Subject → Course → Unit → Chapter → Topic → Subtopic; outline-to-draft review queue.
 - **Learning Paths**: interactive prerequisite graph per subject, coloured by mastery state.
 - **Study Room**: a reusable lesson interface (Theory, Visual exploration, Guided practice, Independent practice) with a lesson editor.
-- **Laboratory**: five working simulations (enzyme kinetics, derivative explorer, Riemann sums, CLT sampling, confidence-interval coverage) that record trials.
+- **Laboratory**: five hands-on practicals played step by step (catalase foam, potato osmosis, gel electrophoresis, bead sampling, filling flasks) and five explorers (enzyme kinetics, derivative, Riemann sums, CLT, confidence-interval coverage). All record to the notebook.
 - **Assessment Center**: diagnostic, topic and mixed sessions with detailed feedback per answer.
 - **Knowledge Library** and **Research Notebook**: references, definitions and your own notes, linked to topics.
 - **Progress & Analytics**: mastery over time, accuracy by item type, weak spots.

@@ -6,7 +6,7 @@ An honest list of what this version does, partly does, and does not do.
 - Ten navigation sections, all functional (see README).
 - Any-subject curriculum management with a six-level hierarchy and prerequisites.
 - Evidence-based mastery with configurable criteria.
-- Five laboratory simulations, assessment sessions with feedback, notebook, library, analytics.
+- Five hands-on practicals and five explorer simulations, assessment sessions with feedback, notebook, library, analytics.
 - Local persistence, full backup / restore, per-subject export / import, undo.
 
 ## Partial
@@ -17,10 +17,12 @@ An honest list of what this version does, partly does, and does not do.
 - **Bundle size.** One JavaScript chunk (~740 KB); not yet code-split.
 
 ## Planned
-- More laboratories: Hardy–Weinberg drift, photosynthesis light response, slope fields / Euler's method, Taylor polynomial explorer, sampling distributions of proportions, regression residuals, hypothesis-test power.
+- More laboratories: Hardy–Weinberg drift, photosynthesis leaf-disk floating, slope fields / Euler's method, Taylor polynomial explorer, sampling distributions of proportions, regression residuals, hypothesis-test power.
 - Spaced-repetition scheduling beyond the single review interval.
 - Rich lesson blocks (embedded simulations inside theory, image uploads).
 - Data migrations when the schema version changes.
+
+- **Practical models are idealised.** Each practical lists its model in “About this experiment”. Numbers are plausible teaching values, not measurements of real potatoes, catalase or gels. Runs in progress live in this browser only.
 
 ## Content provenance
 - Curriculum structures follow the College Board AP course frameworks for **scope only**. Unit and topic titles were reconstructed from memory of those frameworks and have not been checked against the current official documents. Verify before relying on them.

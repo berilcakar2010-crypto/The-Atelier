@@ -25,13 +25,15 @@ interface Props {
   xTicks?: number[];
   yTicks?: number[];
   tickFormat?: (v: number) => string;
+  /** Overrides tickFormat for the y axis only. */
+  yTickFormat?: (v: number) => string;
   grid?: boolean;
   children: (s: Scales) => ReactNode;
   svgProps?: React.SVGProps<SVGSVGElement>;
   ariaLabel: string;
 }
 
-export function Plot({ xDomain, yDomain, width = 640, height = 360, xLabel, yLabel, xTicks, yTicks, tickFormat, grid = true, children, svgProps, ariaLabel }: Props) {
+export function Plot({ xDomain, yDomain, width = 640, height = 360, xLabel, yLabel, xTicks, yTicks, tickFormat, yTickFormat, grid = true, children, svgProps, ariaLabel }: Props) {
   const pad = { l: 52, r: 16, t: 14, b: 44 };
   const [x0, x1] = xDomain;
   const [y0, y1] = yDomain;
@@ -84,7 +86,7 @@ export function Plot({ xDomain, yDomain, width = 640, height = 360, xLabel, yLab
       ))}
       {yt.map((t) => (
         <text key={`ly${t}`} x={pad.l - 8} y={y(t) + 4} textAnchor="end">
-          {f(t)}
+          {(yTickFormat ?? f)(t)}
         </text>
       ))}
       {xLabel && (

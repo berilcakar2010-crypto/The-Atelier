@@ -4,7 +4,7 @@
  * browser: there is no server and no cloud sync.
  */
 import type { AppState } from '../domain/types';
-import { createSeedState, SCHEMA_VERSION } from '../data/seed';
+import { applySeedPack, CONTENT_PACK, createSeedState, SCHEMA_VERSION } from '../data/seed';
 
 const PREFIX = 'atelier.v1.';
 const SLICES = ['curriculum', 'content', 'progressData', 'notes', 'settings'] as const;
@@ -47,6 +47,10 @@ export function loadState(): LoadResult {
     }
   }
   state.schemaVersion = SCHEMA_VERSION;
+  if (found && (state.content.pack ?? 1) < CONTENT_PACK) {
+    const added = applySeedPack(state, seed);
+    if (added.lessons || added.questions) warnings.push(`The Atelier has new built-in content: ${added.lessons} lessons and ${added.questions} questions.`);
+  }
   return { state, source: found ? 'storage' : 'seed', warnings };
 }
 

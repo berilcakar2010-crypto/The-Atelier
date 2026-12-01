@@ -71,8 +71,7 @@ export function SimulationBench({ sim, nodeId, compact }: { sim: SimulationMeta;
     [sim, nodeId, mutate, log, notify],
   );
 
-  return (
-    <section className="stack">
+  const framing = (
       <div className="panel framed">
         <div className="panel-title">
           <h3>{sim.title}</h3>
@@ -123,7 +122,23 @@ export function SimulationBench({ sim, nodeId, compact }: { sim: SimulationMeta;
           </details>
         </div>
       </div>
-      <Comp onInteract={onInteract} onRecord={onRecord} />
+  );
+  return (
+    <section className="stack">
+      {sim.handsOn ? (
+        <>
+          <Comp onInteract={onInteract} onRecord={onRecord} />
+          <details className="panel quiet">
+            <summary style={{ cursor: 'pointer', fontWeight: 600 }}>About this experiment: research question, variables, procedure, model assumptions</summary>
+            {framing}
+          </details>
+        </>
+      ) : (
+        <>
+          {framing}
+          <Comp onInteract={onInteract} onRecord={onRecord} />
+        </>
+      )}
     </section>
   );
 }
