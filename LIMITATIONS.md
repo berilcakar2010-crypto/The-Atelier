@@ -1,0 +1,32 @@
+# Limitations and pending work
+
+An honest list of what this version does, partly does, and does not do.
+
+## Implemented
+- Ten navigation sections, all functional (see README).
+- Any-subject curriculum management with a six-level hierarchy and prerequisites.
+- Evidence-based mastery with configurable criteria.
+- Five laboratory simulations, assessment sessions with feedback, notebook, library, analytics.
+- Local persistence, full backup / restore, per-subject export / import, undo.
+
+## Partial
+- **Lesson content.** Full lessons exist for 5 topics only (derivative definition, Riemann sums, enzyme catalysis, CLT, confidence intervals). Every other topic shows its structure and an empty lesson you can write in the editor.
+- **Question bank.** 32 items across the three subjects; most topics have none yet.
+- **Explanation grading.** Free-text explanations are self-assessed against a rubric; there is no automatic evaluation.
+- **Mobile layout.** Usable, but the learning-path graph is best on a wide screen.
+- **Bundle size.** One JavaScript chunk (~740 KB); not yet code-split.
+
+## Planned
+- More laboratories: Hardy–Weinberg drift, photosynthesis light response, slope fields / Euler's method, Taylor polynomial explorer, sampling distributions of proportions, regression residuals, hypothesis-test power.
+- Spaced-repetition scheduling beyond the single review interval.
+- Rich lesson blocks (embedded simulations inside theory, image uploads).
+- Data migrations when the schema version changes.
+
+## Content provenance
+- Curriculum structures follow the College Board AP course frameworks for **scope only**. Unit and topic titles were reconstructed from memory of those frameworks and have not been checked against the current official documents. Verify before relying on them.
+- Seed lessons and questions are labelled "Authored · not independently verified". Numeric answers are checked by the test suite; prose has not been reviewed by a subject expert.
+- The two reference images shared during design (an atom sketch and ink lab glassware) were used only as stylistic inspiration. They are not included in the repository, and all illustrations are original SVG.
+
+## External integrations (not connected)
+- **AI:** none. `src/ai/provider.ts` defines the boundary; its `available` flag is `false` and AI buttons are visibly disabled. Any future output must pass the review queue and be labelled unverified.
+- **Cloud sync / accounts:** none. Data lives in this browser's `localStorage` only. Clearing site data loses it unless exported.
