@@ -6,6 +6,10 @@ import { calcEnrichB } from './calcB';
 import { calcEnrichC } from './calcC';
 import { calcEnrichD } from './calcD';
 import { calcEnrichE } from './calcE';
+import { statsEnrichA } from './statsA';
+import { statsEnrichB } from './statsB';
+import { statsEnrichC } from './statsC';
+import { statsEnrichD } from './statsD';
 
 /** Every enrichment, keyed by topic id. */
 export const ENRICHMENTS: Record<string, Enrichment> = {
@@ -16,4 +20,8 @@ export const ENRICHMENTS: Record<string, Enrichment> = {
   ...calcEnrichC,
   ...calcEnrichD,
   ...calcEnrichE,
+  ...statsEnrichA,
+  ...statsEnrichB,
+  ...statsEnrichC,
+  ...statsEnrichD,
 };
