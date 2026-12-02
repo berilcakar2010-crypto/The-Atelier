@@ -37,6 +37,11 @@ import { deB } from './deB';
 import { deC } from './deC';
 import { deD } from './deD';
 import { withDeRefs } from './deRefs';
+import { cmA } from './cmA';
+import { cmB } from './cmB';
+import { cmC } from './cmC';
+import { cmD } from './cmD';
+import { withCmRefs } from './cmRefs';
 
 const BIO_REFS = [{ id: 'ref-os-bio-ap', title: 'Biology for AP® Courses', author: 'OpenStax', url: 'https://openstax.org/details/books/biology-ap-courses' }];
 const CALC_REFS = [
@@ -61,10 +66,14 @@ const DE_REFS = [
   { id: 'ref-lebl-diffyqs', title: 'Notes on Diffy Qs: Differential Equations for Engineers (version 6.11)', author: 'J. Lebl', url: 'https://www.jirka.org/diffyqs/' },
   { id: 'ref-1803sc', title: '18.03SC Differential Equations (Fall 2011)', author: 'MIT OpenCourseWare', url: 'https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/' },
 ];
+const CM_REFS = [
+  { id: 'ref-os-up1', title: 'University Physics Volume 1', author: 'OpenStax', url: 'https://openstax.org/details/books/university-physics-volume-1' },
+  { id: 'ref-tong-cd', title: 'Lectures on Classical Dynamics', author: 'D. Tong', url: 'https://davidtong.org/teaching/classical-dynamics/' },
+];
 const STATS_REFS = [{ id: 'ref-os-stats', title: 'Introductory Statistics 2e', author: 'OpenStax', url: 'https://openstax.org/details/books/introductory-statistics-2e' }];
 
 /** Every note spec, exported for tests. */
-export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD, ...deA, ...deB, ...deC, ...deD];
+export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD, ...deA, ...deB, ...deC, ...deD, ...cmA, ...cmB, ...cmC, ...cmD];
 
 const bio = buildNotes([...bioA, ...bioB, extinctionNote], BIO_REFS);
 /** Extra questions that bring every topic to at least four, with a transfer item. */
@@ -77,6 +86,7 @@ const phil = buildNotes([...philA, ...philB, ...philC, ...philD], PHIL_REFS);
 const la = buildNotes(withLaRefs([...laA, ...laB, ...laC, ...laD]), LA_REFS);
 const mvc = buildNotes(withMvRefs([...mvA, ...mvB, ...mvC, ...mvD]), MVC_REFS);
 const de = buildNotes(withDeRefs([...deA, ...deB, ...deC, ...deD]), DE_REFS);
+const cm = buildNotes(withCmRefs([...cmA, ...cmB, ...cmC, ...cmD]), CM_REFS);
 
-export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons, ...de.lessons];
-export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...de.questions, ...extra];
+export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons, ...de.lessons, ...cm.lessons];
+export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...de.questions, ...cm.questions, ...extra];
