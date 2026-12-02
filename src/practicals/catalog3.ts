@@ -7,6 +7,7 @@ import { FrictionRamp, PendulumG, SpringK } from './experiments/phys';
 import { ElectronDiffraction, PhotoelectricH, PhotonPolarisers } from './experiments/quantum';
 import { NerveConduction, RestingPotentialK, TwoPoint } from './experiments/neuro';
 import { LifFiCurve, SpikeThreshold, TmPairedPulse } from './experiments/cns';
+import { EulerConvergence, FloatDrift, SearchRace } from './experiments/prog';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -194,5 +195,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose a noise estimator.', 'Compute the threshold.', 'Place the threshold line.', 'Count misses and false alarms.', 'Repeat for other k and plot.'],
     assumptions: ['Noise is Gaussian with SD 30 μV; the 20 spike amplitudes are drawn once from N(150, 35²) μV.', 'Noise crossings in 1 s are modelled as 400·exp(−θ²/2σ²), a Rice-type rate for band-limited noise.', 'The standard deviation of the trace is modelled as 15% too large and the range/6 rule as 40% too large.'],
     component: SpikeThreshold,
+  }),
+  /* ---------------- Computing: Programming Fundamentals ---------------- */
+  P({
+    id: 'float-drift',
+    title: 'How Rounding Error Piles Up',
+    discipline: 'Computing',
+    emblem: 'gear',
+    summary: 'Add 0.1 to a float up to a million times, read how far the total drifts from the exact answer, and plot the error against the number of additions.',
+    researchQuestion: 'How does the rounding error of repeated floating-point addition grow with the number of additions?',
+    hypothesisPrompt: 'e.g. "The error will grow faster than N, because the total gets bigger and each rounding step gets coarser."',
+    independent: 'Number of additions N (10 to 1,000,000).',
+    dependent: 'The error |total − N/10| and the relative error.',
+    controlled: 'The value added (0.1), the order of additions, double precision, the display format.',
+    procedure: ['Choose how to print the total.', 'Run total += 0.1 N times.', 'Compare the printed total with N/10.', 'Read the size of the error.', 'Compute the relative error.', 'Repeat for other N and plot on log scales.'],
+    assumptions: ['The sums are computed, not simulated: browsers and Python both use IEEE 754 double precision with round-to-nearest, so the totals are bit-for-bit identical.', 'Printing with six decimals is modelled as hiding the digits that carry the error.'],
+    component: FloatDrift,
+  }),
+  P({
+    id: 'search-race',
+    title: 'Linear against Binary Search',
+    discipline: 'Computing',
+    emblem: 'gear',
+    summary: 'Count the comparisons made by a linear scan and by binary search on lists from a thousand to a million items, and plot the speed-up.',
+    researchQuestion: 'How does the number of comparisons of linear and binary search grow with the size of a sorted list?',
+    hypothesisPrompt: 'e.g. "Linear search will need about n/2 comparisons and binary search about log₂ n."',
+    independent: 'List size n (10³ to 10⁶).',
+    dependent: 'Mean comparisons for each algorithm and the speed-up ratio.',
+    controlled: 'The list (range(n), sorted), the choice of targets, the search code.',
+    procedure: ['Choose which targets to search for.', 'Run both searches and count comparisons.', 'Read the linear count on a log scale.', 'Compute the speed-up.', 'Repeat for other n and plot.'],
+    assumptions: ['The counts are real: both algorithms run in your browser on range(n), with 100 targets drawn by a seeded generator.', 'A comparison is one loop pass: one equality test for the linear scan, one midpoint test for binary search.', 'Time is not measured, because it depends on the computer; comparisons do not.'],
+    component: SearchRace,
+  }),
+  P({
+    id: 'euler-convergence',
+    title: 'Euler’s Method Converges',
+    discipline: 'Computing',
+    emblem: 'gear',
+    summary: 'Simulate logistic growth with Euler’s method at five step sizes, read the peak error from the error curve and test whether error ÷ Δt is constant.',
+    researchQuestion: 'How does the error of Euler’s method depend on the step size?',
+    hypothesisPrompt: 'e.g. "The peak error will halve each time Δt halves."',
+    independent: 'Step size Δt (0.4 to 0.025).',
+    dependent: 'Peak error against the reference, and error ÷ Δt.',
+    controlled: 'The model (N₀ = 10, r = 0.5, K = 1000, t from 0 to 20) and the reference solution.',
+    procedure: ['Choose a reference solution.', 'Run the simulation with the step size.', 'Read the peak of the error curve.', 'Divide by Δt.', 'Repeat for other steps and plot.'],
+    assumptions: ['The simulation is real: the browser runs N ← N + Δt·rN(1 − N/K), the same update as the Python in topic 8.3.', 'The exact logistic solution is used as the true answer; the fine run (Δt = 0.001) has its own peak error of about 0.2.'],
+    component: EulerConvergence,
   }),
 ];
