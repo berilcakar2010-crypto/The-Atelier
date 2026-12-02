@@ -1,0 +1,124 @@
+import { describe, expect, it } from 'vitest';
+import { createSeedState } from '../data/seed';
+import { PRACTICAL_LINKS_3 } from '../data/seed/links';
+import { PRACTICALS_3 } from '../practicals/catalog3';
+import type { RunCtx, Step, StepResult } from '../practicals/kit';
+import type { PracticalDef } from '../practicals/PracticalLab';
+import { SIM_BY_ID } from '../sims/registry';
+import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
+
+/** Plays a step perfectly, as an ideal experimenter would. */
+function perfect(s: Step): StepResult {
+  switch (s.kind) {
+    case 'read':
+    case 'tune':
+      return { score: 1, value: s.truth };
+    case 'pour':
+    case 'timer':
+      return { score: 1, value: s.target };
+    case 'band':
+      return { score: 1, value: s.target, aux: 1 };
+    case 'drag': {
+      const t = s.targets[0];
+      return { score: 1, value: s.measure ? s.measure(t.x, t.y) : t.value ?? 0, aux: 0 };
+    }
+    case 'scrub':
+      return { score: 1, value: 1 };
+    case 'choice': {
+      const best = s.options.reduce((b, o, i) => (o.score > s.options[b].score ? i : b), 0);
+      return { score: 1, value: best };
+    }
+    case 'tap':
+      return { score: 1, value: s.items.filter((i) => i.isTarget).length };
+    case 'sort':
+      return { score: 1, value: s.items.length };
+    case 'mark': {
+      let bx = s.xDomain[0];
+      for (let x = s.xDomain[0]; x <= s.xDomain[1]; x += (s.xDomain[1] - s.xDomain[0]) / 500) if (s.scoreAt(x) > s.scoreAt(bx)) bx = x;
+      return { score: 1, value: bx };
+    }
+    case 'react':
+      return { score: 1, value: 20, aux: 0.2 };
+  }
+}
+
+function play(def: PracticalDef, cond: { value: number; label: string }, seed: number) {
+  const ctx: RunCtx = { cond: cond.value, condLabel: cond.label, results: {}, seed };
+  for (const f of def.steps) {
+    const step = f(ctx);
+    ctx.results = { ...ctx.results, [step.id]: perfect(step) };
+  }
+  return def.outcome(ctx);
+}
+
+const defOf = (id: string) => (PRACTICALS_3.find((p) => p.id === id)!.component as unknown as { def: PracticalDef }).def;
+
+describe('third set of practicals (V2 priority courses)', () => {
+  it('registers every practical as hands-on with a unique id', () => {
+    expect(new Set(PRACTICALS_3.map((p) => p.id)).size).toBe(PRACTICALS_3.length);
+    expect(PRACTICALS_3.filter((p) => p.discipline === 'Physics').length).toBeGreaterThanOrEqual(3);
+    for (const p of PRACTICALS_3) expect(SIM_BY_ID[p.id]?.handsOn).toBe(true);
+  });
+
+  it('links every practical to real topics, after the topic’s own lab game', () => {
+    const s = createSeedState();
+    for (const p of PRACTICALS_3) {
+      const nodes = PRACTICAL_LINKS_3[p.id];
+      expect(nodes?.length, p.id).toBeGreaterThan(0);
+      for (const n of nodes) {
+        expect(s.curriculum.nodes[n], `${p.id} → ${n}`).toBeTruthy();
+        expect(s.curriculum.nodes[n].simulationIds).toContain(p.id);
+        expect(s.curriculum.nodes[n].simulationIds[0].startsWith('bench-')).toBe(true);
+      }
+    }
+  });
+
+  it('every condition plays through to a finite data row', () => {
+    for (const p of PRACTICALS_3) {
+      const def = defOf(p.id);
+      expect(def.id).toBe(p.id);
+      expect(def.steps.length).toBeGreaterThanOrEqual(3);
+      for (const c of def.conditions) {
+        for (const seed of [1, 99, 12345]) {
+          const out = play(def, c, seed);
+          for (const col of def.columns) {
+            const v = out.row[col.key];
+            expect(v, `${p.id} / ${c.label} / ${col.key}`).toBeDefined();
+            if (typeof v === 'number') expect(Number.isFinite(v), `${p.id} / ${c.label} / ${col.key} = ${v}`).toBe(true);
+          }
+        }
+      }
+    }
+  });
+});
+
+describe('physics practical models', () => {
+  it('a perfect pendulum run recovers g within the small-angle correction', () => {
+    const def = defOf('pendulum-g');
+    for (const c of def.conditions) {
+      const g = play(def, c, 7).row.g as number;
+      expect(Math.abs(g - G_LAB) / G_LAB).toBeLessThan(0.04); // 0.4% timing scatter in T
+    }
+    expect(pendT(1, 0) * pendT(1, 0)).toBeCloseTo((4 * Math.PI ** 2) / G_LAB, 6);
+    expect(pendT(1, 45) / pendT(1, 0)).toBeGreaterThan(1.03);
+  });
+  it('a perfect spring run recovers k and the period 2π√(m/k)', () => {
+    const def = defOf('spring-k');
+    for (const seed of [1, 99]) {
+      const k0 = springK(seed);
+      const out = play(def, def.conditions[2], seed).row;
+      expect(out.k as number).toBeCloseTo(k0, 1);
+      expect(out.T as number).toBeCloseTo(springT(0.3, k0), 2);
+    }
+  });
+  it('kinetic friction is below static, and a perfect run recovers both', () => {
+    for (const s of SURFACES) expect(s.muk).toBeLessThan(s.mus);
+    expect(slideAccel(30, 0)).toBeCloseTo(G_LAB / 2);
+    const def = defOf('friction-ramp');
+    def.conditions.forEach((c, i) => {
+      const row = play(def, c, 3).row;
+      expect(Math.abs((row.mus as number) - SURFACES[i].mus)).toBeLessThan(0.03);
+      expect(Math.abs((row.muk as number) - SURFACES[i].muk)).toBeLessThan(0.03);
+    });
+  });
+});

@@ -55,3 +55,14 @@ export const PRACTICAL_LINKS_2: Record<string, string[]> = {
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_2)) {
   for (const n of nodes) SIM_LINKS[n] = [...(SIM_LINKS[n] ?? []), sim];
 }
+
+/** Third set of practicals (V2 priority courses): practical id → topic ids. */
+export const PRACTICAL_LINKS_3: Record<string, string[]> = {
+  'pendulum-g': ['cm-u5-5-1', 'cm-u1-1-2'],
+  'spring-k': ['cm-u5-5-1', 'cm-u2-2-3'],
+  'friction-ramp': ['cm-u1-1-3'],
+};
+
+for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {
+  for (const n of nodes) SIM_LINKS[n] = [...(SIM_LINKS[n] ?? []), sim];
+}
