@@ -10,6 +10,8 @@ import { statsEnrichA } from './statsA';
 import { statsEnrichB } from './statsB';
 import { statsEnrichC } from './statsC';
 import { statsEnrichD } from './statsD';
+import { botEnrichA } from './botA';
+import { botEnrichB } from './botB';
 
 /** Every enrichment, keyed by topic id. */
 export const ENRICHMENTS: Record<string, Enrichment> = {
@@ -24,4 +26,6 @@ export const ENRICHMENTS: Record<string, Enrichment> = {
   ...statsEnrichB,
   ...statsEnrichC,
   ...statsEnrichD,
+  ...botEnrichA,
+  ...botEnrichB,
 };
