@@ -6,6 +6,10 @@ import { Figure } from './illustrations/Figures';
 import { Inline, Markdown, TeX } from './Markdown';
 
 export function LessonView({ lesson }: { lesson: Lesson }) {
+  const { state } = useStore();
+  const subject = state.curriculum.subjects[state.curriculum.nodes[lesson.nodeId]?.subjectId ?? ''];
+  // Extensions go beyond the course: “Beyond AP” only makes sense on AP courses.
+  const beyond = !subject || /^AP\b/.test(subject.name) ? 'Beyond AP' : 'Going further';
   return (
     <article className="prose">
       {lesson.provenance === 'authored' && (
@@ -14,13 +18,13 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
         </p>
       )}
       {lesson.blocks.map((b, i) => (
-        <Block key={i} b={b} />
+        <Block key={i} b={b} beyond={beyond} />
       ))}
     </article>
   );
 }
 
-export function Block({ b }: { b: LessonBlock }) {
+export function Block({ b, beyond = 'Beyond AP' }: { b: LessonBlock; beyond?: string }) {
   const { state } = useStore();
   switch (b.type) {
     case 'heading':
@@ -103,7 +107,7 @@ export function Block({ b }: { b: LessonBlock }) {
         <details className="block block-advanced">
           <summary>
             <span className="block-label" style={{ display: 'inline', marginRight: 8 }}>
-              Beyond AP
+              {beyond}
             </span>
             <Inline text={b.title} />
           </summary>

@@ -83,6 +83,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   alg('linear-algebra', 'Linear Algebra', {
     lv: 'UA',
     priority: true,
+    subjectId: 'la',
     sum: 'Vector spaces, linear maps and matrices, from systems of equations to eigenvalues, orthogonality, the SVD and principal component analysis.',
     units: [
       'Systems of Linear Equations :: Linear systems and row reduction; Echelon forms; Vector and matrix equations; Solution sets',

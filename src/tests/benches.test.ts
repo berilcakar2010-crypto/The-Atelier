@@ -12,7 +12,7 @@ const seed = createSeedState();
 const nodes = seed.curriculum.nodes;
 
 /** Subjects whose topics have all been brought up to the full standard. */
-const COMPLETE = ['bio', 'calc', 'stats', 'bot', 'phil'];
+const COMPLETE = ['bio', 'calc', 'stats', 'bot', 'phil', 'la'];
 const leaves = Object.values(nodes).filter((n) => n.childIds.length === 0 && n.parentId && COMPLETE.some((p) => n.id.startsWith(`${p}-`)));
 
 describe('every topic is complete and masterable', () => {
@@ -156,5 +156,35 @@ describe('new topics reach existing learners', () => {
     n.simulationIds = n.simulationIds.filter((s) => !s.startsWith('bench-'));
     applySeedPack(old);
     expect(n.simulationIds[0]).toBe(benchId('bio-u1-1-1'));
+  });
+});
+
+describe('linear algebra bench text', () => {
+  it('contains only maths that KaTeX can parse', async () => {
+    const katex = (await import('katex')).default;
+    const bad: string[] = [];
+    const re = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
+    for (const b of BENCH_SPECS.filter((s) => s.id.startsWith('la-'))) {
+      const texts: string[] = [];
+      for (const r of b.rounds) {
+        texts.push(r.prompt, r.why);
+        if (r.kind === 'sort') texts.push(...r.bins, ...r.items.map(([t]) => t));
+        if (r.kind === 'order') texts.push(...r.steps);
+        if (r.kind === 'match') texts.push(...r.pairs.flat());
+        if (r.kind === 'pick') texts.push(...r.options.map(([t]) => t));
+      }
+      for (const t of texts) {
+        expect((t.match(/\$/g) ?? []).length % 2, `${b.id}: ${t}`).toBe(0);
+        let m: RegExpExecArray | null;
+        while ((m = re.exec(t))) {
+          try {
+            katex.renderToString(m[1] ?? m[2], { throwOnError: true });
+          } catch (e) {
+            bad.push(`${b.id}: ${m[1] ?? m[2]} (${(e as Error).message})`);
+          }
+        }
+      }
+    }
+    expect(bad).toEqual([]);
   });
 });
