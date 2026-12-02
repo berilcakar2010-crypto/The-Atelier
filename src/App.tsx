@@ -5,6 +5,7 @@ import { Atom } from './components/illustrations/Emblems';
 import { href, useRoute } from './lib/router';
 import { Academy } from './pages/Academy';
 import { Analytics } from './pages/Analytics';
+import { APAcademy, Catalog } from './pages/Catalog';
 import { AssessmentCenter } from './pages/Assessment';
 import { Laboratory } from './pages/Laboratory';
 import { LearningPaths } from './pages/LearningPaths';
@@ -17,6 +18,8 @@ import { useStore } from './store/store';
 
 const NAV = [
   { id: 'overview', label: 'Overview', icon: Icon.overview },
+  { id: 'catalog', label: 'Academic Catalog', icon: Icon.catalog },
+  { id: 'ap', label: 'AP Academy', icon: Icon.ap },
   { id: 'academy', label: 'My Academy', icon: Icon.academy },
   { id: 'paths', label: 'Learning Paths', icon: Icon.paths },
   { id: 'study', label: 'Study Room', icon: Icon.study },
@@ -42,6 +45,12 @@ export function App() {
 
   let page;
   switch (section) {
+    case 'catalog':
+      page = <Catalog route={route} />;
+      break;
+    case 'ap':
+      page = <APAcademy />;
+      break;
     case 'academy':
       page = <Academy route={route} />;
       break;
@@ -93,32 +102,32 @@ export function App() {
             <Atom size={46} />
             <div>
               <div className="brand-name">ATELIER</div>
-              <div className="brand-sub">Personal academy</div>
+              <div className="brand-sub">Encyclopedic academy</div>
             </div>
           </a>
           <nav className="nav">
-            <div className="nav-section">Study</div>
-            {NAV.slice(0, 4).map((n) => (
+            <div className="nav-section">Academy</div>
+            {NAV.slice(0, 6).map((n) => (
               <a key={n.id} href={href(n.id)} className={section === n.id ? 'active' : ''} aria-current={section === n.id ? 'page' : undefined}>
                 <n.icon /> {n.label}
               </a>
             ))}
             <div className="nav-section">Practice</div>
-            {NAV.slice(4, 6).map((n) => (
+            {NAV.slice(6, 8).map((n) => (
               <a key={n.id} href={href(n.id)} className={section === n.id ? 'active' : ''} aria-current={section === n.id ? 'page' : undefined}>
                 <n.icon /> {n.label}
               </a>
             ))}
             <div className="nav-section">Record</div>
-            {NAV.slice(6).map((n) => (
+            {NAV.slice(8).map((n) => (
               <a key={n.id} href={href(n.id)} className={section === n.id ? 'active' : ''} aria-current={section === n.id ? 'page' : undefined}>
                 <n.icon /> {n.label}
               </a>
             ))}
           </nav>
           <div className="sidebar-foot">
-            <div className="motto">Learn deeply. Experiment freely. Understand completely.</div>
-            <div style={{ marginTop: '0.4rem' }}>Saved in this browser only · v0.1</div>
+            <div className="motto">Learn deeply. Experiment freely. Think critically. Discover independently.</div>
+            <div style={{ marginTop: '0.4rem' }}>Saved in this browser only · v2.0</div>
           </div>
         </aside>
         {open && <div className="modal-backdrop" style={{ zIndex: 35, background: 'rgba(41,39,35,0.25)' }} onClick={() => setOpen(false)} />}

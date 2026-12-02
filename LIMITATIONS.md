@@ -14,7 +14,7 @@ An honest list of what this version does, partly does, and does not do.
 - **Question bank and benches.** Every topic in AP Biology, AP Calculus BC, AP Statistics, Botanics and Philosophy has a topic bench and at least four questions with a transfer or interpretation item, so every topic can reach Mastered. Statistics questions avoid p-values from t and χ² tables, which need software; they ask for test statistics, degrees of freedom and z-based probabilities instead. New subjects you create start with whatever questions you add.
 - **Explanation grading.** Free-text explanations are self-assessed against a rubric; there is no automatic evaluation.
 - **Mobile layout.** Usable, but the learning-path graph is best on a wide screen.
-- **Bundle size.** One JavaScript chunk (~740 KB); not yet code-split.
+- **Bundle size.** One JavaScript chunk (~3.2 MB, ~1.1 MB gzipped), mostly lesson content; not yet code-split.
 
 ## Planned
 - More laboratories: Hardy–Weinberg drift, photosynthesis leaf-disk floating, slope fields / Euler's method, Taylor polynomial explorer, sampling distributions of proportions, regression residuals, hypothesis-test power.
@@ -23,6 +23,15 @@ An honest list of what this version does, partly does, and does not do.
 - Data migrations when the schema version changes.
 
 - **Practical models are idealised.** Each practical lists its model in “About this experiment”. Numbers are plausible teaching values, not measurements of real potatoes, catalase, gels, yeast, flies or plants. Survey figures in the trolley laboratory are rounded approximations. The ruler-drop reaction time includes your device’s touch latency. Runs in progress live in this browser only.
+
+## Academic catalog (V2.0 Milestone 1)
+- The catalog has 208 courses, but only the five original subjects have lessons, questions and labs. Other courses have structure (units, and topics for the priority courses) and become editable when added to My Academy; their lessons are future work.
+- 18 AP courses have no units yet: their current College Board CEDs were not retrieved, and no older framework is imported in their place.
+- AP Statistics uses the five unit titles and weightings from the brief and published summaries of the 2026–27 CED; the CED itself was not readable from the build environment. Topic numbers inside units are The Atelier’s. Two-way-table topics are placed under Regression Analysis pending a check.
+- AP Chemistry and AP Physics C units are the official titles given in the brief; topic structure waits for the CEDs. AP Biology keeps “Cell Structure and Function” for Unit 2 until the newest CED is checked.
+- Outlines labelled “Outline written for The Atelier” are authored from standard syllabi, not copied from a particular university.
+- Concept bridges are a small seed of the knowledge graph planned for Phase 6.
+- See `docs/V2-AUDIT-AND-PLAN.md` for everything not yet implemented.
 
 ## Philosophy: scope and sources
 - Philosophy is not tied to an exam framework. Its scope follows the Stanford Encyclopedia of Philosophy, the Internet Encyclopedia of Philosophy and standard introductions (Warburton, Kenny, Blackburn’s dictionary, Adamson). Lessons carry the same "Authored · not independently verified" label as the rest.

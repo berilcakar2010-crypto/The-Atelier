@@ -10,6 +10,8 @@
  * learning progress and vice versa.
  */
 
+import type { SubjectPlacement } from '../catalog/types';
+
 export type ID = string;
 export type ISODate = string;
 
@@ -57,6 +59,8 @@ export type SubjectCategory =
   | 'Physical sciences'
   | 'Computing'
   | 'Humanities'
+  | 'Social sciences'
+  | 'Engineering'
   | 'Languages'
   | 'Interdisciplinary'
   | 'Other';
@@ -72,7 +76,11 @@ export type EmblemKey =
   | 'compass'
   | 'book'
   | 'leaf'
-  | 'owl';
+  | 'owl'
+  | 'lattice'
+  | 'gear'
+  | 'scales'
+  | 'quill';
 
 export interface Subject {
   id: ID;
@@ -91,6 +99,8 @@ export interface Subject {
   rootIds: ID[];
   emblem: EmblemKey;
   provenance: Provenance;
+  /** Where this subject sits in the academic catalog (faculty, department, levels). Optional: older saves have none. */
+  catalog?: SubjectPlacement;
   createdAt: ISODate;
   updatedAt: ISODate;
 }

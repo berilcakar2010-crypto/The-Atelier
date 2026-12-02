@@ -1,11 +1,16 @@
-import type { CourseSpec } from '../build';
+import { buildCourse, type CourseSpec, type TopicSpec, type UnitSpec } from '../build';
 
 /**
- * AP Statistics. Unit and topic titles follow the structure of the College
- * Board AP Statistics Course and Exam Description (nine units). They were
- * reconstructed for this seed and should be checked against the current CED.
+ * AP Statistics, LEGACY nine-unit structure (CED in force until 2025–26).
+ *
+ * Kept only as the source of the topic records (ids, titles, objectives,
+ * lessons and labs) and so that saved data from before content pack 9 can be
+ * migrated. The curriculum the app actually uses is `apStatistics` below,
+ * which regroups the very same topics into the revised five-unit framework
+ * effective 2026–27. Topic ids never change, so lessons, questions, attempts
+ * and mastery records stay attached to them.
  */
-export const apStatistics: CourseSpec = {
+export const LEGACY_STATS: CourseSpec = {
   subject: {
     id: 'stats',
     name: 'AP Statistics',
@@ -316,3 +321,265 @@ export const apStatistics: CourseSpec = {
     },
   ],
 };
+
+/* ------------------------------------------------------------------ */
+/* Revised five-unit framework (effective 2026–27)                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Topics the revised CED removes from the exam (as reported by several
+ * secondary summaries of the 2026–27 CED; to be checked against the CED itself).
+ * They are kept as optional extensions so nobody's notes or progress disappear.
+ */
+export const STATS_RETIRED_TOPICS = new Set([
+  'stats-u2-2-9', // Analyzing departures from linearity
+  'stats-u4-rv-4-9', // Combining random variables
+  'stats-u4-rv-4-12', // The geometric distribution
+  'stats-u8-8-2', // Chi-square goodness of fit (set-up)
+  'stats-u8-8-3', // Chi-square goodness of fit (carrying out)
+  'stats-u9-9-1',
+  'stats-u9-9-2',
+  'stats-u9-9-3',
+  'stats-u9-9-4',
+  'stats-u9-9-5',
+  'stats-u9-9-6',
+]);
+
+export const RETIRED_RATIONALE =
+  'Removed from the 2026–27 AP Statistics exam framework. Kept as an optional extension so your notes, answers and mastery are preserved.';
+
+interface ChapterPlan {
+  id: string;
+  title: string;
+  summary: string;
+  /** Legacy topic ids, in the order they are studied. */
+  topics: string[];
+}
+
+interface UnitPlan {
+  id: string;
+  title: string;
+  weight: string;
+  summary: string;
+  rationale: string;
+  objectives: string[];
+  terms: string[];
+  prereqs: string[];
+  chapters: ChapterPlan[];
+}
+
+const legacyTopics = (prefix: string, codes: string[]) => codes.map((c) => `${prefix}-${c}`);
+
+/** Legacy unit/chapter ids that become chapters, with their old titles (used by the saved-data migration). */
+export const STATS_PLAN: UnitPlan[] = [
+  {
+    id: 'stats-n1',
+    title: 'Exploring One-Variable Data and Collecting Data',
+    weight: '20–30%',
+    summary: 'Variables, graphs, summary statistics and the normal model; then how data are collected: sampling, bias and experimental design.',
+    rationale: 'Describing one distribution and knowing where data came from are the language and the licence for every later inference.',
+    objectives: [
+      'Classify variables and represent and describe distributions in context.',
+      'Compute and interpret measures of centre and variability, z-scores and normal proportions.',
+      'Distinguish observational studies from experiments and choose a sampling method.',
+      'Identify bias and design experiments that support causal conclusions.',
+    ],
+    terms: ['distribution', 'standard deviation', 'z-score', 'random sampling', 'bias', 'random assignment'],
+    prereqs: [],
+    chapters: [
+      {
+        id: 'stats-u1',
+        title: 'Exploring One-Variable Data',
+        summary: 'Variables, graphs, summary statistics and the normal distribution.',
+        topics: [...legacyTopics('stats-u1', ['1-1', '1-2', '1-3', '1-4', '1-5', '1-6', '1-7', '1-8', '1-9']), 'stats-u1-normal'],
+      },
+      {
+        id: 'stats-u3',
+        title: 'Collecting Data',
+        summary: 'Sampling methods, bias, and the design of experiments.',
+        topics: legacyTopics('stats-u3', ['3-1', '3-2', '3-3', '3-4', '3-5', '3-6', '3-7']),
+      },
+    ],
+  },
+  {
+    id: 'stats-n2',
+    title: 'Probability, Random Variables, and Probability Distributions',
+    weight: '15–25%',
+    summary: 'Probability rules, conditional probability and independence, discrete random variables and the binomial model.',
+    rationale: 'Probability is the bridge from describing data to quantifying uncertainty in inference.',
+    objectives: [
+      'Estimate probabilities by simulation and calculate them with the addition and multiplication rules.',
+      'Compute conditional probabilities and check independence.',
+      'Find and interpret the mean and standard deviation of a discrete random variable.',
+      'Use the binomial model and its parameters.',
+    ],
+    terms: ['sample space', 'conditional probability', 'independence', 'expected value', 'binomial'],
+    prereqs: ['stats-n1'],
+    chapters: [
+      { id: 'stats-u4-prob', title: 'Probability', summary: '', topics: legacyTopics('stats-u4-prob', ['4-1', '4-2', '4-3', '4-4', '4-5', '4-6']) },
+      {
+        id: 'stats-u4-rv',
+        title: 'Random Variables and Distributions',
+        summary: '',
+        topics: legacyTopics('stats-u4-rv', ['4-7', '4-8', '4-10', '4-11', '4-9', '4-12']),
+      },
+    ],
+  },
+  {
+    id: 'stats-n3',
+    title: 'Inference for Categorical Data: Proportions',
+    weight: '15–25%',
+    summary: 'The sampling distribution of p̂, confidence intervals and tests for one and two proportions, and chi-square tests for two-way tables.',
+    rationale: 'All of inference rests on a sampling distribution; proportions are the simplest place to build it, and chi-square tests extend the same logic to two-way tables.',
+    objectives: [
+      'Describe the sampling distribution of a sample proportion and of a difference of proportions.',
+      'Construct and interpret confidence intervals for proportions; interpret the confidence level.',
+      'Set up, carry out and conclude significance tests; interpret p-values and errors.',
+      'Carry out chi-square tests for homogeneity and independence.',
+    ],
+    terms: ['sampling distribution', 'standard error', 'confidence interval', 'p-value', 'Type I error', 'chi-square'],
+    prereqs: ['stats-n2'],
+    chapters: [
+      {
+        id: 'stats-n3-sd',
+        title: 'Sampling Distributions for Proportions',
+        summary: 'How a sample proportion varies from sample to sample.',
+        topics: ['stats-u5-5-1', 'stats-u5-5-2', 'stats-u5-5-4', 'stats-u5-5-5', 'stats-u5-5-6'],
+      },
+      {
+        id: 'stats-u6',
+        title: 'Confidence Intervals and Tests for Proportions',
+        summary: 'Confidence intervals and significance tests for one and two proportions.',
+        topics: ['stats-u6-6-1', 'stats-u6-ci', ...legacyTopics('stats-u6', ['6-3', '6-4', '6-5', '6-6', '6-7', '6-8', '6-9', '6-10', '6-11'])],
+      },
+      {
+        id: 'stats-u8',
+        title: 'Chi-Square Tests',
+        summary: 'Expected counts, homogeneity and independence tests (goodness of fit kept as an optional extension).',
+        topics: legacyTopics('stats-u8', ['8-1', '8-4', '8-5', '8-6', '8-7', '8-2', '8-3']),
+      },
+    ],
+  },
+  {
+    id: 'stats-n4',
+    title: 'Inference for Quantitative Data: Means',
+    weight: '10–20%',
+    summary: 'The sampling distribution of x̄ and the Central Limit Theorem; t-intervals and t-tests for one mean, paired data and two means.',
+    rationale: 'Same inferential logic as proportions, with the t distribution replacing z because σ is estimated.',
+    objectives: [
+      'Describe the sampling distribution of a sample mean and apply the Central Limit Theorem.',
+      'Explain why the t distribution is used when σ is unknown.',
+      'Construct and interpret t-intervals; carry out t-tests for one mean, paired data and two means.',
+    ],
+    terms: ['Central Limit Theorem', 't distribution', 'degrees of freedom', 'paired data'],
+    prereqs: ['stats-n3'],
+    chapters: [
+      {
+        id: 'stats-n4-sd',
+        title: 'Sampling Distributions for Means',
+        summary: 'The Central Limit Theorem and the behaviour of x̄.',
+        topics: ['stats-u5-clt', 'stats-u5-5-7', 'stats-u5-5-8'],
+      },
+      {
+        id: 'stats-u7',
+        title: 'Confidence Intervals and Tests for Means',
+        summary: 't-intervals and t-tests for one mean, paired data and two means.',
+        topics: legacyTopics('stats-u7', ['7-1', '7-2', '7-3', '7-4', '7-5', '7-6', '7-7', '7-8', '7-9', '7-10']),
+      },
+    ],
+  },
+  {
+    id: 'stats-n5',
+    title: 'Regression Analysis',
+    weight: '10–20%',
+    summary: 'Two-way tables, scatterplots, correlation, least-squares regression and residuals.',
+    rationale: 'Relationships between variables are described with the same ideas of centre and spread, extended to pairs.',
+    objectives: [
+      'Describe scatterplots: direction, form, strength and unusual features.',
+      'Interpret correlation, slope, intercept, r² and residuals in context.',
+      'Use residual plots to judge whether a linear model is appropriate.',
+    ],
+    terms: ['correlation', 'residual', 'least-squares line', 'coefficient of determination'],
+    prereqs: ['stats-n1'],
+    chapters: [
+      {
+        id: 'stats-u2',
+        title: 'Exploring Two-Variable Data',
+        summary: 'Two-way tables, scatterplots, correlation and least-squares regression.',
+        topics: legacyTopics('stats-u2', ['2-1', '2-2', '2-3', '2-4', '2-5', '2-6', '2-7', '2-8', '2-9']),
+      },
+      {
+        id: 'stats-u9',
+        title: 'Inference for Slopes (optional extension)',
+        summary: 'Removed from the 2026–27 exam; kept for learners who want regression inference.',
+        topics: legacyTopics('stats-u9', ['9-1', '9-2', '9-3', '9-4', '9-5', '9-6']),
+      },
+    ],
+  },
+];
+
+/** Legacy structural nodes that no longer exist in the five-unit course, and where their contents go. */
+export const STATS_DROPPED: Record<string, string> = { 'stats-u4': 'stats-n2', 'stats-u5': 'stats-n3' };
+export const STATS_LEGACY_TITLES: Record<string, string> = Object.fromEntries(LEGACY_STATS.units.map((u) => [u.id, u.title]));
+export const STATS_LEGACY_COURSE_SUMMARY = LEGACY_STATS.courseSummary;
+export const STATS_LEGACY_SCOPE = LEGACY_STATS.subject.scope;
+
+function remapToFiveUnits(): CourseSpec {
+  const legacy = buildCourse(LEGACY_STATS).nodes;
+  const units: UnitSpec[] = STATS_PLAN.map((u, ui) => {
+    let n = 0;
+    return {
+      id: u.id,
+      code: String(ui + 1),
+      title: u.title,
+      summary: `${u.summary} Exam weighting ${u.weight}.`,
+      rationale: u.rationale,
+      objectives: u.objectives,
+      terms: u.terms,
+      prereqs: u.prereqs,
+      chapters: u.chapters.map((c) => ({
+        id: c.id,
+        title: c.title,
+        summary: c.summary,
+        topics: c.topics.map((tid): TopicSpec => {
+          const t = legacy[tid];
+          if (!t) throw new Error(`AP Statistics remap: unknown legacy topic ${tid}`);
+          n++;
+          const retired = STATS_RETIRED_TOPICS.has(tid);
+          return {
+            t: `${ui + 1}.${n}|${t.title}`,
+            id: tid,
+            summary: t.summary,
+            objectives: t.objectives.map((o) => o.text),
+            terms: t.terminology,
+            prereqs: t.prerequisiteIds,
+            noChain: true,
+            minutes: t.estMinutes,
+            sims: t.simulationIds,
+            lessonId: t.lessonId,
+            optional: retired || t.optional,
+            rationale: retired ? RETIRED_RATIONALE : t.rationale,
+          };
+        }),
+      })),
+    };
+  });
+  const placed = new Set(units.flatMap((u) => u.chapters!.flatMap((c) => c.topics.map((t) => (t as TopicSpec).id))));
+  const missing = Object.values(legacy).filter((x) => x.kind === 'topic' && !placed.has(x.id));
+  if (missing.length) throw new Error(`AP Statistics remap lost topics: ${missing.map((m) => m.id).join(', ')}`);
+  return {
+    ...LEGACY_STATS,
+    subject: {
+      ...LEGACY_STATS.subject,
+      scope:
+        'AP Statistics, revised five-unit Course and Exam Description effective 2026–27. Topics removed from the exam are kept as optional extensions; derivations beyond the course are labelled as extensions.',
+      references: LEGACY_STATS.subject.references.map((r) =>
+        r.id === 'stats-ref-ced' ? { ...r, note: 'Scope reference for the five units (2026–27 revision). Topic numbering inside units is The Atelier’s own.' } : r,
+      ),
+    },
+    courseSummary: 'Five framework units (2026–27): one-variable data and data collection, probability, inference for proportions, inference for means, and regression.',
+    units,
+  };
+}
+
+export const apStatistics: CourseSpec = remapToFiveUnits();

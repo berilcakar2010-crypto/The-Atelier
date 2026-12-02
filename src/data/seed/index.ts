@@ -11,11 +11,12 @@ import { SIM_LINKS } from './links';
 import { BENCH_LINKS } from '../../bench/registry';
 import { noteLessons, noteQuestions } from './notes';
 import { ENRICHMENTS } from './enrich';
+import { migrateStatsFiveUnits } from './migrations';
 import { applyEnrichment, BUILTIN_STAMPS, enrichmentQuestions } from './enrich/kit';
 
 export const SCHEMA_VERSION = 1;
 /** Bump whenever built-in lessons, questions or links are added. */
-export const CONTENT_PACK = 8;
+export const CONTENT_PACK = 9;
 
 export const DEFAULT_MASTERY: MasteryCriteria = {
   minIndependent: 4,
@@ -103,7 +104,14 @@ const CODE_RENAMES: Record<ID, [string, string]> = {
  * topics, lessons, questions and simulation links. Never overwrites anything
  * that already exists, so the learner's own edits are kept.
  */
-export function applySeedPack(state: AppState, seed: AppState = createSeedState()): { lessons: number; questions: number; topics: number; subjects: number } {
+export function applySeedPack(
+  state: AppState,
+  seed: AppState = createSeedState(),
+): { lessons: number; questions: number; topics: number; subjects: number; restructured: string[] } {
+  const restructured: string[] = [];
+  // Structural migrations run first, so the new units are not mistaken for new topics below.
+  if (migrateStatsFiveUnits(state, seed))
+    restructured.push('AP Statistics now follows the five-unit 2026–27 framework; every topic, note and result moved with it.');
   let lessons = 0;
   let questions = 0;
   let topics = 0;
@@ -170,5 +178,5 @@ export function applySeedPack(state: AppState, seed: AppState = createSeedState(
     }
   }
   state.content.pack = CONTENT_PACK;
-  return { lessons, questions, topics, subjects };
+  return { lessons, questions, topics, subjects, restructured };
 }

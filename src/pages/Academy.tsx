@@ -15,6 +15,7 @@ import {
   type SubjectCategory,
 } from '../domain/types';
 import { subjectCounts } from '../engine/analytics';
+import { COURSES, DEPARTMENT_BY_ID, FACULTY_BY_ID } from '../catalog';
 import {
   acceptDraft,
   addNode,
@@ -41,7 +42,7 @@ import { downloadJSON, parseImport } from '../store/persistence';
 import { useStore } from '../store/store';
 
 const LEVELS: AcademicLevel[] = ['Foundational', 'High school', 'AP / first-year university', 'University (upper division)', 'Graduate', 'Independent research'];
-const CATEGORIES: SubjectCategory[] = ['Life sciences', 'Mathematics', 'Statistics & data', 'Physical sciences', 'Computing', 'Humanities', 'Languages', 'Interdisciplinary', 'Other'];
+const CATEGORIES: SubjectCategory[] = ['Life sciences', 'Mathematics', 'Statistics & data', 'Physical sciences', 'Computing', 'Humanities', 'Social sciences', 'Engineering', 'Languages', 'Interdisciplinary', 'Other'];
 
 export function Academy({ route }: { route: Route }) {
   const sid = route.path[1];
@@ -292,11 +293,27 @@ function SubjectWorkspace({ subjectId, selected }: { subjectId: ID; selected?: I
   const select = (id: ID) => setQuery('node', id);
 
   const node = selected ? state.curriculum.nodes[selected] : undefined;
+  const catalogCourse = COURSES.find((c) => c.subjectId === subjectId || c.id === subject.catalog?.courseId);
 
   return (
     <div className="stack">
       <div className="crumbs">
         <a href={href('academy')}>My Academy</a> / {subject.name}
+        {catalogCourse ? (
+          <span className="muted">
+            {' · '}
+            <a href={href('catalog', 'course', catalogCourse.id)}>
+              {FACULTY_BY_ID[catalogCourse.facultyId].name} › {DEPARTMENT_BY_ID[catalogCourse.departmentId].name}
+            </a>
+          </span>
+        ) : subject.catalog ? (
+          <span className="muted">
+            {' · '}
+            <a href={href('catalog', 'dept', subject.catalog.departmentId)}>
+              {FACULTY_BY_ID[subject.catalog.facultyId]?.name} › {DEPARTMENT_BY_ID[subject.catalog.departmentId]?.name}
+            </a>
+          </span>
+        ) : null}
       </div>
       <PageHeader
         eyebrow={`${subject.category} · ${subject.level}`}
