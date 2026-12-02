@@ -6,6 +6,7 @@ import type { SimulationMeta } from '../sims/types';
 import { FrictionRamp, PendulumG, SpringK } from './experiments/phys';
 import { ElectronDiffraction, PhotoelectricH, PhotonPolarisers } from './experiments/quantum';
 import { NerveConduction, RestingPotentialK, TwoPoint } from './experiments/neuro';
+import { LifFiCurve, SpikeThreshold, TmPairedPulse } from './experiments/cns';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -147,5 +148,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Plan the trials with catch trials and eyes closed.', 'Adjust the caliper to the 75% point.', 'Compare with the fingertip.', 'Explain the differences.', 'Repeat at other sites.'],
     assumptions: ['Illustrative thresholds: fingertip 3 mm, palm 10 mm, forearm 35 mm, back 40 mm (real values vary between people and methods).', 'Responses follow a logistic psychometric function with 75% at threshold; thresholds scatter by about 5% between runs.', 'Always using two points biases the threshold 30% low; letting the subject watch biases it 50% low.'],
     component: TwoPoint,
+  }),
+  /* ---------------- Biology: Computational Neuroscience ---------------- */
+  P({
+    id: 'lif-fi-curve',
+    title: 'The f–I Curve of a Model Neuron',
+    discipline: 'Biology',
+    emblem: 'lattice',
+    summary: 'Clamp current into a model neuron, read its interspike interval with a cursor, convert it to a rate and build the f–I curve up from rheobase.',
+    researchQuestion: 'How does the firing rate of an integrate-and-fire neuron depend on injected current?',
+    hypothesisPrompt: 'e.g. "Firing will start at about 2 nA and rise steeply, then bend over at high current."',
+    independent: 'Injected current (2.2, 2.5, 3, 4, 6 nA).',
+    dependent: 'Interspike interval and firing rate.',
+    controlled: 'Model parameters (EL −70 mV, θ −50 mV, τ 10 ms, R 10 MΩ, refractory 2 ms), holding current, measurement method.',
+    procedure: ['Zero the holding current.', 'Inject the current step.', 'Measure the interspike interval with the cursor.', 'Convert the interval to a rate.', 'Repeat at other currents and plot.'],
+    assumptions: ['The neuron is a leaky integrate-and-fire model with reset at rest, so every interval equals the first: T = 2 + 10 ln(RI/(RI − 20)) ms.', 'Timing jitter is 0.1 ms after averaging ten intervals, 0.3 ms for a single interval.', 'A forgotten holding current is modelled as −0.2 nA.'],
+    component: LifFiCurve,
+  }),
+  P({
+    id: 'tm-paired-pulse',
+    title: 'Paired Pulses at a Depressing Synapse',
+    discipline: 'Biology',
+    emblem: 'lattice',
+    summary: 'Stimulate a synapse twice at intervals from 20 to 800 ms, read both EPSC peaks with a cursor and plot the paired-pulse ratio as the synapse recovers.',
+    researchQuestion: 'How does the paired-pulse ratio of a depressing synapse depend on the interval between spikes?',
+    hypothesisPrompt: 'e.g. "PPR will be about 0.5 at short intervals and recover towards 1 over about a second."',
+    independent: 'Interval between pulses (20, 50, 100, 200, 400, 800 ms).',
+    dependent: 'EPSC1, EPSC2 and their ratio.',
+    controlled: 'Stimulus strength, rest between pairs, synapse parameters.',
+    procedure: ['Choose the protocol.', 'Read the first EPSC peak.', 'Read the second EPSC peak.', 'Compute PPR.', 'Repeat at other intervals and plot.'],
+    assumptions: ['The synapse follows the Tsodyks–Markram model with U = 0.5, τD = 800 ms, τF = 20 ms and absolute strength 400 pA.', 'Each peak scatters by 2%; incomplete recovery between pairs is modelled as a first EPSC at 94%, and a stronger second stimulus as a second EPSC 20% larger.', 'Peaks are read from baseline; summation with the first EPSC’s tail is ignored.'],
+    component: TmPairedPulse,
+  }),
+  P({
+    id: 'spike-threshold',
+    title: 'Choosing a Spike Threshold',
+    discipline: 'Biology',
+    emblem: 'lattice',
+    summary: 'Estimate the noise in a filtered recording, set a detection threshold at k times the noise and count misses and false alarms to find the best k.',
+    researchQuestion: 'Which detection threshold minimises misses plus false alarms in a noisy extracellular recording?',
+    hypothesisPrompt: 'e.g. "Errors will be lowest near 3.5–4 times the noise."',
+    independent: 'Threshold multiple k (2, 3, 3.5, 4, 5).',
+    dependent: 'Misses, false alarms and their sum.',
+    controlled: 'The recording (20 spikes, noise SD 30 μV), the noise estimator, the counting rule.',
+    procedure: ['Choose a noise estimator.', 'Compute the threshold.', 'Place the threshold line.', 'Count misses and false alarms.', 'Repeat for other k and plot.'],
+    assumptions: ['Noise is Gaussian with SD 30 μV; the 20 spike amplitudes are drawn once from N(150, 35²) μV.', 'Noise crossings in 1 s are modelled as 400·exp(−θ²/2σ²), a Rice-type rate for band-limited noise.', 'The standard deviation of the trace is modelled as 15% too large and the range/6 rule as 40% too large.'],
+    component: SpikeThreshold,
   }),
 ];

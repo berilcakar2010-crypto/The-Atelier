@@ -2,6 +2,16 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m8 — 2026-12-02 (Computational Neuroscience at the full standard)
+
+### Added
+- **Computational Neuroscience** is now a built-in course: 20 units and 40 topics, from neurons as computing elements, RC membranes and cable theory, the Nernst and GHK equations and the Hodgkin–Huxley model, through integrate-and-fire models, synaptic conductances, short-term plasticity and the Tsodyks–Markram model, Hebbian learning, STDP and homeostasis, neural and population coding, Fisher information, rate networks, Hopfield attractors, phase planes and synchrony, Poisson and channel noise, TD learning and the Bayesian brain, to network neuroscience and connectomics, models of neurodegeneration, neural data analysis (spike sorting, PCA, GLMs), numerical integration and simulators, and model fitting and comparison. Every topic has study notes, a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **40 Computational Neuroscience lab games**, most with a live plot: build a logic neuron, charge the membrane, set the resting potential, open the sodium gate, watch Euler break, tune a firing rate, wait for synaptic recovery, fit U, find the principal component with Oja’s rule, explore the STDP window, find the most likely rate, cross the Hopf point, lock two rhythms, choose how far ahead TD looks, diffuse pathology on a connectome, set a spike threshold, fit a GLM weight and break even on AIC.
+- **Three hands-on computational neuroscience experiments** in the Laboratory: measure the f–I curve of a model neuron with current steps, measure paired-pulse ratios at a depressing synapse across six intervals, and choose a spike-detection threshold that balances missed spikes against noise crossings.
+- **Safety.** The two topics on neurodegeneration open with a safety notice (not medical advice; models cannot diagnose; 112 and UZEM 114).
+- **Verified against sources.** Every numeric answer, worked example and lab-game target was recomputed independently (278/278 agree, `docs/verification/computational_neuroscience_check.py`): LIF, HH gating, synapses and Tsodyks–Markram trains by integrating the ODEs, the GHK potential by finding the zero of the total current, the cable by finite differences, and noise, Oja’s rule, TD learning and GLM fitting by simulation. A parser confirms that no note answer is left unchecked. Each topic cites section titles in Gerstner et al., *Neuronal Dynamics*, Neuromatch Academy tutorials (CC BY 4.0) and original papers, with 42 DOIs checked against Crossref. Report: `docs/verification/computational_neuroscience.md`.
+- The catalog course *Computational Neuroscience* now opens the live course. Content pack 16 adds it to saved data without touching existing progress.
+
 ## 2.0.0-m7 — 2026-12-02 (Neuroscience at the full standard)
 
 ### Added

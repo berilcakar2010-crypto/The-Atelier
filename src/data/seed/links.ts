@@ -67,6 +67,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'resting-potential-k': ['neuro-u2-2-1', 'neuro-u2-2-3'],
   'nerve-conduction': ['neuro-u2-2-4', 'neuro-u1-1-1', 'neuro-u5-5-1'],
   'two-point-threshold': ['neuro-u4-4-4', 'neuro-u4-4-1'],
+  'lif-fi-curve': ['cns-u5-5-1', 'cns-u2-2-1'],
+  'tm-paired-pulse': ['cns-u7-7-1', 'cns-u8-8-1', 'cns-u8-8-2'],
+  'spike-threshold': ['cns-u18-18-1', 'cns-u14-14-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {
