@@ -2,6 +2,16 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m2 — 2026-12-02 (Linear Algebra, the first university course at the full standard)
+
+### Added
+- **Linear Algebra** is now a built-in course: 8 units and 38 topics, from row reduction to the SVD and principal component analysis. Every topic has study notes (core idea, key terms, formulas, a worked example, a common mistake, a “going further” extension), a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **38 Linear Algebra lab games**, 15 of them with a live plot: turn a vector until it becomes an eigenvector, close a spiral of complex eigenvalues, set a fecundity so a population is stable, fit a least-squares line by hand, find the direction of greatest stretch (σ₁) and the first principal component of a point cloud.
+- The catalog course *Linear Algebra* now opens the live course. Content pack 10 adds it to saved data without touching existing progress.
+
+### Changed
+- Lesson extensions are labelled “Beyond AP” only on AP courses; other courses show “Going further”.
+
 ## 2.0.0-m1 — 2026-12-02 (The Encyclopedic Academy, Milestone 1: the academic catalog)
 
 ### Added

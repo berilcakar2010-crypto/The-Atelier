@@ -17,7 +17,7 @@ describe('seed data integrity', () => {
   const nodes = s.curriculum.nodes;
 
   it('has the five built-in subjects', () => {
-    expect(s.curriculum.subjectOrder).toEqual(['bio', 'calc', 'stats', 'bot', 'phil']);
+    expect(s.curriculum.subjectOrder).toEqual(['bio', 'calc', 'stats', 'bot', 'phil', 'la']);
   });
 
   it('every prerequisite, child and parent reference resolves', () => {

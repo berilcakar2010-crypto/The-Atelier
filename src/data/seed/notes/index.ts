@@ -22,6 +22,10 @@ import { philB } from './philB';
 import { philC } from './philC';
 import { philD } from './philD';
 import { PHIL_REFS } from './philKit';
+import { laA } from './laA';
+import { laB } from './laB';
+import { laC } from './laC';
+import { laD } from './laD';
 
 const BIO_REFS = [{ id: 'ref-os-bio-ap', title: 'Biology for AP® Courses', author: 'OpenStax', url: 'https://openstax.org/details/books/biology-ap-courses' }];
 const CALC_REFS = [
@@ -34,10 +38,14 @@ const BOT_REFS = [
   { id: 'ref-heinrich', title: 'Fundamentals of Pharmacognosy and Phytotherapy, 3rd ed.', author: 'M. Heinrich et al. (Elsevier, 2018)' },
   { id: 'ref-nelson-plants', title: 'Handbook of Poisonous and Injurious Plants, 2nd ed.', author: 'L. S. Nelson, R. D. Shih & M. J. Balick (Springer, 2007)' },
 ];
+const LA_REFS = [
+  { id: 'ref-strang-la', title: 'Introduction to Linear Algebra, 6th ed.', author: 'G. Strang (Wellesley-Cambridge Press, 2023)', url: 'https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/' },
+  { id: 'ref-hefferon-la', title: 'Linear Algebra (free textbook)', author: 'J. Hefferon', url: 'https://hefferon.net/linearalgebra/' },
+];
 const STATS_REFS = [{ id: 'ref-os-stats', title: 'Introductory Statistics 2e', author: 'OpenStax', url: 'https://openstax.org/details/books/introductory-statistics-2e' }];
 
 /** Every note spec, exported for tests. */
-export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD];
+export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD];
 
 const bio = buildNotes([...bioA, ...bioB, extinctionNote], BIO_REFS);
 /** Extra questions that bring every topic to at least four, with a transfer item. */
@@ -47,6 +55,7 @@ const calc = buildNotes([...calcA, ...calcB, ...calcC], CALC_REFS);
 const stats = buildNotes([...statsA, ...statsB], STATS_REFS);
 const bot = buildNotes([...botA, ...botB, ...botC], BOT_REFS);
 const phil = buildNotes([...philA, ...philB, ...philC, ...philD], PHIL_REFS);
+const la = buildNotes([...laA, ...laB, ...laC, ...laD], LA_REFS);
 
-export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons];
-export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...extra];
+export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons];
+export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...extra];
