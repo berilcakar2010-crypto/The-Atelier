@@ -20,7 +20,7 @@ const PLANNED: Record<Discipline, string[]> = {
   Mathematics: ['Function plotter with custom input', 'Series convergence explorer', 'Parametric and polar curve explorer'],
   Philosophy: ['Argument-map builder for your own essays', 'Truth tables for your own formulas', 'Debate simulator: defend a view against objections'],
   Statistics: ['Distribution explorer', 'Power and Type II error explorer'],
-  Physics: ['Orbit sandbox with your own initial conditions', 'Three-dimensional tumbling rigid body'],
+  Physics: ['Orbit sandbox with your own initial conditions', 'Three-dimensional tumbling rigid body', 'Wave-packet explorer with your own potential'],
 };
 
 function isUnder(nodes: Record<string, { parentId: string | null }>, id: string, ancestor: string): boolean {

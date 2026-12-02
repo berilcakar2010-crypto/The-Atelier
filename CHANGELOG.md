@@ -2,6 +2,15 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m6 — 2026-12-02 (Quantum Mechanics at the full standard)
+
+### Added
+- **Quantum Mechanics** is now a built-in course: 8 units and 33 topics, from blackbody radiation, the photoelectric effect, matter waves and the double slit, through wave functions, the Schrödinger equation (wells, the oscillator, wave packets, tunnelling), Dirac notation, Hermitian operators and commutators, angular momentum and hydrogen, spin, identical particles, perturbation theory and the variational principle, to measurement, density matrices, Bell’s theorem and interpretations. Every topic has study notes, a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **33 Quantum Mechanics lab games**, most with a live plot: heat a star until it peaks in the green, find a stopping voltage, tune an electron’s wavelength, space two slits, normalise a wave function, squeeze an electron, size a box to glow orange, find the least-spreading packet, thicken a barrier to 1% transmission, fit carbon monoxide’s bond length from its microwave lines, tilt a spin on the Bloch circle, make a singlet, screen helium, time a π/2 pulse, freeze a state by watching it, and beat the Bell bound.
+- **Three hands-on quantum experiments** in the Laboratory: measure h from stopping voltages with four LEDs, measure electron wavelengths in a graphite diffraction tube, and count single photons through two polarisers.
+- **Verified against sources.** Every numeric answer, worked example and lab-game target was recomputed independently (237/237 agree, `docs/verification/quantum_mechanics_check.py`): energy levels by diagonalising finite-difference Hamiltonians, tunnelling by integrating the Schrödinger equation through the barrier, wave-packet spreading by FFT evolution, Rabi oscillations and the Zeno effect by direct simulation, and spin, Bell and density-matrix results with explicit matrices. Each topic lists its sections in OpenStax *University Physics Volume 3*, David Tong’s Cambridge notes and MIT 8.04/8.05/8.06, plus original papers checked against Crossref. Report: `docs/verification/quantum-mechanics.md`.
+- The catalog course *Quantum Mechanics* now opens the live course. Content pack 14 adds it to saved data without touching existing progress.
+
 ## 2.0.0-m5 — 2026-12-02 (Classical Mechanics at the full standard)
 
 ### Added

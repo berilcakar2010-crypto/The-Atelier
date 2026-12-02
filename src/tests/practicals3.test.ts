@@ -5,6 +5,7 @@ import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
 import { SIM_BY_ID } from '../sims/registry';
+import { lamKV, PHI, passCount, N_PHOTONS, stopV } from '../practicals/experiments/quantum';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -122,3 +123,26 @@ describe('physics practical models', () => {
     });
   });
 });
+
+describe('quantum practical models', () => {
+  it('stopping voltages follow hf − φ with slope h/e', () => {
+    expect(stopV(405)).toBeCloseTo(1239.84 / 405 - PHI, 6);
+    const slope = (stopV(365) - stopV(525)) / (2997.92 / 365 - 2997.92 / 525);
+    expect(slope).toBeCloseTo(0.4135667, 3);
+  });
+  it('a perfect diffraction run recovers the de Broglie wavelength', () => {
+    expect(lamKV(1)).toBeCloseTo(6.62607e-34 / Math.sqrt(2 * 9.109384e-31 * 1.602177e-19 * 1000) * 1e9, 4);
+    const def = defOf('electron-diffraction');
+    for (const c of def.conditions) {
+      const row = play(def, c, 5).row;
+      expect(Math.abs((row.lam as number) - (row.theory as number)) / (row.theory as number)).toBeLessThan(0.04);
+    }
+  });
+  it('photon counts average to cos²θ', () => {
+    let n = 0;
+    for (let s = 1; s <= 200; s++) n += passCount(60, s);
+    expect(n / (200 * N_PHOTONS)).toBeCloseTo(0.25, 2);
+    expect(passCount(0, 3)).toBe(N_PHOTONS);
+  });
+});
+

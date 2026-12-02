@@ -131,6 +131,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   mod('quantum-mechanics', 'Quantum Mechanics', {
     lv: 'AG',
     priority: true,
+    subjectId: 'qm',
     sum: 'The quantum description of nature: wave functions, the Schrödinger equation, operators, angular momentum, spin, approximation methods and measurement.',
     units: [
       'Wave–Particle Duality :: Blackbody radiation and photons; Photoelectric effect; de Broglie waves; Double-slit experiment',
