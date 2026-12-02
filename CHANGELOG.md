@@ -2,6 +2,17 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m3 — 2026-12-02 (Multivariable Calculus at the full standard)
+
+### Added
+- **Multivariable Calculus** is now a built-in course: 8 units and 37 topics, from vectors in space through partial derivatives, the Jacobian and Hessian, optimisation and Lagrange multipliers, multiple integrals and change of variables, to line and surface integrals and the theorems of Green, Stokes and Gauss. Every topic has study notes, a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **37 Multivariable Calculus lab games**, most with a live plot: turn a compass to the direction of steepest ascent, slide along a circle until a level line touches it (Lagrange), split a hill’s volume in polar coordinates, balance a tetrahedron, ride a whirlpool field, make a field conservative, tilt a net in a stream, size a loop with Stokes’ theorem.
+- **Verified against sources**: every numeric answer, worked example and lab-game target recomputed independently with SymPy, NumPy and SciPy, using a different route from the notes wherever possible (310/310 agree, `docs/verification/multivariable_calculus_check.py`). Each topic lists its sections in OpenStax *Calculus Volume 3* and its MIT 18.02SC sessions, plus original papers for applied claims. Report: `docs/verification/multivariable-calculus.md`.
+- The catalog course *Multivariable Calculus* now opens the live course. Content pack 11 adds it to saved data without touching existing progress.
+
+### Fixed
+- The Linear Algebra verification report and per-topic sources (commit after PR #11 was merged) are now included.
+
 ## 2.0.0-m2 — 2026-12-02 (Linear Algebra, the first university course at the full standard)
 
 ### Added

@@ -350,8 +350,9 @@ export const MVC_BENCHES_2: BenchSpec[] = [
         value: (t) => 4 * rad(t), target: 2 * PI, tol: 0.3,
         readout: (t) => `work = 4 × angle = ${fmt(4 * rad(t), 3)}`,
         reveal: (t) => `You stopped at ${fmt(t, 0)}°. Work 2π needs an angle of π/2, i.e. 90°.`,
-        draw: (t) => [circle(2, 0, 0, 0, rad(t), 60), ...field((x, y) => [-y, x], [-2, 0, 2], [-2, 0, 2], 0.25)],
+        draw: (t) => [circle(2, 0, 0, 0, rad(t), 60), circle(2), ...field((x, y) => [-y, x], [-3.6, -1, 1, 3.6], [-1.5, 1.5], 0.22)],
         dots: (t) => [[2 * cos(rad(t)), 2 * sin(rad(t))]],
+        xLabel: 'x', yLabel: 'y',
         why: r`On the circle $\mathbf F\cdot\mathbf r'=4\sin^2t+4\cos^2t=4$: the field pushes along the path with constant strength, so the work is $4\times$ angle.`,
       }),
       sort(r`Sign of $\int_C\mathbf F\cdot d\mathbf r$`, ['Positive', 'Zero', 'Negative'], [

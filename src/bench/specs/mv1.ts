@@ -23,6 +23,7 @@ export const MVC_BENCHES_1: BenchSpec[] = [
         readout: (a) => `u · v = ${fmt(2 * cos(rad(a)) + sin(rad(a)), 3)}`,
         reveal: (a) => `You stopped at α = ${fmt(a, 1)}°. The exact angle is about 116.6°, where v = (−1, 2)/√5.`,
         draw: (a) => [seg([2, 1]), seg([2 * unit(a)[0], 2 * unit(a)[1]])],
+        xLabel: 'x', yLabel: 'y',
         why: r`$\mathbf u\cdot\mathbf v=\|\mathbf u\|\|\mathbf v\|\cos\theta$ vanishes exactly when $\theta=90^\circ$. Any multiple of $\langle-1,2\rangle$ works, because $2(-1)+1(2)=0$.`,
       }),
       sort('Classify the angle between each pair.', ['Acute', 'Right angle', 'Obtuse'], [
@@ -54,6 +55,7 @@ export const MVC_BENCHES_1: BenchSpec[] = [
         reveal: (h) => `You chose h = ${fmt(h, 2)}. The area 3h equals 4.5 at h = 1.5.`,
         draw: (h) => [parallelogram([3, 0], [1, h]), seg([3, 0]), seg([1, h])],
         x: [-0.6, 4.6], y: [-0.3, 2.3],
+        xLabel: 'x', yLabel: 'y',
         why: r`$\mathbf u\times\mathbf v=\langle0,0,3h\rangle$. Its length is base $\times$ height of the parallelogram: $3\cdot h$. Sliding the top edge sideways would not change it.`,
       }),
       sort('Which way does the cross product point?', ['+k (out of the page)', '−k (into the page)', 'It is the zero vector'], [
@@ -348,6 +350,7 @@ export const MVC_BENCHES_1: BenchSpec[] = [
         reveal: (a) => `You chose ${fmt(a, 1)}°. The gradient ⟨2, 4⟩ points at about 63.4°, with rate √20 ≈ 4.472.`,
         draw: (a) => [seg([1 + 0.9 * unit(a)[0], 1 + 0.9 * unit(a)[1]], [1, 1]), seg([1.5, 2], [1, 1]), ellipseAB(sqrt(3), sqrt(1.5))],
         dots: () => [[1, 1]],
+        xLabel: 'x', yLabel: 'y',
         why: r`$\nabla f\cdot\mathbf u=\|\nabla f\|\cos\theta$ is largest when $\mathbf u$ points along $\nabla f=\langle2,4\rangle$ (the fixed arrow, drawn at half length). The ellipse is the level curve $x^2+2y^2=3$ through $(1,1)$, and the gradient crosses it at a right angle.`,
       }),
       pick('Pick every property of the gradient.', [
@@ -377,6 +380,7 @@ export const MVC_BENCHES_1: BenchSpec[] = [
         readout: (a) => `D_u f = ${fmt(4 * cos(rad(a)) + sin(rad(a)), 3)}`,
         reveal: (a) => `You chose ${fmt(a, 1)}°. The answer is about 104.0°, the direction ⟨−1, 4⟩/√17.`,
         draw: (a) => [seg([2, 0.5]), seg([2 * unit(a)[0], 2 * unit(a)[1]])],
+        xLabel: 'x', yLabel: 'y',
         why: r`$D_{\mathbf u}f=\nabla f\cdot\mathbf u=0$ when $\mathbf u\perp\nabla f$: that is the tangent direction of the level curve.`,
       }),
       sort(r`For $\nabla f=\langle3,4\rangle$, classify $D_{\mathbf u}f$.`, ['Positive', 'Zero', 'Negative'], [
@@ -409,6 +413,7 @@ export const MVC_BENCHES_1: BenchSpec[] = [
         reveal: (c) => `You chose c = ${fmt(c)}. det J = 0 at c = 0.5: the image columns (2, 1) and (1, 0.5) are parallel.`,
         draw: (c) => [parallelogram([2, 1], [1, c]), seg([2, 1]), seg([1, c])],
         x: [-1.6, 3.6], y: [-1.2, 1.4],
+        xLabel: 'x', yLabel: 'y',
         why: r`$J=\begin{bmatrix}2&1\\1&c\end{bmatrix}$. The area of the image is $|\det J|$ times the original area; when it is 0 the map loses a dimension.`,
       }),
       match('Match each map to its Jacobian determinant.', [
@@ -437,7 +442,7 @@ export const MVC_BENCHES_1: BenchSpec[] = [
         label: 's', range: [0, 0.3], step: 0.002, start: 0.25,
         value: (s) => 4 * s * s + s ** 3, target: 0.05, tol: 0.01,
         readout: (s) => `error = ${fmt(4 * s * s + s ** 3, 4)}, error ÷ s = ${s > 0 ? fmt((4 * s * s + s ** 3) / s, 3) : '—'}`,
-        reveal: (s) => `You chose s = ${fmt(s, 3)}. The error is 0.05 near s ≈ 0.109.`,
+        reveal: (s) => `You chose s = ${fmt(s, 3)}. The error is 0.05 near s ≈ 0.110.`,
         plot: { x: [0, 0.3], y: [0, 0.4], xLabel: 's', yLabel: 'error', series: () => [curve((s) => 4 * s * s + s ** 3, 0, 0.3), [[0, 0.05], [0.3, 0.05]]], dots: (s) => [[s, 4 * s * s + s ** 3]] },
         why: r`$F_1(1+s,2+s)=2+5s+4s^2+s^3$ and $D F_1\,\mathbf h=5s$. Error $\div\|\mathbf h\|\to0$ as $s\to0$: that is exactly what differentiable means.`,
       }),
@@ -468,6 +473,7 @@ export const MVC_BENCHES_1: BenchSpec[] = [
         readout: (a) => { const [c, s] = unit(a); return `uᵀHu = ${fmt(2 * c * c + 6 * c * s + 10 * s * s, 3)}`; },
         reveal: (a) => `You chose ${fmt(a, 1)}°. The minimum 1 is the smaller eigenvalue, at about 161.6° (the eigenvector (3, −1)).`,
         draw: (a) => [seg([2 * unit(a)[0], 2 * unit(a)[1]]), ellipseAB(1, 1).map(([x, y]) => { const [c, s] = [x, y]; const q = 2 * c * c + 6 * c * s + 10 * s * s; return [c * 1.6 / sqrt(q), s * 1.6 / sqrt(q)] as [number, number]; })],
+        xLabel: 'x', yLabel: 'y',
         why: r`The quadratic form ranges between the eigenvalues of $H$, here $1$ and $11$. The oval shows directions scaled by $1/\sqrt{\mathbf u^TH\mathbf u}$: longest where the surface is flattest.`,
       }),
       match('Match each Hessian to the shape near the critical point.', [

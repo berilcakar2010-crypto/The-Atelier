@@ -168,7 +168,7 @@ The angle between two planes is the angle between their normals.`,
         [r`$\langle t,t,0\rangle$ and $\langle s,s,0\rangle$`, 'The same line.'],
       ], 'Skew = not parallel and not intersecting.', 'Skew lines'),
       mc('transfer', 'A drone flies in a straight line from (0, 0, 10) towards (100, 50, 30). Air traffic control asks whether it will cross the plane x + y + z = 120. How should you answer?', [
-        ['Parametrise the path and solve for t; a solution with 0 ≤ t ≤ 1 means it crosses during the flight', 'Correct: 10 + 180t = 120 gives t ≈ 0.61.'],
+        ['Parametrise the path and solve for t; a solution with 0 ≤ t ≤ 1 means it crosses during the flight', 'Correct: x + y + z = 10 + 170t, which equals 120 at t ≈ 0.65.'],
         ['Check only the endpoints’ distances to the origin', 'Distance to the origin is irrelevant.'],
         ['Planes cannot be crossed by lines', 'Lines not parallel to a plane meet it.'],
         ['Take the cross product of the endpoints', 'That gives a normal, not an intersection.'],
