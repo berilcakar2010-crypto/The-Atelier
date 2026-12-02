@@ -55,7 +55,7 @@ Phases after Milestone 1, in order: learning-path engine (adaptive prerequisite 
 - No other stored data changes. Subjects gain an optional `catalog` placement field; old saves without it keep working.
 
 ### Not done yet (honestly)
-- **AP frameworks not yet retrieved** for 16 AP courses (Physics 1 and 2, Environmental Science, CS A, CS Principles, Psychology, Micro, Macro, World History: Modern, European History, Art History, English Language, English Literature, German, Japanese, Music Theory, Seminar, Research). They are listed with “Framework not yet retrieved” and intentionally have no units, as the brief asks. The CED PDFs could not be read from this build environment.
+- **AP frameworks not yet retrieved** for 18 AP courses (Physics 1 and 2, Environmental Science, CS A, CS Principles, Psychology, Micro, Macro, World History: Modern, European History, Art History, English Language, English Literature, German, Japanese, Music Theory, Seminar, Research). They are listed with “Framework not yet retrieved” and intentionally have no units, as the brief asks. The CED PDFs could not be read from this build environment.
 - **AP Statistics unit titles and weightings** come from your brief and published summaries of the 2026–27 CED, not the CED itself. Topic numbering inside the units is The Atelier’s own. Where the two-way-table topics belong is not certain from the summaries; they sit under Regression Analysis for now.
 - **AP Biology Unit 2**: your brief says “Cells”; the course keeps “Cell Structure and Function” until the newest CED is checked.
 - **AP Chemistry and AP Physics C** have official unit titles only; topic-level structure waits for the CEDs.
