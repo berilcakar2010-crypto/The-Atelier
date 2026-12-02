@@ -343,6 +343,98 @@ export function Owl(p: P) {
   );
 }
 
+
+/** Computing: a small neural lattice, three layers of hatched nodes wired together. */
+export function Lattice(p: P) {
+  const layers = [
+    [40, 70, 100, 130, 160].slice(1, 4),
+    [55, 85, 115, 145],
+    [70, 130],
+  ];
+  const xs = [40, 100, 160];
+  return (
+    <Svg vb="0 0 200 200" {...p}>
+      <g filter="url(#rough)" fill="none" stroke={INK} strokeLinecap="round">
+        {layers.slice(0, -1).map((col, li) =>
+          col.flatMap((y1, i) =>
+            layers[li + 1].map((y2, j) => <path key={`${li}-${i}-${j}`} d={`M${xs[li]} ${y1} L${xs[li + 1]} ${y2}`} strokeWidth="1" opacity="0.75" />),
+          ),
+        )}
+        <path d={`M${xs[1]} 85 L${xs[2]} 70`} stroke={BURG} strokeWidth="2" />
+        {layers.map((col, li) =>
+          col.map((y, i) => <circle key={`${li}-${i}`} cx={xs[li]} cy={y} r="11" fill={li === 1 && i === 1 ? 'url(#hatch-burgundy)' : 'url(#crosshatch)'} strokeWidth="2.2" />),
+        )}
+        <path d="M20 182 h160" strokeWidth="1" strokeDasharray="3 5" />
+        <path d="M30 176 v12 M170 176 v12" strokeWidth="1.2" />
+      </g>
+    </Svg>
+  );
+}
+
+/** Engineering: a cog with hatched web and a small meshing pinion. */
+export function Gear(p: P) {
+  const cog = (cx: number, cy: number, r: number, teeth: number, depth: number) => {
+    const pts: string[] = [];
+    for (let i = 0; i < teeth * 4; i++) {
+      const a = (i / (teeth * 4)) * Math.PI * 2;
+      const rr = i % 4 === 0 || i % 4 === 1 ? r + depth : r;
+      pts.push(`${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`);
+    }
+    return `M${pts.join(' L')} Z`;
+  };
+  return (
+    <Svg vb="0 0 200 200" {...p}>
+      <g filter="url(#rough)" fill="none" stroke={INK} strokeWidth="2.2" strokeLinejoin="round">
+        <path d={cog(82, 96, 52, 14, 10)} fill="url(#hatch-light)" />
+        <circle cx="82" cy="96" r="30" fill="#F2EBDD" />
+        <circle cx="82" cy="96" r="30" fill="url(#hatch-fine)" opacity="0.5" />
+        <circle cx="82" cy="96" r="11" fill="url(#crosshatch)" />
+        <path d={cog(152, 150, 22, 8, 7)} fill="url(#hatch-burgundy)" stroke={BURG} />
+        <circle cx="152" cy="150" r="6" fill="#F2EBDD" />
+        <path d="M20 186 h164" strokeWidth="1" strokeDasharray="3 5" />
+      </g>
+    </Svg>
+  );
+}
+
+/** Social sciences: a balance with two hatched pans. */
+export function Scales(p: P) {
+  return (
+    <Svg vb="0 0 200 200" {...p}>
+      <g filter="url(#rough)" fill="none" stroke={INK} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M100 30 V170" strokeWidth="3" />
+        <circle cx="100" cy="26" r="6" fill="url(#crosshatch)" />
+        <path d="M70 182 Q100 166 130 182 Z" fill="url(#hatch)" />
+        <path d="M34 52 L166 44" strokeWidth="2.8" />
+        <path d="M34 52 L18 112 M34 52 L50 112" strokeWidth="1.2" />
+        <path d="M166 44 L150 100 M166 44 L182 100" strokeWidth="1.2" />
+        <path d="M12 112 Q34 132 56 112 Z" fill="url(#hatch-light)" />
+        <path d="M144 100 Q166 120 188 100 Z" fill="url(#hatch-burgundy)" stroke={BURG} />
+      </g>
+    </Svg>
+  );
+}
+
+/** Languages & research: a quill resting in an inkwell. */
+export function Quill(p: P) {
+  return (
+    <Svg vb="0 0 200 200" {...p}>
+      <g filter="url(#rough)" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M60 150 Q90 80 170 22 Q150 70 120 96 Q140 92 150 86 Q120 128 72 146 Z" fill="url(#hatch-light)" />
+        <path d="M60 150 Q110 90 166 26" strokeWidth="1.2" />
+        {Array.from({ length: 8 }, (_, i) => (
+          <path key={i} d={`M${78 + i * 10} ${128 - i * 12} l${12 - i} ${-4 + i * 0.3}`} strokeWidth="0.9" opacity="0.7" />
+        ))}
+        <path d="M60 150 L48 176" strokeWidth="2.6" />
+        <path d="M24 160 h50 v26 q-25 8 -50 0 Z" fill="url(#crosshatch)" />
+        <ellipse cx="49" cy="160" rx="25" ry="5" fill="#F2EBDD" />
+        <ellipse cx="49" cy="160" rx="12" ry="2.5" fill={BURG} stroke={BURG} />
+        <path d="M100 188 Q130 178 160 186 T190 182" stroke={BURG} strokeWidth="1.3" />
+      </g>
+    </Svg>
+  );
+}
+
 export function Emblem({ kind, ...p }: P & { kind: EmblemKey }) {
   switch (kind) {
     case 'atom':
@@ -363,9 +455,17 @@ export function Emblem({ kind, ...p }: P & { kind: EmblemKey }) {
       return <Leaf {...p} />;
     case 'owl':
       return <Owl {...p} />;
+    case 'lattice':
+      return <Lattice {...p} />;
+    case 'gear':
+      return <Gear {...p} />;
+    case 'scales':
+      return <Scales {...p} />;
+    case 'quill':
+      return <Quill {...p} />;
     default:
       return <Book {...p} />;
   }
 }
 
-export const EMBLEM_KEYS: EmblemKey[] = ['atom', 'flasks', 'microscope', 'helix', 'curve', 'bell', 'compass', 'book', 'leaf', 'owl'];
+export const EMBLEM_KEYS: EmblemKey[] = ['atom', 'flasks', 'microscope', 'helix', 'curve', 'bell', 'compass', 'book', 'leaf', 'owl', 'lattice', 'gear', 'scales', 'quill'];

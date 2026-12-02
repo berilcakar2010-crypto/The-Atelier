@@ -1,0 +1,196 @@
+import { dept } from '../define';
+import type { CatalogCourse } from '../types';
+
+const prog = dept('comp', 'comp-prog');
+const sys = dept('comp', 'comp-sys');
+const ai = dept('comp', 'comp-ai');
+const data = dept('comp', 'comp-data');
+
+const PENDING_NOTE = 'Official framework not yet retrieved; no units are imported until the current CED has been checked.';
+
+export const COMP_COURSES: CatalogCourse[] = [
+  prog('ap-computer-science-a', 'AP Computer Science A', {
+    kind: 'ap',
+    lv: 'I',
+    sum: 'Object-oriented programming in Java: control structures, classes, arrays, lists and algorithms.',
+    framework: { name: 'AP Computer Science A Course and Exam Description', version: 'to be retrieved (revised for 2025–26)', url: 'https://apcentral.collegeboard.org/courses/ap-computer-science-a', note: PENDING_NOTE },
+    rel: 'counterpart:programming-fundamentals, extends:data-structures',
+  }),
+  prog('ap-computer-science-principles', 'AP Computer Science Principles', {
+    kind: 'ap',
+    lv: 'FI',
+    sum: 'Computing’s big ideas: creative development, data, algorithms and programming, systems and networks, and impact.',
+    framework: { name: 'AP Computer Science Principles Course and Exam Description', version: 'to be retrieved', url: 'https://apcentral.collegeboard.org/courses/ap-computer-science-principles', note: PENDING_NOTE },
+    rel: 'extends:programming-fundamentals',
+  }),
+  prog('programming-fundamentals', 'Programming Fundamentals (Python)', {
+    lv: 'FIU',
+    priority: true,
+    sum: 'Learning to program in Python: values and control flow, functions, data structures, files, objects, testing and a first scientific program.',
+    units: [
+      'Getting Started :: What a program is; Running Python and notebooks; Expressions, values and types; Variables and assignment',
+      'Control Flow :: Booleans and comparisons; Conditionals; While loops; For loops and range',
+      'Functions :: Defining functions; Parameters and return values; Scope; Recursion',
+      'Data Structures :: Strings; Lists; Tuples; Dictionaries and sets; Comprehensions',
+      'Files and Errors :: Reading and writing files; CSV data; Exceptions and error messages; Debugging strategies',
+      'Objects and Modules :: Classes and objects; Methods and attributes; Modules and packages; The standard library',
+      'Testing and Style :: Writing tests; Assertions; Code style and documentation; Version control basics',
+      'A First Scientific Program :: NumPy arrays; Plotting with Matplotlib; Simulating a simple model; Writing up results',
+    ],
+    rel: 'counterpart:ap-computer-science-a, extends:scientific-computing, extends:data-structures, extends:data-science',
+    tags: ['Python'],
+  }),
+  prog('data-structures', 'Data Structures', {
+    lv: 'UA',
+    sum: 'Organising data for efficient computation: lists, stacks, queues, trees, heaps, hash tables and graphs.',
+    units: ['Abstract Data Types and Complexity', 'Arrays and Linked Lists', 'Stacks and Queues', 'Trees and Binary Search Trees', 'Balanced Trees', 'Heaps and Priority Queues', 'Hash Tables', 'Graphs'],
+    rel: 'prerequisite:programming-fundamentals, extends:algorithms',
+  }),
+  prog('algorithms', 'Algorithms', {
+    lv: 'UA',
+    sum: 'Designing and analysing algorithms: sorting, divide and conquer, dynamic programming, greedy methods, graphs and complexity.',
+    units: ['Asymptotic Analysis', 'Sorting and Searching', 'Divide and Conquer', 'Dynamic Programming', 'Greedy Algorithms', 'Graph Algorithms', 'Network Flow', 'NP-Completeness'],
+    rel: 'prerequisite:data-structures, prerequisite:discrete-mathematics, extends:theoretical-computer-science',
+  }),
+  prog('software-engineering', 'Software Engineering', {
+    lv: 'UA',
+    sum: 'Building software that lasts: requirements, design, testing, version control and collaboration.',
+    units: ['Software Process', 'Requirements', 'Design and Architecture', 'Testing and Verification', 'Version Control and Collaboration', 'Maintenance and Refactoring', 'Professional Ethics'],
+    rel: 'prerequisite:programming-fundamentals',
+  }),
+  prog('theoretical-computer-science', 'Theoretical Computer Science', {
+    kind: 'pathway',
+    lv: 'AG',
+    sum: 'Automata, computability and complexity theory.',
+    units: ['Finite Automata and Regular Languages', 'Context-Free Languages', 'Turing Machines', 'Computability and Undecidability', 'Complexity Classes', 'Randomness and Approximation'],
+    rel: 'prerequisite:algorithms, related:logic',
+  }),
+  sys('computer-architecture', 'Computer Architecture', {
+    lv: 'UA',
+    sum: 'How computers execute programs: digital logic, instruction sets, processors, memory and parallelism.',
+    units: ['Digital Logic', 'Data Representation', 'Instruction Set Architecture', 'Processor Datapath', 'Pipelining', 'Memory Hierarchy and Caches', 'Parallel Architectures'],
+    rel: 'prerequisite:programming-fundamentals, counterpart:computer-engineering',
+  }),
+  sys('operating-systems', 'Operating Systems', {
+    lv: 'UA',
+    sum: 'Processes, threads, scheduling, memory management, file systems and concurrency.',
+    units: ['Processes and Threads', 'CPU Scheduling', 'Synchronisation and Concurrency', 'Memory Management and Virtual Memory', 'File Systems', 'I/O and Devices', 'Security'],
+    rel: 'prerequisite:computer-architecture, extends:distributed-systems',
+  }),
+  sys('database-systems', 'Database Systems', {
+    lv: 'UA',
+    sum: 'Data modelling, SQL, query processing, transactions and database design.',
+    units: ['Relational Model', 'SQL', 'Database Design and Normalisation', 'Indexing', 'Query Processing', 'Transactions and Concurrency', 'NoSQL Systems'],
+    rel: 'prerequisite:data-structures',
+  }),
+  sys('cybersecurity-fundamentals', 'Cybersecurity Fundamentals', {
+    lv: 'IU',
+    sum: 'Defensive security: threats, cryptography, authentication, network and software security, privacy.',
+    units: ['Threats and Risk', 'Cryptography Basics', 'Authentication and Access Control', 'Network Security', 'Software Security', 'Privacy and Ethics'],
+    rel: 'prerequisite:programming-fundamentals, related:number-theory',
+  }),
+  sys('distributed-systems', 'Distributed Systems', {
+    kind: 'pathway',
+    lv: 'AG',
+    sum: 'Systems of cooperating computers: communication, consistency, consensus and fault tolerance.',
+    units: ['Communication and RPC', 'Time and Ordering', 'Replication and Consistency', 'Consensus', 'Fault Tolerance', 'Large-Scale Systems'],
+    rel: 'prerequisite:operating-systems',
+  }),
+  ai('artificial-intelligence', 'Artificial Intelligence', {
+    lv: 'UA',
+    sum: 'Search, knowledge representation, reasoning under uncertainty, planning and learning agents.',
+    units: ['Intelligent Agents', 'Search', 'Adversarial Search and Games', 'Constraint Satisfaction', 'Logic and Knowledge Representation', 'Probabilistic Reasoning', 'Planning', 'Learning', 'Ethics of AI'],
+    rel: 'prerequisite:algorithms, prerequisite:probability-theory, extends:machine-learning, related:ai-ethics, related:philosophy-of-mind',
+    tags: ['consciousness'],
+  }),
+  ai('machine-learning', 'Machine Learning', {
+    lv: 'UAG',
+    priority: true,
+    sum: 'Learning from data: the learning problem, regression, classification, model selection, kernels, ensembles, clustering, dimensionality reduction and neural networks, with small reproducible datasets.',
+    units: [
+      'The Learning Problem :: Supervised and unsupervised learning; Training, validation and test sets; Loss functions; Bias–variance trade-off',
+      'Data and Features :: Dataset exploration; Data preprocessing; Feature engineering; Missing data and scaling',
+      'Regression :: Linear regression; Gradient descent; Regularisation (ridge, lasso); Polynomial features and overfitting',
+      'Classification :: Logistic regression; k-nearest neighbours; Decision trees; Naive Bayes',
+      'Model Evaluation :: Cross-validation; Confusion matrix, precision and recall; ROC curves; Model comparison',
+      'Kernels and Margins :: Support vector machines; Kernel trick; Gaussian processes (introduction)',
+      'Ensembles :: Bagging and random forests; Boosting',
+      'Unsupervised Learning :: k-means clustering; Hierarchical clustering; Gaussian mixtures and EM; Principal component analysis',
+      'Neural Networks :: Perceptron; Multilayer networks; Backpropagation; Training dynamics',
+      'Responsible Machine Learning :: Fairness; Interpretability; Data ethics and privacy',
+    ],
+    rel: 'prerequisite:linear-algebra, prerequisite:probability-theory, prerequisite:programming-fundamentals, prerequisite:multivariable-calculus, extends:deep-learning, extends:probabilistic-machine-learning, related:optimization',
+    tags: ['optimisation', 'gradient descent'],
+  }),
+  ai('deep-learning', 'Deep Learning', {
+    lv: 'AG',
+    sum: 'Deep neural networks: optimisation, convolutional and recurrent networks, transformers and generative models.',
+    units: ['Deep Feedforward Networks', 'Optimisation for Deep Learning', 'Regularisation', 'Convolutional Networks', 'Recurrent Networks', 'Attention and Transformers', 'Generative Models'],
+    rel: 'prerequisite:machine-learning, extends:natural-language-processing, extends:computer-vision',
+  }),
+  ai('reinforcement-learning', 'Reinforcement Learning', {
+    lv: 'AG',
+    sum: 'Learning to act: bandits, Markov decision processes, dynamic programming, TD learning and policy gradients.',
+    units: ['Multi-Armed Bandits', 'Markov Decision Processes', 'Dynamic Programming', 'Monte Carlo Methods', 'Temporal-Difference Learning', 'Function Approximation', 'Policy Gradient Methods'],
+    rel: 'prerequisite:machine-learning, prerequisite:probability-theory, related:computational-neuroscience',
+  }),
+  ai('natural-language-processing', 'Natural Language Processing', {
+    lv: 'AG',
+    sum: 'Computational models of language: text processing, language models, embeddings, sequence models and transformers.',
+    units: ['Text Processing', 'Language Models', 'Word Embeddings', 'Sequence Labelling', 'Neural Sequence Models', 'Transformers and Pretraining', 'Evaluation and Ethics'],
+    rel: 'prerequisite:machine-learning, related:literature',
+  }),
+  ai('computer-vision', 'Computer Vision', {
+    lv: 'AG',
+    sum: 'Image formation, features, geometry, recognition and deep vision models.',
+    units: ['Image Formation', 'Filtering and Features', 'Geometry and Multiple Views', 'Recognition', 'Deep Vision Models', 'Video and Motion'],
+    rel: 'prerequisite:machine-learning, prerequisite:linear-algebra',
+  }),
+  ai('probabilistic-machine-learning', 'Probabilistic Machine Learning', { kind: 'pathway', lv: 'GR', sum: 'Bayesian models, graphical models, variational inference and MCMC.', units: ['Bayesian Inference', 'Graphical Models', 'Exact and Approximate Inference', 'MCMC', 'Variational Inference', 'Bayesian Deep Learning'], rel: 'prerequisite:machine-learning, prerequisite:mathematical-statistics' }),
+  ai('causal-machine-learning', 'Causal Machine Learning', { kind: 'pathway', lv: 'GR', sum: 'Causal graphs, identification and machine learning for causal effects.', units: ['Causal Graphs', 'Interventions and do-Calculus', 'Counterfactuals', 'Estimating Treatment Effects with ML', 'Causal Discovery'], rel: 'prerequisite:machine-learning, counterpart:causal-inference' }),
+  ai('neural-computation', 'Neural Computation', { kind: 'pathway', lv: 'GR', sum: 'Computation in biological and artificial neural systems, side by side.', units: ['Neurons as Computers', 'Learning Rules', 'Recurrent Dynamics', 'Representations in Brains and Networks', 'Biologically Plausible Learning'], rel: 'prerequisite:machine-learning, counterpart:computational-neuroscience' }),
+  data('data-science', 'Data Science', {
+    lv: 'IUA',
+    sum: 'The full data workflow: acquisition, cleaning, exploration, visualisation, modelling and communication.',
+    units: ['The Data Science Workflow', 'Data Acquisition and Cleaning', 'Exploratory Data Analysis', 'Visualisation', 'Statistical Modelling', 'Machine Learning in Practice', 'Communicating Results'],
+    rel: 'prerequisite:programming-fundamentals, prerequisite:ap-statistics, extends:machine-learning',
+  }),
+  data('scientific-computing', 'Scientific Computing (Python)', {
+    lv: 'UA',
+    priority: true,
+    sum: 'Using Python as a scientific instrument: NumPy, plotting, numerical methods, simulation, data handling and reproducible workflows.',
+    units: [
+      'The Scientific Python Stack :: Notebooks and scripts; NumPy arrays and vectorisation; Broadcasting; Performance basics',
+      'Visualisation :: Matplotlib figures; Plotting functions and data; Publication-quality figures',
+      'Numerical Methods in Practice :: Root finding with SciPy; Numerical integration; Interpolation; Linear algebra with NumPy',
+      'Solving Differential Equations :: Euler and Runge–Kutta by hand; solve_ivp; Stiff systems; Phase portraits in code',
+      'Simulation and Monte Carlo :: Random numbers and seeds; Monte Carlo integration; Stochastic simulation',
+      'Data Handling :: pandas DataFrames; Cleaning and reshaping data; Reading scientific data formats',
+      'Fitting Models to Data :: Least-squares fitting; Parameter uncertainty; Model comparison',
+      'Reproducible Computing :: Project structure; Version control; Environments; Testing scientific code',
+    ],
+    rel: 'prerequisite:programming-fundamentals, prerequisite:linear-algebra, prerequisite:numerical-analysis, applies:computational-neuroscience, related:computational-physics',
+    tags: ['Python'],
+  }),
+  data('computational-modeling', 'Computational Modeling', {
+    lv: 'UA',
+    sum: 'Building and testing computational models across sciences: agent-based, network and continuous models.',
+    units: ['Models and Their Purposes', 'Continuous Dynamical Models', 'Agent-Based Models', 'Network Models', 'Calibration and Validation', 'Uncertainty and Sensitivity'],
+    rel: 'prerequisite:scientific-computing, prerequisite:mathematical-modeling',
+  }),
+  data('information-theory', 'Information Theory', {
+    lv: 'AG',
+    alsoIn: ['math-prob'],
+    sum: 'Entropy, mutual information, coding, channel capacity and their uses in learning and neuroscience.',
+    units: [
+      'Entropy :: Surprise and entropy; Joint and conditional entropy; Relative entropy (KL divergence)',
+      'Mutual Information :: Definition and properties; Data-processing inequality',
+      'Source Coding :: Kraft inequality; Huffman coding; Shannon’s source coding theorem',
+      'Channel Capacity :: Noisy channels; Channel coding theorem; Gaussian channel',
+      'Information in Science :: Maximum entropy; Information in neural codes; Information and learning',
+    ],
+    rel: 'prerequisite:probability-theory, related:statistical-mechanics, applies:computational-neuroscience, applies:machine-learning',
+    tags: ['entropy'],
+  }),
+  data('computational-biology', 'Computational Biology', { kind: 'pathway', lv: 'GR', sum: 'Algorithms and models for biological questions, from sequences to cells.', units: ['Algorithms for Sequences', 'Probabilistic Models of Evolution', 'Single-Cell Data Analysis', 'Models of Cellular Processes'], rel: 'prerequisite:bioinformatics, counterpart:bioinformatics, related:systems-biology' }),
+];

@@ -27,6 +27,8 @@ One-time setup: in the repository's **Settings → Pages**, set **Source** to **
 ## What is in this first version
 
 - **Overview**: today's recommended work, mastery distribution, due reviews, recent activity.
+- **Academic Catalog**: eight faculties, their departments and 208 courses with depth levels, curricula, relations and search; add any course to My Academy to edit and study it.
+- **AP Academy**: every AP course with its framework version and status.
 - **My Academy**: create, edit, archive, import and export subjects; editable hierarchy Subject → Course → Unit → Chapter → Topic → Subtopic; outline-to-draft review queue.
 - **Learning Paths**: interactive prerequisite graph per subject, coloured by mastery state.
 - **Study Room**: a reusable lesson interface (Theory, Visual exploration, Guided practice, Independent practice) with a lesson editor. Every topic has at least a study note; five have full lessons.

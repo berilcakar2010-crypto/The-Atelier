@@ -2,6 +2,21 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m1 — 2026-12-02 (The Encyclopedic Academy, Milestone 1: the academic catalog)
+
+### Added
+- **Academic Catalog**: eight faculties, 34 departments and 208 courses (24 AP, 44 advanced pathways) as data, with faculty, department, course, concept and depth-level pages. Audit, plan and full report: `docs/V2-AUDIT-AND-PLAN.md`.
+- **Topic-level curricula** for the priority courses: Linear Algebra, Multivariable Calculus, Differential Equations, Classical Mechanics, Quantum Mechanics, Neuroscience, Computational Neuroscience (20 modules), Programming Fundamentals and Scientific Computing in Python, Machine Learning, Research Methodology, World History (33 periods) and History of Philosophy. Unit outlines for every other course.
+- **Add to My Academy**: copies any catalog course into an ordinary, fully editable subject. Department pages let you create your own course there.
+- **Six depth levels** (Foundation to Research Level) on every course, with filters.
+- **AP Academy** page: every AP course with its framework version and status.
+- **Cross-course relations** (prerequisite, counterpart, goes further, applied in, draws on) shown both ways, and five concept bridges (neural dynamics, entropy, optimisation, consciousness, membrane transport).
+- **Catalog search** across faculties, departments, courses, units, topics, concepts and your own subjects’ topics, with a depth filter.
+- Four new engraving emblems (neural lattice, gear, balance, quill); the sidebar gains Academic Catalog and AP Academy.
+
+### Changed
+- **AP Statistics now follows the five-unit 2026–27 framework.** All 80 topics, lessons, questions and your progress move with it; topics removed from the exam become optional extensions. Content pack 9 migrates saved data and keeps your renames, notes and own topics.
+
 ## 0.10.0 — 2026-12-02 (every topic ready to master: AP Biology, AP Calculus BC, AP Statistics, Botany and Philosophy)
 
 ### Added

@@ -28,6 +28,9 @@ src/
                        assessment session, guided runner, plots, markdown+KaTeX,
                        engraving illustrations
   pages/               One component per navigation section
+  catalog/             Academic catalog (V2): faculties, departments, courses as data,
+                       relations, concept bridges, search, validation, and
+                       materialize.ts (copy a course into My Academy)
   ai/provider.ts       AI integration boundary (not connected)
   tests/               vitest suite for the engine and seed content
 ```
@@ -61,3 +64,13 @@ Lesson blocks are a closed union in `domain/types.ts`. Botanics added one, `safe
 ## Topic benches
 
 Every topic gets a bench: a short game defined purely as data in `src/bench/specs/<subject>.ts` (`BenchSpec`: a few rounds of `sort`, `order`, `match`, `pick` or `tune`). `src/bench/TopicBench.tsx` plays any spec with tap-only controls, so a topic gains a game by adding data, not a component. `src/bench/registry.ts` turns each spec into a simulation with id `bench-<nodeId>`; these are in `SIM_BY_ID` but not in the main laboratory list, and the seed links each one first in its topic's `simulationIds`. Medals are kept per browser in `atelier.bench.<nodeId>`. `src/tests/benches.test.ts` checks every spec is well formed and winnable.
+
+## Academic catalog
+
+The catalog (`src/catalog/`) sits above the curriculum engine: Academy → Faculty → Department → Course. It is static data (`data/faculties.ts` and one file per faculty, written with the compact helpers in `define.ts`) and never stored, so it costs nothing in localStorage and can grow without migrations. A `CatalogCourse` has a stable slug id, kind (`core`, `pathway`, `ap`), depth levels (six pedagogical levels), an outline (units and topics), an `outlineSource` (`official`, `official-unverified`, `authored`, `pending`), optional framework/version metadata, and typed relations to other courses. `relationsOf` derives the reverse direction, so a relation is written once. `BRIDGES` lists concepts studied in several courses.
+
+A catalog course becomes a curriculum only when it is a `Subject`: the five built-in subjects are linked by `subjectId`; any other course is copied by `addCatalogCourse` into an ordinary subject (`cat-<courseId>`) whose `catalog` placement records faculty, department, course and levels. After that it is edited with the normal tools. The learner’s own courses are subjects with a placement and no `courseId`, so they appear on their department page without a separate store.
+
+`searchCatalog` builds its index lazily on first use and adds the live topics of subjects in My Academy. `validateCatalog` (enforced by `src/tests/catalog.test.ts`) checks ids, departments, relations, bridges, duplicate titles, and that pending AP courses carry no outline.
+
+Structural migrations of saved data live in `src/data/seed/migrations.ts` and run first in `applySeedPack`. The AP Statistics move to the 2026–27 five-unit framework is the first: `apStatistics.ts` keeps the legacy nine-unit spec only as the source of topic records and regroups the same topic ids into the new units (`STATS_PLAN`).

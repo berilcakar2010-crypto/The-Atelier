@@ -65,7 +65,7 @@ export interface CourseSpec {
   units: UnitSpec[];
 }
 
-const SEED_DATE = '2026-12-01T00:00:00.000Z';
+export const SEED_DATE = '2026-12-01T00:00:00.000Z';
 
 function slug(s: string) {
   return s
@@ -79,7 +79,7 @@ export function objectives(prefix: string, list: string[] = []): Objective[] {
   return list.map((text, i) => ({ id: `${prefix}-o${i + 1}`, text }));
 }
 
-function makeNode(
+export function makeNode(
   partial: Partial<CurriculumNode> & Pick<CurriculumNode, 'id' | 'subjectId' | 'kind' | 'title'>,
 ): CurriculumNode {
   return {

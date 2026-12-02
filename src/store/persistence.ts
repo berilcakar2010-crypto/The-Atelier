@@ -49,6 +49,7 @@ export function loadState(): LoadResult {
   state.schemaVersion = SCHEMA_VERSION;
   if (found && (state.content.pack ?? 1) < CONTENT_PACK) {
     const added = applySeedPack(state, seed);
+    warnings.push(...added.restructured);
     if (added.lessons || added.questions || added.topics || added.subjects)
       warnings.push(
         `The Atelier has new built-in content: ${added.subjects ? `${added.subjects} new subject${added.subjects === 1 ? '' : 's'}, ` : ''}${added.topics ? `${added.topics} topics, ` : ''}${added.lessons} lessons and ${added.questions} questions.`,
