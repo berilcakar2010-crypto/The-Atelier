@@ -196,6 +196,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
   neuro('neuroscience', 'Neuroscience', {
     lv: 'UA',
     priority: true,
+    subjectId: 'neuro',
     sum: 'The nervous system from molecules to behaviour: neurons, signalling, sensory and motor systems, development, plasticity and cognition.',
     units: [
       'Foundations :: History and methods of neuroscience; Organisation of the nervous system; Neurons and glia; Neuroanatomy overview',

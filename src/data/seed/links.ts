@@ -64,6 +64,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'photoelectric-h': ['qm-u1-1-2', 'qm-u1-1-1'],
   'electron-diffraction': ['qm-u1-1-3', 'qm-u1-1-4'],
   'photon-polarisers': ['qm-u8-8-1', 'qm-u4-4-4', 'qm-u6-6-2'],
+  'resting-potential-k': ['neuro-u2-2-1', 'neuro-u2-2-3'],
+  'nerve-conduction': ['neuro-u2-2-4', 'neuro-u1-1-1', 'neuro-u5-5-1'],
+  'two-point-threshold': ['neuro-u4-4-4', 'neuro-u4-4-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

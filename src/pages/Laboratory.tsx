@@ -15,7 +15,7 @@ const MEDAL_LABEL = { gold: '★★★ best run', silver: '★★☆ best run', 
 
 /** Planned laboratories, shown honestly as not yet built. */
 const PLANNED: Record<Discipline, string[]> = {
-  Biology: ['Population dynamics (predator–prey)', 'Signal transduction cascade'],
+  Biology: ['Population dynamics (predator–prey)', 'Signal transduction cascade', 'Full Hodgkin–Huxley action-potential simulator'],
   Botany: ['Phloem girdling model', 'Virtual herbarium sheets'],
   Mathematics: ['Function plotter with custom input', 'Series convergence explorer', 'Parametric and polar curve explorer'],
   Philosophy: ['Argument-map builder for your own essays', 'Truth tables for your own formulas', 'Debate simulator: defend a view against objections'],

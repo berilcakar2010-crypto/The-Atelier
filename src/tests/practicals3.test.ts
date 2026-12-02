@@ -6,6 +6,7 @@ import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
 import { SIM_BY_ID } from '../sims/registry';
 import { lamKV, PHI, passCount, N_PHOTONS, stopV } from '../practicals/experiments/quantum';
+import { eK, ghkVm, ncv, pTwo, SITES } from '../practicals/experiments/neuro';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -146,3 +147,30 @@ describe('quantum practical models', () => {
   });
 });
 
+describe('neuroscience practical models', () => {
+  it('the resting potential follows GHK and approaches E_K at high K⁺', () => {
+    expect(eK(5)).toBeCloseTo(-89.05, 1);
+    expect(ghkVm(5)).toBeCloseTo(26.7253 * Math.log((5 + 7.25) / 140.6), 2);
+    expect(ghkVm(40) - eK(40)).toBeLessThan(ghkVm(2.5) - eK(2.5));
+    const def = defOf('resting-potential-k');
+    for (const c of def.conditions) {
+      const row = play(def, c, 4).row;
+      expect(Math.abs((row.Vm as number) - ghkVm(c.value))).toBeLessThan(2.5);
+    }
+  });
+  it('a perfect conduction study recovers the model velocity', () => {
+    const def = defOf('nerve-conduction');
+    for (const c of def.conditions) {
+      const row = play(def, c, 9).row;
+      expect(Math.abs((row.v as number) - ncv(c.value))).toBeLessThan(1.5);
+    }
+  });
+  it('the psychometric function reaches 75% at threshold and a perfect run finds it', () => {
+    expect(pTwo(10, 10)).toBeCloseTo(0.75, 6);
+    const def = defOf('two-point-threshold');
+    def.conditions.forEach((c, i) => {
+      const row = play(def, c, 2).row;
+      expect(Math.abs((row.thr as number) - SITES[i].thr) / SITES[i].thr).toBeLessThan(0.2);
+    });
+  });
+});
