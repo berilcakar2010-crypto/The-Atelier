@@ -12,7 +12,7 @@ const seed = createSeedState();
 const nodes = seed.curriculum.nodes;
 
 /** Subjects whose topics have all been brought up to the full standard. */
-const COMPLETE = ['bio', 'calc', 'stats', 'bot', 'phil', 'la'];
+const COMPLETE = ['bio', 'calc', 'stats', 'bot', 'phil', 'la', 'mvc'];
 const leaves = Object.values(nodes).filter((n) => n.childIds.length === 0 && n.parentId && COMPLETE.some((p) => n.id.startsWith(`${p}-`)));
 
 describe('every topic is complete and masterable', () => {
@@ -159,12 +159,12 @@ describe('new topics reach existing learners', () => {
   });
 });
 
-describe('linear algebra bench text', () => {
+describe('linear algebra and multivariable calculus bench text', () => {
   it('contains only maths that KaTeX can parse', async () => {
     const katex = (await import('katex')).default;
     const bad: string[] = [];
     const re = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
-    for (const b of BENCH_SPECS.filter((s) => s.id.startsWith('la-'))) {
+    for (const b of BENCH_SPECS.filter((s) => s.id.startsWith('la-') || s.id.startsWith('mvc-'))) {
       const texts: string[] = [];
       for (const r of b.rounds) {
         texts.push(r.prompt, r.why);
