@@ -2,6 +2,13 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 0.10.0 — 2026-12-02 (every topic ready to master: AP Biology)
+
+### Added
+- **AP Biology, all 65 topics completed** to the same standard: key terms, a worked example, a common misconception, a “going deeper” extension, a step-by-step guided activity with hints, and two new questions (one application, one transfer). Every topic now has at least six questions, including a transfer question, so every mastery condition can be met from the topic’s own material.
+- Content pack 8 merges this into saved data. Built-in lessons you never edited are refreshed; lessons you edited are kept and only gain the new questions.
+- Tests: `src/tests/enrich.test.ts`.
+
 ## 0.9.0 — 2026-12-02 (25 new hands-on experiments)
 
 ### Added
