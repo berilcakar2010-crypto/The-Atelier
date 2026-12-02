@@ -214,6 +214,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
   neuro('computational-neuroscience', 'Computational Neuroscience', {
     lv: 'AGR',
     priority: true,
+    subjectId: 'cns',
     sum:
       'Twenty modules from membrane biophysics to network models, learning and neural data analysis. Each module pairs biological mechanism with mathematics, equations, explicit model assumptions, simulation, Python exercises and research literature, and separates simplified educational models from experimentally validated mechanisms.',
     units: [

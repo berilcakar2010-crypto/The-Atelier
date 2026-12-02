@@ -7,6 +7,7 @@ import type { PracticalDef } from '../practicals/PracticalLab';
 import { SIM_BY_ID } from '../sims/registry';
 import { lamKV, PHI, passCount, N_PHOTONS, stopV } from '../practicals/experiments/quantum';
 import { eK, ghkVm, ncv, pTwo, SITES } from '../practicals/experiments/neuro';
+import { detErrors, falseAlarms, lifF, lifIsi, SIGMA_N, tmPpr } from '../practicals/experiments/cns';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -172,5 +173,36 @@ describe('neuroscience practical models', () => {
       const row = play(def, c, 2).row;
       expect(Math.abs((row.thr as number) - SITES[i].thr) / SITES[i].thr).toBeLessThan(0.2);
     });
+  });
+});
+
+describe('computational neuroscience practical models', () => {
+  it('the f–I curve starts at the 2 nA rheobase and a perfect run recovers it', () => {
+    expect(lifF(1.9)).toBe(0);
+    expect(lifIsi(3)).toBeCloseTo(2 + 10 * Math.log(3), 6);
+    const def = defOf('lif-fi-curve');
+    for (const c of def.conditions) {
+      const row = play(def, c, 5).row;
+      expect(Math.abs((row.rate as number) - lifF(c.value)) / lifF(c.value)).toBeLessThan(0.03);
+    }
+  });
+  it('the paired-pulse ratio recovers towards 1 and a perfect run follows the model', () => {
+    expect(tmPpr(50)).toBeCloseTo(0.5519, 3);
+    expect(tmPpr(800)).toBeGreaterThan(tmPpr(50));
+    const def = defOf('tm-paired-pulse');
+    for (const c of def.conditions) {
+      const row = play(def, c, 3).row;
+      expect(Math.abs((row.ppr as number) - tmPpr(c.value))).toBeLessThan(0.05);
+    }
+  });
+  it('detection errors are U-shaped in the threshold multiple', () => {
+    expect(falseAlarms(2 * SIGMA_N)).toBe(54);
+    expect(detErrors(3.5 * SIGMA_N)).toBeLessThan(detErrors(2 * SIGMA_N));
+    expect(detErrors(3.5 * SIGMA_N)).toBeLessThan(detErrors(5 * SIGMA_N));
+    const def = defOf('spike-threshold');
+    for (const c of def.conditions) {
+      const row = play(def, c, 1).row;
+      expect(row.errors).toBe(detErrors(c.value * SIGMA_N));
+    }
   });
 });
