@@ -131,7 +131,7 @@ describe('academic catalog data', () => {
     expect(priority.map((c) => c.id).sort()).toEqual(
       [
         'classical-mechanics', 'computational-neuroscience', 'differential-equations', 'history-of-philosophy', 'machine-learning',
-        'multivariable-calculus', 'neuroscience', 'programming-fundamentals', 'quantum-mechanics', 'research-methodology', 'scientific-computing',
+        'neuroscience', 'programming-fundamentals', 'quantum-mechanics', 'research-methodology', 'scientific-computing',
         'world-history',
       ].sort(),
     );

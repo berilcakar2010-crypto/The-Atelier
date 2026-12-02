@@ -27,6 +27,11 @@ import { laB } from './laB';
 import { laC } from './laC';
 import { laD } from './laD';
 import { withLaRefs } from './laRefs';
+import { mvA } from './mvA';
+import { mvB } from './mvB';
+import { mvC } from './mvC';
+import { mvD } from './mvD';
+import { withMvRefs } from './mvRefs';
 
 const BIO_REFS = [{ id: 'ref-os-bio-ap', title: 'Biology for AP® Courses', author: 'OpenStax', url: 'https://openstax.org/details/books/biology-ap-courses' }];
 const CALC_REFS = [
@@ -43,10 +48,14 @@ const LA_REFS = [
   { id: 'ref-strang-la', title: 'Introduction to Linear Algebra, 6th ed.', author: 'G. Strang (Wellesley-Cambridge Press, 2023)', url: 'https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/' },
   { id: 'ref-hefferon-la', title: 'Linear Algebra (free textbook)', author: 'J. Hefferon', url: 'https://hefferon.net/linearalgebra/' },
 ];
+const MVC_REFS = [
+  { id: 'ref-os-calc-3', title: 'Calculus Volume 3', author: 'OpenStax', url: 'https://openstax.org/details/books/calculus-volume-3' },
+  { id: 'ref-1802sc', title: '18.02SC Multivariable Calculus (Fall 2010)', author: 'MIT OpenCourseWare', url: 'https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/' },
+];
 const STATS_REFS = [{ id: 'ref-os-stats', title: 'Introductory Statistics 2e', author: 'OpenStax', url: 'https://openstax.org/details/books/introductory-statistics-2e' }];
 
 /** Every note spec, exported for tests. */
-export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD];
+export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD];
 
 const bio = buildNotes([...bioA, ...bioB, extinctionNote], BIO_REFS);
 /** Extra questions that bring every topic to at least four, with a transfer item. */
@@ -57,6 +66,7 @@ const stats = buildNotes([...statsA, ...statsB], STATS_REFS);
 const bot = buildNotes([...botA, ...botB, ...botC], BOT_REFS);
 const phil = buildNotes([...philA, ...philB, ...philC, ...philD], PHIL_REFS);
 const la = buildNotes(withLaRefs([...laA, ...laB, ...laC, ...laD]), LA_REFS);
+const mvc = buildNotes(withMvRefs([...mvA, ...mvB, ...mvC, ...mvD]), MVC_REFS);
 
-export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons];
-export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...extra];
+export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons];
+export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...extra];
