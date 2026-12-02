@@ -1,0 +1,518 @@
+import type { BenchSpec } from '../types';
+import { curve, dial, fmt, tiltTangent } from './calcKit';
+import { match, order, pick, sort } from './helpers';
+import { parallelogram, planeDial, seg, unit } from './laKit';
+import { circle, ellipseAB } from './mvKit';
+
+const r = String.raw;
+const { cos, sin, sqrt, PI } = Math;
+const rad = (d: number) => (d * PI) / 180;
+
+/** Multivariable Calculus benches, units 1–4. */
+export const MVC_BENCHES_1: BenchSpec[] = [
+  /* ---------------- Unit 1 ---------------- */
+  {
+    id: 'mvc-u1-1-1',
+    title: 'Find the Right Angle',
+    intro: 'Turn a vector until it is orthogonal to another, then read dot products.',
+    rounds: [
+      planeDial({
+        prompt: r`$\mathbf u=\langle2,1\rangle$ is fixed. Turn the unit vector $\mathbf v$ (angle $\alpha$) until $\mathbf u\cdot\mathbf v=0$.`,
+        label: 'α', unit: '°', range: [0, 180], step: 0.5, start: 30,
+        value: (a) => 2 * cos(rad(a)) + sin(rad(a)), target: 0, tol: 0.15,
+        readout: (a) => `u · v = ${fmt(2 * cos(rad(a)) + sin(rad(a)), 3)}`,
+        reveal: (a) => `You stopped at α = ${fmt(a, 1)}°. The exact angle is about 116.6°, where v = (−1, 2)/√5.`,
+        draw: (a) => [seg([2, 1]), seg([2 * unit(a)[0], 2 * unit(a)[1]])],
+        why: r`$\mathbf u\cdot\mathbf v=\|\mathbf u\|\|\mathbf v\|\cos\theta$ vanishes exactly when $\theta=90^\circ$. Any multiple of $\langle-1,2\rangle$ works, because $2(-1)+1(2)=0$.`,
+      }),
+      sort('Classify the angle between each pair.', ['Acute', 'Right angle', 'Obtuse'], [
+        [r`$\langle1,1,0\rangle,\ \langle0,1,1\rangle$`, 0],
+        [r`$\langle1,2,3\rangle,\ \langle3,0,-1\rangle$`, 1],
+        [r`$\langle1,0,0\rangle,\ \langle-1,1,0\rangle$`, 2],
+        [r`$\langle2,-1,2\rangle,\ \langle1,2,0\rangle$`, 1],
+        [r`$\langle1,1,1\rangle,\ \langle2,2,1\rangle$`, 0],
+        [r`$\langle3,1,0\rangle,\ \langle-2,1,1\rangle$`, 2],
+      ], 'Only the sign of the dot product matters: positive, zero or negative.'),
+      match('Match each quantity to its formula.', [
+        ['Length of v', r`$\sqrt{\mathbf v\cdot\mathbf v}$`],
+        ['Scalar projection of v on u', r`$\mathbf u\cdot\mathbf v/\|\mathbf u\|$`],
+        ['Work by force F along d', r`$\mathbf F\cdot\mathbf d$`],
+        ['Cosine of the angle', r`$\dfrac{\mathbf u\cdot\mathbf v}{\|\mathbf u\|\|\mathbf v\|}$`],
+      ], 'Each is built from the dot product.'),
+    ],
+  },
+  {
+    id: 'mvc-u1-1-2',
+    title: 'Parallelogram Press',
+    intro: 'Stretch a parallelogram to a target area and use the right-hand rule.',
+    rounds: [
+      planeDial({
+        prompt: r`$\mathbf u=\langle3,0,0\rangle$ and $\mathbf v=\langle1,h,0\rangle$. Raise $h$ until $\|\mathbf u\times\mathbf v\|=4.5$.`,
+        label: 'h', range: [0, 2.3], step: 0.05, start: 0.3,
+        value: (h) => 3 * h, target: 4.5, tol: 0.3,
+        readout: (h) => `area = ‖u × v‖ = ${fmt(3 * h, 2)}`,
+        reveal: (h) => `You chose h = ${fmt(h, 2)}. The area 3h equals 4.5 at h = 1.5.`,
+        draw: (h) => [parallelogram([3, 0], [1, h]), seg([3, 0]), seg([1, h])],
+        x: [-0.6, 4.6], y: [-0.3, 2.3],
+        why: r`$\mathbf u\times\mathbf v=\langle0,0,3h\rangle$. Its length is base $\times$ height of the parallelogram: $3\cdot h$. Sliding the top edge sideways would not change it.`,
+      }),
+      sort('Which way does the cross product point?', ['+k (out of the page)', '−k (into the page)', 'It is the zero vector'], [
+        [r`$\mathbf i\times\mathbf j$`, 0],
+        [r`$\mathbf j\times\mathbf i$`, 1],
+        [r`$\langle1,1,0\rangle\times\langle2,2,0\rangle$`, 2],
+        [r`$\langle2,0,0\rangle\times\langle1,3,0\rangle$`, 0],
+        [r`$\langle0,1,0\rangle\times\langle1,1,0\rangle$`, 1],
+        [r`$\mathbf k\times\mathbf k$`, 2],
+      ], 'Right-hand rule for vectors in the xy-plane; parallel vectors give 0.'),
+      pick('Pick every true statement about the cross product.', [
+        [r`$\mathbf u\times\mathbf v$ is perpendicular to both $\mathbf u$ and $\mathbf v$`, true],
+        [r`$\mathbf v\times\mathbf u=-\mathbf u\times\mathbf v$`, true],
+        [r`$|\mathbf u\cdot(\mathbf v\times\mathbf w)|$ is the volume of a parallelepiped`, true],
+        [r`$\mathbf u\times\mathbf v$ is a number`, false],
+        [r`$(\mathbf u\times\mathbf v)\times\mathbf w=\mathbf u\times(\mathbf v\times\mathbf w)$ always`, false],
+      ], 'The cross product is a vector, anti-commutative and not associative.'),
+    ],
+  },
+  {
+    id: 'mvc-u1-1-3',
+    title: 'Where the Flight Meets the Plane',
+    intro: 'Move along a line in space until it pierces a plane.',
+    rounds: [
+      dial({
+        prompt: r`Travel along $\mathbf r(t)=\langle1,2,3\rangle+t\langle2,-1,1\rangle$. Stop when the point lies on the plane $x+y+z=12$.`,
+        label: 't', range: [-2, 5], step: 0.05, start: 0,
+        value: (t) => 6 + 2 * t, target: 12, tol: 0.3,
+        readout: (t) => `point = (${fmt(1 + 2 * t)}, ${fmt(2 - t)}, ${fmt(3 + t)}), x + y + z = ${fmt(6 + 2 * t)}`,
+        reveal: (t) => `You stopped at t = ${fmt(t)}. Exactly: 6 + 2t = 12 at t = 3, the point (7, −1, 6).`,
+        plot: { x: [-2, 5], y: [0, 16], xLabel: 't', yLabel: 'x + y + z', series: () => [curve((t) => 6 + 2 * t, -2, 5), [[-2, 12], [5, 12]]], dots: (t) => [[t, 6 + 2 * t]] },
+        why: r`Substitute the parametric line into the plane’s equation and solve the one-variable equation for $t$.`,
+      }),
+      match('Match each plane to a normal vector.', [
+        [r`$2x-y+2z=5$`, r`$\langle2,-1,2\rangle$`],
+        [r`$z=3$`, r`$\langle0,0,1\rangle$`],
+        [r`$6x+3y+2z=6$`, r`$\langle6,3,2\rangle$`],
+        [r`$x+y=0$`, r`$\langle1,1,0\rangle$`],
+      ], 'The coefficients of x, y, z are a normal vector.'),
+      order('Put the steps for the plane through three points in order.', [
+        'Form two edge vectors from one of the points',
+        'Take their cross product to get a normal n',
+        'Write n · (x − P) = 0 using one point P',
+        'Check that the other two points satisfy the equation',
+      ], 'Two edges span the plane; their cross product is perpendicular to it.'),
+    ],
+  },
+  {
+    id: 'mvc-u1-1-4',
+    title: 'Slice the Hyperboloid',
+    intro: 'Cut quadric surfaces with horizontal planes and recognise them from their traces.',
+    rounds: [
+      planeDial({
+        prompt: r`The hyperboloid $x^2+y^2-z^2=1$ is cut by the plane $z=k$. Raise $k$ until the trace is a circle of radius 2.`,
+        label: 'k', range: [0, 3], step: 0.01, start: 0.5,
+        value: (k) => sqrt(1 + k * k), target: 2, tol: 0.1,
+        readout: (k) => `trace radius = √(1 + k²) = ${fmt(sqrt(1 + k * k), 3)}`,
+        reveal: (k) => `You chose k = ${fmt(k)}. Radius 2 needs 1 + k² = 4, so k = √3 ≈ 1.73.`,
+        draw: (k) => [circle(sqrt(1 + k * k)), circle(1)],
+        xLabel: 'x', yLabel: 'y',
+        why: r`The trace at height $k$ is $x^2+y^2=1+k^2$: circles that grow as $|k|$ grows. The inner circle is the waist at $k=0$.`,
+      }),
+      match('Match each equation to its surface.', [
+        [r`$x^2+y^2+z^2=4$`, 'Sphere'],
+        [r`$z=x^2+y^2$`, 'Elliptic paraboloid'],
+        [r`$z=y^2-x^2$`, 'Hyperbolic paraboloid (saddle)'],
+        [r`$x^2+y^2=z^2$`, 'Cone'],
+        [r`$x^2+y^2=4$ (in space)`, 'Circular cylinder'],
+      ], 'Look at the degree of each variable and the signs.'),
+      pick('Pick every surface that is a cylinder in the sense of this topic.', [
+        [r`$z=y^2$`, true],
+        [r`$x^2+z^2=1$`, true],
+        [r`$y=\sin x$`, true],
+        [r`$z=x^2+y^2$`, false],
+        [r`$x^2+y^2+z^2=1$`, false],
+      ], 'A cylinder’s equation is missing one variable.'),
+    ],
+  },
+  {
+    id: 'mvc-u1-1-5',
+    title: 'Measure the Helix',
+    intro: 'Run along a space curve until you have covered a given length.',
+    rounds: [
+      dial({
+        prompt: r`$\mathbf r(t)=\langle3\cos t,3\sin t,4t\rangle$. Choose the end time $T$ so that the arc length from $t=0$ is 10.`,
+        label: 'T', range: [0, 4], step: 0.05, start: 0.5,
+        value: (T) => 5 * T, target: 10, tol: 0.5,
+        readout: (T) => `length so far = ${fmt(5 * T)}`,
+        reveal: (T) => `You chose T = ${fmt(T)}. The speed is a constant 5, so the length is 5T = 10 at T = 2.`,
+        plot: { x: [0, 4], y: [0, 20], xLabel: 't', yLabel: 'arc length', series: () => [curve((t) => 5 * t, 0, 4), [[0, 10], [4, 10]]], dots: (T) => [[T, 5 * T]] },
+        why: r`$\|\mathbf r'(t)\|=\sqrt{9\sin^2t+9\cos^2t+16}=5$, and $L=\int_0^T5\,dt=5T$.`,
+      }),
+      match('Match each quantity to its formula.', [
+        ['Velocity', r`$\mathbf r'(t)$`],
+        ['Speed', r`$\|\mathbf r'(t)\|$`],
+        ['Arc length', r`$\int_a^b\|\mathbf r'(t)\|\,dt$`],
+        ['Unit tangent', r`$\mathbf r'/\|\mathbf r'\|$`],
+      ], 'Velocity is a vector; speed is its length.'),
+      sort('Curvature of each curve', ['Zero', 'Constant and positive', 'Changes along the curve'], [
+        ['A straight line', 0],
+        ['A circle of radius 4', 1],
+        [r`The helix $\langle\cos t,\sin t,t\rangle$`, 1],
+        [r`The parabola $y=x^2$`, 2],
+        [r`The ellipse $\langle2\cos t,\sin t\rangle$`, 2],
+        [r`The line $\langle t,2t,3t\rangle$`, 0],
+      ], 'Lines do not turn; circles and helices turn at a constant rate.'),
+    ],
+  },
+  /* ---------------- Unit 2 ---------------- */
+  {
+    id: 'mvc-u2-2-1',
+    title: 'Run the Factory',
+    intro: 'Read a function of two variables by fixing one input.',
+    rounds: [
+      dial({
+        prompt: r`Output is $Q(L,K)=10L^{1/2}K^{1/2}$ with capital fixed at $K=100$. Choose labour $L$ so that $Q=200$.`,
+        label: 'L', range: [0, 10], step: 0.05, start: 1,
+        value: (L) => 100 * sqrt(L), target: 200, tol: 5,
+        readout: (L) => `Q = ${fmt(100 * sqrt(L), 1)}`,
+        reveal: (L) => `You chose L = ${fmt(L)}. With K = 100, Q = 100√L = 200 at L = 4.`,
+        plot: { x: [0, 10], y: [0, 320], xLabel: 'L', yLabel: 'Q', series: () => [curve((L) => 100 * sqrt(L), 0, 10), [[0, 200], [10, 200]]], dots: (L) => [[L, 100 * sqrt(L)]] },
+        why: r`Fixing $K$ gives a one-variable slice of the surface $Q(L,K)$. Here $Q=10\cdot10\sqrt L$.`,
+      }),
+      match('Match each function to its natural domain.', [
+        [r`$\sqrt{9-x^2-y^2}$`, 'The closed disk of radius 3'],
+        [r`$\ln(x-y)$`, 'The half-plane below y = x'],
+        [r`$1/(x^2+y^2)$`, 'The plane without the origin'],
+        [r`$x^2+y^2$`, 'The whole plane'],
+      ], 'Avoid square roots of negatives, logarithms of non-positives and division by zero.'),
+      pick('Pick every function of two variables.', [
+        ['Temperature on a metal plate, T(x, y)', true],
+        ['Wind chill from temperature and wind speed', true],
+        ['Body-mass index from mass and height', true],
+        ['The distance a car travels as a function of time only', false],
+        ['A fixed number such as π', false],
+      ], 'A function of two variables needs two independent inputs.'),
+    ],
+  },
+  {
+    id: 'mvc-u2-2-2',
+    title: 'Draw the Contour',
+    intro: 'Choose the level whose contour passes through a point.',
+    rounds: [
+      planeDial({
+        prompt: r`For $f(x,y)=x^2+4y^2$, choose the level $c$ whose contour $f=c$ passes through the dot at $(2,1)$.`,
+        label: 'c', range: [0.5, 16], step: 0.1, start: 2,
+        value: (c) => c, target: 8, tol: 0.3,
+        readout: (c) => `contour x² + 4y² = ${fmt(c, 1)}`,
+        reveal: (c) => `You chose c = ${fmt(c, 1)}. The point gives f(2, 1) = 4 + 4 = 8.`,
+        draw: (c) => [ellipseAB(sqrt(c), sqrt(c) / 2)],
+        dots: () => [[2, 1]],
+        xLabel: 'x', yLabel: 'y',
+        why: r`The level curve through a point is $f=f(\text{point})$. Contours of $x^2+4y^2$ are ellipses twice as wide as they are tall.`,
+      }),
+      sort('What do the level curves look like?', ['Circles', 'Straight lines', 'Hyperbolas'], [
+        [r`$f=x^2+y^2$`, 0],
+        [r`$f=2x+3y$`, 1],
+        [r`$f=xy$`, 2],
+        [r`$f=\sqrt{x^2+y^2}$`, 0],
+        [r`$f=x^2-y^2$`, 2],
+        [r`$f=y-x$`, 1],
+      ], 'Set f = c and recognise the curve.'),
+      pick('Pick every correct reading of a contour map.', [
+        ['Closely spaced contours mean a steep slope', true],
+        ['Contours of different levels never cross', true],
+        ['A small closed contour can mark a peak or a pit', true],
+        ['Walking along a contour, the height increases', false],
+        ['Widely spaced contours mean a cliff', false],
+      ], 'Along a contour f is constant; spacing shows steepness.'),
+    ],
+  },
+  {
+    id: 'mvc-u2-2-3',
+    title: 'Approach from Every Direction',
+    intro: 'Test a limit along different lines through the origin.',
+    rounds: [
+      dial({
+        prompt: r`Approach $(0,0)$ along $y=mx$. For $f=\dfrac{xy}{x^2+y^2}$ the values along that line equal $\dfrac{m}{1+m^2}$. Choose a slope $m$ that gives 0.4.`,
+        label: 'm', range: [0, 3], step: 0.05, start: 0,
+        value: (m) => m / (1 + m * m), target: 0.4, tol: 0.05,
+        readout: (m) => `value along y = mx: ${fmt(m / (1 + m * m), 3)}`,
+        reveal: (m) => `You chose m = ${fmt(m)}. Both m = 0.5 and m = 2 give 0.4, while m = 0 gives 0: different lines give different values.`,
+        plot: { x: [0, 3], y: [0, 0.6], xLabel: 'slope m', yLabel: 'limit along y = mx', series: () => [curve((m) => m / (1 + m * m), 0, 3), [[0, 0.4], [3, 0.4]]], dots: (m) => [[m, m / (1 + m * m)]] },
+        why: r`A limit must be the same along every path. Because the value depends on $m$, $\lim_{(x,y)\to(0,0)}xy/(x^2+y^2)$ does not exist.`,
+      }),
+      sort('Does the limit at the origin exist?', ['Exists', 'Does not exist'], [
+        [r`$\dfrac{x^2-y^2}{x-y}$ (as $(x,y)\to(0,0)$, $x\ne y$)`, 0],
+        [r`$\dfrac{xy}{x^2+y^2}$`, 1],
+        [r`$\dfrac{x^2y^2}{x^2+y^2}$`, 0],
+        [r`$\dfrac{x^2}{x^2+y^2}$`, 1],
+        [r`$x^2+3y$`, 0],
+      ], 'Simplify, bound, or find two paths that disagree.'),
+      order('Put the strategy for a two-variable limit in order.', [
+        'Try direct substitution; if it works and f is continuous there, stop',
+        'Simplify algebraically (factor, cancel) if substitution gives 0/0',
+        'Test along several paths: axes, lines y = mx, parabolas',
+        'If two paths disagree, conclude the limit does not exist; otherwise try to prove it with a bound',
+      ], 'Agreement along many paths is evidence, not proof; disagreement is proof of non-existence.'),
+    ],
+  },
+  /* ---------------- Unit 3 ---------------- */
+  {
+    id: 'mvc-u3-3-1',
+    title: 'Slope in One Direction',
+    intro: 'Freeze y and find the slope of the slice.',
+    rounds: [
+      tiltTangent({
+        prompt: r`$f(x,y)=x^2y+3xy^3$. With $y$ frozen at 2 the slice is $f(x,2)=2x^2+24x$. Tilt the line until it is tangent at $x=1$: its slope is $f_x(1,2)$.`,
+        f: (x) => 2 * x * x + 24 * x, x0: 1, m: [0, 40], step: 0.5, start: 10, tol: 2,
+        x: [-1, 3], y: [-30, 95], xLabel: 'x (y = 2)', yLabel: 'f',
+        why: r`$f_x=2xy+3y^3$, so $f_x(1,2)=4+24=28$: the slope of the slice in the $x$-direction.`,
+      }),
+      match('Match each partial derivative of f = x²y + 3xy³.', [
+        [r`$f_x$`, r`$2xy+3y^3$`],
+        [r`$f_y$`, r`$x^2+9xy^2$`],
+        [r`$f_{xy}$`, r`$2x+9y^2$`],
+        [r`$f_{xx}$`, r`$2y$`],
+      ], 'Treat the other variable as a constant.'),
+      pick('Pick every correct statement.', [
+        [r`$f_x(a,b)$ is the slope of the slice $y=b$`, true],
+        [r`If the mixed partials are continuous, $f_{xy}=f_{yx}$`, true],
+        [r`$\partial(x^2y)/\partial x=2xy$`, true],
+        [r`$\partial(x^2y)/\partial x=2x$`, false],
+        [r`$f_x$ and $f_y$ always determine $f$ completely`, false],
+      ], 'y multiplies; it does not vanish. Partials determine f only up to a constant.'),
+    ],
+  },
+  {
+    id: 'mvc-u3-3-2',
+    title: 'How Far Can You Trust the Plane?',
+    intro: 'Compare a surface with its tangent plane and find where the error grows.',
+    rounds: [
+      dial({
+        prompt: r`Along the slice $y=2$, $f=x^2+y^2$ is $x^2+4$ and its tangent line at $x=1$ is $5+2(x-1)$. Move $x$ until the error of the linear approximation is 0.1.`,
+        label: 'x', range: [1, 2.5], step: 0.005, start: 1.8,
+        value: (x) => (x - 1) ** 2, target: 0.1, tol: 0.02,
+        readout: (x) => `f = ${fmt(x * x + 4, 3)}, L = ${fmt(5 + 2 * (x - 1), 3)}, error = ${fmt((x - 1) ** 2, 3)}`,
+        reveal: (x) => `You chose x = ${fmt(x, 3)}. The error is (x − 1)², which equals 0.1 at x ≈ 1.316.`,
+        plot: { x: [0, 2.6], y: [3, 11], xLabel: 'x (y = 2)', yLabel: 'z', series: (x) => [curve((t) => t * t + 4, 0, 2.6), curve((t) => 5 + 2 * (t - 1), 0, 2.6), [[x, x * x + 4], [x, 5 + 2 * (x - 1)]]], dots: (x) => [[x, x * x + 4]] },
+        why: r`The error of a tangent-plane approximation is second order: here exactly $(x-1)^2$. Halving the step quarters the error.`,
+      }),
+      order('Put the steps of a linear approximation in order.', [
+        'Pick a nearby point (a, b) where f is easy to evaluate',
+        'Compute f(a, b), f_x(a, b) and f_y(a, b)',
+        'Write L(x, y) = f(a, b) + f_x(x − a) + f_y(y − b)',
+        'Evaluate L at the point you want',
+      ], 'The tangent plane is built from one value and two slopes.'),
+      pick('Pick every correct statement about differentiability.', [
+        ['If f_x and f_y are continuous near a point, f is differentiable there', true],
+        ['A differentiable function is continuous', true],
+        ['A function can have both partials at a point and still not be differentiable', true],
+        ['Existence of both partials guarantees a tangent plane', false],
+        ['Differentiable functions have no second derivatives', false],
+      ], 'xy/(x² + y²) is the standard counterexample.'),
+    ],
+  },
+  {
+    id: 'mvc-u3-3-3',
+    title: 'Follow the Chain',
+    intro: 'Combine rates along a path.',
+    rounds: [
+      tiltTangent({
+        prompt: r`$z=x^2y$ with $x=t^2$, $y=t^3$ gives $z=t^7$. Tilt the line until it is tangent at $t=1$; its slope is $dz/dt$.`,
+        f: (t) => t ** 7, x0: 1, m: [0, 12], step: 0.1, start: 2, tol: 0.5,
+        x: [0, 1.3], y: [-1, 6.5], xLabel: 't', yLabel: 'z',
+        why: r`Chain rule: $f_x x'+f_y y'=(2xy)(2t)+(x^2)(3t^2)=2\cdot2+1\cdot3=7$ at $t=1$. Direct differentiation of $t^7$ agrees.`,
+      }),
+      order(r`Build $\partial z/\partial s$ for $z=f(x,y)$, $x=x(s,t)$, $y=y(s,t)$.`, [
+        'Draw the tree: z branches to x and y; each branches to s and t',
+        'Find every path from z down to s',
+        'Multiply the derivatives along each path',
+        'Add the products: f_x x_s + f_y y_s',
+      ], 'Paths multiply, branches add.'),
+      match('Match each situation to its formula.', [
+        ['z = f(x(t), y(t))', 'dz/dt = f_x x′ + f_y y′'],
+        ['Curve F(x, y) = 0', 'dy/dx = −F_x / F_y'],
+        ['z = f(r cos θ, r sin θ)', '∂z/∂r = f_x cos θ + f_y sin θ'],
+        ['Area A = LW with L, W changing', 'dA/dt = W L′ + L W′'],
+      ], 'All are the same rule applied to different trees.'),
+    ],
+  },
+  {
+    id: 'mvc-u3-3-4',
+    title: 'Point Uphill',
+    intro: 'Find the direction of steepest ascent by turning a compass.',
+    rounds: [
+      planeDial({
+        prompt: r`On $f=x^2+2y^2$ at $(1,1)$, turn the unit direction $\mathbf u$ until the rate of increase $\nabla f\cdot\mathbf u$ is as large as possible.`,
+        label: 'direction', unit: '°', range: [0, 360], step: 0.5, start: 200,
+        value: (a) => 2 * cos(rad(a)) + 4 * sin(rad(a)), target: sqrt(20), tol: 0.1,
+        readout: (a) => `rate = ${fmt(2 * cos(rad(a)) + 4 * sin(rad(a)), 3)}`,
+        reveal: (a) => `You chose ${fmt(a, 1)}°. The gradient ⟨2, 4⟩ points at about 63.4°, with rate √20 ≈ 4.472.`,
+        draw: (a) => [seg([1 + 0.9 * unit(a)[0], 1 + 0.9 * unit(a)[1]], [1, 1]), seg([1.5, 2], [1, 1]), ellipseAB(sqrt(3), sqrt(1.5))],
+        dots: () => [[1, 1]],
+        why: r`$\nabla f\cdot\mathbf u=\|\nabla f\|\cos\theta$ is largest when $\mathbf u$ points along $\nabla f=\langle2,4\rangle$ (the fixed arrow, drawn at half length). The ellipse is the level curve $x^2+2y^2=3$ through $(1,1)$, and the gradient crosses it at a right angle.`,
+      }),
+      pick('Pick every property of the gradient.', [
+        ['It points in the direction of fastest increase', true],
+        ['Its length is the fastest rate of increase', true],
+        ['It is perpendicular to level curves', true],
+        ['It is tangent to level curves', false],
+        ['It always has length 1', false],
+      ], 'Three facts make the gradient useful.'),
+      order('Put one step of gradient descent in order.', [
+        'Evaluate the gradient at the current point',
+        'Multiply it by the step size η',
+        'Subtract the result from the current point',
+        'Repeat from the new point until the gradient is nearly zero',
+      ], 'x_new = x − η∇f(x).'),
+    ],
+  },
+  {
+    id: 'mvc-u3-3-5',
+    title: 'Walk the Level Path',
+    intro: 'Find a direction in which a function does not change.',
+    rounds: [
+      planeDial({
+        prompt: r`For $f=x^2y$ at $(1,2)$, $\nabla f=\langle4,1\rangle$. Turn $\mathbf u$ (between 0° and 180°) until $D_{\mathbf u}f=0$.`,
+        label: 'direction', unit: '°', range: [0, 180], step: 0.5, start: 20,
+        value: (a) => 4 * cos(rad(a)) + sin(rad(a)), target: 0, tol: 0.15,
+        readout: (a) => `D_u f = ${fmt(4 * cos(rad(a)) + sin(rad(a)), 3)}`,
+        reveal: (a) => `You chose ${fmt(a, 1)}°. The answer is about 104.0°, the direction ⟨−1, 4⟩/√17.`,
+        draw: (a) => [seg([2, 0.5]), seg([2 * unit(a)[0], 2 * unit(a)[1]])],
+        why: r`$D_{\mathbf u}f=\nabla f\cdot\mathbf u=0$ when $\mathbf u\perp\nabla f$: that is the tangent direction of the level curve.`,
+      }),
+      sort(r`For $\nabla f=\langle3,4\rangle$, classify $D_{\mathbf u}f$.`, ['Positive', 'Zero', 'Negative'], [
+        [r`$\mathbf u=\langle1,0\rangle$`, 0],
+        [r`$\mathbf u=\langle0.8,-0.6\rangle$`, 1],
+        [r`$\mathbf u=\langle-0.6,-0.8\rangle$`, 2],
+        [r`$\mathbf u=\langle0.6,0.8\rangle$`, 0],
+        [r`$\mathbf u=\langle-0.8,0.6\rangle$`, 1],
+        [r`$\mathbf u=\langle0,-1\rangle$`, 2],
+      ], 'Compute 3u₁ + 4u₂.'),
+      order('Put the steps for a directional derivative in order.', [
+        'Compute the gradient of f',
+        'Evaluate it at the point',
+        'Divide the given direction by its length',
+        'Take the dot product of the gradient with the unit vector',
+      ], 'Forgetting to normalise is the classic mistake.'),
+    ],
+  },
+  /* ---------------- Unit 4 ---------------- */
+  {
+    id: 'mvc-u4-4-1',
+    title: 'Squash the Square',
+    intro: 'Watch a linear map distort the unit square and make its Jacobian vanish.',
+    rounds: [
+      planeDial({
+        prompt: r`The map $(u,v)\mapsto(2u+v,\ u+cv)$ sends the unit square to a parallelogram. Adjust $c$ until the map squashes it flat ($\det J=0$).`,
+        label: 'c', range: [-1, 3], step: 0.05, start: 2,
+        value: (c) => 2 * c - 1, target: 0, tol: 0.2,
+        readout: (c) => `det J = 2c − 1 = ${fmt(2 * c - 1, 2)}`,
+        reveal: (c) => `You chose c = ${fmt(c)}. det J = 0 at c = 0.5: the image columns (2, 1) and (1, 0.5) are parallel.`,
+        draw: (c) => [parallelogram([2, 1], [1, c]), seg([2, 1]), seg([1, c])],
+        x: [-1.6, 3.6], y: [-1.2, 1.4],
+        why: r`$J=\begin{bmatrix}2&1\\1&c\end{bmatrix}$. The area of the image is $|\det J|$ times the original area; when it is 0 the map loses a dimension.`,
+      }),
+      match('Match each map to its Jacobian determinant.', [
+        ['Polar: (r, θ) ↦ (r cos θ, r sin θ)', 'r'],
+        ['Spherical: (ρ, φ, θ) ↦ (x, y, z)', 'ρ² sin φ'],
+        ['(x, y) ↦ (x + y, x − y)', '−2'],
+        ['(x, y) ↦ (3x, 3y)', '9'],
+      ], 'Determinants of the matrices of partials.'),
+      sort('What does the map do near the point?', ['Preserves orientation', 'Reverses orientation', 'Collapses area'], [
+        ['det J = 5', 0],
+        ['det J = −3', 1],
+        ['det J = 0', 2],
+        ['A reflection in the x-axis', 1],
+        ['A rotation by 30°', 0],
+        ['Projection onto the x-axis', 2],
+      ], 'Sign gives orientation; zero means squashing.'),
+    ],
+  },
+  {
+    id: 'mvc-u4-4-2',
+    title: 'Zoom Until It Is Linear',
+    intro: 'Measure how fast the error of the linear approximation shrinks.',
+    rounds: [
+      dial({
+        prompt: r`$F_1(x,y)=x^2y$ near $(1,2)$, stepping by $s\langle1,1\rangle$. The error of the linear approximation is $4s^2+s^3$. Choose the step $s$ at which the error is 0.05.`,
+        label: 's', range: [0, 0.3], step: 0.002, start: 0.25,
+        value: (s) => 4 * s * s + s ** 3, target: 0.05, tol: 0.01,
+        readout: (s) => `error = ${fmt(4 * s * s + s ** 3, 4)}, error ÷ s = ${s > 0 ? fmt((4 * s * s + s ** 3) / s, 3) : '—'}`,
+        reveal: (s) => `You chose s = ${fmt(s, 3)}. The error is 0.05 near s ≈ 0.109.`,
+        plot: { x: [0, 0.3], y: [0, 0.4], xLabel: 's', yLabel: 'error', series: () => [curve((s) => 4 * s * s + s ** 3, 0, 0.3), [[0, 0.05], [0.3, 0.05]]], dots: (s) => [[s, 4 * s * s + s ** 3]] },
+        why: r`$F_1(1+s,2+s)=2+5s+4s^2+s^3$ and $D F_1\,\mathbf h=5s$. Error $\div\|\mathbf h\|\to0$ as $s\to0$: that is exactly what differentiable means.`,
+      }),
+      pick(r`$\mathbf F:\mathbb R^2\to\mathbb R^3$ and $\mathbf G:\mathbb R^3\to\mathbb R$. Pick every correct statement.`, [
+        [r`$D\mathbf F$ is $3\times2$`, true],
+        [r`$D\mathbf G$ is $1\times3$`, true],
+        [r`$D(\mathbf G\circ\mathbf F)=D\mathbf G\cdot D\mathbf F$ is $1\times2$`, true],
+        [r`$D(\mathbf G\circ\mathbf F)=D\mathbf F\cdot D\mathbf G$`, false],
+        [r`$D\mathbf F$ is $2\times3$`, false],
+      ], 'Rows are outputs, columns are inputs; the outer map comes first.'),
+      match('Match each object to its derivative.', [
+        ['f: R → R', 'A number f′(a)'],
+        ['f: R² → R', 'A 1 × 2 row (the gradient)'],
+        ['r: R → R³', 'A 3 × 1 column (the velocity)'],
+        ['F: R² → R²', 'A 2 × 2 Jacobian matrix'],
+      ], 'All are the matrix of the best linear approximation.'),
+    ],
+  },
+  {
+    id: 'mvc-u4-4-3',
+    title: 'Find the Flattest Direction',
+    intro: 'Turn a direction to find where a surface curves least.',
+    rounds: [
+      planeDial({
+        prompt: r`$f=x^2+3xy+5y^2$ has Hessian $\begin{bmatrix}2&3\\3&10\end{bmatrix}$. Turn $\mathbf u$ until the curvature $\mathbf u^TH\mathbf u$ is as small as possible.`,
+        label: 'direction', unit: '°', range: [0, 180], step: 0.5, start: 45,
+        value: (a) => { const [c, s] = unit(a); return 2 * c * c + 6 * c * s + 10 * s * s; }, target: 1, tol: 0.2,
+        readout: (a) => { const [c, s] = unit(a); return `uᵀHu = ${fmt(2 * c * c + 6 * c * s + 10 * s * s, 3)}`; },
+        reveal: (a) => `You chose ${fmt(a, 1)}°. The minimum 1 is the smaller eigenvalue, at about 161.6° (the eigenvector (3, −1)).`,
+        draw: (a) => [seg([2 * unit(a)[0], 2 * unit(a)[1]]), ellipseAB(1, 1).map(([x, y]) => { const [c, s] = [x, y]; const q = 2 * c * c + 6 * c * s + 10 * s * s; return [c * 1.6 / sqrt(q), s * 1.6 / sqrt(q)] as [number, number]; })],
+        why: r`The quadratic form ranges between the eigenvalues of $H$, here $1$ and $11$. The oval shows directions scaled by $1/\sqrt{\mathbf u^TH\mathbf u}$: longest where the surface is flattest.`,
+      }),
+      match('Match each Hessian to the shape near the critical point.', [
+        [r`$\begin{bmatrix}2&0\\0&3\end{bmatrix}$`, 'Bowl (minimum)'],
+        [r`$\begin{bmatrix}-2&0\\0&-1\end{bmatrix}$`, 'Dome (maximum)'],
+        [r`$\begin{bmatrix}2&0\\0&-2\end{bmatrix}$`, 'Saddle'],
+        [r`$\begin{bmatrix}0&0\\0&0\end{bmatrix}$`, 'Test says nothing'],
+      ], 'Signs of the eigenvalues decide the shape.'),
+      pick('Pick every correct statement about the Hessian.', [
+        ['It is symmetric when the second partials are continuous', true],
+        ['It is the Jacobian of the gradient', true],
+        ['It supplies the quadratic term of the Taylor expansion', true],
+        ['It is always diagonal', false],
+        ['It is a vector', false],
+      ], 'A symmetric matrix of second partials.'),
+    ],
+  },
+  {
+    id: 'mvc-u4-4-4',
+    title: 'From Bowl to Saddle',
+    intro: 'Change a coupling term and watch a minimum turn into a saddle.',
+    rounds: [
+      dial({
+        prompt: r`$f=x^2+kxy+y^2$ has $D=4-k^2$ at the origin. Increase $k$ to the borderline where the test stops giving a minimum ($D=0$).`,
+        label: 'k', range: [0, 4], step: 0.05, start: 0.5,
+        value: (k) => 4 - k * k, target: 0, tol: 0.3,
+        readout: (k) => `D = ${fmt(4 - k * k, 2)} → ${4 - k * k > 0.15 ? 'minimum' : 4 - k * k < -0.15 ? 'saddle' : 'borderline'}`,
+        reveal: (k) => `You chose k = ${fmt(k)}. At k = 2, f = (x + y)²: a trough, minimum along a whole line. For k > 2 the origin is a saddle.`,
+        plot: { x: [0, 4], y: [-12, 5], xLabel: 'k', yLabel: 'D', series: () => [curve((k) => 4 - k * k, 0, 4), [[0, 0], [4, 0]]], dots: (k) => [[k, 4 - k * k]] },
+        why: r`$f_{xx}=f_{yy}=2$, $f_{xy}=k$, so $D=4-k^2$. $D>0$ with $f_{xx}>0$: minimum; $D<0$: saddle; $D=0$: no conclusion from the test.`,
+      }),
+      sort('Classify the critical point.', ['Local minimum', 'Local maximum', 'Saddle', 'Test inconclusive'], [
+        [r`$D=27$, $f_{xx}=6$`, 0],
+        [r`$D=5$, $f_{xx}=-1$`, 1],
+        [r`$D=-9$`, 2],
+        [r`$D=0$`, 3],
+        [r`$D=3$, $f_{xx}=2$`, 0],
+        [r`$D=-4$, $f_{xx}=2$`, 2],
+      ], 'D first, then the sign of f_xx.'),
+      order('Put the classification procedure in order.', [
+        'Compute f_x and f_y',
+        'Solve f_x = 0 and f_y = 0 for the critical points',
+        'Compute f_xx, f_yy and f_xy',
+        'Evaluate D at each critical point and classify',
+      ], 'Find first, then classify.'),
+    ],
+  },
+];
