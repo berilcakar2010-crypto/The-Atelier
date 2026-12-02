@@ -5,6 +5,7 @@
 import type { SimulationMeta } from '../sims/types';
 import { FrictionRamp, PendulumG, SpringK } from './experiments/phys';
 import { ElectronDiffraction, PhotoelectricH, PhotonPolarisers } from './experiments/quantum';
+import { NerveConduction, RestingPotentialK, TwoPoint } from './experiments/neuro';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -100,5 +101,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Set the analyser angle.', 'Send 200 single photons and read the counter.', 'Compute the fraction.', 'Interpret the result.', 'Repeat at other angles and plot.'],
     assumptions: ['Ideal polarisers and a perfectly efficient detector with no dark counts.', 'Each photon passes independently with probability cos²θ (Born’s rule), so counts are binomial.'],
     component: PhotonPolarisers,
+  }),
+  /* ---------------- Biology: Neuroscience ---------------- */
+  P({
+    id: 'resting-potential-k',
+    title: 'Resting Potential and Potassium',
+    discipline: 'Biology',
+    emblem: 'lattice',
+    summary: 'Zero a microelectrode, impale a neuron in salines of different K⁺, null a galvanometer to read the membrane potential and compare it with the Nernst potential for K⁺.',
+    researchQuestion: 'How does the resting membrane potential depend on extracellular K⁺, and how close is it to E_K?',
+    hypothesisPrompt: 'e.g. "Vm will rise by nearly 61 mV per tenfold increase in K⁺ at high K⁺, but by less at low K⁺."',
+    independent: 'Extracellular K⁺ (2.5, 5, 10, 20, 40 mM).',
+    dependent: 'Membrane potential Vm and its distance from E_K.',
+    controlled: 'Temperature (37 °C), internal K⁺ (140 mM), Na⁺ concentrations, electrode preparation.',
+    procedure: ['Zero the electrode in the bath.', 'Impale the cell and null the galvanometer.', 'Compute E_K with the Nernst equation.', 'Compute Vm − E_K.', 'Repeat at other K⁺ levels and plot against log [K⁺].'],
+    assumptions: ['Vm follows the GHK equation with P_Na/P_K = 0.05, internal K⁺ 140 mM, Na⁺ 145 mM out and 12 mM in; Cl⁻ is taken to be at equilibrium.', 'Readings scatter by about 0.5 mV; an unzeroed electrode adds +5 mV and a chipped one reads 20% low.', 'The cell keeps its internal concentrations during the short exposure to each saline.'],
+    component: RestingPotentialK,
+  }),
+  P({
+    id: 'nerve-conduction',
+    title: 'Nerve Conduction and Temperature',
+    discipline: 'Biology',
+    emblem: 'lattice',
+    summary: 'Stimulate the ulnar nerve at the wrist and elbow, mark each response onset on the trace and work out conduction velocity at four limb temperatures.',
+    researchQuestion: 'How does the conduction velocity of a motor nerve depend on limb temperature?',
+    hypothesisPrompt: 'e.g. "Velocity will fall by about 2 m/s for each °C of cooling."',
+    independent: 'Limb temperature (28, 31, 34, 37 °C).',
+    dependent: 'Onset latencies at wrist and elbow; velocity = 250 mm / latency difference.',
+    controlled: 'Elbow–wrist distance (250 mm), supramaximal stimulus, recording site.',
+    procedure: ['Warm the limb and check skin temperature.', 'Stimulate at the wrist and mark the onset.', 'Stimulate at the elbow and mark the onset.', 'Compute the velocity from the latency difference.', 'Repeat at other temperatures and plot.'],
+    assumptions: ['Illustrative model: 55 m/s at 34 °C, changing by 1.8 m/s per °C (published values are about 1.5–2.5 m/s per °C).', 'Wrist latency includes 1.0 ms of junction delay; onsets scatter by about 0.03 ms.', 'Unchecked temperature is modelled as 2 °C colder; a submaximal elbow stimulus adds 0.4 ms.'],
+    component: NerveConduction,
+  }),
+  P({
+    id: 'two-point-threshold',
+    title: 'Two-Point Discrimination',
+    discipline: 'Biology',
+    emblem: 'lattice',
+    summary: 'Use a two-point caliper with catch trials to find the separation felt as two on 75% of trials at the fingertip, palm, forearm and back.',
+    researchQuestion: 'How does tactile spatial acuity vary across the body, and why?',
+    hypothesisPrompt: 'e.g. "The fingertip threshold will be more than ten times smaller than the back’s."',
+    independent: 'Body site.',
+    dependent: 'Two-point threshold (75% “two” responses).',
+    controlled: 'Caliper, pressure of touch, eyes closed, mix of one- and two-point trials.',
+    procedure: ['Plan the trials with catch trials and eyes closed.', 'Adjust the caliper to the 75% point.', 'Compare with the fingertip.', 'Explain the differences.', 'Repeat at other sites.'],
+    assumptions: ['Illustrative thresholds: fingertip 3 mm, palm 10 mm, forearm 35 mm, back 40 mm (real values vary between people and methods).', 'Responses follow a logistic psychometric function with 75% at threshold; thresholds scatter by about 5% between runs.', 'Always using two points biases the threshold 30% low; letting the subject watch biases it 50% low.'],
+    component: TwoPoint,
   }),
 ];

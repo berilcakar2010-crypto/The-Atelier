@@ -2,6 +2,16 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m7 — 2026-12-02 (Neuroscience at the full standard)
+
+### Added
+- **Neuroscience** is now a built-in course: 8 units and 33 topics, from the history and methods of neuroscience, the organisation of the nervous system, neurons, glia and neuroanatomy, through resting and action potentials, ion channels and myelination, synapses, transmitter release, receptors and transmitter systems, the senses (transduction, vision, hearing and balance, touch and pain, taste and smell), motor systems (reflexes, motor cortex, basal ganglia, cerebellum), development and plasticity (induction, axon guidance, critical periods, LTP and STDP), hormones, sleep, emotion and memory, to attention, language, decision making and consciousness. Every topic has study notes, a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **33 Neuroscience lab games**, most with a live plot: time Helmholtz’s nerve impulse, set the potassium battery, open the K⁺ gates, find a channel’s 90% voltage, count quanta by failures, add up EPSPs, aim a population vector, release the basal ganglia brake, adapt the vestibulo-ocular reflex, read a growth-cone gradient, explore the STDP window, build sleep pressure, learn a reward, measure d′ and set a decision bound for 95% accuracy.
+- **Three hands-on neuroscience experiments** in the Laboratory: measure the resting potential against extracellular K⁺ with a null galvanometer, measure ulnar nerve conduction velocity at four limb temperatures, and find two-point discrimination thresholds across the body with catch trials.
+- **Safety.** Topics on transmitter systems, pain and the basal ganglia open with a safety notice (not medical advice; 112 and UZEM 114) and describe drugs only by mechanism.
+- **Verified against sources.** Every numeric answer, worked example and lab-game target was recomputed independently (232/232 agree, `docs/verification/neuroscience_check.py`): the GHK potential by finding the zero of the total current, passive decay by solving the cable equation, summation, clearance and sleep pressure by integrating the ODEs, occupancy by mass-action kinetics, and drift–diffusion by Monte Carlo. Each topic lists its chapter and sections in Purves et al., *Neuroscience* (NCBI Bookshelf), OpenStax *Biology 2e* section titles, and the original papers, all 42 checked against Crossref. Report: `docs/verification/neuroscience.md`.
+- The catalog course *Neuroscience* now opens the live course. Content pack 15 adds it to saved data without touching existing progress.
+
 ## 2.0.0-m6 — 2026-12-02 (Quantum Mechanics at the full standard)
 
 ### Added
