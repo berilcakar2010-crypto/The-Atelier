@@ -6,7 +6,7 @@ An honest list of what this version does, partly does, and does not do.
 - Ten navigation sections, all functional (see README).
 - Any-subject curriculum management with a six-level hierarchy and prerequisites.
 - Evidence-based mastery with configurable criteria.
-- Five hands-on practicals, five explorer simulations and a topic bench game for every topic in all four subjects, assessment sessions with feedback, notebook, library, analytics.
+- Thirty hands-on practicals, five explorer simulations and a topic bench game for every topic in all four subjects, assessment sessions with feedback, notebook, library, analytics.
 - Local persistence, full backup / restore, per-subject export / import, undo.
 
 ## Partial
@@ -22,7 +22,7 @@ An honest list of what this version does, partly does, and does not do.
 - Rich lesson blocks (embedded simulations inside theory, image uploads).
 - Data migrations when the schema version changes.
 
-- **Practical models are idealised.** Each practical lists its model in “About this experiment”. Numbers are plausible teaching values, not measurements of real potatoes, catalase or gels. Runs in progress live in this browser only.
+- **Practical models are idealised.** Each practical lists its model in “About this experiment”. Numbers are plausible teaching values, not measurements of real potatoes, catalase, gels, yeast, flies or plants. Survey figures in the trolley laboratory are rounded approximations. The ruler-drop reaction time includes your device’s touch latency. Runs in progress live in this browser only.
 
 ## Philosophy: scope and sources
 - Philosophy is not tied to an exam framework. Its scope follows the Stanford Encyclopedia of Philosophy, the Internet Encyclopedia of Philosophy and standard introductions (Warburton, Kenny, Blackburn’s dictionary, Adamson). Lessons carry the same "Authored · not independently verified" label as the rest.

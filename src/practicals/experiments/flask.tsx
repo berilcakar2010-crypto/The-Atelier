@@ -201,4 +201,4 @@ export const FillingFlask = makePractical({
   },
 });
 
-export const _test = { CORRECT, ctxFor: (cond: number): RunCtx => ({ cond, condLabel: VESSELS[cond].label, results: {} }) };
+export const _test = { CORRECT, ctxFor: (cond: number): RunCtx => ({ cond, condLabel: VESSELS[cond].label, results: {}, seed: 0 }) };

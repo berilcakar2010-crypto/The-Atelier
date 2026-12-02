@@ -46,6 +46,13 @@ export const PotatoOsmosis = makePractical({
   recordTitle: 'Potato cores in sucrose: finding the isotonic point',
   conditionLabel: 'Sucrose concentration',
   conditions: [0, 0.2, 0.4, 0.6, 0.8].map((c) => ({ value: c, label: `${c.toFixed(1)} M` })),
+  summaryKey: 'pct',
+  predict: {
+    question: 'In 0.8 M sucrose, the potato core will…',
+    options: ['gain mass', 'lose mass', 'stay the same'],
+    answer: 1,
+    explain: '0.8 M sucrose has a much lower water potential than potato cells (about −20 bar against −7 bar), so water leaves the cells by osmosis.',
+  },
   intro: (
     <p style={{ margin: 0 }}>
       Water moves by osmosis from higher to lower <strong>water potential</strong> (ψ). Cut a potato core, weigh it, soak it in a sucrose solution and weigh it again. The percentage change in mass tells you which way water moved. Run several concentrations, then find where the line crosses zero: that is the solution isotonic to the potato cells.

@@ -2,6 +2,27 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 0.9.0 — 2026-12-02 (25 new hands-on experiments)
+
+### Added
+- **25 new hands-on practicals** (30 in total), each a step-by-step bench game whose data come from your own technique:
+  - Biology: floating leaf discs (light and photosynthesis), yeast respirometer, onion root-tip squash and mitotic index, fruit-fly crosses with χ², agar cubes and SA:V, bacterial transformation, mark–recapture.
+  - Botany: leaf-pigment chromatography and Rf, bubble potometer, stomatal peels, gibberellin germination assay, a dichotomous key to four families.
+  - Calculus: Newton’s law of cooling, the open box (optimisation), Euler’s method by hand, a Taylor polynomial tuner with the Lagrange bound, a ball on a ramp (s, v, a).
+  - Statistics: ruler-drop reaction time (a real measurement of you, with a two-sample t-test), paper helicopters with regression, a sweet-colour χ² test, Buffon’s needle, arm span against height.
+  - Philosophy: a truth-table workbench for five argument forms, the trolley laboratory, the veil of ignorance.
+- New step types in the kit: **tune** (focus a microscope, set an angle, fit a coefficient by eye), **sort** (classify items into bins), **react** (catch a falling ruler after a random delay) and free stops; tap steps can draw custom specimens (cells, beetles, stomata, needles) and be blurred by poor focus.
+- Every new practical is linked to 2–4 topics, so it shows in those topics’ Visual exploration tab. Content pack 7 merges the links into saved data.
+- Tests: `src/tests/practicals2.test.ts` plays every condition of every new practical perfectly with three seeds and checks the data rows, plus model checks.
+
+### Changed (all practicals, old and new)
+- **Predict first**: most practicals ask for a prediction before the first run and check it once three conditions have data.
+- **Bench objectives**: run every condition, repeat one three times, earn a gold run, commit a prediction, save to the notebook.
+- **Replicate summary**: mean and SD per condition once a condition has been repeated.
+- **Redo a step once** per run when it went badly, and short vibration feedback on tablets.
+- Each run keeps one random specimen across its steps (a run seed), so what you count is what the outcome uses.
+- Laboratory: hands-on experiments can be filtered by subject; the planned-bench lists now show only what is still to come.
+
 ## 0.8.0 — 2026-12-01 (Philosophy)
 
 ### Added

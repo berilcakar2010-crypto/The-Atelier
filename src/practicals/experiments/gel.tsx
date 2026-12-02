@@ -105,6 +105,13 @@ export const GelElectrophoresis = makePractical({
   recordTitle: 'Gel electrophoresis: estimating DNA fragment size',
   conditionLabel: 'DNA sample',
   conditions: SAMPLES.map((s) => ({ value: s.value, label: s.label })),
+  summaryKey: 'error',
+  predict: {
+    question: 'Smaller DNA fragments travel…',
+    options: ['further through the gel', 'less far', 'the same distance'],
+    answer: 0,
+    explain: 'All DNA has the same charge per length, so separation comes from the gel’s sieving: short fragments slip through the pores more easily and run further.',
+  },
   intro: (
     <p style={{ margin: 0 }}>
       DNA is negatively charged, so in an electric field it moves through a gel towards the positive electrode. Smaller fragments slip through the gel’s pores faster and travel further. Run your sample beside a <strong>ladder</strong> of known sizes and use it to estimate how long your fragment is.

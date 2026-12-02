@@ -21,3 +21,37 @@ export const SIM_LINKS: Record<string, string[]> = {
   'calc-u4-4-4': ['filling-flask'],
   'calc-u4-4-5': ['filling-flask'],
 };
+
+
+/** Second set of practicals: practical id → topic ids (shown in each topic's Visual exploration tab). */
+export const PRACTICAL_LINKS_2: Record<string, string[]> = {
+  'leaf-discs': ['bio-u3-3-5', 'bot-u3-3-1'],
+  'yeast-respiration': ['bio-u3-3-6', 'bio-u3-3-4'],
+  'root-tip-mitosis': ['bio-u4-4-6', 'bio-u4-4-7', 'bot-u1-1-2'],
+  'fly-cross': ['bio-u5-5-3', 'bio-u5-5-4', 'bio-u5-5-6', 'stats-u8-8-3'],
+  'agar-cubes': ['bio-u2-2-3', 'bio-u2-2-6'],
+  transformation: ['bio-u6-6-8', 'bio-u6-6-5'],
+  'mark-recapture': ['bio-u8-8-3', 'bio-u8-8-4', 'stats-u3-3-3'],
+  'leaf-chromatography': ['bot-u3-3-1', 'bio-u3-3-5', 'bot-u5-5-7'],
+  potometer: ['bot-u3-3-2', 'bot-u2-2-3'],
+  'stomatal-peel': ['bot-u2-2-3', 'bot-u1-1-3', 'bot-u3-3-2'],
+  'gibberellin-assay': ['bot-u3-3-5', 'bot-u2-2-5'],
+  'dichotomous-key': ['bot-u4-4-6', 'bot-u4-4-1', 'bot-u4-4-4'],
+  'newton-cooling': ['calc-u7-7-8', 'calc-u7-7-1', 'calc-u7-7-6'],
+  'open-box': ['calc-u5-5-10', 'calc-u5-5-11'],
+  'euler-hand': ['calc-u7-7-5', 'calc-u7-7-4'],
+  'taylor-tuner': ['calc-u10-10-11', 'calc-u10-10-12', 'calc-u10-10-14'],
+  'ramp-motion': ['calc-u4-4-2', 'calc-u8-8-2'],
+  'ruler-drop': ['stats-u7-7-8', 'stats-u7-7-9', 'stats-u1-1-7'],
+  'paper-helicopter': ['stats-u3-3-5', 'stats-u3-3-6', 'stats-u2-2-8'],
+  'candy-chi-square': ['stats-u8-8-2', 'stats-u8-8-3', 'stats-u8-8-1'],
+  'buffon-needle': ['stats-u4-prob-4-2', 'stats-u4-prob-4-3'],
+  'arm-span': ['stats-u2-2-6', 'stats-u2-2-7', 'stats-u2-2-8'],
+  'truth-table': ['phil-u8-8-1', 'phil-u1-1-2', 'phil-u1-1-3'],
+  'trolley-lab': ['phil-u7-7-1', 'phil-u7-7-2', 'phil-u7-7-5', 'phil-u1-1-4'],
+  'veil-of-ignorance': ['phil-u7-7-6', 'phil-u1-1-4'],
+};
+
+for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_2)) {
+  for (const n of nodes) SIM_LINKS[n] = [...(SIM_LINKS[n] ?? []), sim];
+}

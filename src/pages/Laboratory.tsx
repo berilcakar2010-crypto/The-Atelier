@@ -8,17 +8,18 @@ import { SIM_BY_ID, SIMULATIONS } from '../sims/registry';
 import type { Discipline } from '../sims/types';
 import { useStore } from '../store/store';
 import { bestMedal } from '../practicals/PracticalLab';
+import { useState } from 'react';
 
 const STARS = { gold: '★★★', silver: '★★☆', bronze: '★☆☆', none: '☆☆☆' } as const;
 const MEDAL_LABEL = { gold: '★★★ best run', silver: '★★☆ best run', bronze: '★☆☆ best run', none: '☆☆☆ best run' };
 
 /** Planned laboratories, shown honestly as not yet built. */
 const PLANNED: Record<Discipline, string[]> = {
-  Biology: ['Virtual microscope', 'Photosynthesis (light & CO₂)', 'Cellular respiration', 'Genetics crosses & chi-square', 'Population dynamics'],
-  Botany: ['Virtual plant microscope (prepared sections)', 'Transpiration under changing conditions', 'Phloem girdling model', 'Germination and gibberellin assay'],
-  Mathematics: ['Function plotter with custom input', 'Series convergence explorer', 'Parametric curve explorer', 'Polar coordinate explorer', 'Slope fields & Euler’s method'],
-  Philosophy: ['Argument-map builder for your own essays', 'Truth-table workbench with custom formulas', 'Debate simulator: defend a view against objections'],
-  Statistics: ['Probability experiments', 'Distribution explorer', 'Hypothesis-testing environment', 'Regression & residual analysis'],
+  Biology: ['Population dynamics (predator–prey)', 'Signal transduction cascade'],
+  Botany: ['Phloem girdling model', 'Virtual herbarium sheets'],
+  Mathematics: ['Function plotter with custom input', 'Series convergence explorer', 'Parametric and polar curve explorer'],
+  Philosophy: ['Argument-map builder for your own essays', 'Truth tables for your own formulas', 'Debate simulator: defend a view against objections'],
+  Statistics: ['Distribution explorer', 'Power and Type II error explorer'],
 };
 
 function isUnder(nodes: Record<string, { parentId: string | null }>, id: string, ancestor: string): boolean {
@@ -32,6 +33,7 @@ function isUnder(nodes: Record<string, { parentId: string | null }>, id: string,
 
 export function Laboratory({ route }: { route: Route }) {
   const { state } = useStore();
+  const [only, setOnly] = useState<Discipline | 'All'>('All');
   const id = route.path[1];
   const sim = id ? SIM_BY_ID[id] : undefined;
 
@@ -91,7 +93,17 @@ export function Laboratory({ route }: { route: Route }) {
         <p className="small muted" style={{ margin: 0 }}>
           Step-by-step bench games that work with touch. Aim for three stars: careless technique gives careless data.
         </p>
-        <div className="grid cols-2">{SIMULATIONS.filter((s) => s.handsOn).map(card)}</div>
+        <div className="pk-filter" role="group" aria-label="Filter by subject">
+          {(['All', ...disciplines] as const).map((d) => {
+            const n = SIMULATIONS.filter((s) => s.handsOn && (d === 'All' || s.discipline === d)).length;
+            return (
+              <button key={d} type="button" className={`pk-cond ${only === d ? 'active' : ''}`} onClick={() => setOnly(d)}>
+                {d === 'Mathematics' ? 'Calculus' : d} <span className="tiny">({n})</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="grid cols-2">{SIMULATIONS.filter((s) => s.handsOn && (only === 'All' || s.discipline === only)).map(card)}</div>
       </section>
       <section className="stack">
         <h2 style={{ marginBottom: 0 }}>Topic benches</h2>
