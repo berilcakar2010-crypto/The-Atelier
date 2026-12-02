@@ -79,6 +79,13 @@ export const CatalaseFoam = makePractical({
   recordTitle: 'Catalase foam tower: temperature and enzyme activity',
   conditionLabel: 'Water-bath temperature',
   conditions: [0, 20, 37, 50, 70].map((t) => ({ value: t, label: `${t} °C` })),
+  summaryKey: 'foam',
+  predict: {
+    question: 'At which temperature will the foam tower be tallest?',
+    options: ['0 °C', 'around 37 °C', '70 °C'],
+    answer: 1,
+    explain: 'Warmth speeds up collisions between enzyme and substrate until about body temperature; beyond that the active site loses its shape (denaturation) and activity collapses.',
+  },
   intro: (
     <p style={{ margin: 0 }}>
       Potatoes contain <strong>catalase</strong>, an enzyme that splits hydrogen peroxide: 2 H₂O₂ → 2 H₂O + O₂. The oxygen bubbles are trapped as foam, so a taller foam column after 30 seconds means a faster reaction. Pick a temperature, run the experiment, then come back for the others and watch the pattern appear.

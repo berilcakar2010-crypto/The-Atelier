@@ -172,6 +172,13 @@ export const BeadSampling = makePractical({
   recordTitle: 'Bead jar: sampling variability and bias',
   conditionLabel: 'Sample size',
   conditions: [10, 25, 50].map((n) => ({ value: n, label: `n = ${n}` })),
+  summaryKey: 'phat',
+  predict: {
+    question: 'Which sample size will give p̂ values that vary least from sample to sample?',
+    options: ['n = 10', 'n = 25', 'n = 50'],
+    answer: 2,
+    explain: 'The standard deviation of p̂ is √(p(1 − p)/n): quadrupling n halves the spread. Larger samples do not remove bias, though: only random sampling does.',
+  },
   intro: (
     <p style={{ margin: 0 }}>
       A jar holds thousands of beads; some are red. You want the proportion of red beads, <em>p</em>, but you can only look at a sample. Shake, scoop, count, and compute the sample proportion p̂. Repeat with different sample sizes and compare how much p̂ varies.

@@ -13,7 +13,7 @@ import { noteLessons, noteQuestions } from './notes';
 
 export const SCHEMA_VERSION = 1;
 /** Bump whenever built-in lessons, questions or links are added. */
-export const CONTENT_PACK = 6;
+export const CONTENT_PACK = 7;
 
 export const DEFAULT_MASTERY: MasteryCriteria = {
   minIndependent: 4,

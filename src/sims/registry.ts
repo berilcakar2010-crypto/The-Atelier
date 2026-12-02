@@ -15,6 +15,7 @@ import { CatalaseFoam } from '../practicals/experiments/catalase';
 import { FillingFlask } from '../practicals/experiments/flask';
 import { GelElectrophoresis } from '../practicals/experiments/gel';
 import { PotatoOsmosis } from '../practicals/experiments/osmosis';
+import { PRACTICALS_2 } from '../practicals/catalog';
 
 /** Hands-on bench games: every action is played, scored and turned into data. */
 const PRACTICALS: SimulationMeta[] = [
@@ -189,7 +190,7 @@ const EXPLORERS: SimulationMeta[] = [
   },
 ];
 
-export const SIMULATIONS: SimulationMeta[] = [...PRACTICALS, ...EXPLORERS];
+export const SIMULATIONS: SimulationMeta[] = [...PRACTICALS, ...PRACTICALS_2, ...EXPLORERS];
 
 /** Every simulation, including the per-topic benches (which are listed separately in the Laboratory). */
 export const SIM_BY_ID: Record<string, SimulationMeta> = Object.fromEntries([...SIMULATIONS, ...BENCH_SIMS].map((s) => [s.id, s]));

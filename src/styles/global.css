@@ -1710,3 +1710,73 @@ table.data.md-table th { text-transform: none; letter-spacing: 0; font-size: 0.8
 .tb-unit summary { cursor: pointer; padding: 0.45rem 0; font-weight: 600; border-bottom: 1px dotted var(--rule-strong); }
 .tb-index { columns: 2 260px; margin: 0.4rem 0 0.6rem; padding-left: 1.1rem; }
 .tb-index li { break-inside: avoid; margin: 0.15rem 0; }
+
+/* Tune and sort steps (added with the second set of practicals) */
+.pk-tune {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+.pk-tune .pk-read-art {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+.pk-tune .pk-controls {
+  flex: 1 1 220px;
+}
+.pk-sort {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.pk-sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  align-items: center;
+  border-bottom: 1px dashed var(--rule);
+  padding-bottom: 0.45rem;
+}
+.pk-sort-item {
+  flex: 1 1 220px;
+}
+.pk-sort-bins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.pk-sort-bins .pk-cond {
+  padding: 0.45rem 0.8rem;
+  min-height: 40px;
+}
+.pk-objectives {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.4rem 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+}
+.pk-objectives li {
+  display: flex;
+  gap: 0.45rem;
+  align-items: baseline;
+}
+.pk-objectives li .tick {
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+}
+.pk-objectives li.met .tick {
+  color: var(--burgundy);
+}
+.pk-predict {
+  border-left: 3px solid var(--camel);
+  padding-left: 0.8rem;
+  margin-top: 0.8rem;
+}
+.pk-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}

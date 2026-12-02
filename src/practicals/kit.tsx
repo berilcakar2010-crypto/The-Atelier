@@ -29,6 +29,8 @@ export interface RunCtx {
   cond: number;
   condLabel: string;
   results: Record<string, StepResult>;
+  /** Random seed fixed for one run, so later steps and the outcome see the same specimen. */
+  seed: number;
 }
 
 interface StepBase {
@@ -45,7 +47,7 @@ export type Step = StepBase &
   (
     | { kind: 'pour'; vessel: VesselKind; max: number; target: number; tolerance: number; unit: string; rate: number; liquid?: string; label?: string }
     | { kind: 'band'; label: string; unit: string; min: number; max: number; target: number; band: number; seconds: number; start: number; drift: number; tau?: number; control: string }
-    | { kind: 'timer'; target: number; tolerance: number; speed: number; unit: string; max: number; render?: (v: number) => ReactNode; startLabel?: string }
+    | { kind: 'timer'; target: number; tolerance: number; speed: number; unit: string; max: number; render?: (v: number) => ReactNode; startLabel?: string; /** A free stop (e.g. spinning a wheel): always full marks. */ free?: boolean }
     | {
         kind: 'drag';
         width: number;
@@ -61,7 +63,8 @@ export type Step = StepBase &
     | { kind: 'scrub'; strokes: number; seconds: number; width: number; height: number; art: (progress: number, p: { x: number; y: number } | null) => ReactNode; axis?: 'x' | 'y' }
     | { kind: 'read'; art: ReactNode; truth: number; tolerance: number; unit: string }
     | { kind: 'choice'; options: { text: string; score: number; why: string }[] }
-    | { kind: 'tap'; width: number; height: number; items: { x: number; y: number; r: number; fill: string; isTarget: boolean }[]; background?: ReactNode; targetName: string }
+    | { kind: 'tap'; width: number; height: number; items: { x: number; y: number; r: number; fill: string; isTarget: boolean; art?: ReactNode }[]; background?: ReactNode; targetName: string; blur?: number }
+    | { kind: 'react'; length: number; minDelay?: number; maxDelay?: number; distractor?: boolean }
     | {
         kind: 'mark';
         xDomain: [number, number];
@@ -72,6 +75,25 @@ export type Step = StepBase &
         scoreAt: (x: number) => number;
         describe: (x: number) => string;
       }
+    | {
+        kind: 'tune';
+        /** Slider: set freely and confirm. Drops: add increments that cannot be taken back (titration, dosing). */
+        mode?: 'slider' | 'drops';
+        min: number;
+        max: number;
+        step: number;
+        start?: number;
+        increments?: number[];
+        unit: string;
+        control: string;
+        art: (v: number) => ReactNode;
+        truth: number;
+        tolerance: number;
+        /** Hide the numeric value so the learner must judge by eye (focus, colour change). */
+        hideValue?: boolean;
+        describe?: (v: number) => string;
+      }
+    | { kind: 'sort'; bins: string[]; items: { label: ReactNode; answer: number; why?: string }[] }
   );
 
 export type StepFactory = (ctx: RunCtx) => Step;
@@ -456,7 +478,8 @@ function TimerWidget({ s, onDone }: { s: Extract<Step, { kind: 'timer' }>; onDon
   const stopAt = (x: number) => {
     cancelAnimationFrame(raf.current);
     setRunning(false);
-    onDone({ score: scoreByError(x - s.target, s.tolerance), value: x, note: `Stopped at ${x.toFixed(1)} ${s.unit} (target ${s.target} ${s.unit}).` });
+    if (s.free) return onDone({ score: 1, value: x, note: 'Stopped.' });
+    onDone({ score: scoreByError(x - s.target, s.tolerance), value: x, note: `Stopped at ${x.toFixed(s.target < 20 ? 2 : 1)} ${s.unit} (target ${Number(s.target.toFixed(2))} ${s.unit}).` });
   };
   const loop = (now: number) => {
     const dt = Math.min(0.05, (now - last.current) / 1000);
@@ -489,7 +512,7 @@ function TimerWidget({ s, onDone }: { s: Extract<Step, { kind: 'timer' }>; onDon
           </button>
         )}
         <p className="tiny muted" style={{ margin: 0 }}>
-          Time runs {s.speed > 1 ? `${s.speed}× faster than real time` : 'in real time'}. Stop as close to {s.target} {s.unit} as you can.
+          {s.free ? 'Stop whenever you like.' : <>Time runs {s.speed > 1 ? `${Number(s.speed.toFixed(1))}× faster than real time` : s.speed === 1 ? 'in real time' : `at ${Number(s.speed.toFixed(2))} ${s.unit} per second`}. Stop as close to the moment as you can.</>}
         </p>
       </div>
     </div>
@@ -689,7 +712,17 @@ function TapWidget({ s, onDone }: { s: Extract<Step, { kind: 'tap' }>; onDone: D
   return (
     <div className="pk-tap">
       <svg viewBox={`0 0 ${s.width} ${s.height}`} className="pk-stage" {...holdProps}>
-        {s.background}
+        {s.blur ? (
+          <defs>
+            <filter id="tap-blur" x="-5%" y="-5%" width="110%" height="110%">
+              <feGaussianBlur stdDeviation={s.blur} />
+            </filter>
+          </defs>
+        ) : null}
+        <g filter={s.blur ? 'url(#tap-blur)' : undefined}>
+          {s.background}
+          {s.items.map((it, i) => (it.art ? <g key={i} transform={`translate(${it.x} ${it.y})`}>{it.art}</g> : null))}
+        </g>
         {s.items.map((it, i) => (
           <g
             key={i}
@@ -704,9 +737,10 @@ function TapWidget({ s, onDone }: { s: Extract<Step, { kind: 'tap' }>; onDone: D
             style={{ cursor: 'pointer' }}
           >
             <circle cx={it.x} cy={it.y} r={it.r + 4} fill="transparent" />
-            <circle cx={it.x} cy={it.y} r={it.r} fill={it.fill} stroke={INK} strokeWidth="0.9" />
-            <circle cx={it.x - it.r * 0.35} cy={it.y - it.r * 0.35} r={it.r * 0.25} fill="#fff" opacity="0.5" />
-            {marked.has(i) && <path d={`M${it.x - 5} ${it.y} l4 4 l7 -8`} stroke="#f7f2e8" strokeWidth="2.6" fill="none" />}
+            {!it.art && <circle cx={it.x} cy={it.y} r={it.r} fill={it.fill} stroke={INK} strokeWidth="0.9" />}
+            {!it.art && <circle cx={it.x - it.r * 0.35} cy={it.y - it.r * 0.35} r={it.r * 0.25} fill="#fff" opacity="0.5" />}
+            {it.art && marked.has(i) && <circle cx={it.x} cy={it.y} r={it.r} fill="none" stroke="#74313d" strokeWidth="2.4" />}
+            {marked.has(i) && <path d={`M${it.x - 5} ${it.y} l4 4 l7 -8`} stroke={it.art ? '#74313d' : '#f7f2e8'} strokeWidth="2.6" fill="none" />}
           </g>
         ))}
       </svg>
@@ -757,6 +791,199 @@ function MarkWidget({ s, onDone }: { s: Extract<Step, { kind: 'mark' }>; onDone:
   );
 }
 
+function TuneWidget({ s, onDone }: { s: Extract<Step, { kind: 'tune' }>; onDone: Done }) {
+  const [v, setV] = useState(s.start ?? s.min);
+  const drops = s.mode === 'drops';
+  const digits = s.step >= 1 ? 0 : s.step >= 0.1 ? 1 : 2;
+  const finish = () => {
+    const err = v - s.truth;
+    onDone({
+      score: scoreByError(err, s.tolerance),
+      value: v,
+      note: s.describe ? s.describe(v) : `You set ${v.toFixed(digits)} ${s.unit}; the best value was ${Number(s.truth.toFixed(3))} ${s.unit}.`,
+    });
+  };
+  return (
+    <div className="pk-tune">
+      <div className="pk-read-art">{s.art(v)}</div>
+      <div className="pk-controls">
+        {!s.hideValue && (
+          <div className="pk-readout">
+            {s.control}: <strong>{v.toFixed(digits)}</strong> {s.unit}
+          </div>
+        )}
+        {drops ? (
+          <div className="row">
+            {(s.increments ?? [s.step]).map((inc) => (
+              <button key={inc} type="button" className="btn" disabled={v >= s.max} onClick={() => setV((x) => Math.min(s.max, +(x + inc).toFixed(6)))}>
+                + {inc} {s.unit}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <label className="slider" {...holdProps}>
+            <span className="slider-label">{s.control}</span>
+            <span className="slider-value">{s.hideValue ? '' : v.toFixed(digits)}</span>
+            <input type="range" min={s.min} max={s.max} step={s.step} value={v} onChange={(e) => setV(Number(e.target.value))} />
+          </label>
+        )}
+        <button type="button" className="btn primary" onClick={finish} disabled={drops && v === (s.start ?? s.min)}>
+          {drops ? 'Stop here, that’s the end point' : 'Set, confirm'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function SortWidget({ s, onDone }: { s: Extract<Step, { kind: 'sort' }>; onDone: Done }) {
+  const [picks, setPicks] = useState<(number | null)[]>(() => s.items.map(() => null));
+  const all = picks.every((p) => p !== null);
+  const finish = () => {
+    const wrong = s.items.map((it, i) => ({ it, i })).filter(({ it, i }) => picks[i] !== it.answer);
+    const right = s.items.length - wrong.length;
+    onDone({
+      score: right / s.items.length,
+      value: right,
+      note: wrong.length
+        ? `${right} of ${s.items.length} sorted correctly. ` + wrong.map(({ it }) => it.why ?? '').filter(Boolean).join(' ')
+        : `All ${s.items.length} sorted correctly.`,
+    });
+  };
+  return (
+    <div className="pk-sort">
+      {s.items.map((it, i) => (
+        <div key={i} className="pk-sort-row">
+          <div className="pk-sort-item small">{it.label}</div>
+          <div className="pk-sort-bins">
+            {s.bins.map((b, j) => (
+              <button key={b} type="button" className={`pk-cond ${picks[i] === j ? 'active' : ''}`} onClick={() => setPicks((p) => p.map((x, k) => (k === i ? j : x)))}>
+                {b}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      <button type="button" className="btn primary" disabled={!all} onClick={finish}>
+        {all ? 'Check my sorting' : `Sort all ${s.items.length} items`}
+      </button>
+    </div>
+  );
+}
+
+const G = 981; // cm/s²
+
+function ReactWidget({ s, onDone }: { s: Extract<Step, { kind: 'react' }>; onDone: Done }) {
+  const [phase, setPhase] = useState<'idle' | 'wait' | 'fall' | 'done'>('idle');
+  const [drop, setDrop] = useState(0);
+  const t0 = useRef(0);
+  const raf = useRef(0);
+  const timer = useRef<number>();
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(raf.current);
+      window.clearTimeout(timer.current);
+    },
+    [],
+  );
+  const loop = (now: number) => {
+    const t = (now - t0.current) / 1000;
+    const d = 0.5 * G * t * t;
+    setDrop(d);
+    if (d >= s.length) {
+      setPhase('done');
+      onDone({ score: 0.3, value: s.length, aux: Math.sqrt((2 * s.length) / G), note: `Missed! The ruler fell its full ${s.length} cm. Your reaction time was more than ${Math.sqrt((2 * s.length) / G).toFixed(3)} s.` });
+      return;
+    }
+    raf.current = requestAnimationFrame(loop);
+  };
+  const ready = () => {
+    setPhase('wait');
+    setDrop(0);
+    const lo = s.minDelay ?? 1.2;
+    const hi = s.maxDelay ?? 3.5;
+    timer.current = window.setTimeout(() => {
+      setPhase('fall');
+      t0.current = performance.now();
+      raf.current = requestAnimationFrame(loop);
+    }, (lo + Math.random() * (hi - lo)) * 1000);
+  };
+  const grab = () => {
+    if (phaseRef.current === 'wait') {
+      window.clearTimeout(timer.current);
+      setPhase('done');
+      onDone({ score: 0, value: NaN, note: 'False start: you grabbed before the ruler was released. Redo the step and wait for it to move.' });
+      return;
+    }
+    if (phaseRef.current !== 'fall') return;
+    cancelAnimationFrame(raf.current);
+    const t = (performance.now() - t0.current) / 1000;
+    const d = Math.min(s.length, 0.5 * G * t * t);
+    setDrop(d);
+    setPhase('done');
+    onDone({ score: 1, value: d, aux: t, note: `Caught at ${d.toFixed(1)} cm. The clock says ${t.toFixed(3)} s.` });
+  };
+  const scale = 190 / s.length;
+  const FY = 212;
+  return (
+    <div className="pk-timer">
+      <svg viewBox="0 0 200 250" width="200" height="250" aria-label="Falling ruler between finger and thumb" onPointerDown={grab} {...holdProps}>
+        <defs>
+          <clipPath id="react-clip">
+            <rect x="0" y="0" width="200" height="250" />
+          </clipPath>
+        </defs>
+        <g clipPath="url(#react-clip)">
+          <g transform={`translate(0 ${drop * scale})`}>
+            <rect x="85" y={FY - s.length * scale - 6} width="30" height={s.length * scale + 12} fill="#efe5cf" stroke={INK} />
+            {Array.from({ length: s.length + 1 }, (_, m) => {
+              const y = FY - m * scale;
+              const major = m % 5 === 0;
+              return (
+                <g key={m}>
+                  <line x1="85" x2={major ? 96 : 90} y1={y} y2={y} stroke={INK} strokeWidth={major ? 0.9 : 0.4} />
+                  {m % 10 === 0 && (
+                    <text x="98" y={y + 3} fontSize="7" fontFamily="var(--font-mono)" fill={INK}>
+                      {m}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+          </g>
+        </g>
+        <path d="M40 215 q30 -14 44 0 M156 215 q-30 -14 -44 0" stroke={INK} strokeWidth="6" fill="none" strokeLinecap="round" opacity="0.8" />
+        <line x1="70" x2="130" y1="212" y2="212" stroke="#74313d" strokeDasharray="3 3" />
+        {s.distractor && phase !== 'idle' && (
+          <g>
+            {[0, 1, 2, 3].map((k) => (
+              <circle key={k} cx="30" cy={40 + k * 30} r="6" fill="#c4a47c" stroke={INK}>
+                <animate attributeName="cx" values="20;180;20" dur={`${1.3 + k * 0.4}s`} repeatCount="indefinite" />
+              </circle>
+            ))}
+          </g>
+        )}
+      </svg>
+      <div className="pk-controls">
+        {phase === 'idle' && (
+          <button type="button" className="pk-hold" onClick={ready}>
+            I’m ready
+          </button>
+        )}
+        {(phase === 'wait' || phase === 'fall') && (
+          <button type="button" className="pk-hold active" onPointerDown={grab} {...holdProps}>
+            Catch!
+          </button>
+        )}
+        <p className="tiny muted" style={{ margin: 0 }}>
+          Your fingers wait at the zero mark. After a random pause the ruler drops: tap Catch (or the ruler) the instant it moves. This measures your real reaction time.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function StepWidget({ step, onDone }: { step: Step; onDone: Done }) {
   switch (step.kind) {
     case 'pour':
@@ -777,6 +1004,12 @@ function StepWidget({ step, onDone }: { step: Step; onDone: Done }) {
       return <TapWidget s={step} onDone={onDone} />;
     case 'mark':
       return <MarkWidget s={step} onDone={onDone} />;
+    case 'tune':
+      return <TuneWidget s={step} onDone={onDone} />;
+    case 'sort':
+      return <SortWidget s={step} onDone={onDone} />;
+    case 'react':
+      return <ReactWidget s={step} onDone={onDone} />;
   }
 }
 
@@ -789,8 +1022,9 @@ export function PracticalRunner({ factories, cond, condLabel, onFinish, onAbort 
   const [results, setResults] = useState<Record<string, StepResult>>({});
   const [last, setLast] = useState<StepResult | null>(null);
   const [titles, setTitles] = useState<string[]>([]);
+  const [seed] = useState(() => Math.floor(Math.random() * 2 ** 31));
   // Build each step when it is reached, so it can depend on earlier results.
-  const step = useMemo(() => factories[i]({ cond, condLabel, results }), [i]); // eslint-disable-line react-hooks/exhaustive-deps
+  const step = useMemo(() => factories[i]({ cond, condLabel, results, seed }), [i]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     setTitles((t) => {
       const n = [...t];
@@ -803,12 +1037,29 @@ export function PracticalRunner({ factories, cond, condLabel, onFinish, onAbort 
   useEffect(() => {
     cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [i]);
+  const [retried, setRetried] = useState<Set<number>>(new Set());
+  const [attempt, setAttempt] = useState(0);
   const done = (r: StepResult) => {
     setLast(r);
     setResults((o) => ({ ...o, [step.id]: r }));
+    try {
+      navigator.vibrate?.(r.score >= 0.9 ? [18, 40, 18] : r.score < 0.45 ? 60 : 18);
+    } catch {
+      /* no haptics */
+    }
+  };
+  const retry = () => {
+    setRetried((s) => new Set(s).add(i));
+    setLast(null);
+    setResults((o) => {
+      const n = { ...o };
+      delete n[step.id];
+      return n;
+    });
+    setAttempt((a) => a + 1);
   };
   const next = () => {
-    if (i + 1 >= factories.length) onFinish({ cond, condLabel, results });
+    if (i + 1 >= factories.length) onFinish({ cond, condLabel, results, seed });
     else {
       setI(i + 1);
       setLast(null);
@@ -839,7 +1090,7 @@ export function PracticalRunner({ factories, cond, condLabel, onFinish, onAbort 
           <div className="small">{step.instruction}</div>
         </div>
         <div className={`pk-stage-wrap ${last ? 'locked' : ''}`}>
-          <StepWidget key={i} step={step} onDone={done} />
+          <StepWidget key={`${i}-${attempt}`} step={step} onDone={done} />
           {g && (
             <div className={`pk-stamp ${g.cls}`} role="status">
               {g.label}
@@ -852,9 +1103,16 @@ export function PracticalRunner({ factories, cond, condLabel, onFinish, onAbort 
             <div className="pk-why small">
               <strong>Why it matters.</strong> {step.why}
             </div>
-            <button className="btn primary" onClick={next} autoFocus>
-              {i + 1 >= factories.length ? 'See the results' : 'Next step →'}
-            </button>
+            <div className="row">
+              <button className="btn primary" onClick={next} autoFocus>
+                {i + 1 >= factories.length ? 'See the results' : 'Next step →'}
+              </button>
+              {last.score < 0.9 && !retried.has(i) && (
+                <button className="btn ghost" onClick={retry} title="Each step can be redone once per run">
+                  Redo this step (once)
+                </button>
+              )}
+            </div>
           </div>
         )}
       </div>

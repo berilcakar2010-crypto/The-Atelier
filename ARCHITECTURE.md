@@ -48,7 +48,7 @@ UI event → `mutate(draft => …)` → new state (structuredClone) → slices p
 
 ## Practicals
 
-A practical is data, not a page: a list of conditions, a list of step factories `(ctx) => Step` and an `outcome(ctx)`. Steps are built when reached, so a later step (e.g. reading a balance) can show a value computed from earlier technique (the length you cut, whether you tared). `makePractical` turns that definition into an ordinary simulation component, so it plugs into the registry, topic links and notebook like any other lab. Runs are kept in `localStorage` under `atelier.practical.<id>` as a per-browser convenience; the durable record is the notebook entry.
+A practical is data, not a page: a list of conditions, a list of step factories `(ctx) => Step` and an `outcome(ctx)`. Steps are built when reached, so a later step (e.g. reading a balance) can show a value computed from earlier technique (the length you cut, whether you tared). `makePractical` turns that definition into an ordinary simulation component, so it plugs into the registry, topic links and notebook like any other lab. Each run has a `seed` in its context so random specimens stay the same across steps; shared drawing helpers live in `practicals/art.tsx`, and the second set of 25 practicals is registered in `practicals/catalog.ts` (topic links in `data/seed/links.ts`). Optional `predict` and `summaryKey` add a prediction check and a mean ± SD table. Runs are kept in `localStorage` under `atelier.practical.<id>` as a per-browser convenience; the durable record is the notebook entry.
 
 ## Subjects as data
 
