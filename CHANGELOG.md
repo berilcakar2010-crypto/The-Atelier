@@ -2,6 +2,14 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m4 — 2026-12-02 (Differential Equations at the full standard)
+
+### Added
+- **Differential Equations** is now a built-in course: 7 units and 34 topics, from modelling and direction fields through separable, linear and exact equations, oscillators and resonance, linear systems and the matrix exponential, phase portraits, linearisation, Lyapunov functions and limit cycles, Laplace transforms, Fourier series, and the heat, wave and Laplace equations. Every topic has study notes, a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **34 Differential Equations lab games**, most with a live plot. For example: walk Euler’s method towards the exact curve, damp an oscillator until it stops ringing, hunt the resonance peak, find an eigenvector line, shrink a spiral, build a rotation from the exponential series, set an epidemic’s doubling time, grow a limit cycle, slide a convolution window, find the Gibbs peak, shoot for an eigenvalue and tune a guitar string.
+- **Verified against sources.** Every numeric answer, worked example and lab-game target was recomputed independently (317/317 agree, `docs/verification/differential_equations_check.py`). The checks used numerical ODE solutions, transforms from their definitions, finite-difference PDE solvers and series sums, and avoided the closed forms in the notes. Each topic lists its sections in Lebl’s *Notes on Diffy Qs* and its MIT 18.03SC sessions, plus original papers for applied claims. Report: `docs/verification/differential-equations.md`.
+- The catalog course *Differential Equations* now opens the live course. Content pack 12 adds it to saved data without touching existing progress.
+
 ## 2.0.0-m3 — 2026-12-02 (Multivariable Calculus at the full standard)
 
 ### Added
