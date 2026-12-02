@@ -2,6 +2,16 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m9 — 2026-12-02 (Programming Fundamentals at the full standard)
+
+### Added
+- **Programming Fundamentals (Python)** is now a built-in course: 8 units and 33 topics, from what a program is, running Python and notebooks, values, types and variables, through Booleans, conditionals, while and for loops, functions, parameters, scope and recursion, strings, lists, tuples, dictionaries, sets and comprehensions, files, CSV data, exceptions and debugging, classes, methods, modules and the standard library, testing, assertions, PEP 8 style and Git, to NumPy arrays, Matplotlib plots, simulating logistic growth and writing up results. Every topic has study notes with runnable code, a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **Code blocks in lessons.** Lessons, questions and guided steps can now show fenced code blocks, rendered verbatim.
+- **33 programming lab games**, most with a live plot: size a halving search, trace the Fibonacci swap, set a pass mark, double money with a while loop, count range passes, watch naive recursion explode, slice a word, filter with a comprehension, fix an off-by-one bug, add vectors with special methods, find where Euler’s method overshoots, choose linspace points, size a figure, match an exact solution and plan the number of simulation runs.
+- **Computing** is a new discipline in the Laboratory, with **three hands-on experiments that run real computations**: watch rounding error pile up as 0.1 is added up to a million times (the same doubles as Python), count the comparisons of linear and binary search on lists of up to a million items, and show that Euler’s method converges with error proportional to the step.
+- **Verified by running it.** Every code block in the notes is executed and its output compared, every Git session is replayed in a scratch repository, and every numeric answer, lab-game target and experiment model is recomputed (260/260 agree, `docs/verification/programming_fundamentals_check.py`). Each topic cites its sections of the official Python Tutorial, *Think Python* chapter titles, PEP 8 and original papers, 27 of them checked against Crossref. Report: `docs/verification/programming-fundamentals.md`.
+- The catalog course *Programming Fundamentals (Python)* now opens the live course. Content pack 17 adds it to saved data without touching existing progress.
+
 ## 2.0.0-m8 — 2026-12-02 (Computational Neuroscience at the full standard)
 
 ### Added

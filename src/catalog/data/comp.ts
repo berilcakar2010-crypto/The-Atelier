@@ -26,6 +26,7 @@ export const COMP_COURSES: CatalogCourse[] = [
   prog('programming-fundamentals', 'Programming Fundamentals (Python)', {
     lv: 'FIU',
     priority: true,
+    subjectId: 'prog',
     sum: 'Learning to program in Python: values and control flow, functions, data structures, files, objects, testing and a first scientific program.',
     units: [
       'Getting Started :: What a program is; Running Python and notebooks; Expressions, values and types; Variables and assignment',

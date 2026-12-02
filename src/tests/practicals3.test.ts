@@ -8,6 +8,7 @@ import { SIM_BY_ID } from '../sims/registry';
 import { lamKV, PHI, passCount, N_PHOTONS, stopV } from '../practicals/experiments/quantum';
 import { eK, ghkVm, ncv, pTwo, SITES } from '../practicals/experiments/neuro';
 import { detErrors, falseAlarms, lifF, lifIsi, SIGMA_N, tmPpr } from '../practicals/experiments/cns';
+import { binaryCount, driftErr, eulerErrAgainst, linearCount, loopSum, searchCounts } from '../practicals/experiments/prog';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -203,6 +204,40 @@ describe('computational neuroscience practical models', () => {
     for (const c of def.conditions) {
       const row = play(def, c, 1).row;
       expect(row.errors).toBe(detErrors(c.value * SIGMA_N));
+    }
+  });
+});
+
+describe('programming practicals measure real computations', () => {
+  it('repeated addition of 0.1 drifts exactly as in Python', () => {
+    // Values printed by CPython 3 for the same loops.
+    expect(loopSum(10)).toBe(0.9999999999999999);
+    expect(loopSum(1000)).toBe(99.9999999999986);
+    expect(driftErr(1_000_000)).toBeCloseTo(1.333e-6, 8);
+    const def = defOf('float-drift');
+    for (const c of def.conditions) {
+      const row = play(def, c, 2).row;
+      expect(Math.abs((row.logErr as number) - Math.log10(driftErr(c.value)))).toBeLessThan(0.1);
+    }
+  });
+  it('binary search needs about log2 n comparisons and linear about n/2', () => {
+    expect(linearCount(10, 9)).toBe(10);
+    expect(binaryCount(1_000_000, 1_000_000)).toBe(20);
+    const { linear, binary } = searchCounts(1_000_000, 0, 1);
+    expect(linear / 1_000_000).toBeGreaterThan(0.4);
+    expect(linear / 1_000_000).toBeLessThan(0.6);
+    expect(binary).toBeGreaterThan(17.5);
+    expect(binary).toBeLessThan(19.5);
+    const def = defOf('search-race');
+    for (const c of def.conditions) expect(play(def, c, 4).row.ratio as number).toBeGreaterThan(1);
+  });
+  it('Euler error is first order: error / dt tends to a constant near 200', () => {
+    expect(eulerErrAgainst(0.1, 0)).toBeCloseTo(20.09, 1);
+    expect(eulerErrAgainst(0.05, 0) / 0.05).toBeCloseTo(eulerErrAgainst(0.025, 0) / 0.025, -1);
+    const def = defOf('euler-convergence');
+    for (const c of def.conditions) {
+      const row = play(def, c, 6).row;
+      expect(Math.abs((row.ratio as number) - eulerErrAgainst(c.value, 0) / c.value) / 200).toBeLessThan(0.05);
     }
   });
 });

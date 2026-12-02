@@ -1,6 +1,6 @@
 /**
  * A deliberately small markdown renderer: paragraphs, "- " and "1. " lists,
- * simple | pipe | tables, **bold**,
+ * simple | pipe | tables, ``` fenced code blocks ```, **bold**,
  * *italic*, `code`, $inline$ and $$display$$ KaTeX. It builds React nodes,
  * so user-authored lesson text can never inject HTML.
  */
@@ -63,9 +63,15 @@ export function Inline({ text }: { text: string }) {
 export function Markdown({ md, className }: { md: string; className?: string }) {
   const blocks = useMemo(() => {
     // Pull out display math so blank lines inside it don't split paragraphs.
-    const segments = md.split(/(\$\$[\s\S]+?\$\$)/g);
-    const out: { kind: 'p' | 'ul' | 'ol' | 'table' | 'math'; content: string | string[] }[] = [];
+    // Fenced code blocks are pulled out first so their blank lines and
+    // symbols stay verbatim.
+    const segments = md.split(/(```[^\n]*\n[\s\S]*?\n```|\$\$[\s\S]+?\$\$)/g);
+    const out: { kind: 'p' | 'ul' | 'ol' | 'table' | 'math' | 'code'; content: string | string[] }[] = [];
     for (const seg of segments) {
+      if (seg.startsWith('```')) {
+        out.push({ kind: 'code', content: seg.slice(seg.indexOf('\n') + 1, -4) });
+        continue;
+      }
       if (seg.startsWith('$$')) {
         out.push({ kind: 'math', content: seg.slice(2, -2) });
         continue;
@@ -128,7 +134,11 @@ export function Markdown({ md, className }: { md: string; className?: string }) 
   return (
     <div className={className}>
       {blocks.map((b, i) =>
-        b.kind === 'math' ? (
+        b.kind === 'code' ? (
+          <pre key={i} className="code-block">
+            <code>{b.content as string}</code>
+          </pre>
+        ) : b.kind === 'math' ? (
           <TeX key={i} tex={b.content as string} display />
         ) : b.kind === 'table' ? (
           <div key={i} className="table-scroll md-table-wrap">
