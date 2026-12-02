@@ -27,7 +27,7 @@ An honest list of what this version does, partly does, and does not do.
 ## Academic catalog (V2.0 Milestone 1)
 - The catalog has 208 courses, but only the five original subjects and Linear Algebra have lessons, questions and labs. Other courses have structure (units, and topics for the priority courses) and become editable when added to My Academy; their lessons are future work.
 - If you added *Linear Algebra* to My Academy from the catalog before content pack 10, you now have your own copy and the built-in course side by side. Your copy is kept untouched; delete it yourself if you no longer need it.
-- The Linear Algebra notes are authored for The Atelier and checked, but not reviewed by an independent mathematician.
+- The Linear Algebra notes are authored for The Atelier, recomputed and checked against cited textbook sections (docs/verification/linear-algebra.md), but not reviewed by an independent mathematician.
 - 18 AP courses have no units yet: their current College Board CEDs were not retrieved, and no older framework is imported in their place.
 - AP Statistics uses the five unit titles and weightings from the brief and published summaries of the 2026–27 CED; the CED itself was not readable from the build environment. Topic numbers inside units are The Atelier’s. Two-way-table topics are placed under Regression Analysis pending a check.
 - AP Chemistry and AP Physics C units are the official titles given in the brief; topic structure waits for the CEDs. AP Biology keeps “Cell Structure and Function” for Unit 2 until the newest CED is checked.

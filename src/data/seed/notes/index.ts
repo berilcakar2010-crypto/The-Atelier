@@ -26,6 +26,7 @@ import { laA } from './laA';
 import { laB } from './laB';
 import { laC } from './laC';
 import { laD } from './laD';
+import { withLaRefs } from './laRefs';
 
 const BIO_REFS = [{ id: 'ref-os-bio-ap', title: 'Biology for AP® Courses', author: 'OpenStax', url: 'https://openstax.org/details/books/biology-ap-courses' }];
 const CALC_REFS = [
@@ -55,7 +56,7 @@ const calc = buildNotes([...calcA, ...calcB, ...calcC], CALC_REFS);
 const stats = buildNotes([...statsA, ...statsB], STATS_REFS);
 const bot = buildNotes([...botA, ...botB, ...botC], BOT_REFS);
 const phil = buildNotes([...philA, ...philB, ...philC, ...philD], PHIL_REFS);
-const la = buildNotes([...laA, ...laB, ...laC, ...laD], LA_REFS);
+const la = buildNotes(withLaRefs([...laA, ...laB, ...laC, ...laD]), LA_REFS);
 
 export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons];
 export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...extra];
