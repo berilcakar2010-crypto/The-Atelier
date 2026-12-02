@@ -225,7 +225,7 @@ function AutoEntryView({ a }: { a: AutoEntry }) {
       </div>
       {a.definitions.map((d) => (
         <div key={d.term} className="block-definition">
-          <div className="block-term">{d.term}</div>
+          <div className="block-term"><Inline text={d.term} /></div>
           <Markdown md={d.md} />
         </div>
       ))}

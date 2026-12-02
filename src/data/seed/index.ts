@@ -10,10 +10,12 @@ import { seedQuestions } from './questions';
 import { SIM_LINKS } from './links';
 import { BENCH_LINKS } from '../../bench/registry';
 import { noteLessons, noteQuestions } from './notes';
+import { ENRICHMENTS } from './enrich';
+import { applyEnrichment, BUILTIN_STAMPS, enrichmentQuestions } from './enrich/kit';
 
 export const SCHEMA_VERSION = 1;
 /** Bump whenever built-in lessons, questions or links are added. */
-export const CONTENT_PACK = 7;
+export const CONTENT_PACK = 8;
 
 export const DEFAULT_MASTERY: MasteryCriteria = {
   minIndependent: 4,
@@ -35,8 +37,8 @@ export function createSeedState(): AppState {
     order.push(built.subject.id);
   }
 
-  const allLessons = [...seedLessons, ...noteLessons];
-  const allQuestions = [...seedQuestions, ...noteQuestions];
+  const allLessons = applyEnrichment([...seedLessons, ...noteLessons], ENRICHMENTS);
+  const allQuestions = [...seedQuestions, ...noteQuestions, ...enrichmentQuestions(ENRICHMENTS)];
   const lessons = Object.fromEntries(allLessons.map((l) => [l.id, l]));
   const questions = Object.fromEntries(allQuestions.map((q) => [q.id, q]));
 
@@ -136,7 +138,14 @@ export function applySeedPack(state: AppState, seed: AppState = createSeedState(
   for (const [id, [from, to]] of Object.entries(CODE_RENAMES)) if (nodes[id]?.code === from) nodes[id].code = to;
   for (const l of Object.values(seed.content.lessons)) {
     const n = nodes[l.nodeId];
-    if (!n || state.content.lessons[l.id]) continue;
+    const saved = state.content.lessons[l.id];
+    // A built-in lesson the learner never edited is refreshed when the built-in version is newer.
+    if (saved && BUILTIN_STAMPS.has(saved.updatedAt) && l.updatedAt > saved.updatedAt) {
+      state.content.lessons[l.id] = structuredClone(l);
+      lessons++;
+      continue;
+    }
+    if (!n || saved) continue;
     if (n.lessonId && state.content.lessons[n.lessonId]) continue;
     state.content.lessons[l.id] = l;
     n.lessonId = l.id;

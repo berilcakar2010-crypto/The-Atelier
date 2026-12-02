@@ -46,3 +46,5 @@ An honest list of what this version does, partly does, and does not do.
 ## External integrations (not connected)
 - **AI:** none. `src/ai/provider.ts` defines the boundary; its `available` flag is `false` and AI buttons are visibly disabled. Any future output must pass the review queue and be labelled unverified.
 - **Cloud sync / accounts:** none. Data lives in this browser's `localStorage` only. Clearing site data loses it unless exported.
+
+- **Edited lessons are not enriched.** A built-in lesson you have edited keeps your version when a content pack adds terms, examples or guided steps to it; you still get the new questions.

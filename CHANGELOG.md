@@ -2,6 +2,19 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 0.10.0 — 2026-12-02 (every topic ready to master: AP Biology, AP Calculus BC, AP Statistics, Botany and Philosophy)
+
+### Added
+- **AP Biology, all 65 topics completed** to the same standard: key terms, a worked example, a common misconception, a “going deeper” extension, a step-by-step guided activity with hints, and two new questions (one application, one transfer). Every topic now has at least six questions, including a transfer question, so every mastery condition can be met from the topic’s own material.
+- **AP Calculus BC, all 116 topics completed** the same way: key terms, a worked example, a common mistake, a "beyond AP" extension, a step-by-step activity and two new questions per topic, from pre-calculus foundations to the Lagrange error bound and power series.
+- **AP Statistics, all 80 topics completed** the same way, from describing data to chi-square tests and inference for regression slopes.
+- **Botany, all 38 topics completed** with worked examples, extensions, step-by-step activities and two new questions each. The pharmacognosy and toxicology units stay educational only: identification, chemistry, mechanisms, symptoms and safety, with no preparation or dosing.
+- **Philosophy, all 46 topics completed**: each gains a “going deeper” extension, another guided step and two new questions, one of them applying the idea to a new case.
+- Every study topic in every subject now meets the full standard (checked by the test suite).
+- Lesson terms, example titles, misconception claims and extension titles now render maths.
+- Content pack 8 merges this into saved data. Built-in lessons you never edited are refreshed; lessons you edited are kept and only gain the new questions.
+- Tests: `src/tests/enrich.test.ts`.
+
 ## 0.9.0 — 2026-12-02 (25 new hands-on experiments)
 
 ### Added
