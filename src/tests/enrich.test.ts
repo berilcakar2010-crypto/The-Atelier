@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import katex from 'katex';
 import { applySeedPack, createSeedState } from '../data/seed';
 import { ENRICHMENTS } from '../data/seed/enrich';
 import { BUILTIN_STAMPS, ENRICHED_AT } from '../data/seed/enrich/kit';
 import { isStudyNode } from '../engine/curriculum';
 
 const seed = createSeedState();
-const ENRICHED_SUBJECTS = ['bio'];
+const ENRICHED_SUBJECTS = ['bio', 'calc'];
 
 describe('every topic has the full set of parts needed to master it', () => {
   for (const sid of ENRICHED_SUBJECTS) {
@@ -27,7 +28,26 @@ describe('every topic has the full set of parts needed to master it', () => {
   }
 });
 
+function allStrings(v: unknown, acc: string[] = []): string[] {
+  if (typeof v === 'string') acc.push(v);
+  else if (Array.isArray(v)) v.forEach((x) => allStrings(x, acc));
+  else if (v && typeof v === 'object') Object.values(v).forEach((x) => allStrings(x, acc));
+  return acc;
+}
+
 describe('enrichment data', () => {
+  it('contains only maths that KaTeX can parse, with balanced dollar signs', () => {
+    const bad: string[] = [];
+    for (const s of allStrings(ENRICHMENTS)) {
+      if ((s.replace(/\\\$/g, '').match(/\$/g) ?? []).length % 2) bad.push(`odd $: ${s.slice(0, 60)}`);
+      const re = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
+      let m: RegExpExecArray | null;
+      while ((m = re.exec(s))) {
+        try { katex.renderToString(m[1] ?? m[2], { throwOnError: true, strict: 'ignore' }); } catch (e) { bad.push(`${m[1] ?? m[2]} → ${(e as Error).message.slice(0, 80)}`); }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
   it('targets real topics only', () => {
     for (const id of Object.keys(ENRICHMENTS)) expect(seed.curriculum.nodes[id], id).toBeDefined();
   });

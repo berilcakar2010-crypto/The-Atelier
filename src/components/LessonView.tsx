@@ -3,7 +3,7 @@ import { nodeLabel } from '../engine/curriculum';
 import { href } from '../lib/router';
 import { useStore } from '../store/store';
 import { Figure } from './illustrations/Figures';
-import { Markdown, TeX } from './Markdown';
+import { Inline, Markdown, TeX } from './Markdown';
 
 export function LessonView({ lesson }: { lesson: Lesson }) {
   return (
@@ -38,7 +38,7 @@ export function Block({ b }: { b: LessonBlock }) {
       return (
         <div className="block block-definition">
           <div className="block-label">Definition</div>
-          <div className="block-term">{b.term}</div>
+          <div className="block-term"><Inline text={b.term} /></div>
           <Markdown md={b.md} />
         </div>
       );
@@ -46,7 +46,7 @@ export function Block({ b }: { b: LessonBlock }) {
       return (
         <div className="block block-derivation">
           <div className="block-label">Derivation</div>
-          <div className="block-term">{b.title}</div>
+          <div className="block-term"><Inline text={b.title} /></div>
           {b.steps.map((s, i) => (
             <div className="derivation-step" key={i}>
               <span className="n">{i + 1}</span>
@@ -64,7 +64,7 @@ export function Block({ b }: { b: LessonBlock }) {
       return (
         <div className="block block-example">
           <div className="block-label">Worked example</div>
-          <div className="block-term">{b.title}</div>
+          <div className="block-term"><Inline text={b.title} /></div>
           <Markdown md={b.md} />
           <details className="reveal">
             <summary>Try it first, then reveal the solution</summary>
@@ -78,7 +78,7 @@ export function Block({ b }: { b: LessonBlock }) {
       return (
         <div className="block block-misconception">
           <div className="block-label">Common misconception</div>
-          <div className="claim">“{b.claim}”</div>
+          <div className="claim">“<Inline text={b.claim} />”</div>
           <Markdown md={b.md} />
         </div>
       );
@@ -105,7 +105,7 @@ export function Block({ b }: { b: LessonBlock }) {
             <span className="block-label" style={{ display: 'inline', marginRight: 8 }}>
               Beyond AP
             </span>
-            {b.title}
+            <Inline text={b.title} />
           </summary>
           <Markdown md={b.md} />
         </details>
