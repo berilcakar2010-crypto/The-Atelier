@@ -32,6 +32,11 @@ import { mvB } from './mvB';
 import { mvC } from './mvC';
 import { mvD } from './mvD';
 import { withMvRefs } from './mvRefs';
+import { deA } from './deA';
+import { deB } from './deB';
+import { deC } from './deC';
+import { deD } from './deD';
+import { withDeRefs } from './deRefs';
 
 const BIO_REFS = [{ id: 'ref-os-bio-ap', title: 'Biology for AP® Courses', author: 'OpenStax', url: 'https://openstax.org/details/books/biology-ap-courses' }];
 const CALC_REFS = [
@@ -52,10 +57,14 @@ const MVC_REFS = [
   { id: 'ref-os-calc-3', title: 'Calculus Volume 3', author: 'OpenStax', url: 'https://openstax.org/details/books/calculus-volume-3' },
   { id: 'ref-1802sc', title: '18.02SC Multivariable Calculus (Fall 2010)', author: 'MIT OpenCourseWare', url: 'https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/' },
 ];
+const DE_REFS = [
+  { id: 'ref-lebl-diffyqs', title: 'Notes on Diffy Qs: Differential Equations for Engineers (version 6.11)', author: 'J. Lebl', url: 'https://www.jirka.org/diffyqs/' },
+  { id: 'ref-1803sc', title: '18.03SC Differential Equations (Fall 2011)', author: 'MIT OpenCourseWare', url: 'https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/' },
+];
 const STATS_REFS = [{ id: 'ref-os-stats', title: 'Introductory Statistics 2e', author: 'OpenStax', url: 'https://openstax.org/details/books/introductory-statistics-2e' }];
 
 /** Every note spec, exported for tests. */
-export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD];
+export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD, ...deA, ...deB, ...deC, ...deD];
 
 const bio = buildNotes([...bioA, ...bioB, extinctionNote], BIO_REFS);
 /** Extra questions that bring every topic to at least four, with a transfer item. */
@@ -67,6 +76,7 @@ const bot = buildNotes([...botA, ...botB, ...botC], BOT_REFS);
 const phil = buildNotes([...philA, ...philB, ...philC, ...philD], PHIL_REFS);
 const la = buildNotes(withLaRefs([...laA, ...laB, ...laC, ...laD]), LA_REFS);
 const mvc = buildNotes(withMvRefs([...mvA, ...mvB, ...mvC, ...mvD]), MVC_REFS);
+const de = buildNotes(withDeRefs([...deA, ...deB, ...deC, ...deD]), DE_REFS);
 
-export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons];
-export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...extra];
+export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons, ...de.lessons];
+export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...de.questions, ...extra];
