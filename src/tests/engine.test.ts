@@ -17,7 +17,7 @@ describe('seed data integrity', () => {
   const nodes = s.curriculum.nodes;
 
   it('has the five built-in subjects', () => {
-    expect(s.curriculum.subjectOrder).toEqual(['bio', 'calc', 'stats', 'bot', 'phil', 'la', 'mvc', 'de', 'cm', 'qm', 'neuro', 'cns', 'prog', 'sci', 'ml', 'rm', 'wh', 'hp']);
+    expect(s.curriculum.subjectOrder).toEqual(['bio', 'calc', 'stats', 'bot', 'phil', 'la', 'mvc', 'de', 'cm', 'qm', 'neuro', 'cns', 'prog', 'sci', 'ml', 'rm', 'wh', 'hp', 'pt']);
   });
 
   it('every prerequisite, child and parent reference resolves', () => {

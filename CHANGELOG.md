@@ -2,6 +2,14 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m16 — 2026-12-03 (Probability Theory at the full standard)
+
+### Added
+- **Probability Theory** is now a built-in course: 8 units and 28 topics, from sample spaces, counting and Bayes’ theorem through random variables, the standard distributions, joint distributions, expectation, moment-generating functions and conditional expectation, to the limit theorems and Markov chains. Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game. Each topic cites chapters of Grinstead & Snell’s free *Introduction to Probability* and, where it applies, MIT 18.05 readings.
+- **28 probability lab games**: count the outcomes of two dice, balance a Venn ledger, find the birthday crossover, tune a fault detector until half its flags are real, normalise mass functions and densities, shade normal tails, mix beta priors, balance a PMF on a fulcrum, set Chebyshev half-widths, and forecast the weather with a Markov chain.
+- **Three hands-on experiments**: shared birthdays in 2,000 simulated rooms against the exact product; the central limit theorem with dice, against the continuity-corrected normal and the exact convolution; and the gambler’s ruin for fair and biased bets, against the ruin formula and the expected game length.
+- **Verified independently.** All 140 numeric answers, 12 numbers in prose, every lab-game slider and every experiment model are recomputed by enumeration, SciPy, numerical integration, Markov-chain linear algebra and simulation (279/279 agree, `docs/verification/probability_theory_check.py`; report `docs/verification/probability-theory.md`).
+
 ## 2.0.0-m15 — 2026-12-03 (hands-on experiments for the mathematics courses)
 
 ### Added
