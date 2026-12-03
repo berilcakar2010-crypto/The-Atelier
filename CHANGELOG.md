@@ -2,6 +2,33 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m25 — 2026-12-03 (Functional Analysis at the full standard)
+
+### Added
+- **Functional Analysis** is now a built-in course, with 5 units and 15 topics. It covers:
+  - normed spaces, Banach spaces and completeness, and how finite and infinite dimensions differ;
+  - inner products, orthogonal projections, orthonormal bases and Fourier series with Parseval’s identity;
+  - bounded operators and operator norms, dual spaces with the Riesz representation theorem, and adjoints;
+  - the Hahn–Banach theorem, Baire category with uniform boundedness, and the open mapping and closed graph theorems;
+  - the spectrum, compact operators and the spectral theorem for compact self-adjoint operators.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites chapters of Axler’s open-access *Measure, Integration & Real Analysis*.
+- **15 functional-analysis lab games**. Among them:
+  - shrink ℓᵖ norms, bring ramps close to a step and watch equivalence constants grow with dimension;
+  - find the angle between functions, the best line through a parabola and the energy in the first Fourier terms;
+  - stretch a shear, measure a functional, pair the Volterra operator with its adjoint;
+  - extend a functional without raising its norm, grow the Lebesgue constants and bound an inverse;
+  - approach the spectral radius by Gelfand’s formula, truncate a compact operator and maximise a Rayleigh quotient.
+- **Three hands-on experiments**:
+  - the best polynomial approximation to |x| in L²[−1, 1] for degrees 0, 2, 4 and 8, by Gram–Schmidt;
+  - the share of a square wave’s energy carried by its Fourier terms up to N = 1, 3, 9 and 27;
+  - the top eigenvalue of the min(x, y) integral operator by power iteration, approaching 4/π² with error about 1/(12n²).
+- **Verified independently.** The checker recomputes all 75 numeric answers, 45 prose statements, 70 lab-game list items (45 by computation), every slider and every experiment model; 250 of 250 checks agree (`docs/verification/functional_analysis_check.py`; report `docs/verification/functional-analysis.md`).
+
+### Fixed while verifying
+- The “Energy in the first terms” game said twelve sine terms carry 95.13% of the energy; the exact share is 95.14%.
+- The “Bounding the inverse” game said s ≈ 0.45 gives ‖T⁻¹‖ = 2; the exact value is s = √(19/60) ≈ 0.563, and the slider step is now 0.001 so it can be reached.
+
 ## 2.0.0-m24 — 2026-12-03 (Measure Theory at the full standard)
 
 ### Added

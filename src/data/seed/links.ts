@@ -124,6 +124,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'cantor-measure': ['mt-u2-2-3', 'mt-u2-2-1'],
   'escaping-mass': ['mt-u4-4-3', 'mt-u4-4-2'],
   'fubini-blowup': ['mt-u5-5-2', 'mt-u5-5-1'],
+  'l2-projection': ['fa-u2-2-2', 'fa-u2-2-3'],
+  'square-energy': ['fa-u2-2-3', 'fa-u4-4-2'],
+  'kernel-eigen': ['fa-u5-5-3', 'fa-u5-5-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

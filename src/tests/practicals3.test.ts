@@ -26,6 +26,7 @@ import { angleSum, capDegrees, ELLIPSE_LENGTH, polygonLength, SPHERE_POINTS, sph
 import { bernstein, bernsteinError, darboux, GAUSS_INTEGRAL, leibniz } from '../practicals/experiments/ra';
 import { QUARTIC_EXACT, quarticIntegral, trapezoidCauchy, windingDegrees } from '../practicals/experiments/ca';
 import { absDouble, absDoubleExact, cantorIntervals, cantorLength, spike, spikeIntegral } from '../practicals/experiments/mt';
+import { absFitError, MIN_TOP, minKernelTop, squareCoeff, squareShare } from '../practicals/experiments/fa';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -738,5 +739,26 @@ describe('measure theory practicals build the Cantor set, watch mass pile up and
   it('∫∫|f| on [ε, 1]² matches ln(1/ε) − arctan(1/ε) + arctan ε', () => {
     for (const e of [0.1, 0.01, 0.001, 0.0001]) expect(absDouble(e)).toBeCloseTo(absDoubleExact(e), 8);
     expect(absDoubleExact(0.1)).toBeCloseTo(0.931126, 5);
+  });
+});
+
+describe('functional analysis practicals project |x|, sum Fourier energy and find a kernel eigenvalue', () => {
+  it('the best constant for |x| on [−1, 1] is 1/2, with L² error √(1/6), and the error falls with degree', () => {
+    expect(absFitError(0)).toBeCloseTo(Math.sqrt(1 / 6), 8);
+    expect(absFitError(2)).toBeLessThan(absFitError(0));
+    expect(absFitError(8)).toBeLessThan(absFitError(4));
+    expect(absFitError(8)).toBeGreaterThan(0);
+  });
+  it('the square wave has bₖ = 4/(πk) for odd k and 0 for even k', () => {
+    expect(squareCoeff(1)).toBeCloseTo(4 / Math.PI, 6);
+    expect(squareCoeff(3)).toBeCloseTo(4 / (3 * Math.PI), 6);
+    expect(Math.abs(squareCoeff(2))).toBeLessThan(1e-9);
+    let exact = 0;
+    for (let k = 1; k <= 27; k += 2) exact += 1 / (k * k);
+    expect(squareShare(27)).toBeCloseTo((8 / Math.PI ** 2) * exact, 6);
+  });
+  it('the min(x, y) eigenvalue approaches 4/π² from above, with n² × error near 1/12', () => {
+    for (const n of [5, 10, 20, 40]) expect(minKernelTop(n)).toBeGreaterThan(MIN_TOP);
+    expect((minKernelTop(40) - MIN_TOP) * 1600).toBeCloseTo(1 / 12, 3);
   });
 });

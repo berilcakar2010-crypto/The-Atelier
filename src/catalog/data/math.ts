@@ -199,8 +199,15 @@ export const MATH_COURSES: CatalogCourse[] = [
   anal('functional-analysis', 'Functional Analysis', {
     kind: 'pathway',
     lv: 'GR',
+    subjectId: 'fa',
     sum: 'Infinite-dimensional linear algebra: normed, Banach and Hilbert spaces and operators on them.',
-    units: ['Normed and Banach Spaces', 'Hilbert Spaces', 'Bounded Linear Operators', 'The Big Theorems (Hahn–Banach, open mapping, uniform boundedness)', 'Spectral Theory'],
+    units: [
+      'Normed and Banach Spaces :: Normed spaces and norms; Banach spaces and completeness; Finite versus infinite dimensions',
+      'Hilbert Spaces :: Inner products and orthogonality; Orthogonal projections; Orthonormal bases and Fourier series',
+      'Bounded Linear Operators :: Bounded operators and operator norms; Dual spaces and the Riesz representation theorem; Adjoints',
+      'The Big Theorems :: Hahn–Banach theorem; Baire category and uniform boundedness; Open mapping and closed graph theorems',
+      'Spectral Theory :: Spectrum of an operator; Compact operators; Spectral theorem for compact self-adjoint operators',
+    ],
     rel: 'prerequisite:measure-theory, prerequisite:linear-algebra, applies:quantum-mechanics',
   }),
   disc('discrete-mathematics', 'Discrete Mathematics', {

@@ -6,7 +6,7 @@ import { BUILTIN_STAMPS, ENRICHED_AT } from '../data/seed/enrich/kit';
 import { isStudyNode } from '../engine/curriculum';
 
 const seed = createSeedState();
-const ENRICHED_SUBJECTS = ['bio', 'calc', 'stats', 'bot', 'phil', 'la', 'mvc', 'de', 'cm', 'qm', 'neuro', 'cns', 'prog', 'sci', 'ml', 'rm', 'wh', 'hp', 'pt', 'fm', 'aa', 'nt', 'top', 'dg', 'ra', 'ca', 'mt'];
+const ENRICHED_SUBJECTS = ['bio', 'calc', 'stats', 'bot', 'phil', 'la', 'mvc', 'de', 'cm', 'qm', 'neuro', 'cns', 'prog', 'sci', 'ml', 'rm', 'wh', 'hp', 'pt', 'fm', 'aa', 'nt', 'top', 'dg', 'ra', 'ca', 'mt', 'fa'];
 
 describe('every topic has the full set of parts needed to master it', () => {
   for (const sid of ENRICHED_SUBJECTS) {

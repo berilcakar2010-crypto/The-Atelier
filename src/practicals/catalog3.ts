@@ -25,6 +25,7 @@ import { CurvePolygons, ParallelTransport, SphereTriangles } from './experiments
 import { BernsteinApprox, DarbouxSums, LeibnizSeries } from './experiments/ra';
 import { ResidueIntegral, TrapezoidContour, ZeroCounting } from './experiments/ca';
 import { CantorMeasure, EscapingMass, FubiniBlowup } from './experiments/mt';
+import { KernelEigen, L2Projection, SquareEnergy } from './experiments/fa';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1040,5 +1041,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the check.', 'Integrate |f| over the square.', 'Read the integral.', 'Subtract ln(1/ε).', 'Repeat for other ε and plot.'],
     assumptions: ['The inner integral uses the antiderivative y/(x² + y²), so only the outer integral is numerical.', 'The exact value is ln(1/ε) − arctan(1/ε) + arctan ε.'],
     component: FubiniBlowup,
+  }),
+  /* ---------------- Mathematics: Functional Analysis ---------------- */
+  P({
+    id: 'l2-projection',
+    title: 'The Best Polynomial for |x|',
+    discipline: 'Mathematics',
+    emblem: 'compass',
+    summary: 'Orthonormalise 1, x, x², … on [−1, 1], project |x| onto the polynomials of degree 0, 2, 4 and 8, and measure the L² error by Pythagoras.',
+    researchQuestion: 'How close can a polynomial of a given degree get to |x| in the L² norm?',
+    hypothesisPrompt: 'e.g. "The error keeps falling as the degree rises but never reaches 0."',
+    independent: 'Degree N (0, 2, 4, 8).',
+    dependent: 'The L² error ‖|x| − Pf‖ and the captured energy ‖Pf‖².',
+    controlled: 'Gram–Schmidt and inner products by Simpson’s rule on 4,001 points of [−1, 1].',
+    procedure: ['Choose the method.', 'Project |x| onto the polynomials.', 'Read the L² error.', 'Compute ‖Pf‖² = 2/3 − error².', 'Repeat for other degrees and plot.'],
+    assumptions: ['Simpson’s rule on 4,001 points is accurate far beyond the digits shown for these polynomials and |x|.', 'Gram–Schmidt is run twice per vector to keep the basis orthonormal in floating point.'],
+    component: L2Projection,
+  }),
+  P({
+    id: 'square-energy',
+    title: 'Energy in a Square Wave',
+    discipline: 'Mathematics',
+    emblem: 'compass',
+    summary: 'Compute the sine coefficients of sign(x) on [−π, π] and find what share of its energy the terms up to N = 1, 3, 9 and 27 carry.',
+    researchQuestion: 'How fast do the Fourier terms of a function with a jump capture its energy?',
+    hypothesisPrompt: 'e.g. "The missing share falls like 4/(π²N), slowly, because of the jump."',
+    independent: 'Number of terms N (1, 3, 9, 27).',
+    dependent: 'The captured share Σ bₖ²/2 and the missing share.',
+    controlled: 'Coefficients by the midpoint rule with 20,000 points; total energy (1/π)∫ sign² = 2.',
+    procedure: ['Choose the method.', 'Compute the coefficients and add their squares.', 'Read the captured share.', 'Compute the missing share.', 'Repeat for other N and plot.'],
+    assumptions: ['The midpoint rule with 20,000 points gives bₖ = 4/(πk) for odd k and 0 for even k to far beyond the digits shown.', 'Parseval’s identity says the captured share tends to 1.'],
+    component: SquareEnergy,
+  }),
+  P({
+    id: 'kernel-eigen',
+    title: 'Eigenvalue of an Integral Operator',
+    discipline: 'Mathematics',
+    emblem: 'compass',
+    summary: 'Replace the operator with kernel min(x, y) on [0, 1] by an n × n matrix on midpoints, find its top eigenvalue by power iteration and compare with 4/π².',
+    researchQuestion: 'How quickly do matrix approximations find the top eigenvalue of a compact self-adjoint operator?',
+    hypothesisPrompt: 'e.g. "The error falls like 1/n², so n² times the error settles to a constant."',
+    independent: 'Grid points n (5, 10, 20, 40).',
+    dependent: 'The top eigenvalue, its error from 4/π², and n² times that error.',
+    controlled: 'Midpoint rule; 500 steps of power iteration from the all-ones vector.',
+    procedure: ['Choose the method.', 'Build the matrix and iterate.', 'Read the top eigenvalue.', 'Scale the error by n².', 'Repeat for other n and plot.'],
+    assumptions: ['500 power-iteration steps converge far beyond the digits shown, because the second eigenvalue is about a ninth of the first.', 'The exact eigenvalues of the operator are 4/((2k − 1)²π²), with eigenfunctions sin((2k − 1)πx/2).'],
+    component: KernelEigen,
   }),
 ];
