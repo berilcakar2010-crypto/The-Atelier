@@ -112,6 +112,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'finite-topologies': ['top-u1-1-1', 'top-u1-1-4'],
   'cantor-dimension': ['top-u3-3-2', 'top-u3-3-1'],
   'hamming-decoder': ['top-u4-4-3', 'top-u4-4-1'],
+  'curve-polygons': ['dg-u1-1-1', 'dg-u1-1-4'],
+  'sphere-triangles': ['dg-u3-3-5', 'dg-u3-3-4'],
+  'parallel-transport': ['dg-u5-5-2', 'dg-u3-3-5'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

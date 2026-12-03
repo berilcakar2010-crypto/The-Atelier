@@ -21,6 +21,7 @@ import { CompoundE, EuclidSteps, PrimeSieve } from './experiments/fm';
 import { CommutingPairs, NecklaceCount, PrimitiveRoots } from './experiments/aa';
 import { CoprimeChance, FermatLiars, PrimeRace } from './experiments/nt';
 import { CantorDimension, FiniteTopologies, HammingDecoder } from './experiments/top';
+import { CurvePolygons, ParallelTransport, SphereTriangles } from './experiments/dg';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -852,5 +853,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the decoder.', 'Send and decode the messages.', 'Read the error rate.', 'Compute the exact rate.', 'Repeat for other p and plot.'],
     assumptions: ['Bits flip independently with the same probability (a binary symmetric channel).', 'The code is perfect: the radius-1 balls around its 16 codewords fill all 128 words, so decoding fails exactly when two or more bits flip.'],
     component: HammingDecoder,
+  }),
+  /* ---------------- Mathematics: Differential Geometry ---------------- */
+  P({
+    id: 'curve-polygons',
+    title: 'Measuring an Ellipse with Polygons',
+    discipline: 'Mathematics',
+    emblem: 'compass',
+    summary: 'Inscribe polygons with 4 to 32 chords in an ellipse, add up the chords, and compare with the arclength integral.',
+    researchQuestion: 'How fast do inscribed polygons approach the length of a smooth curve?',
+    hypothesisPrompt: 'e.g. "Doubling the number of chords cuts the error by four."',
+    independent: 'Number of chords n (4, 8, 16, 32).',
+    dependent: 'Polygon length and its percentage error against the arclength.',
+    controlled: 'The ellipse (2 cos t, sin t); chords between equally spaced parameter values.',
+    procedure: ['Choose the method.', 'Add up the chords.', 'Read the polygon length.', 'Compute the percentage error.', 'Repeat for other n and plot.'],
+    assumptions: ['The true length is the integral of the speed, computed by Simpson’s rule with 20,000 panels, accurate far beyond the digits shown.', 'The computation is exact up to rounding, so repeated runs give the same numbers.'],
+    component: CurvePolygons,
+  }),
+  P({
+    id: 'sphere-triangles',
+    title: 'Weighing Triangles on a Sphere',
+    discipline: 'Mathematics',
+    emblem: 'compass',
+    summary: 'Scatter 20,000 random points over a sphere, estimate the area of a geodesic triangle from the share inside, and compare it with the angle sum minus π.',
+    researchQuestion: 'Is the area of a spherical triangle equal to its angle excess?',
+    hypothesisPrompt: 'e.g. "On the unit sphere, area = angle sum − π, by Gauss–Bonnet."',
+    independent: 'Colatitude θ₀ of the two lower corners (30°, 60°, 90°, 120°).',
+    dependent: 'Area estimated from random points, against the angle excess.',
+    controlled: '20,000 points from a seeded generator, uniform on the sphere; the same triangle family.',
+    procedure: ['Choose how to scatter the points.', 'Count the points inside the triangle.', 'Estimate the area.', 'Compare with the angle excess.', 'Repeat for other θ₀ and plot.'],
+    assumptions: ['Points are uniform on the sphere because the height z is uniform (Archimedes’ theorem) and the longitude is uniform.', 'The area estimate has a sampling error of about 4π√(p(1 − p)/20,000), where p is the share inside.'],
+    component: SphereTriangles,
+  }),
+  P({
+    id: 'parallel-transport',
+    title: 'Carrying a Vector round the Globe',
+    discipline: 'Mathematics',
+    emblem: 'compass',
+    summary: 'Parallel-transport a tangent vector once round a circle of latitude by integrating the transport equations, and compare the turn with the area enclosed.',
+    researchQuestion: 'How far does a vector turn after parallel transport round a closed loop on a sphere?',
+    hypothesisPrompt: 'e.g. "The turn equals the area of the cap inside the loop."',
+    independent: 'Colatitude θ₀ of the circle (30°, 45°, 60°, 75°).',
+    dependent: 'Angle the vector has turned after one circuit, against 2π(1 − cos θ₀).',
+    controlled: 'Unit sphere; 360 fourth-order Runge–Kutta steps; the vector starts along e_θ.',
+    procedure: ['Choose how to carry the vector.', 'Integrate the transport equations once round.', 'Read the turn.', 'Compute the enclosed area.', 'Repeat for other θ₀ and plot.'],
+    assumptions: ['The equations da/dφ = cos θ₀ b, db/dφ = −cos θ₀ a come from the Christoffel symbols of the sphere in the orthonormal frame e_θ, e_φ.', 'Runge–Kutta with 360 steps is accurate to far better than 0.01°.'],
+    component: ParallelTransport,
   }),
 ];

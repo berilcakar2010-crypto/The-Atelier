@@ -143,8 +143,15 @@ export const MATH_COURSES: CatalogCourse[] = [
   alg('differential-geometry', 'Differential Geometry', {
     kind: 'pathway',
     lv: 'AG',
+    subjectId: 'dg',
     sum: 'Curves, surfaces and manifolds; curvature; the geometry underlying general relativity.',
-    units: ['Curves in Space', 'Surfaces and the First Fundamental Form', 'Curvature', 'Manifolds and Tensors', 'Riemannian Geometry'],
+    units: [
+      'Curves in Space :: Parametrized curves and arclength; Curvature of plane curves; The Frenet frame, curvature and torsion; Global results for curves',
+      'Surfaces and the First Fundamental Form :: Parametrized surfaces and tangent planes; The first fundamental form; Isometries and map projections',
+      'Curvature :: The Gauss map and the second fundamental form; Principal, Gaussian and mean curvature; The Theorema Egregium; Geodesics on surfaces; The Gauss–Bonnet theorem',
+      'Manifolds and Tensors :: Smooth manifolds and charts; Tangent vectors and vector fields; Tensors and differential forms',
+      'Riemannian Geometry :: Riemannian metrics and the hyperbolic plane; Connections and parallel transport; Curvature tensors and general relativity',
+    ],
     rel: 'prerequisite:multivariable-calculus, prerequisite:linear-algebra, applies:general-relativity',
   }),
   anal('real-analysis', 'Real Analysis', {

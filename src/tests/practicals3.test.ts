@@ -22,6 +22,7 @@ import { compound, euclidLead, euclidRun, euclidSteps, primeCount, scaledGap } f
 import { burnside, classCount, commuteExact, commuteRun, GROUPS, isPrimitive, necklaceOrbits, PAIRS as COMM_PAIRS, primitiveRun, primitiveShare, SAMPLES } from '../practicals/experiments/aa';
 import { coprimeExact, coprimeRun, liarFormula, liarRun, liarShare, PAIRS as COP_PAIRS, BASES, primeRace, threeShare } from '../practicals/experiments/nt';
 import { blockError, cantorRun, CODEWORDS, enumerateTopologies, hammingRun, minDistance, nearest, WORDS } from '../practicals/experiments/top';
+import { angleSum, capDegrees, ELLIPSE_LENGTH, polygonLength, SPHERE_POINTS, sphereRun, transport } from '../practicals/experiments/dg';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -658,5 +659,28 @@ describe('topology practicals enumerate spaces, build the Cantor set and decode 
     for (let w = 0; w < 128; w++) expect(CODEWORDS.filter((c) => { let x = c ^ w, n = 0; while (x) { n += x & 1; x >>= 1; } return n <= 1; })).toHaveLength(1);
     expect(CODEWORDS.every((c, d) => nearest(c) === d)).toBe(true);
     for (const p of [0.01, 0.05, 0.1, 0.2]) for (const seed of [3, 21]) expect(within(hammingRun(p, seed).share, blockError(p), WORDS), `p = ${p}`).toBe(true);
+  });
+});
+
+describe('differential geometry practicals measure curves, triangles and holonomy', () => {
+  it('inscribed polygons approach the ellipse from below with error falling like 1/n²', () => {
+    expect(ELLIPSE_LENGTH).toBeCloseTo(9.688448220547675, 9);
+    const errs = [4, 8, 16, 32].map((n) => ELLIPSE_LENGTH - polygonLength(n));
+    for (const e of errs) expect(e).toBeGreaterThan(0);
+    expect(errs[3] / errs[2]).toBeGreaterThan(0.24);
+    expect(errs[3] / errs[2]).toBeLessThan(0.26);
+  });
+  it('random points give an area equal to the angle excess within sampling error', () => {
+    expect(angleSum(90) - Math.PI).toBeCloseTo(Math.PI / 2, 12);
+    for (const c of [30, 60, 90, 120])
+      for (const seed of [2, 19]) {
+        const e = sphereRun(c, seed);
+        const p = e.inside / SPHERE_POINTS;
+        expect(Math.abs(e.area - (angleSum(c) - Math.PI)), `θ0 = ${c}`).toBeLessThan(4 * 4 * Math.PI * Math.sqrt((p * (1 - p)) / SPHERE_POINTS));
+      }
+  });
+  it('parallel transport turns a vector by the enclosed area', () => {
+    for (const c of [30, 45, 60, 75]) expect(transport(c), `θ0 = ${c}`).toBeCloseTo(capDegrees(c), 6);
+    expect(capDegrees(60)).toBeCloseTo(180, 9);
   });
 });

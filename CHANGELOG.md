@@ -2,6 +2,29 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m21 — 2026-12-03 (Differential Geometry at the full standard)
+
+### Added
+- **Differential Geometry** is now a built-in course, with 5 units and 18 topics. It covers:
+  - arclength, curvature and torsion, and global results for curves;
+  - surfaces, the first fundamental form and map projections;
+  - the second fundamental form, Gaussian and mean curvature, the Theorema Egregium, geodesics and Gauss–Bonnet;
+  - manifolds, tangent vectors, tensors and differential forms;
+  - Riemannian metrics, the hyperbolic plane, parallel transport and the curvature tensors of general relativity.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Units 1–3 cite sections of Shifrin’s free *Differential Geometry: A First Course in Curves and Surfaces*; units 4–5 cite chapters of Carroll’s *Lecture Notes on General Relativity*.
+- **18 differential-geometry lab games**. Among them:
+  - measure a hanging chain, fit an osculating circle, twist a helix and fence a field;
+  - shrink parallels, compare a doughnut with a ball, and strike the mapmaker’s bargain;
+  - turn a cutting plane, walk round a torus, use an ant’s tape measure, unroll a cylinder and draw triangles on a globe;
+  - project the circle, find a level direction and measure with a 2-form;
+  - climb the hyperbolic half-plane, time Foucault’s pendulum and count curvature components.
+- **Three hands-on experiments**:
+  - inscribed polygons measuring an ellipse, against the arclength integral;
+  - spherical triangles weighed with 20,000 random points, against their angle excess;
+  - parallel transport round circles of latitude, against the enclosed area.
+- **Verified independently.** The checker recomputes all 90 numeric answers, 52 prose statements, 62 lab-game list items, every slider and every experiment model; 276 of 276 checks agree (`docs/verification/differential_geometry_check.py`; report `docs/verification/differential-geometry.md`).
+
 ## 2.0.0-m20 — 2026-12-03 (Topology at the full standard)
 
 ### Added
