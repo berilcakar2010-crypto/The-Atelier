@@ -109,6 +109,7 @@ export const LANG_COURSES: CatalogCourse[] = [
   lang('ap-japanese-language', 'AP Japanese Language and Culture', { kind: 'ap', lv: 'I', sum: 'Communication in Japanese across interpretive, interpersonal and presentational modes.', framework: { name: 'AP Japanese Language and Culture Course and Exam Description', version: 'to be retrieved', url: 'https://apcentral.collegeboard.org/courses/ap-japanese-language-and-culture', note: PENDING_NOTE }, rel: 'counterpart:japanese' }),
   res('research-methodology', 'Research Methodology', {
     lv: 'UAGR',
+    subjectId: 'rm',
     priority: true,
     sum: 'The whole research workflow, from a question worth asking to a finished paper and presentation.',
     units: [

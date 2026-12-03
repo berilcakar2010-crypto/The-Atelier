@@ -11,6 +11,7 @@ import { detErrors, falseAlarms, lifF, lifIsi, SIGMA_N, tmPpr } from '../practic
 import { binaryCount, driftErr, eulerErrAgainst, linearCount, loopSum, searchCounts } from '../practicals/experiments/prog';
 import { bestK, decayData, odeErr, piEstimate, profile } from '../practicals/experiments/sci';
 import { aucOf, atThreshold, gdBest, gdLoss, knnPredict, knnScores, moons } from '../practicals/experiments/ml';
+import { attenuation, peekStudies, phi, powerStudies, powerTheory } from '../practicals/experiments/rm';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -322,5 +323,42 @@ describe('machine learning practicals run real learners', () => {
     }
     const def = defOf('pr-threshold');
     for (const c of def.conditions) expect(play(def, c, 5).row.recall as number).toBeCloseTo(atThreshold(c.value, 5).recall, 6);
+  });
+});
+
+describe('research methodology practicals simulate real studies', () => {
+  it('power rises with n, follows theory, and small significant studies exaggerate', () => {
+    for (const seed of [1, 7]) {
+      const runs = [10, 20, 50, 100, 200].map((n) => powerStudies(n, seed));
+      for (let i = 1; i < runs.length; i++) expect(runs[i].power).toBeGreaterThan(runs[i - 1].power);
+      for (const [i, n] of [10, 20, 50, 100, 200].entries()) expect(Math.abs(runs[i].power - powerTheory(n))).toBeLessThan(0.08);
+      expect(runs[0].exaggeration).toBeGreaterThan(1.6);
+      expect(runs[4].exaggeration).toBeLessThan(1.1);
+    }
+    expect(powerTheory(100)).toBeCloseTo(0.8074, 3);
+    const def = defOf('power-n');
+    for (const c of def.conditions) expect(play(def, c, 3).row.power as number).toBeCloseTo(powerStudies(c.value, 3).power, 9);
+  });
+  it('peeking inflates false positives above 5%', () => {
+    for (const seed of [1, 7]) {
+      const rates = [1, 2, 5, 10, 20].map((k) => peekStudies(k, seed).rate);
+      expect(Math.abs(rates[0] - 0.05)).toBeLessThan(0.015);
+      expect(rates[4]).toBeGreaterThan(0.18);
+      expect(rates[4]).toBeGreaterThan(rates[0] * 3);
+    }
+    const def = defOf('peeking');
+    for (const c of def.conditions) expect(play(def, c, 2).row.rate as number).toBeCloseTo(peekStudies(c.value, 2).rate, 9);
+  });
+  it('unreliable measures attenuate the correlation and the correction recovers it', () => {
+    for (const seed of [1, 7]) {
+      for (const rel of [0.3, 0.5, 0.7, 0.9, 1]) {
+        const a = attenuation(rel, seed);
+        expect(Math.abs(a.robs - 0.5 * rel)).toBeLessThan(0.07);
+        expect(Math.abs(a.corrected - 0.5)).toBeLessThan(0.15);
+      }
+    }
+    expect(phi(1.959964)).toBeCloseTo(0.975, 5);
+    const def = defOf('reliability-r');
+    for (const c of def.conditions) expect(play(def, c, 4).row.robs as number).toBeCloseTo(attenuation(c.value, 4).robs, 9);
   });
 });

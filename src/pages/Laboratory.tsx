@@ -22,6 +22,7 @@ const PLANNED: Record<Discipline, string[]> = {
   Statistics: ['Distribution explorer', 'Power and Type II error explorer'],
   Physics: ['Orbit sandbox with your own initial conditions', 'Three-dimensional tumbling rigid body', 'Wave-packet explorer with your own potential'],
   Computing: ['A Python sandbox that runs your own code in the browser', 'Sorting-algorithm race with your own input data'],
+  Research: ['A study planner that checks your own design against a reporting guideline'],
 };
 
 function isUnder(nodes: Record<string, { parentId: string | null }>, id: string, ancestor: string): boolean {
@@ -62,7 +63,7 @@ export function Laboratory({ route }: { route: Route }) {
     );
   }
 
-  const disciplines: Discipline[] = ['Biology', 'Botany', 'Mathematics', 'Statistics', 'Philosophy', 'Physics', 'Computing'];
+  const disciplines: Discipline[] = ['Biology', 'Botany', 'Mathematics', 'Statistics', 'Philosophy', 'Physics', 'Computing', 'Research'];
   const card = (s: (typeof SIMULATIONS)[number]) => {
     const medal = s.handsOn ? bestMedal(s.id) : null;
     return (

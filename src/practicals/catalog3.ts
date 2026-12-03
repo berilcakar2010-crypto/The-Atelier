@@ -10,6 +10,7 @@ import { LifFiCurve, SpikeThreshold, TmPairedPulse } from './experiments/cns';
 import { EulerConvergence, FloatDrift, SearchRace } from './experiments/prog';
 import { FitDecay, MonteCarloPi, RkOrder } from './experiments/sci';
 import { GdRate, KnnChoice, ThresholdSweep } from './experiments/ml';
+import { Attenuation, Peeking, PowerN } from './experiments/rm';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -335,5 +336,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the metrics.', 'Apply the threshold and count TP, FP, FN, TN.', 'Compute precision.', 'Compute recall.', 'Repeat for other thresholds and plot.'],
     assumptions: ['The scores are simulated from two normal distributions with a seeded generator; no real classifier or patients are involved.', 'The counting is exact; the theoretical AUC of these distributions is Φ(2/√2) ≈ 0.921.'],
     component: ThresholdSweep,
+  }),
+  /* ---------------- Research: Research Methodology ---------------- */
+  P({
+    id: 'power-n',
+    title: 'How Many Participants?',
+    discipline: 'Research',
+    emblem: 'quill',
+    summary: 'Run 400 simulated two-group studies of a real effect at five sample sizes, count how many detect it, and see how much the “successful” ones exaggerate it.',
+    researchQuestion: 'How do power and the exaggeration of significant estimates depend on the number of participants per group?',
+    hypothesisPrompt: 'e.g. "With 20 per group most studies will find a moderate effect."',
+    independent: 'Participants per group n (10 to 200).',
+    dependent: 'Power (share of significant studies) and the exaggeration ratio among significant studies.',
+    controlled: 'True standardised effect 0.4, outcome SD 1 (known), two-sided z-test at α = 0.05, 400 studies per run.',
+    procedure: ['Fix the design before collecting data.', 'Run 400 studies and test each.', 'Read the power.', 'Compute the exaggeration ratio of the significant estimates.', 'Repeat for other n and compare with the theoretical power curve.'],
+    assumptions: ['Data are simulated in the browser with a seeded generator (mulberry32 with Box–Muller noise); no real participants are involved.', 'A z-test with known SD is used instead of a t-test, which makes the theoretical curve exact; with small n a t-test would have slightly lower power.'],
+    component: PowerN,
+  }),
+  P({
+    id: 'peeking',
+    title: 'Peeking at the Data',
+    discipline: 'Research',
+    emblem: 'quill',
+    summary: 'Run 2,000 studies of an effect that does not exist, test them repeatedly as data come in, and stop at the first p < 0.05.',
+    researchQuestion: 'How does the number of interim looks at the data change the false-positive rate when the null hypothesis is true?',
+    hypothesisPrompt: 'e.g. "Looking more often cannot matter, because each test uses α = 0.05."',
+    independent: 'Number of equally spaced looks (1 to 20) within 100 observations.',
+    dependent: 'False-positive rate and its ratio to the nominal 5%.',
+    controlled: 'True mean 0, SD 1 (known), up to 100 observations, two-sided z-test with |z| > 1.96, 2,000 studies per run.',
+    procedure: ['Decide which analyses count as tests.', 'Run 2,000 null studies with interim looks.', 'Read the false-positive rate.', 'Compare it with 5%.', 'Repeat for other numbers of looks.'],
+    assumptions: ['Data are simulated in the browser with a seeded generator; no real study is involved.', 'Looks are equally spaced; real sequential designs use adjusted thresholds (alpha spending) to keep the overall rate at 5%.'],
+    component: Peeking,
+  }),
+  P({
+    id: 'reliability-r',
+    title: 'Noisy Measures Hide Correlations',
+    discipline: 'Research',
+    emblem: 'quill',
+    summary: 'Measure two traits that truly correlate at 0.5 with instruments of different reliability, compute the observed correlation and correct it.',
+    researchQuestion: 'How does the reliability of two measures change the correlation observed between them?',
+    hypothesisPrompt: 'e.g. "Unreliable measures make correlations look stronger."',
+    independent: 'Reliability ρ of both measures (0.3 to 1).',
+    dependent: 'Observed Pearson correlation and the correlation corrected for attenuation.',
+    controlled: '1,000 simulated people, true correlation 0.5, classical test theory (observed = true + independent error).',
+    procedure: ['Choose how to deal with unreliable measures.', 'Simulate the true and observed scores.', 'Compute r from the covariance and SDs.', 'Apply Spearman’s correction.', 'Repeat for other reliabilities and plot r against ρ.'],
+    assumptions: ['Data are simulated in the browser with a seeded generator; no real questionnaire is involved.', 'Errors are independent of the true scores and of each other, as classical test theory assumes; the correction uses the known reliability.'],
+    component: Attenuation,
   }),
 ];
