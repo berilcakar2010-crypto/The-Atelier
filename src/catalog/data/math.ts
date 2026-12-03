@@ -116,6 +116,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   alg('number-theory', 'Number Theory', {
     lv: 'UA',
+    subjectId: 'nt',
     sum: 'Properties of the integers: divisibility, primes, congruences and their modern use in cryptography.',
     units: [
       'Divisibility and Primes :: Division algorithm; GCD and Euclid’s algorithm; Fundamental theorem of arithmetic; Distribution of primes',

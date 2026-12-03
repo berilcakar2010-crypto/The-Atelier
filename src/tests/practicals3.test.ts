@@ -20,6 +20,7 @@ import { finalSize, lvLinear, lvRun, lvSetup, resAmpMax, resAmpTheory, resPeak, 
 import { birthdayExact, birthdayRun, diceClt, diceExact, diceRun, ROOMS, ruinDuration, ruinExact, ruinRun, SUMS, GAMES } from '../practicals/experiments/pt';
 import { compound, euclidLead, euclidRun, euclidSteps, primeCount, scaledGap } from '../practicals/experiments/fm';
 import { burnside, classCount, commuteExact, commuteRun, GROUPS, isPrimitive, necklaceOrbits, PAIRS as COMM_PAIRS, primitiveRun, primitiveShare, SAMPLES } from '../practicals/experiments/aa';
+import { coprimeExact, coprimeRun, liarFormula, liarRun, liarShare, PAIRS as COP_PAIRS, BASES, primeRace, threeShare } from '../practicals/experiments/nt';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -615,5 +616,28 @@ describe('abstract algebra practicals count orbits, generators and commuting pai
     expect([1, 2, 3, 4].map((c) => classCount(GROUPS[c].elements))).toEqual([3, 5, 5, 7]);
     expect([1, 2, 3, 4].map((c) => GROUPS[c].elements.length)).toEqual([6, 8, 24, 120]);
     for (const c of [1, 2, 3, 4]) for (const seed of [4, 31]) expect(within(commuteRun(c, seed).share, commuteExact(c), COMM_PAIRS), `group ${c}`).toBe(true);
+  });
+});
+
+describe('number theory practicals sieve, sample pairs and test bases', () => {
+  const within = (share: number, p: number, n: number) => Math.abs(share - p) < 4 * Math.sqrt((p * (1 - p)) / n) + 1e-9;
+  it('the prime race matches the known counts mod 4', () => {
+    expect(primeRace(1000)).toEqual({ ones: 80, threes: 87 });
+    expect(primeRace(1000000)).toEqual({ ones: 39175, threes: 39322 });
+    for (const N of [1000, 10000, 100000, 1000000]) expect(threeShare(N)).toBeGreaterThan(0.5);
+  });
+  it('coprime pairs match the exact count and approach 6/π²', () => {
+    expect(coprimeExact(10)).toBeCloseTo(0.63, 12);
+    expect(coprimeExact(100)).toBeCloseTo(0.6087, 12);
+    expect(coprimeExact(1000)).toBeCloseTo(0.608383, 12);
+    expect(Math.abs(coprimeExact(1000000) - 6 / Math.PI ** 2)).toBeLessThan(1e-4);
+    for (const N of [10, 100, 1000, 1000000]) for (const seed of [5, 12]) expect(within(coprimeRun(N, seed).share, coprimeExact(N), COP_PAIRS), `N = ${N}`).toBe(true);
+  });
+  it('Fermat liars match the exact count and the gcd formula', () => {
+    expect([91, 341, 561, 1105].map((n) => Math.round(liarShare(n) * (n - 1)))).toEqual([36, 100, 320, 768]);
+    for (const n of [91, 341, 561, 1105]) {
+      expect(liarFormula(n)).toBeCloseTo(liarShare(n), 12);
+      for (const seed of [6, 40]) expect(within(liarRun(n, seed).share, liarShare(n), BASES), `n = ${n}`).toBe(true);
+    }
   });
 });

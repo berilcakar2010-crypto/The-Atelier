@@ -2,6 +2,23 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m19 — 2026-12-03 (Number Theory at the full standard)
+
+### Added
+- **Number Theory** is now a built-in course, with 4 units and 14 topics. It runs from the division algorithm, Euclid’s algorithm, unique factorisation and the distribution of primes, through modular arithmetic, linear congruences, the Chinese remainder theorem and the theorems of Fermat, Euler and Wilson, to multiplicative functions, primitive roots and quadratic reciprocity, and finally Diophantine equations, continued fractions and RSA.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Each topic cites chapters of Raji’s free *Elementary Number Theory*, and of Judson’s *Abstract Algebra* where it covers the same ground.
+- **14 number theory lab games**. Among them:
+  - convert 2026 to base 7, climb Euclid’s staircase and sieve for divisor counts;
+  - cast out nines, hunt modular inverses and open a Chinese-remainder lock;
+  - search for perfect numbers, test generators mod 13 and find square roots mod 13;
+  - pay with stamps, climb the Pell ladder and build a toy RSA key.
+- **Three hands-on experiments**:
+  - the prime race between the classes 1 and 3 mod 4, up to a million;
+  - the chance that two random numbers are coprime, against 6/π²;
+  - how often Fermat’s test is fooled by 91, 341 and the Carmichael numbers 561 and 1,105.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 92 statements in prose, every lab-game slider and every experiment model, using brute-force search, SymPy’s number theory and continued fractions, and a NumPy totient sieve. All 229 checks agree (`docs/verification/number_theory_check.py`; report `docs/verification/number-theory.md`).
+
 ## 2.0.0-m18 — 2026-12-03 (Abstract Algebra at the full standard)
 
 ### Added

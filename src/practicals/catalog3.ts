@@ -19,6 +19,7 @@ import { LotkaVolterra, Resonance, SirFinalSize } from './experiments/de';
 import { BirthdayMatch, CltDice, GamblersRuin } from './experiments/pt';
 import { CompoundE, EuclidSteps, PrimeSieve } from './experiments/fm';
 import { CommutingPairs, NecklaceCount, PrimitiveRoots } from './experiments/aa';
+import { CoprimeChance, FermatLiars, PrimeRace } from './experiments/nt';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -758,5 +759,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the commuting test.', 'Multiply the sampled pairs both ways.', 'Read the share.', 'Compute k(G)/|G|.', 'Repeat for other groups and plot.'],
     assumptions: ['Pairs come from a seeded generator; the products are computed exactly.', 'The number of conjugacy classes is computed in the browser by conjugating every element by every element.'],
     component: CommutingPairs,
+  }),
+  /* ---------------- Mathematics: Number Theory ---------------- */
+  P({
+    id: 'prime-race',
+    title: 'The Prime Race mod 4',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'Sieve every prime up to N, sort the odd ones by their remainder mod 4, and watch the 3s keep a small lead while their share approaches one half.',
+    researchQuestion: 'Do the primes split evenly between the classes 1 and 3 mod 4?',
+    hypothesisPrompt: 'e.g. "The share of primes ≡ 3 (mod 4) approaches 1/2, but the 3s stay slightly ahead."',
+    independent: 'Bound N (1,000, 10,000, 100,000, 1,000,000).',
+    dependent: 'Share of odd primes ≡ 3 (mod 4), and the lead of the 3s over the 1s.',
+    controlled: 'The same sieve of Eratosthenes; every prime up to N is counted.',
+    procedure: ['Choose the counting method.', 'Sieve the primes up to N.', 'Read the share of 3s.', 'Compute the lead.', 'Repeat for other N and plot.'],
+    assumptions: ['The sieve is exact; no sampling is involved, so repeated runs give the same numbers.', 'The 3s lead at these four bounds, but not everywhere: the 1s first move ahead at 26,861.'],
+    component: PrimeRace,
+  }),
+  P({
+    id: 'coprime-chance',
+    title: 'The Coprime Lottery',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'Draw 2,000 random pairs from 1 to N, run Euclid’s algorithm on each, and compare the share of coprime pairs with 6/π².',
+    researchQuestion: 'How likely are two random whole numbers to have no common factor?',
+    hypothesisPrompt: 'e.g. "About 61% of pairs are coprime, whatever the range, once N is large."',
+    independent: 'Range N (10, 100, 1,000, 1,000,000).',
+    dependent: 'Share of sampled pairs with gcd 1, against the exact share over all N² pairs and the limit 6/π².',
+    controlled: '2,000 pairs drawn uniformly with replacement from a seeded generator; the same gcd test.',
+    procedure: ['Choose the coprimality test.', 'Draw the pairs and run Euclid.', 'Read the share.', 'Compute 6/π².', 'Repeat for other N and plot.'],
+    assumptions: ['Pairs come from a seeded generator, so the share varies by about one percentage point between runs.', 'The exact share over all pairs is computed in the browser by Möbius inversion.'],
+    component: CoprimeChance,
+  }),
+  P({
+    id: 'fermat-liars',
+    title: 'Fermat Liars',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'Run Fermat’s primality test on the composites 91, 341, 561 and 1,105 with 2,000 random bases, and measure how often it is fooled.',
+    researchQuestion: 'How reliable is Fermat’s test on composite numbers?',
+    hypothesisPrompt: 'e.g. "Most bases expose 91, but the Carmichael numbers 561 and 1,105 fool the test with most bases."',
+    independent: 'Composite n (91, 341, 561, 1,105).',
+    dependent: 'Share of sampled bases with a^(n−1) ≡ 1 (mod n), against the exact share over all bases.',
+    controlled: '2,000 bases drawn uniformly from 1..n − 1 with a seeded generator; exact modular powers.',
+    procedure: ['Choose the test.', 'Test the sampled bases.', 'Read the share fooled.', 'Compute the exact share from the factors.', 'Repeat for other n and plot.'],
+    assumptions: ['Bases come from a seeded generator; the modular powers are exact.', 'The formula used in the last step holds for squarefree n, which all four are.'],
+    component: FermatLiars,
   }),
 ];

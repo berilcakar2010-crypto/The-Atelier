@@ -106,6 +106,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'necklace-count': ['aa-u3-3-1', 'aa-u1-1-1'],
   'primitive-roots': ['aa-u1-1-3', 'aa-u5-5-2', 'aa-u1-1-5'],
   'commuting-pairs': ['aa-u2-2-2', 'aa-u1-1-4', 'aa-u1-1-2'],
+  'prime-race': ['nt-u1-1-4', 'nt-u2-2-1'],
+  'coprime-chance': ['nt-u1-1-2', 'nt-u3-3-1', 'nt-u1-1-3'],
+  'fermat-liars': ['nt-u2-2-4', 'nt-u2-2-3', 'nt-u4-4-3'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {
