@@ -73,6 +73,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'float-drift': ['prog-u1-1-3', 'prog-u2-2-3'],
   'search-race': ['prog-u1-1-1', 'prog-u4-4-4', 'prog-u5-5-4'],
   'euler-convergence': ['prog-u8-8-3', 'prog-u7-7-2', 'prog-u8-8-1'],
+  'mc-pi': ['sci-u5-5-2', 'sci-u5-5-1'],
+  'rk-order': ['sci-u4-4-1', 'sci-u4-4-2', 'sci-u8-8-4'],
+  'fit-decay': ['sci-u7-7-1', 'sci-u7-7-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

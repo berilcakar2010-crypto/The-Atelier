@@ -158,6 +158,7 @@ export const COMP_COURSES: CatalogCourse[] = [
   }),
   data('scientific-computing', 'Scientific Computing (Python)', {
     lv: 'UA',
+    subjectId: 'sci',
     priority: true,
     sum: 'Using Python as a scientific instrument: NumPy, plotting, numerical methods, simulation, data handling and reproducible workflows.',
     units: [

@@ -3,11 +3,13 @@
  * oversized slice cannot take the others down with it. Nothing leaves the
  * browser: there is no server and no cloud sync.
  */
-import type { AppState } from '../domain/types';
+import type { AppState, ContentSlice, Lesson, Question } from '../domain/types';
 import { applySeedPack, CONTENT_PACK, createSeedState, SCHEMA_VERSION } from '../data/seed';
 
 const PREFIX = 'atelier.v1.';
-const SLICES = ['curriculum', 'content', 'progressData', 'notes', 'settings'] as const;
+// Small, irreplaceable slices are written first, so the learner's progress is saved even if a
+// larger slice cannot be.
+const SLICES = ['progressData', 'notes', 'settings', 'curriculum', 'content'] as const;
 type SliceKey = (typeof SLICES)[number];
 
 export interface LoadResult {
@@ -39,7 +41,8 @@ export function loadState(): LoadResult {
     try {
       const raw = localStorage.getItem(PREFIX + key);
       if (!raw) continue;
-      const parsed = JSON.parse(raw);
+      let parsed = JSON.parse(raw);
+      if (key === 'content') parsed = expandContent(parsed, seed.content);
       (state as unknown as Record<SliceKey, unknown>)[key] = migrateSlice(key, parsed, seed);
       found = true;
     } catch (e) {
@@ -75,6 +78,81 @@ function migrateSlice(key: SliceKey, value: unknown, seed: AppState): unknown {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Compact storage of built-in content                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The built-in lessons and questions (several megabytes) ship with the app,
+ * so storing them again would exceed the browser's ~5 MB limit. The content
+ * slice is saved as the ids of built-in items that are unchanged, plus the
+ * full text of everything the learner created or edited. On load the
+ * unchanged items are taken from the app's built-in copy, so the restored
+ * content has exactly the same items as the saved one.
+ */
+export interface CompactContent {
+  compact: 1;
+  pack?: number;
+  builtinLessons: string[];
+  builtinQuestions: string[];
+  lessons: Record<string, Lesson>;
+  questions: Record<string, Question>;
+}
+
+let seedContent: ContentSlice | null = null;
+const seedJson = new Map<string, string>();
+const sameAsSeed = new WeakMap<object, boolean>();
+
+function builtinContent(): ContentSlice {
+  if (!seedContent) seedContent = createSeedState().content;
+  return seedContent;
+}
+
+function isUnchanged(kind: 'l' | 'q', item: Lesson | Question): boolean {
+  const known = sameAsSeed.get(item);
+  if (known !== undefined) return known;
+  const seed = builtinContent();
+  const original = kind === 'l' ? seed.lessons[item.id] : seed.questions[item.id];
+  let same = false;
+  if (original) {
+    const key = kind + item.id;
+    let json = seedJson.get(key);
+    if (json === undefined) {
+      json = JSON.stringify(original);
+      seedJson.set(key, json);
+    }
+    same = original === item || json === JSON.stringify(item);
+  }
+  sameAsSeed.set(item, same);
+  return same;
+}
+
+export function compactContent(c: ContentSlice): CompactContent {
+  const out: CompactContent = { compact: 1, pack: c.pack, builtinLessons: [], builtinQuestions: [], lessons: {}, questions: {} };
+  for (const [id, l] of Object.entries(c.lessons)) {
+    if (isUnchanged('l', l)) out.builtinLessons.push(id);
+    else out.lessons[id] = l;
+  }
+  for (const [id, q] of Object.entries(c.questions)) {
+    if (isUnchanged('q', q)) out.builtinQuestions.push(id);
+    else out.questions[id] = q;
+  }
+  return out;
+}
+
+/** Rebuilds a content slice from either storage format (full, or compact). */
+export function expandContent(raw: unknown, seed: ContentSlice): ContentSlice {
+  const c = raw as Partial<CompactContent> & Partial<ContentSlice>;
+  if (c?.compact !== 1) return raw as ContentSlice;
+  const lessons: Record<string, Lesson> = {};
+  const questions: Record<string, Question> = {};
+  for (const id of c.builtinLessons ?? []) if (seed.lessons[id]) lessons[id] = seed.lessons[id];
+  for (const id of c.builtinQuestions ?? []) if (seed.questions[id]) questions[id] = seed.questions[id];
+  Object.assign(lessons, c.lessons ?? {});
+  Object.assign(questions, c.questions ?? {});
+  return { lessons, questions, pack: c.pack };
+}
+
 let lastWritten: Partial<Record<SliceKey, unknown>> = {};
 
 export function saveState(state: AppState): string | null {
@@ -82,7 +160,7 @@ export function saveState(state: AppState): string | null {
     for (const key of SLICES) {
       const slice = state[key];
       if (lastWritten[key] === slice) continue;
-      localStorage.setItem(PREFIX + key, JSON.stringify(slice));
+      localStorage.setItem(PREFIX + key, JSON.stringify(key === 'content' ? compactContent(slice as ContentSlice) : slice));
       lastWritten[key] = slice;
     }
     return null;

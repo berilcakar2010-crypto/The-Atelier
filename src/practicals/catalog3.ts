@@ -8,6 +8,7 @@ import { ElectronDiffraction, PhotoelectricH, PhotonPolarisers } from './experim
 import { NerveConduction, RestingPotentialK, TwoPoint } from './experiments/neuro';
 import { LifFiCurve, SpikeThreshold, TmPairedPulse } from './experiments/cns';
 import { EulerConvergence, FloatDrift, SearchRace } from './experiments/prog';
+import { FitDecay, MonteCarloPi, RkOrder } from './experiments/sci';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -241,5 +242,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose a reference solution.', 'Run the simulation with the step size.', 'Read the peak of the error curve.', 'Divide by Δt.', 'Repeat for other steps and plot.'],
     assumptions: ['The simulation is real: the browser runs N ← N + Δt·rN(1 − N/K), the same update as the Python in topic 8.3.', 'The exact logistic solution is used as the true answer; the fine run (Δt = 0.001) has its own peak error of about 0.2.'],
     component: EulerConvergence,
+  }),
+  /* ---------------- Computing: Scientific Computing ---------------- */
+  P({
+    id: 'mc-pi',
+    title: 'Darts for π',
+    discipline: 'Computing',
+    emblem: 'gear',
+    summary: 'Throw up to a million seeded random darts at a square, estimate π from the fraction inside a quarter circle, and watch the standard error fall like 1/√N.',
+    researchQuestion: 'How does the standard error of a Monte Carlo estimate depend on the number of samples?',
+    hypothesisPrompt: 'e.g. "Ten times as many darts will make the error ten times smaller."',
+    independent: 'Number of darts N (10² to 10⁶).',
+    dependent: 'The π estimate and its standard error.',
+    controlled: 'The square and quarter circle, the generator and its seeding, the estimator 4 × fraction inside.',
+    procedure: ['Choose how to seed the generator.', 'Throw N darts and count the hits.', 'Read the estimate.', 'Compute the standard error.', 'Repeat for other N and plot log SE against log N.'],
+    assumptions: ['The darts are real pseudo-random numbers from a seeded generator (mulberry32), not NumPy’s PCG64, so individual estimates differ from a Python run with the same seed; the statistics are the same.', 'Reseeding before every dart is modelled as every dart landing on the first point.'],
+    component: MonteCarloPi,
+  }),
+  P({
+    id: 'rk-order',
+    title: 'Euler against RK4',
+    discipline: 'Computing',
+    emblem: 'gear',
+    summary: 'Solve the same differential equation with Euler’s method and RK4 at five step sizes, measure each error against the exact solution, and read off the order of each method.',
+    researchQuestion: 'How does the global error of Euler’s method and of RK4 depend on the step size?',
+    hypothesisPrompt: 'e.g. "Halving the step will halve both errors."',
+    independent: 'Step size h (0.4 to 0.025).',
+    dependent: 'The RK4 error at t = 2 and its gap to Euler’s error, in digits.',
+    controlled: 'The equation y′ = y cos t, y(0) = 1, the end time, the reference solution.',
+    procedure: ['Choose the reference solution.', 'Run both steppers.', 'Read the RK4 error on a log scale.', 'Compute how many digits RK4 gains.', 'Repeat for other h and plot log error against log h.'],
+    assumptions: ['Both methods are computed in double precision in the browser; nothing is simulated.', 'Comparing a run with itself is modelled as giving no information; the dial then shows the true error so the run can finish.'],
+    component: RkOrder,
+  }),
+  P({
+    id: 'fit-decay',
+    title: 'Fitting a Decay Curve',
+    discipline: 'Computing',
+    emblem: 'gear',
+    summary: 'Fit an exponential decay to 25 noisy measurements by turning the rate until the residual sum of squares is smallest, then estimate the noise from the residuals.',
+    researchQuestion: 'How does measurement noise affect a least-squares estimate of a decay rate?',
+    hypothesisPrompt: 'e.g. "More noise will bias the fitted rate upward."',
+    independent: 'Noise standard deviation σ (0.05 to 0.4).',
+    dependent: 'The fitted rate k and the residual standard deviation.',
+    controlled: 'True A = 8 and k = 0.7, 25 equally spaced times from 0 to 5, the least-squares criterion.',
+    procedure: ['Choose the fitting approach.', 'Turn k to minimise the RSS (A is fitted exactly for each k).', 'Read the residual standard deviation.', 'Repeat for other noise levels and compare the fitted k with 0.7.'],
+    assumptions: ['The data are generated with seeded normal noise (Box–Muller) in the browser; the least-squares fit is computed exactly.', 'The choice of a log-linear fit is scored but the dial always uses direct least squares.'],
+    component: FitDecay,
   }),
 ];

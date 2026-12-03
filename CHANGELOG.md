@@ -2,6 +2,18 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m10 — 2026-12-03 (Scientific Computing at the full standard; saving fixed)
+
+### Fixed
+- **Progress is saved again.** With content pack 17 the built-in lessons and questions grew past the browser’s storage limit (about 5.2 million characters in Chrome), so saving stopped with “Browser storage is full”, and progress made after that update was not stored. Built-in content is now saved as a list of unchanged item ids plus the full text of anything you created or edited, about 0.7 MB in all, and progress, notes and settings are written first. Older saves are still read.
+
+### Added
+- **Scientific Computing (Python)** is now a built-in course: 8 units and 28 topics, from notebooks and scripts, NumPy arrays, vectorisation, broadcasting and performance, through Matplotlib figures, plots and publication-quality figures, root finding, quadrature, interpolation and linear algebra with SciPy, Euler and Runge–Kutta by hand, solve_ivp, stiff systems and phase portraits, random numbers and seeds, Monte Carlo integration and stochastic simulation (random walks, branching processes, the Gillespie algorithm), pandas, data cleaning and scientific file formats, to least-squares fitting, parameter uncertainty, model comparison, project structure, version control for research, environments and testing scientific code. Every topic has study notes with runnable code, a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **28 scientific computing lab games**, many with a live plot: choose linspace points, use Amdahl’s law, size a figure, read a half-life from a semilog slope, count bisection halvings, choose trapezoid intervals, budget Euler steps, find the stability edge of a stiff decay, place a predator–prey equilibrium, plan darts for π, find the offspring mean for a 20% extinction risk, minimise a residual sum of squares by hand and break even on AIC.
+- **Three hands-on experiments that run real computations**: estimate π with up to a million seeded darts and watch the standard error fall like 1/√N, measure the orders of Euler’s method and RK4 against an exact solution, and fit a decay curve by least squares at four noise levels.
+- **Verified by running it.** Every code block and Git session in the notes is executed and its output compared, and every numeric answer, lab-game target and experiment model is recomputed (224/224 agree, `docs/verification/scientific_computing_check.py`). Each topic cites its sections of the NumPy, SciPy, Matplotlib and pandas user guides and original papers, with every DOI checked against Crossref. Report: `docs/verification/scientific-computing.md`.
+- The catalog course *Scientific Computing (Python)* now opens the live course. Content pack 18 adds it to saved data without touching existing progress.
+
 ## 2.0.0-m9 — 2026-12-02 (Programming Fundamentals at the full standard)
 
 ### Added

@@ -43,7 +43,8 @@ results = []  # (topic, label, ok, detail)
 
 
 def record(topic, label, ok, detail=''):
-    results.append((topic, label, ok, detail))
+    # NumPy booleans are coerced so that a failure is never mistaken for 'not checked'.
+    results.append((topic, label, None if ok is None else bool(ok), detail))
 
 
 def load_specs():

@@ -13,6 +13,7 @@ import { quantumMechanics } from './quantumMechanics';
 import { neuroscience } from './neuroscience';
 import { computationalNeuroscience } from './computationalNeuroscience';
 import { programmingFundamentals } from './programmingFundamentals';
+import { scientificComputing } from './scientificComputing';
 import { seedLessons } from './lessons';
 import { seedQuestions } from './questions';
 import { SIM_LINKS } from './links';
@@ -24,7 +25,7 @@ import { applyEnrichment, BUILTIN_STAMPS, enrichmentQuestions } from './enrich/k
 
 export const SCHEMA_VERSION = 1;
 /** Bump whenever built-in lessons, questions or links are added. */
-export const CONTENT_PACK = 17;
+export const CONTENT_PACK = 18;
 
 export const DEFAULT_MASTERY: MasteryCriteria = {
   minIndependent: 4,
@@ -39,7 +40,7 @@ export function createSeedState(): AppState {
   const subjects: Record<ID, Subject> = {};
   const nodes: Record<ID, CurriculumNode> = {};
   const order: ID[] = [];
-  for (const spec of [apBiology, apCalculusBC, apStatistics, botanics, philosophy, linearAlgebra, multivariableCalculus, differentialEquations, classicalMechanics, quantumMechanics, neuroscience, computationalNeuroscience, programmingFundamentals]) {
+  for (const spec of [apBiology, apCalculusBC, apStatistics, botanics, philosophy, linearAlgebra, multivariableCalculus, differentialEquations, classicalMechanics, quantumMechanics, neuroscience, computationalNeuroscience, programmingFundamentals, scientificComputing]) {
     const built = buildCourse(spec);
     subjects[built.subject.id] = built.subject;
     Object.assign(nodes, built.nodes);

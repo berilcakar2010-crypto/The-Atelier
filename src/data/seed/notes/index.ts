@@ -60,6 +60,8 @@ import { cnsE } from './cnsE';
 import { withCnsRefs } from './cnsRefs';
 import { PROG_NOTES } from './progAll';
 import { withProgRefs } from './progRefs';
+import { SCI_NOTES } from './sciAll';
+import { withSciRefs } from './sciRefs';
 
 const BIO_REFS = [{ id: 'ref-os-bio-ap', title: 'Biology for AP® Courses', author: 'OpenStax', url: 'https://openstax.org/details/books/biology-ap-courses' }];
 const CALC_REFS = [
@@ -100,6 +102,10 @@ const PROG_REFS = [
   { id: 'ref-prog-python-tutorial', title: 'The Python Tutorial', author: 'Python Software Foundation (Python 3.12 documentation)', url: 'https://docs.python.org/3.12/tutorial/index.html' },
   { id: 'ref-prog-think-python', title: 'Think Python (3rd ed.)', author: 'A. B. Downey (CC BY-NC-SA 4.0)', url: 'https://allendowney.github.io/ThinkPython' },
 ];
+const SCI_REFS = [
+  { id: 'ref-sci-numpy-guide', title: 'NumPy user guide', author: 'NumPy Developers', url: 'https://numpy.org/doc/stable/user/index.html' },
+  { id: 'ref-sci-scipy-guide', title: 'SciPy User Guide', author: 'SciPy Developers', url: 'https://docs.scipy.org/doc/scipy/tutorial/index.html' },
+];
 const NEURO_REFS = [
   { id: 'ref-purves-neuro', title: 'Neuroscience (2nd ed.)', author: 'D. Purves et al. (Sinauer, 2001; NCBI Bookshelf)', url: 'https://www.ncbi.nlm.nih.gov/books/NBK10799/' },
   { id: 'ref-os-bio-2e-neuro', title: 'Biology 2e, chapters 35–36', author: 'OpenStax', url: 'https://openstax.org/details/books/biology-2e' },
@@ -107,7 +113,7 @@ const NEURO_REFS = [
 const STATS_REFS = [{ id: 'ref-os-stats', title: 'Introductory Statistics 2e', author: 'OpenStax', url: 'https://openstax.org/details/books/introductory-statistics-2e' }];
 
 /** Every note spec, exported for tests. */
-export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD, ...deA, ...deB, ...deC, ...deD, ...cmA, ...cmB, ...cmC, ...cmD, ...qmA, ...qmB, ...qmC, ...qmD, ...neuroA, ...neuroB, ...neuroC, ...neuroD, ...cnsA, ...cnsB, ...cnsC, ...cnsD, ...cnsE, ...PROG_NOTES];
+export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD, ...deA, ...deB, ...deC, ...deD, ...cmA, ...cmB, ...cmC, ...cmD, ...qmA, ...qmB, ...qmC, ...qmD, ...neuroA, ...neuroB, ...neuroC, ...neuroD, ...cnsA, ...cnsB, ...cnsC, ...cnsD, ...cnsE, ...PROG_NOTES, ...SCI_NOTES];
 
 const bio = buildNotes([...bioA, ...bioB, extinctionNote], BIO_REFS);
 /** Extra questions that bring every topic to at least four, with a transfer item. */
@@ -125,6 +131,7 @@ const qm = buildNotes(withQmRefs([...qmA, ...qmB, ...qmC, ...qmD]), QM_REFS);
 const neuro = buildNotes(withNeuroRefs([...neuroA, ...neuroB, ...neuroC, ...neuroD]), NEURO_REFS);
 const cns = buildNotes(withCnsRefs([...cnsA, ...cnsB, ...cnsC, ...cnsD, ...cnsE]), CNS_REFS);
 const prog = buildNotes(withProgRefs(PROG_NOTES), PROG_REFS);
+const sci = buildNotes(withSciRefs(SCI_NOTES), SCI_REFS);
 
-export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons, ...de.lessons, ...cm.lessons, ...qm.lessons, ...neuro.lessons, ...cns.lessons, ...prog.lessons];
-export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...de.questions, ...cm.questions, ...qm.questions, ...neuro.questions, ...cns.questions, ...prog.questions, ...extra];
+export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons, ...de.lessons, ...cm.lessons, ...qm.lessons, ...neuro.lessons, ...cns.lessons, ...prog.lessons, ...sci.lessons];
+export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...de.questions, ...cm.questions, ...qm.questions, ...neuro.questions, ...cns.questions, ...prog.questions, ...sci.questions, ...extra];

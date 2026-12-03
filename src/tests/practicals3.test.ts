@@ -9,6 +9,7 @@ import { lamKV, PHI, passCount, N_PHOTONS, stopV } from '../practicals/experimen
 import { eK, ghkVm, ncv, pTwo, SITES } from '../practicals/experiments/neuro';
 import { detErrors, falseAlarms, lifF, lifIsi, SIGMA_N, tmPpr } from '../practicals/experiments/cns';
 import { binaryCount, driftErr, eulerErrAgainst, linearCount, loopSum, searchCounts } from '../practicals/experiments/prog';
+import { bestK, decayData, odeErr, piEstimate, profile } from '../practicals/experiments/sci';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -239,5 +240,39 @@ describe('programming practicals measure real computations', () => {
       const row = play(def, c, 6).row;
       expect(Math.abs((row.ratio as number) - eulerErrAgainst(c.value, 0) / c.value) / 200).toBeLessThan(0.05);
     }
+  });
+});
+
+describe('scientific computing practicals measure real computations', () => {
+  it('Monte Carlo darts estimate pi with a standard error that falls like 1/sqrt(N)', () => {
+    const big = piEstimate(1_000_000, 3);
+    expect(Math.abs(big.est - Math.PI)).toBeLessThan(4 * big.se);
+    expect(big.se).toBeCloseTo(1.642e-3, 4);
+    expect(piEstimate(10_000, 3).se / piEstimate(1_000_000, 3).se).toBeCloseTo(10, 0);
+    const def = defOf('mc-pi');
+    for (const c of def.conditions) {
+      const row = play(def, c, 7).row;
+      expect(Math.abs((row.logSe as number) - Math.log10(piEstimate(c.value, 7).se))).toBeLessThan(0.1);
+    }
+  });
+  it('Euler is first order and RK4 fourth order on y\' = y cos t', () => {
+    expect(odeErr(0.1, 0) / odeErr(0.05, 0)).toBeGreaterThan(1.8);
+    expect(odeErr(0.1, 0) / odeErr(0.05, 0)).toBeLessThan(2.2);
+    expect(odeErr(0.1, 1) / odeErr(0.05, 1)).toBeGreaterThan(14);
+    expect(odeErr(0.1, 1) / odeErr(0.05, 1)).toBeLessThan(18);
+    const def = defOf('rk-order');
+    for (const c of def.conditions) expect(play(def, c, 2).row.gap as number).toBeGreaterThan(1);
+  });
+  it('least squares recovers the decay rate, with residual SD close to the noise', () => {
+    const y = decayData(0.2, 5);
+    const k = bestK(y);
+    expect(Math.abs(k - 0.7)).toBeLessThan(0.08);
+    expect(profile(k, y).rss).toBeLessThanOrEqual(profile(k + 0.01, y).rss);
+    expect(profile(k, y).rss).toBeLessThanOrEqual(profile(k - 0.01, y).rss);
+    const s = Math.sqrt(profile(k, y).rss / 23);
+    expect(s).toBeGreaterThan(0.1);
+    expect(s).toBeLessThan(0.3);
+    const exact = decayData(0, 1);
+    expect(bestK(exact)).toBeCloseTo(0.7, 5);
   });
 });

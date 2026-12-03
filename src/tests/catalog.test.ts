@@ -131,7 +131,7 @@ describe('academic catalog data', () => {
     expect(priority.map((c) => c.id).sort()).toEqual(
       [
         'history-of-philosophy', 'machine-learning',
-        'research-methodology', 'scientific-computing',
+        'research-methodology',
         'world-history',
       ].sort(),
     );
