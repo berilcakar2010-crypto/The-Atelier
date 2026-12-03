@@ -2,6 +2,52 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m19 — 2026-12-03 (Number Theory at the full standard)
+
+### Added
+- **Number Theory** is now a built-in course, with 4 units and 14 topics. It runs from the division algorithm, Euclid’s algorithm, unique factorisation and the distribution of primes, through modular arithmetic, linear congruences, the Chinese remainder theorem and the theorems of Fermat, Euler and Wilson, to multiplicative functions, primitive roots and quadratic reciprocity, and finally Diophantine equations, continued fractions and RSA.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Each topic cites chapters of Raji’s free *Elementary Number Theory*, and of Judson’s *Abstract Algebra* where it covers the same ground.
+- **14 number theory lab games**. Among them:
+  - convert 2026 to base 7, climb Euclid’s staircase and sieve for divisor counts;
+  - cast out nines, hunt modular inverses and open a Chinese-remainder lock;
+  - search for perfect numbers, test generators mod 13 and find square roots mod 13;
+  - pay with stamps, climb the Pell ladder and build a toy RSA key.
+- **Three hands-on experiments**:
+  - the prime race between the classes 1 and 3 mod 4, up to a million;
+  - the chance that two random numbers are coprime, against 6/π²;
+  - how often Fermat’s test is fooled by 91, 341 and the Carmichael numbers 561 and 1,105.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 92 statements in prose, every lab-game slider and every experiment model, using brute-force search, SymPy’s number theory and continued fractions, and a NumPy totient sieve. All 229 checks agree (`docs/verification/number_theory_check.py`; report `docs/verification/number-theory.md`).
+
+## 2.0.0-m18 — 2026-12-03 (Abstract Algebra at the full standard)
+
+### Added
+- **Abstract Algebra** is now a built-in course, with 5 units and 20 topics. It runs from the group axioms, subgroups, cyclic and permutation groups and Lagrange’s theorem, through homomorphisms, normal subgroups, quotients and the isomorphism theorems, group actions, Burnside’s lemma, the Sylow theorems and finite abelian groups, to rings, ideals, polynomial rings, integral domains and unique factorisation, and finally field extensions, finite fields, the Galois correspondence and the insolvability of the quintic.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Each topic cites chapters of Judson’s free *Abstract Algebra: Theory and Applications*.
+- **20 algebra lab games**. Among them:
+  - find element orders on a clock and count subgroups and generators;
+  - restore a shuffled deck, run Fermat’s little theorem and forge homomorphisms;
+  - sort conjugacy classes, build quotients, count necklaces and run a Sylow census;
+  - find square roots mod 7, factor Gaussian integers and climb a tower of fields;
+  - forge finite fields, match a Galois lattice, and chase a root of a quintic that has no formula.
+- **Three hands-on experiments**:
+  - counting necklaces by brute force against Burnside’s lemma;
+  - hunting primitive roots mod p against φ(p − 1)/(p − 1);
+  - measuring how often random elements of S₃, D₄, S₄ and S₅ commute against k(G)/|G|.
+- **Verified independently.** The checker recomputes all 100 numeric answers, 42 statements in prose, every lab-game slider and every experiment model. It uses brute-force enumeration, SymPy permutation groups, polynomial factorisation over ℤₚ, minimal polynomials and a hand-built GF(81). All 230 checks agree (`docs/verification/abstract_algebra_check.py`; report `docs/verification/abstract-algebra.md`).
+
+## 2.0.0-m17 — 2026-12-03 (Foundations of Mathematics at the full standard)
+
+### Added
+- **Foundations of Mathematics** is now a built-in course: 4 units and 17 topics. They run from propositions, quantifiers and the main proof methods (direct, contrapositive, contradiction, induction) through sets, relations, functions and cardinality, the number systems from the integers to the complex numbers, and a review of polynomials, exponentials, logarithms, trigonometry and sigma notation. Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game. Each topic cites chapters of Hammack’s free *Book of Proof* or sections of OpenStax *Precalculus 2e*.
+- **17 foundations lab games**. In them you size truth tables, hunt counterexamples, find where $n^2+n+41$ stops being prime, apply the pigeonhole principle, balance a Venn diagram, count partitions and injections, walk Cantor’s diagonal, run Euclid’s algorithm, find repeating decimals, bisect towards √2, rotate complex numbers, find the roots of a cubic, set a doubling rate, read the unit circle and sum geometric series.
+- **Three hands-on experiments**:
+  - the sieve of Eratosthenes up to 100,000, against the prime number theorem’s density 1/ln N;
+  - the average number of steps of Euclid’s algorithm on 2,000 random pairs, against the logarithmic law (12 ln 2/π²) ln N;
+  - compound interest approaching e as the compounding gets finer, with the gap shrinking like e/(2n).
+- **Verified independently.** The script recomputes all 85 numeric answers, 21 numbers in prose, every lab-game slider and every experiment model. It uses truth tables, brute-force enumeration, SymPy, exact fractions, complex arithmetic and an independent simulation. All 193 checks agree (`docs/verification/foundations_of_mathematics_check.py`; report `docs/verification/foundations-of-mathematics.md`).
+
 ## 2.0.0-m16 — 2026-12-03 (Probability Theory at the full standard)
 
 ### Added

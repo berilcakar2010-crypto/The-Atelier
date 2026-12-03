@@ -11,6 +11,7 @@ const appl = dept('math', 'math-appl');
 export const MATH_COURSES: CatalogCourse[] = [
   calc('foundations-of-mathematics', 'Foundations of Mathematics', {
     lv: 'FIU',
+    subjectId: 'fm',
     sum: 'The language of mathematics: logic, sets, functions, proof techniques and the number systems everything else is built on.',
     units: [
       'Logic and Proof :: Propositions and connectives; Quantifiers; Direct proof; Contradiction and contrapositive; Mathematical induction',
@@ -102,6 +103,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   alg('abstract-algebra', 'Abstract Algebra', {
     lv: 'AG',
+    subjectId: 'aa',
     sum: 'Groups, rings and fields: the algebraic structures behind symmetry, arithmetic and equations.',
     units: [
       'Groups :: Definition and examples; Subgroups; Cyclic groups; Permutation groups; Cosets and Lagrange’s theorem',
@@ -114,6 +116,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   alg('number-theory', 'Number Theory', {
     lv: 'UA',
+    subjectId: 'nt',
     sum: 'Properties of the integers: divisibility, primes, congruences and their modern use in cryptography.',
     units: [
       'Divisibility and Primes :: Division algorithm; GCD and Euclid’s algorithm; Fundamental theorem of arithmetic; Distribution of primes',
