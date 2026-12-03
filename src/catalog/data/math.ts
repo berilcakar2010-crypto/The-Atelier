@@ -199,12 +199,20 @@ export const MATH_COURSES: CatalogCourse[] = [
   anal('functional-analysis', 'Functional Analysis', {
     kind: 'pathway',
     lv: 'GR',
+    subjectId: 'fa',
     sum: 'Infinite-dimensional linear algebra: normed, Banach and Hilbert spaces and operators on them.',
-    units: ['Normed and Banach Spaces', 'Hilbert Spaces', 'Bounded Linear Operators', 'The Big Theorems (Hahn–Banach, open mapping, uniform boundedness)', 'Spectral Theory'],
+    units: [
+      'Normed and Banach Spaces :: Normed spaces and norms; Banach spaces and completeness; Finite versus infinite dimensions',
+      'Hilbert Spaces :: Inner products and orthogonality; Orthogonal projections; Orthonormal bases and Fourier series',
+      'Bounded Linear Operators :: Bounded operators and operator norms; Dual spaces and the Riesz representation theorem; Adjoints',
+      'The Big Theorems :: Hahn–Banach theorem; Baire category and uniform boundedness; Open mapping and closed graph theorems',
+      'Spectral Theory :: Spectrum of an operator; Compact operators; Spectral theorem for compact self-adjoint operators',
+    ],
     rel: 'prerequisite:measure-theory, prerequisite:linear-algebra, applies:quantum-mechanics',
   }),
   disc('discrete-mathematics', 'Discrete Mathematics', {
     lv: 'IUA',
+    subjectId: 'dm',
     sum: 'Logic, counting, recurrences, graphs and discrete probability: the mathematics of computer science.',
     units: [
       'Logic and Proof :: Propositional and predicate logic; Proof strategies; Induction and recursion',
@@ -218,8 +226,16 @@ export const MATH_COURSES: CatalogCourse[] = [
   disc('advanced-graph-theory', 'Advanced Graph Theory', {
     kind: 'pathway',
     lv: 'AG',
+    subjectId: 'agt',
     sum: 'Matchings, flows, colourings, extremal and spectral graph theory and random graphs.',
-    units: ['Matchings and Factors', 'Connectivity and Network Flows', 'Colouring', 'Extremal Graph Theory', 'Spectral Graph Theory', 'Random Graphs'],
+    units: [
+      'Matchings and Factors :: Augmenting paths and maximum matchings; Hall’s theorem and bipartite matching; Tutte’s theorem and perfect matchings',
+      'Connectivity and Network Flows :: Vertex and edge connectivity; Menger’s theorem; Maximum flow and minimum cut',
+      'Colouring :: Vertex colouring bounds; Edge colouring; Chromatic polynomials',
+      'Extremal Graph Theory :: Turán’s theorem; Ramsey numbers; Forbidden bipartite subgraphs',
+      'Spectral Graph Theory :: Adjacency spectra; The Laplacian; Expansion and Cheeger’s inequality',
+      'Random Graphs :: The Erdős–Rényi model; Thresholds; The giant component',
+    ],
     rel: 'prerequisite:discrete-mathematics, applies:network-science',
   }),
   prob('probability-theory', 'Probability Theory', {
@@ -241,6 +257,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   prob('mathematical-statistics', 'Mathematical Statistics', {
     lv: 'AG',
+    subjectId: 'ms',
     sum: 'The theory behind statistical inference: estimation, likelihood, hypothesis testing and linear models.',
     units: [
       'Sampling Distributions :: Statistics and sampling distributions; Chi-square, t and F distributions',

@@ -124,6 +124,18 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'cantor-measure': ['mt-u2-2-3', 'mt-u2-2-1'],
   'escaping-mass': ['mt-u4-4-3', 'mt-u4-4-2'],
   'fubini-blowup': ['mt-u5-5-2', 'mt-u5-5-1'],
+  'l2-projection': ['fa-u2-2-2', 'fa-u2-2-3'],
+  'square-energy': ['fa-u2-2-3', 'fa-u4-4-2'],
+  'kernel-eigen': ['fa-u5-5-3', 'fa-u5-5-2'],
+  'derangement-count': ['dm-u2-2-3', 'dm-u5-5-2'],
+  'no-adjacent-ones': ['dm-u3-3-1', 'dm-u3-3-2'],
+  'spanning-trees': ['dm-u4-4-3', 'dm-u2-2-1'],
+  'giant-component': ['agt-u6-6-3', 'agt-u6-6-2'],
+  'greedy-vs-maximum': ['agt-u1-1-1', 'agt-u1-1-2'],
+  'cheeger-cycles': ['agt-u5-5-3', 'agt-u5-5-2'],
+  'interval-coverage': ['ms-u3-3-2', 'ms-u3-3-1'],
+  'uniform-estimators': ['ms-u2-2-3', 'ms-u2-2-1'],
+  'binomial-power': ['ms-u4-4-3', 'ms-u4-4-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

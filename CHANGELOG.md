@@ -2,6 +2,103 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m28 — 2026-12-03 (Mathematical Statistics at the full standard)
+
+### Added
+- **Mathematical Statistics** is now a built-in course, with 6 units and 17 topics. It covers:
+  - statistics and sampling distributions, and the χ², t and F distributions;
+  - the method of moments, maximum likelihood, bias, variance and MSE, and sufficiency;
+  - pivotal quantities and asymptotic intervals (Wald, Wilson, the delta method);
+  - the Neyman–Pearson lemma, likelihood-ratio tests and power;
+  - least squares, inference in regression and one-way ANOVA;
+  - priors and posteriors, conjugacy and credible intervals.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a section of Penn State’s STAT 415 notes (CC BY-NC 4.0).
+- **17 statistics lab games**. Among them: shrink a standard error, find the MLE on a likelihood curve, count the sequences behind a sufficient statistic, size a study for 80% power, fit a slope by least squares, run an ANOVA and update a coin’s posterior.
+- **Three hands-on experiments**:
+  - the exact coverage of Wald and Wilson intervals for a proportion, summed over every possible count;
+  - 20,000 seeded uniform samples comparing the estimators 2X̄ and (n + 1)/n · max;
+  - the exact power curve of a binomial test.
+- **Verified independently.** The checker recomputes all 85 numeric answers, 60 prose statements, 77 lab-game list items (58 by computation), every slider and every experiment model, with SciPy, SymPy, exact fractions and numerical integration; 303 of 303 checks agree (`docs/verification/mathematical_statistics_check.py`; report `docs/verification/mathematical-statistics.md`).
+
+## 2.0.0-m27 — 2026-12-03 (Advanced Graph Theory at the full standard)
+
+### Added
+- **Advanced Graph Theory** is now a built-in course, with 6 units and 18 topics. It covers:
+  - augmenting paths and maximum matchings, Hall’s and König’s theorems, and Tutte’s theorem;
+  - vertex and edge connectivity, Menger’s theorem, and maximum flows and minimum cuts;
+  - bounds on the chromatic number (Brooks, Mycielski), edge colouring (Vizing, König) and chromatic polynomials;
+  - Turán’s theorem, Ramsey numbers, and graphs without 4-cycles;
+  - adjacency spectra, the Laplacian and the matrix-tree theorem, and expansion with Cheeger’s inequality;
+  - the Erdős–Rényi model, thresholds, and the giant component.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Units 1–4 and 6 cite chapters of Diestel’s *Graph Theory*; unit 5 cites Spielman’s draft *Spectral and Algebraic Graph Theory*.
+- **18 graph-theory lab games**. Among them:
+  - pair everyone in Kₙ, count bipartite matchings and domino tilings;
+  - budget a k-edge-connected network, count corner-to-corner routes in a cube, and count cuts;
+  - grow Mycielski graphs, schedule a league and colour a ring;
+  - find Mantel’s extremal graph, bound R(k, k) and count incidences of projective planes;
+  - tune eigenvalues of K₄,ₙ, count spanning trees of K₂,ₙ and meet the Ramanujan bound;
+  - count triangles in G(n, ½), move through the connectivity window and grow the giant component.
+- **Three hands-on experiments**:
+  - seeded random graphs G(1500, c/n) built in the browser, with the largest component measured by union–find and compared with ζ(c);
+  - greedy matching against a maximum matching found by augmenting paths, on random bipartite graphs;
+  - the Laplacian of cycles diagonalised by Jacobi rotations next to an exhaustive search for the Cheeger constant.
+- **Verified independently.** The checker recomputes all 90 numeric answers, 72 prose statements, 87 lab-game list items (78 by computation), every slider and every experiment model, mostly by exhaustive search; 331 of 331 checks agree (`docs/verification/advanced_graph_theory_check.py`; report `docs/verification/advanced-graph-theory.md`).
+
+### Fixed while verifying
+- The expansion note gave h(Kₙ) = ⌊n/2⌋; exhaustive search shows ⌈n/2⌉ (the two agree for even n). The note now says ⌈n/2⌉.
+
+## 2.0.0-m26 — 2026-12-03 (Discrete Mathematics at the full standard)
+
+### Added
+- **Discrete Mathematics** is now a built-in course, with 5 units and 17 topics. It covers:
+  - propositional and predicate logic, proof strategies, and induction and recursion;
+  - permutations and combinations, the pigeonhole principle, inclusion–exclusion and generating functions;
+  - recurrence relations, solving linear recurrences, and divide-and-conquer recurrences with the master theorem;
+  - graph terminology, paths, cycles and connectivity, trees, and planarity and colouring;
+  - sample spaces, expectation and the probabilistic method.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Units 1–4 cite chapters of Levin’s *Discrete Mathematics: An Open Introduction* (CC BY-SA 4.0); unit 5 cites Grinstead & Snell’s *Introduction to Probability*.
+- **17 discrete-mathematics lab games**. Among them:
+  - count truth-table rows, build squares from odd numbers and stack the Tower of Hanoi;
+  - count handshakes, crowd birth months, derange letters and read coefficients of generating functions;
+  - double savings, solve a recurrence with roots 2 and −1 and sort by halves;
+  - count hypercube edges, walks in K₄, labelled trees and the edges a planar graph allows;
+  - meet the birthday surprise, collect every coupon and colour Kₙ at random.
+- **Three hands-on experiments**:
+  - every permutation of 3, 4, 6 and 8 objects listed, with the share of derangements approaching 1/e;
+  - every binary string of length 4 to 16 tested for adjacent 1s, with the ratio of counts approaching the golden ratio;
+  - every set of n − 1 edges of K₃ to K₆ tested for cycles, matching Cayley’s formula nⁿ⁻².
+- **Verified independently.** The checker recomputes all 85 numeric answers, 55 prose statements, 80 lab-game list items (70 by computation), every slider and every experiment model, mostly by brute-force enumeration; 284 of 284 checks agree (`docs/verification/discrete_mathematics_check.py`; report `docs/verification/discrete-mathematics.md`).
+
+## 2.0.0-m25 — 2026-12-03 (Functional Analysis at the full standard)
+
+### Added
+- **Functional Analysis** is now a built-in course, with 5 units and 15 topics. It covers:
+  - normed spaces, Banach spaces and completeness, and how finite and infinite dimensions differ;
+  - inner products, orthogonal projections, orthonormal bases and Fourier series with Parseval’s identity;
+  - bounded operators and operator norms, dual spaces with the Riesz representation theorem, and adjoints;
+  - the Hahn–Banach theorem, Baire category with uniform boundedness, and the open mapping and closed graph theorems;
+  - the spectrum, compact operators and the spectral theorem for compact self-adjoint operators.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites chapters of Axler’s open-access *Measure, Integration & Real Analysis*.
+- **15 functional-analysis lab games**. Among them:
+  - shrink ℓᵖ norms, bring ramps close to a step and watch equivalence constants grow with dimension;
+  - find the angle between functions, the best line through a parabola and the energy in the first Fourier terms;
+  - stretch a shear, measure a functional, pair the Volterra operator with its adjoint;
+  - extend a functional without raising its norm, grow the Lebesgue constants and bound an inverse;
+  - approach the spectral radius by Gelfand’s formula, truncate a compact operator and maximise a Rayleigh quotient.
+- **Three hands-on experiments**:
+  - the best polynomial approximation to |x| in L²[−1, 1] for degrees 0, 2, 4 and 8, by Gram–Schmidt;
+  - the share of a square wave’s energy carried by its Fourier terms up to N = 1, 3, 9 and 27;
+  - the top eigenvalue of the min(x, y) integral operator by power iteration, approaching 4/π² with error about 1/(12n²).
+- **Verified independently.** The checker recomputes all 75 numeric answers, 45 prose statements, 70 lab-game list items (45 by computation), every slider and every experiment model; 250 of 250 checks agree (`docs/verification/functional_analysis_check.py`; report `docs/verification/functional-analysis.md`).
+
+### Fixed while verifying
+- The “Energy in the first terms” game said twelve sine terms carry 95.13% of the energy; the exact share is 95.14%.
+- The “Bounding the inverse” game said s ≈ 0.45 gives ‖T⁻¹‖ = 2; the exact value is s = √(19/60) ≈ 0.563, and the slider step is now 0.001 so it can be reached.
+
 ## 2.0.0-m24 — 2026-12-03 (Measure Theory at the full standard)
 
 ### Added

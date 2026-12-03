@@ -26,6 +26,10 @@ import { angleSum, capDegrees, ELLIPSE_LENGTH, polygonLength, SPHERE_POINTS, sph
 import { bernstein, bernsteinError, darboux, GAUSS_INTEGRAL, leibniz } from '../practicals/experiments/ra';
 import { QUARTIC_EXACT, quarticIntegral, trapezoidCauchy, windingDegrees } from '../practicals/experiments/ca';
 import { absDouble, absDoubleExact, cantorIntervals, cantorLength, spike, spikeIntegral } from '../practicals/experiments/mt';
+import { absFitError, MIN_TOP, minKernelTop, squareCoeff, squareShare } from '../practicals/experiments/fa';
+import { countDerangements, countNo11, countSpanningTrees, no11Ratio, PHI as GOLDEN } from '../practicals/experiments/dm';
+import { bipartiteGraph, cheegerRatio, cycleData, greedyMatching, largestShare, maximumMatching, zeta } from '../practicals/experiments/agt';
+import { binomPower, coverage, POWER_CUT, POWER_N, uniformMse } from '../practicals/experiments/ms';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -738,5 +742,90 @@ describe('measure theory practicals build the Cantor set, watch mass pile up and
   it('∫∫|f| on [ε, 1]² matches ln(1/ε) − arctan(1/ε) + arctan ε', () => {
     for (const e of [0.1, 0.01, 0.001, 0.0001]) expect(absDouble(e)).toBeCloseTo(absDoubleExact(e), 8);
     expect(absDoubleExact(0.1)).toBeCloseTo(0.931126, 5);
+  });
+});
+
+describe('functional analysis practicals project |x|, sum Fourier energy and find a kernel eigenvalue', () => {
+  it('the best constant for |x| on [−1, 1] is 1/2, with L² error √(1/6), and the error falls with degree', () => {
+    expect(absFitError(0)).toBeCloseTo(Math.sqrt(1 / 6), 8);
+    expect(absFitError(2)).toBeLessThan(absFitError(0));
+    expect(absFitError(8)).toBeLessThan(absFitError(4));
+    expect(absFitError(8)).toBeGreaterThan(0);
+  });
+  it('the square wave has bₖ = 4/(πk) for odd k and 0 for even k', () => {
+    expect(squareCoeff(1)).toBeCloseTo(4 / Math.PI, 6);
+    expect(squareCoeff(3)).toBeCloseTo(4 / (3 * Math.PI), 6);
+    expect(Math.abs(squareCoeff(2))).toBeLessThan(1e-9);
+    let exact = 0;
+    for (let k = 1; k <= 27; k += 2) exact += 1 / (k * k);
+    expect(squareShare(27)).toBeCloseTo((8 / Math.PI ** 2) * exact, 6);
+  });
+  it('the min(x, y) eigenvalue approaches 4/π² from above, with n² × error near 1/12', () => {
+    for (const n of [5, 10, 20, 40]) expect(minKernelTop(n)).toBeGreaterThan(MIN_TOP);
+    expect((minKernelTop(40) - MIN_TOP) * 1600).toBeCloseTo(1 / 12, 3);
+  });
+});
+
+describe('discrete mathematics practicals count derangements, strings without 11 and spanning trees', () => {
+  it('derangements of 3, 4, 6 and 8 objects are 2, 9, 265 and 14833', () => {
+    expect([3, 4, 6, 8].map(countDerangements)).toEqual([2, 9, 265, 14833]);
+  });
+  it('strings without 11 are Fibonacci numbers and their ratio approaches φ from below', () => {
+    expect([4, 8, 12, 16].map(countNo11)).toEqual([8, 55, 377, 2584]);
+    for (const n of [4, 8, 12, 16]) expect(no11Ratio(n)).toBeLessThan(GOLDEN);
+    expect(GOLDEN - no11Ratio(16)).toBeLessThan(1e-6);
+  });
+  it('Kₙ has nⁿ⁻² spanning trees among C(C(n, 2), n − 1) edge sets', () => {
+    expect([3, 4, 5, 6].map((n) => countSpanningTrees(n).trees)).toEqual([3, 16, 125, 1296]);
+    expect([3, 4, 5, 6].map((n) => countSpanningTrees(n).subsets)).toEqual([3, 20, 210, 3003]);
+  });
+});
+
+describe('advanced graph theory practicals measure the giant component, matchings and Cheeger’s inequality', () => {
+  it('the largest component is tiny below c = 1 and near ζ(c) above it', () => {
+    expect(largestShare(0.5)).toBeLessThan(0.05);
+    for (const c of [1.5, 2, 3]) expect(Math.abs(largestShare(c) - zeta(c))).toBeLessThan(0.05);
+    expect(zeta(2)).toBeCloseTo(0.7968, 4);
+  });
+  it('greedy reaches at least half of the maximum matching, which is at least as large', () => {
+    for (const d of [1, 2, 3, 5]) {
+      const adj = bipartiteGraph(d);
+      const g = greedyMatching(adj);
+      const m = maximumMatching(adj);
+      expect(m).toBeGreaterThanOrEqual(g);
+      expect(2 * g).toBeGreaterThanOrEqual(m);
+    }
+  });
+  it('cycles have μ₂ = 2 − 2cos(2π/n), h = 4/n, and h within Cheeger’s bounds', () => {
+    for (const n of [6, 8, 12, 16]) {
+      const [mu, h] = cycleData(n);
+      expect(mu).toBeCloseTo(2 - 2 * Math.cos((2 * Math.PI) / n), 8);
+      expect(h).toBeCloseTo(4 / n, 10);
+      expect(mu / 2).toBeLessThanOrEqual(h + 1e-12);
+      expect(h).toBeLessThanOrEqual(Math.sqrt(4 * mu));
+      expect(cheegerRatio(n)).toBeCloseTo(1 / (n * Math.sin(Math.PI / n)), 8);
+    }
+  });
+});
+
+describe('mathematical statistics practicals compute coverage, estimator MSE and power', () => {
+  it('Wald coverage at p = 0.1 falls well short of 95% for small n, and Wilson does better', () => {
+    expect(coverage(10, 0.1, 'wald')).toBeCloseTo(0.6497, 3);
+    expect(coverage(20, 0.1, 'wald')).toBeCloseTo(0.876, 3);
+    expect(coverage(10, 0.1, 'wilson')).toBeCloseTo(0.9298, 3);
+    for (const n of [10, 20, 50]) expect(coverage(n, 0.1, 'wilson')).toBeGreaterThan(coverage(n, 0.1, 'wald'));
+  });
+  it('the maximum-based estimator beats 2X̄ by about (n + 2)/3', () => {
+    for (const n of [2, 5, 10, 20]) {
+      const { mom, max } = uniformMse(n, 20000);
+      expect(mom).toBeCloseTo(1 / (3 * n), 1);
+      expect(Math.abs(mom / max / ((n + 2) / 3) - 1)).toBeLessThan(0.1);
+    }
+  });
+  it('the binomial test has size 0.0207 and the power listed in the notes', () => {
+    expect(POWER_N).toBe(20);
+    expect(POWER_CUT).toBe(15);
+    expect(binomPower(0.5)).toBeCloseTo(0.0207, 4);
+    expect([0.6, 0.7, 0.8, 0.9].map((p) => Number(binomPower(p).toFixed(4)))).toEqual([0.1256, 0.4164, 0.8042, 0.9887]);
   });
 });
