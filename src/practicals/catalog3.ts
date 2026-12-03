@@ -24,6 +24,7 @@ import { CantorDimension, FiniteTopologies, HammingDecoder } from './experiments
 import { CurvePolygons, ParallelTransport, SphereTriangles } from './experiments/dg';
 import { BernsteinApprox, DarbouxSums, LeibnizSeries } from './experiments/ra';
 import { ResidueIntegral, TrapezoidContour, ZeroCounting } from './experiments/ca';
+import { CantorMeasure, EscapingMass, FubiniBlowup } from './experiments/mt';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -993,5 +994,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the check.', 'Integrate numerically.', 'Read the truncated integral.', 'Scale the tail.', 'Repeat for other R and plot.'],
     assumptions: ['Simpson’s rule with 20,000 panels is accurate far beyond the digits shown.', 'The residue value π/√2 comes from the poles e^(iπ/4) and e^(3iπ/4) in the upper half-plane.'],
     component: ResidueIntegral,
+  }),
+  /* ---------------- Mathematics: Measure Theory ---------------- */
+  P({
+    id: 'cantor-measure',
+    title: 'Removing Middle Thirds',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Build the Cantor construction to stages 1, 2, 4 and 8, count the intervals left and measure their total length.',
+    researchQuestion: 'How much length is left in the Cantor construction, and what does that say about the Cantor set?',
+    hypothesisPrompt: 'e.g. "The length falls like (2/3)ⁿ, so the Cantor set has measure 0."',
+    independent: 'Stage n (1, 2, 4, 8).',
+    dependent: 'Number of intervals, total length left, and the length of one interval.',
+    controlled: 'Start from [0, 1]; remove the open middle third of every interval at each stage.',
+    procedure: ['Choose the method.', 'Build the intervals.', 'Read the total length.', 'Find the length of one interval.', 'Repeat for other stages and plot.'],
+    assumptions: ['The intervals are computed in floating point; lengths agree with (2/3)ⁿ and 3⁻ⁿ far beyond the digits shown.', 'The Cantor set is the intersection of all stages, so its measure is the limit of the lengths.'],
+    component: CantorMeasure,
+  }),
+  P({
+    id: 'escaping-mass',
+    title: 'Mass that Piles Up at Zero',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Integrate fₙ(x) = n²x e^(−nx) over [0, 1] for n from 1 to 64 and compare with its value at x = 1/2, which tends to 0.',
+    researchQuestion: 'Does the integral of a pointwise limit always equal the limit of the integrals?',
+    hypothesisPrompt: 'e.g. "The integrals tend to 1 although fₙ → 0 at every point."',
+    independent: 'Index n (1, 4, 16, 64).',
+    dependent: 'The integral of fₙ over [0, 1] and the value fₙ(1/2).',
+    controlled: 'Simpson’s rule with 20,000 panels on [0, 1].',
+    procedure: ['Choose the method.', 'Integrate numerically.', 'Read the integral.', 'Evaluate at x = 1/2.', 'Repeat for other n and plot.'],
+    assumptions: ['Simpson’s rule with 20,000 panels is accurate far beyond the digits shown; the exact integral is 1 − (1 + n)e^(−n).', 'No integrable function dominates every fₙ, so the dominated convergence theorem does not apply.'],
+    component: EscapingMass,
+  }),
+  P({
+    id: 'fubini-blowup',
+    title: 'When Fubini Fails',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Integrate |(x² − y²)/(x² + y²)²| over [ε, 1]² for ε from 0.1 to 0.0001 and watch it grow like ln(1/ε).',
+    researchQuestion: 'Why do the two iterated integrals of (x² − y²)/(x² + y²)² over the unit square disagree?',
+    hypothesisPrompt: 'e.g. "∫∫|f| is infinite, so Fubini’s theorem does not apply."',
+    independent: 'Cut-off ε (0.1, 0.01, 0.001, 0.0001).',
+    dependent: 'The integral of |f| over [ε, 1]², and that integral minus ln(1/ε).',
+    controlled: 'Exact inner integral in y; Simpson’s rule in ln x with 4,000 panels.',
+    procedure: ['Choose the check.', 'Integrate |f| over the square.', 'Read the integral.', 'Subtract ln(1/ε).', 'Repeat for other ε and plot.'],
+    assumptions: ['The inner integral uses the antiderivative y/(x² + y²), so only the outer integral is numerical.', 'The exact value is ln(1/ε) − arctan(1/ε) + arctan ε.'],
+    component: FubiniBlowup,
   }),
 ];

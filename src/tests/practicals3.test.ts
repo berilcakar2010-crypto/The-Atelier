@@ -25,6 +25,7 @@ import { blockError, cantorRun, CODEWORDS, enumerateTopologies, hammingRun, minD
 import { angleSum, capDegrees, ELLIPSE_LENGTH, polygonLength, SPHERE_POINTS, sphereRun, transport } from '../practicals/experiments/dg';
 import { bernstein, bernsteinError, darboux, GAUSS_INTEGRAL, leibniz } from '../practicals/experiments/ra';
 import { QUARTIC_EXACT, quarticIntegral, trapezoidCauchy, windingDegrees } from '../practicals/experiments/ca';
+import { absDouble, absDoubleExact, cantorIntervals, cantorLength, spike, spikeIntegral } from '../practicals/experiments/mt';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -720,5 +721,22 @@ describe('complex analysis practicals sample a contour, count zeros and check a 
   it('the truncated integral approaches π/√2 with tail about 2/(3R³)', () => {
     expect(QUARTIC_EXACT).toBeCloseTo(2.221441469, 8);
     expect((QUARTIC_EXACT - quarticIntegral(20)) * 8000).toBeCloseTo(2 / 3, 3);
+  });
+});
+
+describe('measure theory practicals build the Cantor set, watch mass pile up and test Fubini', () => {
+  it('the Cantor stages leave 2ⁿ intervals of total length (2/3)ⁿ', () => {
+    for (const n of [1, 2, 4, 8]) {
+      expect(cantorIntervals(n)).toHaveLength(2 ** n);
+      expect(cantorLength(n)).toBeCloseTo((2 / 3) ** n, 12);
+    }
+  });
+  it('∫₀¹ n²x e^(−nx) dx = 1 − (1 + n)e^(−n) while fₙ(1/2) → 0', () => {
+    for (const n of [1, 4, 16, 64]) expect(spikeIntegral(n)).toBeCloseTo(1 - (1 + n) * Math.exp(-n), 8);
+    expect(spike(64, 0.5)).toBeLessThan(1e-9);
+  });
+  it('∫∫|f| on [ε, 1]² matches ln(1/ε) − arctan(1/ε) + arctan ε', () => {
+    for (const e of [0.1, 0.01, 0.001, 0.0001]) expect(absDouble(e)).toBeCloseTo(absDoubleExact(e), 8);
+    expect(absDoubleExact(0.1)).toBeCloseTo(0.931126, 5);
   });
 });

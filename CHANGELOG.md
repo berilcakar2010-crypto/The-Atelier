@@ -2,6 +2,31 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m24 — 2026-12-03 (Measure Theory at the full standard)
+
+### Added
+- **Measure Theory** is now a built-in course, with 6 units and 15 topics. It covers:
+  - σ-algebras, measures and continuity of measure, and outer measure with Carathéodory’s construction;
+  - Lebesgue outer measure, Lebesgue measurable sets, the Cantor set and the Vitali set;
+  - measurable functions, simple-function approximation and modes of convergence with Egorov’s theorem;
+  - the Lebesgue integral and the monotone and dominated convergence theorems;
+  - product measures and the Tonelli and Fubini theorems;
+  - Lᵖ norms, Hölder’s inequality, completeness and inclusions.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites chapters of Axler’s open-access *Measure, Integration & Real Analysis*.
+- **15 measure-theory lab games**. Among them:
+  - count the measurable sets, toss until heads and cover two intervals;
+  - stretch an interval, add up disjoint pieces and remove middle thirds;
+  - round down to dyadic levels and make convergence uniform off a small set;
+  - integrate a simple function, fill in a singularity and watch mass pile up;
+  - find areas by slices and see when the order of integration matters;
+  - push Lᵖ norms towards the maximum and find where a singularity stops being integrable.
+- **Three hands-on experiments**:
+  - the Cantor construction built to stages 1, 2, 4 and 8, with total length (2/3)ⁿ;
+  - ∫₀¹ n²x e^(−nx) dx tending to 1 while the functions tend to 0;
+  - ∫∫|(x² − y²)/(x² + y²)²| on [ε, 1]² growing like ln(1/ε), the reason Fubini fails.
+- **Verified independently.** The checker recomputes all 75 numeric answers, 52 prose statements, 74 lab-game list items (49 by computation), every slider and every experiment model; 258 of 258 checks agree (`docs/verification/measure_theory_check.py`; report `docs/verification/measure-theory.md`).
+
 ## 2.0.0-m23 — 2026-12-03 (Complex Analysis at the full standard)
 
 ### Added

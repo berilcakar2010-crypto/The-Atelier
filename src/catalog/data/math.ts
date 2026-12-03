@@ -184,8 +184,16 @@ export const MATH_COURSES: CatalogCourse[] = [
   anal('measure-theory', 'Measure Theory', {
     kind: 'pathway',
     lv: 'GR',
+    subjectId: 'mt',
     sum: 'Lebesgue measure and integration, the foundation of modern probability and functional analysis.',
-    units: ['σ-algebras and Measures', 'Lebesgue Measure', 'Measurable Functions', 'Lebesgue Integration and Convergence Theorems', 'Product Measures and Fubini', 'Lᵖ Spaces'],
+    units: [
+      'σ-algebras and Measures :: Sigma-algebras; Measures and their properties; Outer measure and Carathéodory’s construction',
+      'Lebesgue Measure :: Lebesgue outer measure on ℝ; Lebesgue measurable sets; The Cantor set and non-measurable sets',
+      'Measurable Functions :: Measurable functions and simple approximation; Convergence of measurable functions',
+      'Lebesgue Integration and Convergence Theorems :: The Lebesgue integral; Monotone convergence theorem; Dominated convergence theorem',
+      'Product Measures and Fubini :: Product measures; Tonelli and Fubini theorems',
+      'Lᵖ Spaces :: Lᵖ norms and Hölder’s inequality; Completeness and inclusions of Lᵖ',
+    ],
     rel: 'prerequisite:real-analysis, extends:probability-theory, extends:functional-analysis',
   }),
   anal('functional-analysis', 'Functional Analysis', {
