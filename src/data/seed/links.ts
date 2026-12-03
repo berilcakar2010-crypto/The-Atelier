@@ -97,6 +97,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'lotka-volterra': ['de-u4-4-3', 'de-u4-4-1', 'de-u3-3-3'],
   'resonance': ['de-u2-2-5', 'de-u2-2-3'],
   'sir-final-size': ['de-u1-1-1', 'de-u4-4-1', 'de-u1-1-3'],
+  'birthday-match': ['pt-u1-1-3', 'pt-u1-1-2', 'pt-u7-7-2'],
+  'clt-dice': ['pt-u7-7-3', 'pt-u6-6-2', 'pt-u3-3-1'],
+  'gamblers-ruin': ['pt-u8-8-4', 'pt-u8-8-2', 'pt-u2-2-3'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

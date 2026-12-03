@@ -17,6 +17,7 @@ import { classicForms, juryRun, juryTheory, tournament, validityRun, validityThe
 import { EPS, gaussSolve, hilbert, hilbertCond, hilbertInverse, hilbertRun, pagerank, powerRun, powerSetup, powerTheory as powerItTheory, surf, surfTv } from '../practicals/experiments/la';
 import { circulation, curlIntegral, DISC, gdBestEta, gdBestOnDial, gdRun, gdStart, gdTheory, greenTheory, polygon, STEINMETZ, steinmetz } from '../practicals/experiments/mvc';
 import { finalSize, lvLinear, lvRun, lvSetup, resAmpMax, resAmpTheory, resPeak, resSim, resStart, sirRun, sirSetup } from '../practicals/experiments/de';
+import { birthdayExact, birthdayRun, diceClt, diceExact, diceRun, ROOMS, ruinDuration, ruinExact, ruinRun, SUMS, GAMES } from '../practicals/experiments/pt';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -550,6 +551,32 @@ describe('differential equations practicals integrate real ODEs', () => {
       const run = sirRun(R0, gamma, I0);
       expect(Math.abs(run.Rinf - finalSize(R0))).toBeLessThan(0.003);
       expect(run.Rinf).toBeLessThan(1);
+    }
+  });
+});
+
+describe('probability theory practicals simulate rooms, dice and random walks', () => {
+  const within = (share: number, p: number, n: number) => Math.abs(share - p) < 4 * Math.sqrt((p * (1 - p)) / n) + 1e-9;
+  it('the simulated birthday rooms scatter around the exact product', () => {
+    expect(birthdayExact(23)).toBeCloseTo(0.5073, 4);
+    expect(birthdayExact(22)).toBeLessThan(0.5);
+    for (const n of [10, 23, 40, 60]) for (const seed of [1, 42]) expect(within(birthdayRun(n, seed).share, birthdayExact(n), ROOMS), `n = ${n}`).toBe(true);
+  });
+  it('dice sums match the exact convolution, and the CLT estimate is close', () => {
+    expect(diceExact(1)).toBeCloseTo(0.5, 12);
+    expect(diceExact(2)).toBeCloseTo(15 / 36, 12);
+    for (const n of [1, 2, 10, 30]) {
+      expect(Math.abs(diceClt(n) - diceExact(n)), `n = ${n}`).toBeLessThan(0.01);
+      for (const seed of [3, 77]) expect(within(diceRun(n, seed).share, diceExact(n), SUMS), `n = ${n}`).toBe(true);
+    }
+  });
+  it('the gambler’s ruin simulation agrees with the formula and the expected length', () => {
+    expect(ruinExact(0.5)).toBe(0.5);
+    expect(ruinDuration(0.5)).toBe(25);
+    for (const p of [0.45, 0.5, 0.55, 0.6]) {
+      const g = ruinRun(p, 5);
+      expect(within(g.share, ruinExact(p), GAMES), `p = ${p}`).toBe(true);
+      expect(Math.abs(g.meanSteps / ruinDuration(p) - 1), `p = ${p}`).toBeLessThan(0.08);
     }
   });
 });

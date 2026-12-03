@@ -16,6 +16,7 @@ import { CondorcetJury, IteratedDilemma, ValidityTable } from './experiments/hp'
 import { HilbertCondition, PagerankSurfer, PowerIteration } from './experiments/la';
 import { GdCondition, GreenPolygon, SteinmetzVolume } from './experiments/mvc';
 import { LotkaVolterra, Resonance, SirFinalSize } from './experiments/de';
+import { BirthdayMatch, CltDice, GamblersRuin } from './experiments/pt';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -617,5 +618,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Decide what the final size is.', 'Integrate the outbreak.', 'Read the final size.', 'Solve the final-size equation.', 'Repeat for other R₀ and plot.'],
     assumptions: ['This is a textbook model for learning ODEs, not a forecast or health advice; real epidemics involve behaviour, interventions, immunity and structure that SIR leaves out.', 'The integration runs in the browser; γ and the starting outbreak are seeded.'],
     component: SirFinalSize,
+  }),
+  /* ---------------- Mathematics: Probability Theory ---------------- */
+  P({
+    id: 'birthday-match',
+    title: 'Shared Birthdays by Simulation',
+    discipline: 'Mathematics',
+    emblem: 'bell',
+    summary: 'Fill 2,000 rooms with random birthdays, count the rooms where two people share one, and compare with the exact answer from counting.',
+    researchQuestion: 'How does the chance of a shared birthday grow with the number of people in a room?',
+    hypothesisPrompt: 'e.g. "With 23 people a shared birthday is already more likely than not."',
+    independent: 'People in the room (10, 23, 40, 60).',
+    dependent: 'Share of rooms with a shared birthday, against 1 − ∏(365 − i)/365.',
+    controlled: '365 equally likely days; independent birthdays; 2,000 rooms per condition.',
+    procedure: ['Choose the probability model.', 'Simulate the rooms.', 'Read the share with a match.', 'Compute the exact probability by the complement.', 'Repeat for other room sizes and plot.'],
+    assumptions: ['Birthdays are drawn by a seeded generator; 29 February and seasonal birth patterns are ignored.', 'Uneven real birth rates only make matches slightly more likely, so the model is a slight underestimate.'],
+    component: BirthdayMatch,
+  }),
+  P({
+    id: 'clt-dice',
+    title: 'The Central Limit Theorem with Dice',
+    discipline: 'Mathematics',
+    emblem: 'bell',
+    summary: 'Roll n dice 2,000 times, watch the histogram of the mean turn into a bell, and compare the share of means of at least 4 with the CLT estimate and the exact value.',
+    researchQuestion: 'How well does the normal approximation from the central limit theorem describe sums of a few dice, and how does it improve with more dice?',
+    hypothesisPrompt: 'e.g. "With the continuity correction the CLT is within a percentage point even for two dice."',
+    independent: 'Dice per roll n (1, 2, 10, 30).',
+    dependent: 'Share of rolls with mean ≥ 4, against the CLT estimate and the exact value by convolution.',
+    controlled: 'Fair six-sided dice; 2,000 rolls per condition; the same cut-off, a mean of 4.',
+    procedure: ['Choose how to standardise the sum.', 'Roll the dice.', 'Read the share of high means.', 'Compute the CLT estimate.', 'Repeat for other n and plot.'],
+    assumptions: ['Rolls come from a seeded generator; the exact value is computed by convolving the die’s PMF n times.', 'The continuity correction is a convention that suits integer-valued sums; without it the estimate is worse for small n.'],
+    component: CltDice,
+  }),
+  P({
+    id: 'gamblers-ruin',
+    title: 'The Gambler’s Ruin',
+    discipline: 'Mathematics',
+    emblem: 'bell',
+    summary: 'Play 2,000 games of a random walk from 5 to 0 or 10, count the games won, and test the gambler’s-ruin formula for fair and biased bets.',
+    researchQuestion: 'How does a small edge per bet change the chance of reaching a goal before ruin?',
+    hypothesisPrompt: 'e.g. "Raising p from 0.5 to 0.55 raises the chance of reaching 10 from 50% to about 73%."',
+    independent: 'Win probability per bet p (0.45, 0.5, 0.55, 0.6).',
+    dependent: 'Share of games reaching 10, against (1 − (q/p)⁵)/(1 − (q/p)¹⁰); mean game length.',
+    controlled: 'Start at 5; unit bets; absorbing barriers at 0 and 10; 2,000 games per condition.',
+    procedure: ['Fix the rules of play.', 'Play the games.', 'Read the share won.', 'Compute the exact probability.', 'Repeat for other p and plot.'],
+    assumptions: ['Bets are simulated with a seeded generator; no real game or money is involved.', 'This is a model for learning random walks, not betting advice: no staking system can turn an unfavourable game into a favourable one.'],
+    component: GamblersRuin,
   }),
 ];

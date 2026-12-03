@@ -197,6 +197,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   prob('probability-theory', 'Probability Theory', {
     lv: 'UA',
+    subjectId: 'pt',
     sum: 'Probability spaces, random variables, expectation, limit theorems and Markov chains.',
     units: [
       'Probability Spaces :: Sample spaces and events; Axioms of probability; Counting and equally likely outcomes',
