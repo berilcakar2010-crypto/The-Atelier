@@ -20,6 +20,7 @@ import { BirthdayMatch, CltDice, GamblersRuin } from './experiments/pt';
 import { CompoundE, EuclidSteps, PrimeSieve } from './experiments/fm';
 import { CommutingPairs, NecklaceCount, PrimitiveRoots } from './experiments/aa';
 import { CoprimeChance, FermatLiars, PrimeRace } from './experiments/nt';
+import { CantorDimension, FiniteTopologies, HammingDecoder } from './experiments/top';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -805,5 +806,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the test.', 'Test the sampled bases.', 'Read the share fooled.', 'Compute the exact share from the factors.', 'Repeat for other n and plot.'],
     assumptions: ['Bases come from a seeded generator; the modular powers are exact.', 'The formula used in the last step holds for squarefree n, which all four are.'],
     component: FermatLiars,
+  }),
+  /* ---------------- Mathematics: Topology ---------------- */
+  P({
+    id: 'finite-topologies',
+    title: 'Every Topology on a Finite Set',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'List every family of subsets of a 1- to 4-point set, keep those that satisfy the axioms of a topology, and count how many separate points (T₀).',
+    researchQuestion: 'How many ways are there to make a small finite set into a topological space?',
+    hypothesisPrompt: 'e.g. "The number of topologies grows much faster than the number of subsets."',
+    independent: 'Number of points n (1, 2, 3, 4).',
+    dependent: 'Number of topologies, and the share that are T₀.',
+    controlled: 'Every family containing ∅ and the whole set is checked; nothing is sampled.',
+    procedure: ['Choose the method.', 'Check every family against the axioms.', 'Read the number of topologies.', 'Compute the T₀ share.', 'Repeat for other n and plot.'],
+    assumptions: ['The enumeration is exact, so repeated runs give the same numbers.', 'Closure under pairwise unions and intersections is enough because the set is finite.'],
+    component: FiniteTopologies,
+  }),
+  P({
+    id: 'cantor-dimension',
+    title: 'Measuring the Cantor Dust',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'Build the Cantor set by the chaos game, count the boxes of width 3⁻ᵏ it meets, and estimate its box-counting dimension.',
+    researchQuestion: 'What is the dimension of a set with length zero that is still uncountable?',
+    hypothesisPrompt: 'e.g. "The set meets 2ᵏ of the 3ᵏ boxes, so its dimension is log 2 / log 3 ≈ 0.63."',
+    independent: 'Box level k (2, 4, 6, 8), so box width 3⁻ᵏ.',
+    dependent: 'Number of boxes met by 20,000 chaos-game points, against 2ᵏ.',
+    controlled: '20,000 points from a seeded generator, starting at 0; the same two maps.',
+    procedure: ['Choose how to generate points.', 'Play the chaos game.', 'Count the boxes met.', 'Compute log N / log 3ᵏ.', 'Repeat for other k and plot.'],
+    assumptions: ['The points come from a seeded generator; with 20,000 points every one of the 2ᵏ boxes is met for k ≤ 8 in practice, which the checker confirms for the seeds it tries.', 'Box counting estimates dimension from finitely many scales; the exact value log 2 / log 3 is a limit.'],
+    component: CantorDimension,
+  }),
+  P({
+    id: 'hamming-decoder',
+    title: 'The Hamming Decoder',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'Send 2,000 random messages through the [7, 4] Hamming code over a noisy channel, decode to the nearest codeword, and compare the error rate with the exact formula.',
+    researchQuestion: 'How much does a code with minimum distance 3 reduce errors on a noisy channel?',
+    hypothesisPrompt: 'e.g. "Decoding fails only when two or more bits flip, so the error rate falls far below the uncoded rate for small p."',
+    independent: 'Bit-flip probability p (0.01, 0.05, 0.1, 0.2).',
+    dependent: 'Share of messages decoded wrongly, against 1 − (1 − p)⁷ − 7p(1 − p)⁶.',
+    controlled: '2,000 random 4-bit messages from a seeded generator; independent flips; nearest-codeword decoding.',
+    procedure: ['Choose the decoder.', 'Send and decode the messages.', 'Read the error rate.', 'Compute the exact rate.', 'Repeat for other p and plot.'],
+    assumptions: ['Bits flip independently with the same probability (a binary symmetric channel).', 'The code is perfect: the radius-1 balls around its 16 codewords fill all 128 words, so decoding fails exactly when two or more bits flip.'],
+    component: HammingDecoder,
   }),
 ];

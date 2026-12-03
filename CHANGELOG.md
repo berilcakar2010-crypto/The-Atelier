@@ -2,6 +2,24 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m20 — 2026-12-03 (Topology at the full standard)
+
+### Added
+- **Topology** is now a built-in course, with 5 units and 19 topics. It runs from open sets, bases, closure and the separation axioms, through continuous maps, homeomorphisms, subspaces, products and quotients, compactness, Heine–Borel, connectedness and cut points, to metric spaces, completeness and the contraction mapping theorem, Hamming and edit distances, and finally homotopy, the fundamental group, winding numbers, covering spaces and the classification of surfaces.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Units 1–4 cite chapters of Schlicker’s free *Topology: An Inquiry-Based Approach*; unit 5 cites chapter 0 and the sections of chapter 1 of Hatcher’s free *Algebraic Topology*.
+- **19 topology lab games**. Among them:
+  - count the topologies on a small set, probe closures and separate points;
+  - mend a jump, stretch an interval onto the line and glue squares into surfaces;
+  - find a maximum, build the Cantor set, bisect for a root and cut a circle;
+  - reshape unit balls, iterate to a fixed point and correct errors;
+  - shrink loops, count zeros by winding, stack covering sheets and take an Euler census.
+- **Three hands-on experiments**:
+  - every topology on a 1- to 4-point set, enumerated and checked for T₀;
+  - the Cantor set built by the chaos game, with its box-counting dimension;
+  - the [7, 4] Hamming code over a noisy channel, against the exact error rate.
+- **Verified independently.** The checker recomputes all 95 numeric answers, the prose statements and lab-game lists, every slider and every experiment model (`docs/verification/topology_check.py`; report `docs/verification/topology.md`).
+
 ## 2.0.0-m19 — 2026-12-03 (Number Theory at the full standard)
 
 ### Added

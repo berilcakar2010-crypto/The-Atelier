@@ -21,6 +21,7 @@ import { birthdayExact, birthdayRun, diceClt, diceExact, diceRun, ROOMS, ruinDur
 import { compound, euclidLead, euclidRun, euclidSteps, primeCount, scaledGap } from '../practicals/experiments/fm';
 import { burnside, classCount, commuteExact, commuteRun, GROUPS, isPrimitive, necklaceOrbits, PAIRS as COMM_PAIRS, primitiveRun, primitiveShare, SAMPLES } from '../practicals/experiments/aa';
 import { coprimeExact, coprimeRun, liarFormula, liarRun, liarShare, PAIRS as COP_PAIRS, BASES, primeRace, threeShare } from '../practicals/experiments/nt';
+import { blockError, cantorRun, CODEWORDS, enumerateTopologies, hammingRun, minDistance, nearest, WORDS } from '../practicals/experiments/top';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -639,5 +640,23 @@ describe('number theory practicals sieve, sample pairs and test bases', () => {
       expect(liarFormula(n)).toBeCloseTo(liarShare(n), 12);
       for (const seed of [6, 40]) expect(within(liarRun(n, seed).share, liarShare(n), BASES), `n = ${n}`).toBe(true);
     }
+  });
+});
+
+describe('topology practicals enumerate spaces, build the Cantor set and decode a code', () => {
+  const within = (share: number, p: number, n: number) => Math.abs(share - p) < 4 * Math.sqrt((p * (1 - p)) / n) + 1e-9;
+  it('finds 1, 4, 29 and 355 topologies, with 1, 3, 19 and 219 of them T0', () => {
+    expect([1, 2, 3, 4].map((n) => enumerateTopologies(n).total)).toEqual([1, 4, 29, 355]);
+    expect([1, 2, 3, 4].map((n) => enumerateTopologies(n).t0)).toEqual([1, 3, 19, 219]);
+  });
+  it('the chaos game meets exactly 2^k boxes', () => {
+    for (const k of [2, 4, 6, 8]) for (const seed of [1, 7]) expect(cantorRun(k, seed).boxes, `k = ${k}`).toBe(2 ** k);
+  });
+  it('the Hamming code is perfect and the decoder matches the exact error rate', () => {
+    expect(minDistance()).toBe(3);
+    expect(new Set(CODEWORDS).size).toBe(16);
+    for (let w = 0; w < 128; w++) expect(CODEWORDS.filter((c) => { let x = c ^ w, n = 0; while (x) { n += x & 1; x >>= 1; } return n <= 1; })).toHaveLength(1);
+    expect(CODEWORDS.every((c, d) => nearest(c) === d)).toBe(true);
+    for (const p of [0.01, 0.05, 0.1, 0.2]) for (const seed of [3, 21]) expect(within(hammingRun(p, seed).share, blockError(p), WORDS), `p = ${p}`).toBe(true);
   });
 });

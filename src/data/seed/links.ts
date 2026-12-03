@@ -109,6 +109,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'prime-race': ['nt-u1-1-4', 'nt-u2-2-1'],
   'coprime-chance': ['nt-u1-1-2', 'nt-u3-3-1', 'nt-u1-1-3'],
   'fermat-liars': ['nt-u2-2-4', 'nt-u2-2-3', 'nt-u4-4-3'],
+  'finite-topologies': ['top-u1-1-1', 'top-u1-1-4'],
+  'cantor-dimension': ['top-u3-3-2', 'top-u3-3-1'],
+  'hamming-decoder': ['top-u4-4-3', 'top-u4-4-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

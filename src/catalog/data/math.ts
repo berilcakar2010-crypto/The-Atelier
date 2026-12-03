@@ -129,8 +129,15 @@ export const MATH_COURSES: CatalogCourse[] = [
   alg('topology', 'Topology', {
     kind: 'pathway',
     lv: 'AG',
+    subjectId: 'top',
     sum: 'Continuity in its most general form: open sets, compactness, connectedness and an introduction to algebraic topology.',
-    units: ['Topological Spaces', 'Continuity and Homeomorphism', 'Compactness and Connectedness', 'Metric Spaces', 'Fundamental Group'],
+    units: [
+      'Topological Spaces :: Open sets and topologies; Bases and standard topologies; Closed sets, closure and limit points; Separation axioms',
+      'Continuity and Homeomorphism :: Continuous maps; Homeomorphisms and invariants; Subspaces and products; Quotient spaces',
+      'Compactness and Connectedness :: Compactness; Compact subsets of Euclidean space; Connectedness; Path connectedness and cut points',
+      'Metric Spaces :: Metrics and open balls; Sequences and completeness; Metrics in applications',
+      'Fundamental Group :: Homotopy and the fundamental group; The circle and winding numbers; Covering spaces; Surfaces and Euler characteristic',
+    ],
     rel: 'prerequisite:real-analysis, extends:differential-geometry',
   }),
   alg('differential-geometry', 'Differential Geometry', {

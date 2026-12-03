@@ -12,7 +12,7 @@ const seed = createSeedState();
 const nodes = seed.curriculum.nodes;
 
 /** Subjects whose topics have all been brought up to the full standard. */
-const COMPLETE = ['bio', 'calc', 'stats', 'bot', 'phil', 'la', 'mvc', 'de', 'cm', 'qm', 'neuro', 'cns', 'prog', 'sci', 'ml', 'rm', 'wh', 'hp', 'pt', 'fm', 'aa', 'nt'];
+const COMPLETE = ['bio', 'calc', 'stats', 'bot', 'phil', 'la', 'mvc', 'de', 'cm', 'qm', 'neuro', 'cns', 'prog', 'sci', 'ml', 'rm', 'wh', 'hp', 'pt', 'fm', 'aa', 'nt', 'top'];
 const leaves = Object.values(nodes).filter((n) => n.childIds.length === 0 && n.parentId && COMPLETE.some((p) => n.id.startsWith(`${p}-`)));
 
 describe('every topic is complete and masterable', () => {
@@ -164,7 +164,7 @@ describe('linear algebra and multivariable calculus bench text', () => {
     const katex = (await import('katex')).default;
     const bad: string[] = [];
     const re = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
-    for (const b of BENCH_SPECS.filter((s) => s.id.startsWith('la-') || s.id.startsWith('mvc-') || s.id.startsWith('de-') || s.id.startsWith('cm-') || s.id.startsWith('qm-') || s.id.startsWith('neuro-') || s.id.startsWith('cns-') || s.id.startsWith('prog-') || s.id.startsWith('sci-') || s.id.startsWith('ml-') || s.id.startsWith('rm-') || s.id.startsWith('wh-') || s.id.startsWith('hp-') || s.id.startsWith('pt-') || s.id.startsWith('fm-') || s.id.startsWith('aa-') || s.id.startsWith('nt-'))) {
+    for (const b of BENCH_SPECS.filter((s) => s.id.startsWith('la-') || s.id.startsWith('mvc-') || s.id.startsWith('de-') || s.id.startsWith('cm-') || s.id.startsWith('qm-') || s.id.startsWith('neuro-') || s.id.startsWith('cns-') || s.id.startsWith('prog-') || s.id.startsWith('sci-') || s.id.startsWith('ml-') || s.id.startsWith('rm-') || s.id.startsWith('wh-') || s.id.startsWith('hp-') || s.id.startsWith('pt-') || s.id.startsWith('fm-') || s.id.startsWith('aa-') || s.id.startsWith('nt-') || s.id.startsWith('top-'))) {
       const texts: string[] = [];
       for (const r of b.rounds) {
         texts.push(r.prompt, r.why);
