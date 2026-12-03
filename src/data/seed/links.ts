@@ -130,6 +130,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'derangement-count': ['dm-u2-2-3', 'dm-u5-5-2'],
   'no-adjacent-ones': ['dm-u3-3-1', 'dm-u3-3-2'],
   'spanning-trees': ['dm-u4-4-3', 'dm-u2-2-1'],
+  'giant-component': ['agt-u6-6-3', 'agt-u6-6-2'],
+  'greedy-vs-maximum': ['agt-u1-1-1', 'agt-u1-1-2'],
+  'cheeger-cycles': ['agt-u5-5-3', 'agt-u5-5-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

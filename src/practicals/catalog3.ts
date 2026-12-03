@@ -27,6 +27,7 @@ import { ResidueIntegral, TrapezoidContour, ZeroCounting } from './experiments/c
 import { CantorMeasure, EscapingMass, FubiniBlowup } from './experiments/mt';
 import { KernelEigen, L2Projection, SquareEnergy } from './experiments/fa';
 import { DerangementCount, No11Strings, SpanningTrees } from './experiments/dm';
+import { CheegerCycles, GiantComponent, GreedyMatching } from './experiments/agt';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1134,5 +1135,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Test every edge set.', 'Read the number of trees.', 'Divide by the number of edge sets.', 'Repeat for other n and plot.'],
     assumptions: ['n − 1 edges on n vertices form a tree exactly when they contain no cycle.', 'The counts are exact, not sampled.'],
     component: SpanningTrees,
+  }),
+  /* ---------------- Mathematics: Advanced Graph Theory ---------------- */
+  P({
+    id: 'giant-component',
+    title: 'Birth of a Giant Component',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'Build seeded random graphs G(1500, c/n) with average degree 0.5, 1.5, 2 and 3, find the largest component with union–find, and compare its share with the prediction 1 − ζ = e^(−cζ).',
+    researchQuestion: 'How large is the largest component of a random graph, and how does it change as the average degree passes 1?',
+    hypothesisPrompt: 'e.g. "Below average degree 1 the largest component is tiny; above it, it holds the share ζ(c)."',
+    independent: 'Average degree c (0.5, 1.5, 2, 3).',
+    dependent: 'The size and share of the largest component, next to ζ(c).',
+    controlled: 'n = 1500 vertices; every pair is tested once with a fixed-seed generator, so each run of a condition gives the same graph.',
+    procedure: ['Choose the method.', 'Build the graph and merge components.', 'Read the largest share.', 'Subtract ζ(c).', 'Repeat for other c and plot against the ζ curve.'],
+    assumptions: ['Each condition is one sample, so it differs from ζ(c) by sampling noise of a few per cent.', 'ζ(c) is the large-n limit; at n = 1500 the largest component below c = 1 is small but not zero.'],
+    component: GiantComponent,
+  }),
+  P({
+    id: 'greedy-vs-maximum',
+    title: 'Greedy versus Maximum Matching',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'Build seeded random bipartite graphs with 200 vertices a side and average degree 1, 2, 3 and 5, match greedily, then enlarge the matching with augmenting paths until it is maximum.',
+    researchQuestion: 'How close does a greedy matching come to a maximum matching?',
+    hypothesisPrompt: 'e.g. "Greedy always reaches at least half, and on random graphs much more."',
+    independent: 'Average degree d (1, 2, 3, 5).',
+    dependent: 'The greedy and maximum matching sizes and their ratio.',
+    controlled: '200 vertices on each side; each pair is joined with probability d/200 by a fixed-seed generator.',
+    procedure: ['Choose the method.', 'Run greedy matching.', 'Search for augmenting paths until none is left.', 'Divide greedy by maximum.', 'Repeat for other d and plot.'],
+    assumptions: ['Berge’s theorem guarantees the final matching is maximum.', 'Each condition is one random graph, not an average.'],
+    component: GreedyMatching,
+  }),
+  P({
+    id: 'cheeger-cycles',
+    title: 'Cheeger’s Inequality on Cycles',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'Diagonalise the Laplacian of the cycles C₆, C₈, C₁₂ and C₁₆ by Jacobi rotations, find their Cheeger constants by checking every vertex set, and see where h falls between Cheeger’s bounds.',
+    researchQuestion: 'For cycles, is the expansion h close to the lower bound μ₂/2 or to the upper bound √(2dμ₂)?',
+    hypothesisPrompt: 'e.g. "h stays a fixed fraction, about 1/π, of the upper bound."',
+    independent: 'Cycle length n (6, 8, 12, 16).',
+    dependent: 'μ₂, the Cheeger constant h, μ₂/2, and h ÷ √(4μ₂).',
+    controlled: 'Every vertex set of size at most n/2 is checked; the eigenvalues come from Jacobi rotations run to convergence.',
+    procedure: ['Choose the method.', 'Compute the Laplacian eigenvalues.', 'Read μ₂.', 'Divide h by √(4μ₂).', 'Repeat for other n and plot.'],
+    assumptions: ['Both quantities are exact up to rounding.', 'Theory predicts h = 4/n and μ₂ = 2 − 2cos(2π/n) for even n.'],
+    component: CheegerCycles,
   }),
 ];

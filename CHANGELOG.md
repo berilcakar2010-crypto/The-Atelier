@@ -2,6 +2,34 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m27 — 2026-12-03 (Advanced Graph Theory at the full standard)
+
+### Added
+- **Advanced Graph Theory** is now a built-in course, with 6 units and 18 topics. It covers:
+  - augmenting paths and maximum matchings, Hall’s and König’s theorems, and Tutte’s theorem;
+  - vertex and edge connectivity, Menger’s theorem, and maximum flows and minimum cuts;
+  - bounds on the chromatic number (Brooks, Mycielski), edge colouring (Vizing, König) and chromatic polynomials;
+  - Turán’s theorem, Ramsey numbers, and graphs without 4-cycles;
+  - adjacency spectra, the Laplacian and the matrix-tree theorem, and expansion with Cheeger’s inequality;
+  - the Erdős–Rényi model, thresholds, and the giant component.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Units 1–4 and 6 cite chapters of Diestel’s *Graph Theory*; unit 5 cites Spielman’s draft *Spectral and Algebraic Graph Theory*.
+- **18 graph-theory lab games**. Among them:
+  - pair everyone in Kₙ, count bipartite matchings and domino tilings;
+  - budget a k-edge-connected network, count corner-to-corner routes in a cube, and count cuts;
+  - grow Mycielski graphs, schedule a league and colour a ring;
+  - find Mantel’s extremal graph, bound R(k, k) and count incidences of projective planes;
+  - tune eigenvalues of K₄,ₙ, count spanning trees of K₂,ₙ and meet the Ramanujan bound;
+  - count triangles in G(n, ½), move through the connectivity window and grow the giant component.
+- **Three hands-on experiments**:
+  - seeded random graphs G(1500, c/n) built in the browser, with the largest component measured by union–find and compared with ζ(c);
+  - greedy matching against a maximum matching found by augmenting paths, on random bipartite graphs;
+  - the Laplacian of cycles diagonalised by Jacobi rotations next to an exhaustive search for the Cheeger constant.
+- **Verified independently.** The checker recomputes all 90 numeric answers, 72 prose statements, 87 lab-game list items (78 by computation), every slider and every experiment model, mostly by exhaustive search; 331 of 331 checks agree (`docs/verification/advanced_graph_theory_check.py`; report `docs/verification/advanced-graph-theory.md`).
+
+### Fixed while verifying
+- The expansion note gave h(Kₙ) = ⌊n/2⌋; exhaustive search shows ⌈n/2⌉ (the two agree for even n). The note now says ⌈n/2⌉.
+
 ## 2.0.0-m26 — 2026-12-03 (Discrete Mathematics at the full standard)
 
 ### Added
