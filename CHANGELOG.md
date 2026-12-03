@@ -2,6 +2,120 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m24 — 2026-12-03 (Measure Theory at the full standard)
+
+### Added
+- **Measure Theory** is now a built-in course, with 6 units and 15 topics. It covers:
+  - σ-algebras, measures and continuity of measure, and outer measure with Carathéodory’s construction;
+  - Lebesgue outer measure, Lebesgue measurable sets, the Cantor set and the Vitali set;
+  - measurable functions, simple-function approximation and modes of convergence with Egorov’s theorem;
+  - the Lebesgue integral and the monotone and dominated convergence theorems;
+  - product measures and the Tonelli and Fubini theorems;
+  - Lᵖ norms, Hölder’s inequality, completeness and inclusions.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites chapters of Axler’s open-access *Measure, Integration & Real Analysis*.
+- **15 measure-theory lab games**. Among them:
+  - count the measurable sets, toss until heads and cover two intervals;
+  - stretch an interval, add up disjoint pieces and remove middle thirds;
+  - round down to dyadic levels and make convergence uniform off a small set;
+  - integrate a simple function, fill in a singularity and watch mass pile up;
+  - find areas by slices and see when the order of integration matters;
+  - push Lᵖ norms towards the maximum and find where a singularity stops being integrable.
+- **Three hands-on experiments**:
+  - the Cantor construction built to stages 1, 2, 4 and 8, with total length (2/3)ⁿ;
+  - ∫₀¹ n²x e^(−nx) dx tending to 1 while the functions tend to 0;
+  - ∫∫|(x² − y²)/(x² + y²)²| on [ε, 1]² growing like ln(1/ε), the reason Fubini fails.
+- **Verified independently.** The checker recomputes all 75 numeric answers, 52 prose statements, 74 lab-game list items (49 by computation), every slider and every experiment model; 258 of 258 checks agree (`docs/verification/measure_theory_check.py`; report `docs/verification/measure-theory.md`).
+
+## 2.0.0-m23 — 2026-12-03 (Complex Analysis at the full standard)
+
+### Added
+- **Complex Analysis** is now a built-in course, with 5 units and 14 topics. It covers:
+  - the complex plane and polar form, elementary functions and mappings;
+  - complex differentiability, the Cauchy–Riemann equations and harmonic functions;
+  - contour integrals, Cauchy’s theorem and Cauchy’s integral formula;
+  - Taylor and Laurent series and the classification of singularities;
+  - the residue theorem, real integrals by residues and the argument principle.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites chapters of Beck, Marchesi, Pixton and Sabalka’s free *A First Course in Complex Analysis*.
+- **14 complex-analysis lab games**. Among them:
+  - turn by angles, find Euler’s turn and turn the plane inside out;
+  - approach from every side, balance the Cauchy–Riemann equations and find steady heat in a ring;
+  - grow a loop integral, move a loop and recover values from the boundary;
+  - find hidden singularities and order the poles;
+  - tune a residue, set the width of a resonance and count zeros by turning.
+- **Three hands-on experiments**:
+  - Cauchy’s integral formula evaluated by sampling 2 to 6 points on a circle, with error 1/N! + 1/(2N)! + …;
+  - zeros of z⁵ + 15z + 1 counted by the winding of its image curve;
+  - ∫ dx/(1 + x⁴) on [−R, R] approaching the residue value π/√2, with tail about 2/(3R³).
+- **Verified independently.** The checker recomputes all 70 numeric answers, 32 prose statements, 66 lab-game list items, every slider and every experiment model; 223 of 223 checks agree (`docs/verification/complex_analysis_check.py`; report `docs/verification/complex-analysis.md`).
+
+## 2.0.0-m22 — 2026-12-03 (Real Analysis at the full standard)
+
+### Added
+- **Real Analysis** is now a built-in course, with 6 units and 22 topics. It covers:
+  - ordered fields, the completeness axiom, suprema and infima, and the Archimedean property;
+  - convergence, the monotone convergence theorem, subsequences and Bolzano–Weierstrass, and Cauchy sequences;
+  - ε–δ limits, continuity, the intermediate and extreme value theorems, and uniform continuity;
+  - the derivative as a limit, the mean value theorem and Taylor’s theorem;
+  - Darboux sums, integrability criteria and the fundamental theorem of calculus;
+  - pointwise and uniform convergence, power series and Weierstrass approximation.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites sections of Lebl’s free *Basic Analysis I: Introduction to Real Analysis*.
+- **22 real-analysis lab games**. Among them:
+  - minimise x + 1/x, trap √2 by bisection, find a least upper bound and a fraction in a gap;
+  - find N, run the Babylonian square root, hunt subsequential limits and measure the harmonic gap;
+  - choose δ, fill a hole, bisect for a root and watch δ shrink near 0;
+  - shrink a secant, find the parallel tangent and count the terms for e;
+  - squeeze Darboux sums, move a step and find the Fresnel peak;
+  - see where xⁿ lags, meet a uniform deadline, differentiate the geometric series and build Bernstein polynomials.
+- **Three hands-on experiments**:
+  - upper and lower Darboux sums trapping ∫₀¹ e^(−x²);
+  - partial sums of the Leibniz series, with error about 1/N;
+  - Bernstein polynomials rounding the corner of |x − ½|, with error about 1/√(2πn).
+- **Verified independently.** The checker recomputes all 110 numeric answers, 39 prose statements, 85 lab-game list items, every slider and every experiment model; 313 of 313 checks agree (`docs/verification/real_analysis_check.py`; report `docs/verification/real-analysis.md`).
+
+## 2.0.0-m21 — 2026-12-03 (Differential Geometry at the full standard)
+
+### Added
+- **Differential Geometry** is now a built-in course, with 5 units and 18 topics. It covers:
+  - arclength, curvature and torsion, and global results for curves;
+  - surfaces, the first fundamental form and map projections;
+  - the second fundamental form, Gaussian and mean curvature, the Theorema Egregium, geodesics and Gauss–Bonnet;
+  - manifolds, tangent vectors, tensors and differential forms;
+  - Riemannian metrics, the hyperbolic plane, parallel transport and the curvature tensors of general relativity.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Units 1–3 cite sections of Shifrin’s free *Differential Geometry: A First Course in Curves and Surfaces*; units 4–5 cite chapters of Carroll’s *Lecture Notes on General Relativity*.
+- **18 differential-geometry lab games**. Among them:
+  - measure a hanging chain, fit an osculating circle, twist a helix and fence a field;
+  - shrink parallels, compare a doughnut with a ball, and strike the mapmaker’s bargain;
+  - turn a cutting plane, walk round a torus, use an ant’s tape measure, unroll a cylinder and draw triangles on a globe;
+  - project the circle, find a level direction and measure with a 2-form;
+  - climb the hyperbolic half-plane, time Foucault’s pendulum and count curvature components.
+- **Three hands-on experiments**:
+  - inscribed polygons measuring an ellipse, against the arclength integral;
+  - spherical triangles weighed with 20,000 random points, against their angle excess;
+  - parallel transport round circles of latitude, against the enclosed area.
+- **Verified independently.** The checker recomputes all 90 numeric answers, 52 prose statements, 62 lab-game list items, every slider and every experiment model; 276 of 276 checks agree (`docs/verification/differential_geometry_check.py`; report `docs/verification/differential-geometry.md`).
+
+## 2.0.0-m20 — 2026-12-03 (Topology at the full standard)
+
+### Added
+- **Topology** is now a built-in course, with 5 units and 19 topics. It runs from open sets, bases, closure and the separation axioms, through continuous maps, homeomorphisms, subspaces, products and quotients, compactness, Heine–Borel, connectedness and cut points, to metric spaces, completeness and the contraction mapping theorem, Hamming and edit distances, and finally homotopy, the fundamental group, winding numbers, covering spaces and the classification of surfaces.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Units 1–4 cite chapters of Schlicker’s free *Topology: An Inquiry-Based Approach*; unit 5 cites chapter 0 and the sections of chapter 1 of Hatcher’s free *Algebraic Topology*.
+- **19 topology lab games**. Among them:
+  - count the topologies on a small set, probe closures and separate points;
+  - mend a jump, stretch an interval onto the line and glue squares into surfaces;
+  - find a maximum, build the Cantor set, bisect for a root and cut a circle;
+  - reshape unit balls, iterate to a fixed point and correct errors;
+  - shrink loops, count zeros by winding, stack covering sheets and take an Euler census.
+- **Three hands-on experiments**:
+  - every topology on a 1- to 4-point set, enumerated and checked for T₀;
+  - the Cantor set built by the chaos game, with its box-counting dimension;
+  - the [7, 4] Hamming code over a noisy channel, against the exact error rate.
+- **Verified independently.** The checker recomputes all 95 numeric answers, the prose statements and lab-game lists, every slider and every experiment model (`docs/verification/topology_check.py`; report `docs/verification/topology.md`).
+
 ## 2.0.0-m19 — 2026-12-03 (Number Theory at the full standard)
 
 ### Added

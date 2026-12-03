@@ -109,6 +109,21 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'prime-race': ['nt-u1-1-4', 'nt-u2-2-1'],
   'coprime-chance': ['nt-u1-1-2', 'nt-u3-3-1', 'nt-u1-1-3'],
   'fermat-liars': ['nt-u2-2-4', 'nt-u2-2-3', 'nt-u4-4-3'],
+  'finite-topologies': ['top-u1-1-1', 'top-u1-1-4'],
+  'cantor-dimension': ['top-u3-3-2', 'top-u3-3-1'],
+  'hamming-decoder': ['top-u4-4-3', 'top-u4-4-1'],
+  'curve-polygons': ['dg-u1-1-1', 'dg-u1-1-4'],
+  'sphere-triangles': ['dg-u3-3-5', 'dg-u3-3-4'],
+  'parallel-transport': ['dg-u5-5-2', 'dg-u3-3-5'],
+  'darboux-sums': ['ra-u5-5-1', 'ra-u5-5-2'],
+  'leibniz-series': ['ra-u2-2-4', 'ra-u6-6-3'],
+  'bernstein-approx': ['ra-u6-6-4', 'ra-u6-6-2'],
+  'trapezoid-contour': ['ca-u3-3-3', 'ca-u3-3-1'],
+  'zero-counting': ['ca-u5-5-3', 'ca-u3-3-2'],
+  'residue-integral': ['ca-u5-5-2', 'ca-u5-5-1'],
+  'cantor-measure': ['mt-u2-2-3', 'mt-u2-2-1'],
+  'escaping-mass': ['mt-u4-4-3', 'mt-u4-4-2'],
+  'fubini-blowup': ['mt-u5-5-2', 'mt-u5-5-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

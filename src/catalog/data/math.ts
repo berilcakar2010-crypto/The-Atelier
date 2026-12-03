@@ -129,19 +129,34 @@ export const MATH_COURSES: CatalogCourse[] = [
   alg('topology', 'Topology', {
     kind: 'pathway',
     lv: 'AG',
+    subjectId: 'top',
     sum: 'Continuity in its most general form: open sets, compactness, connectedness and an introduction to algebraic topology.',
-    units: ['Topological Spaces', 'Continuity and Homeomorphism', 'Compactness and Connectedness', 'Metric Spaces', 'Fundamental Group'],
+    units: [
+      'Topological Spaces :: Open sets and topologies; Bases and standard topologies; Closed sets, closure and limit points; Separation axioms',
+      'Continuity and Homeomorphism :: Continuous maps; Homeomorphisms and invariants; Subspaces and products; Quotient spaces',
+      'Compactness and Connectedness :: Compactness; Compact subsets of Euclidean space; Connectedness; Path connectedness and cut points',
+      'Metric Spaces :: Metrics and open balls; Sequences and completeness; Metrics in applications',
+      'Fundamental Group :: Homotopy and the fundamental group; The circle and winding numbers; Covering spaces; Surfaces and Euler characteristic',
+    ],
     rel: 'prerequisite:real-analysis, extends:differential-geometry',
   }),
   alg('differential-geometry', 'Differential Geometry', {
     kind: 'pathway',
     lv: 'AG',
+    subjectId: 'dg',
     sum: 'Curves, surfaces and manifolds; curvature; the geometry underlying general relativity.',
-    units: ['Curves in Space', 'Surfaces and the First Fundamental Form', 'Curvature', 'Manifolds and Tensors', 'Riemannian Geometry'],
+    units: [
+      'Curves in Space :: Parametrized curves and arclength; Curvature of plane curves; The Frenet frame, curvature and torsion; Global results for curves',
+      'Surfaces and the First Fundamental Form :: Parametrized surfaces and tangent planes; The first fundamental form; Isometries and map projections',
+      'Curvature :: The Gauss map and the second fundamental form; Principal, Gaussian and mean curvature; The Theorema Egregium; Geodesics on surfaces; The Gauss–Bonnet theorem',
+      'Manifolds and Tensors :: Smooth manifolds and charts; Tangent vectors and vector fields; Tensors and differential forms',
+      'Riemannian Geometry :: Riemannian metrics and the hyperbolic plane; Connections and parallel transport; Curvature tensors and general relativity',
+    ],
     rel: 'prerequisite:multivariable-calculus, prerequisite:linear-algebra, applies:general-relativity',
   }),
   anal('real-analysis', 'Real Analysis', {
     lv: 'AG',
+    subjectId: 'ra',
     sum: 'Calculus made rigorous: the real numbers, sequences, limits, continuity, differentiation, Riemann integration and uniform convergence.',
     units: [
       'The Real Number System :: Ordered fields; Completeness axiom; Supremum and infimum; Archimedean property',
@@ -155,6 +170,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   anal('complex-analysis', 'Complex Analysis', {
     lv: 'AG',
+    subjectId: 'ca',
     sum: 'Calculus of complex functions: analyticity, contour integration and the residue theorem.',
     units: [
       'Complex Functions :: Complex plane and polar form; Elementary complex functions; Mappings',
@@ -168,8 +184,16 @@ export const MATH_COURSES: CatalogCourse[] = [
   anal('measure-theory', 'Measure Theory', {
     kind: 'pathway',
     lv: 'GR',
+    subjectId: 'mt',
     sum: 'Lebesgue measure and integration, the foundation of modern probability and functional analysis.',
-    units: ['σ-algebras and Measures', 'Lebesgue Measure', 'Measurable Functions', 'Lebesgue Integration and Convergence Theorems', 'Product Measures and Fubini', 'Lᵖ Spaces'],
+    units: [
+      'σ-algebras and Measures :: Sigma-algebras; Measures and their properties; Outer measure and Carathéodory’s construction',
+      'Lebesgue Measure :: Lebesgue outer measure on ℝ; Lebesgue measurable sets; The Cantor set and non-measurable sets',
+      'Measurable Functions :: Measurable functions and simple approximation; Convergence of measurable functions',
+      'Lebesgue Integration and Convergence Theorems :: The Lebesgue integral; Monotone convergence theorem; Dominated convergence theorem',
+      'Product Measures and Fubini :: Product measures; Tonelli and Fubini theorems',
+      'Lᵖ Spaces :: Lᵖ norms and Hölder’s inequality; Completeness and inclusions of Lᵖ',
+    ],
     rel: 'prerequisite:real-analysis, extends:probability-theory, extends:functional-analysis',
   }),
   anal('functional-analysis', 'Functional Analysis', {

@@ -21,6 +21,11 @@ import { birthdayExact, birthdayRun, diceClt, diceExact, diceRun, ROOMS, ruinDur
 import { compound, euclidLead, euclidRun, euclidSteps, primeCount, scaledGap } from '../practicals/experiments/fm';
 import { burnside, classCount, commuteExact, commuteRun, GROUPS, isPrimitive, necklaceOrbits, PAIRS as COMM_PAIRS, primitiveRun, primitiveShare, SAMPLES } from '../practicals/experiments/aa';
 import { coprimeExact, coprimeRun, liarFormula, liarRun, liarShare, PAIRS as COP_PAIRS, BASES, primeRace, threeShare } from '../practicals/experiments/nt';
+import { blockError, cantorRun, CODEWORDS, enumerateTopologies, hammingRun, minDistance, nearest, WORDS } from '../practicals/experiments/top';
+import { angleSum, capDegrees, ELLIPSE_LENGTH, polygonLength, SPHERE_POINTS, sphereRun, transport } from '../practicals/experiments/dg';
+import { bernstein, bernsteinError, darboux, GAUSS_INTEGRAL, leibniz } from '../practicals/experiments/ra';
+import { QUARTIC_EXACT, quarticIntegral, trapezoidCauchy, windingDegrees } from '../practicals/experiments/ca';
+import { absDouble, absDoubleExact, cantorIntervals, cantorLength, spike, spikeIntegral } from '../practicals/experiments/mt';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -639,5 +644,99 @@ describe('number theory practicals sieve, sample pairs and test bases', () => {
       expect(liarFormula(n)).toBeCloseTo(liarShare(n), 12);
       for (const seed of [6, 40]) expect(within(liarRun(n, seed).share, liarShare(n), BASES), `n = ${n}`).toBe(true);
     }
+  });
+});
+
+describe('topology practicals enumerate spaces, build the Cantor set and decode a code', () => {
+  const within = (share: number, p: number, n: number) => Math.abs(share - p) < 4 * Math.sqrt((p * (1 - p)) / n) + 1e-9;
+  it('finds 1, 4, 29 and 355 topologies, with 1, 3, 19 and 219 of them T0', () => {
+    expect([1, 2, 3, 4].map((n) => enumerateTopologies(n).total)).toEqual([1, 4, 29, 355]);
+    expect([1, 2, 3, 4].map((n) => enumerateTopologies(n).t0)).toEqual([1, 3, 19, 219]);
+  });
+  it('the chaos game meets exactly 2^k boxes', () => {
+    for (const k of [2, 4, 6, 8]) for (const seed of [1, 7]) expect(cantorRun(k, seed).boxes, `k = ${k}`).toBe(2 ** k);
+  });
+  it('the Hamming code is perfect and the decoder matches the exact error rate', () => {
+    expect(minDistance()).toBe(3);
+    expect(new Set(CODEWORDS).size).toBe(16);
+    for (let w = 0; w < 128; w++) expect(CODEWORDS.filter((c) => { let x = c ^ w, n = 0; while (x) { n += x & 1; x >>= 1; } return n <= 1; })).toHaveLength(1);
+    expect(CODEWORDS.every((c, d) => nearest(c) === d)).toBe(true);
+    for (const p of [0.01, 0.05, 0.1, 0.2]) for (const seed of [3, 21]) expect(within(hammingRun(p, seed).share, blockError(p), WORDS), `p = ${p}`).toBe(true);
+  });
+});
+
+describe('differential geometry practicals measure curves, triangles and holonomy', () => {
+  it('inscribed polygons approach the ellipse from below with error falling like 1/n²', () => {
+    expect(ELLIPSE_LENGTH).toBeCloseTo(9.688448220547675, 9);
+    const errs = [4, 8, 16, 32].map((n) => ELLIPSE_LENGTH - polygonLength(n));
+    for (const e of errs) expect(e).toBeGreaterThan(0);
+    expect(errs[3] / errs[2]).toBeGreaterThan(0.24);
+    expect(errs[3] / errs[2]).toBeLessThan(0.26);
+  });
+  it('random points give an area equal to the angle excess within sampling error', () => {
+    expect(angleSum(90) - Math.PI).toBeCloseTo(Math.PI / 2, 12);
+    for (const c of [30, 60, 90, 120])
+      for (const seed of [2, 19]) {
+        const e = sphereRun(c, seed);
+        const p = e.inside / SPHERE_POINTS;
+        expect(Math.abs(e.area - (angleSum(c) - Math.PI)), `θ0 = ${c}`).toBeLessThan(4 * 4 * Math.PI * Math.sqrt((p * (1 - p)) / SPHERE_POINTS));
+      }
+  });
+  it('parallel transport turns a vector by the enclosed area', () => {
+    for (const c of [30, 45, 60, 75]) expect(transport(c), `θ0 = ${c}`).toBeCloseTo(capDegrees(c), 6);
+    expect(capDegrees(60)).toBeCloseTo(180, 9);
+  });
+});
+
+describe('real analysis practicals trap an integral, sum a series and approximate a corner', () => {
+  it('Darboux sums bracket the integral with gap (1 − 1/e)/n', () => {
+    expect(GAUSS_INTEGRAL).toBeCloseTo(0.746824132812427, 10);
+    for (const n of [4, 8, 16, 32]) {
+      const { U, L, gap } = darboux(n);
+      expect(L).toBeLessThan(GAUSS_INTEGRAL);
+      expect(U).toBeGreaterThan(GAUSS_INTEGRAL);
+      expect(gap).toBeCloseTo((1 - Math.exp(-1)) / n, 12);
+    }
+  });
+  it('the Leibniz partial sums have error close to 1/N', () => {
+    expect(leibniz(10)).toBeCloseTo(3.0418396189, 9);
+    for (const n of [100, 1000, 10000]) expect(n * Math.abs(Math.PI - leibniz(n))).toBeCloseTo(1, 3);
+  });
+  it('Bernstein polynomials reproduce lines and miss the corner by about 1/√(2πn)', () => {
+    expect(bernstein((x) => 3 * x - 1, 7, 0.3)).toBeCloseTo(-0.1, 12);
+    expect(bernstein((x) => x * x, 10, 0.5)).toBeCloseTo(0.275, 12);
+    expect(bernsteinError(4)).toBeCloseTo(0.1875, 12);
+    expect(bernsteinError(256) * Math.sqrt(256)).toBeCloseTo(1 / Math.sqrt(2 * Math.PI), 2);
+  });
+});
+
+describe('complex analysis practicals sample a contour, count zeros and check a residue integral', () => {
+  it('the trapezoid rule on the circle has error 1/N! + 1/(2N)! + …', () => {
+    expect(trapezoidCauchy(2) - 1).toBeCloseTo(Math.cosh(1) - 1, 12);
+    expect(trapezoidCauchy(4) - 1).toBeCloseTo(1 / 24 + 1 / 40320 + 1 / 479001600, 12);
+  });
+  it('the winding count finds 1, 1, 1 and 5 zeros of z⁵ + 15z + 1', () => {
+    expect([0.5, 1, 1.5, 2].map((R) => Math.round(windingDegrees(R) / 360))).toEqual([1, 1, 1, 5]);
+  });
+  it('the truncated integral approaches π/√2 with tail about 2/(3R³)', () => {
+    expect(QUARTIC_EXACT).toBeCloseTo(2.221441469, 8);
+    expect((QUARTIC_EXACT - quarticIntegral(20)) * 8000).toBeCloseTo(2 / 3, 3);
+  });
+});
+
+describe('measure theory practicals build the Cantor set, watch mass pile up and test Fubini', () => {
+  it('the Cantor stages leave 2ⁿ intervals of total length (2/3)ⁿ', () => {
+    for (const n of [1, 2, 4, 8]) {
+      expect(cantorIntervals(n)).toHaveLength(2 ** n);
+      expect(cantorLength(n)).toBeCloseTo((2 / 3) ** n, 12);
+    }
+  });
+  it('∫₀¹ n²x e^(−nx) dx = 1 − (1 + n)e^(−n) while fₙ(1/2) → 0', () => {
+    for (const n of [1, 4, 16, 64]) expect(spikeIntegral(n)).toBeCloseTo(1 - (1 + n) * Math.exp(-n), 8);
+    expect(spike(64, 0.5)).toBeLessThan(1e-9);
+  });
+  it('∫∫|f| on [ε, 1]² matches ln(1/ε) − arctan(1/ε) + arctan ε', () => {
+    for (const e of [0.1, 0.01, 0.001, 0.0001]) expect(absDouble(e)).toBeCloseTo(absDoubleExact(e), 8);
+    expect(absDoubleExact(0.1)).toBeCloseTo(0.931126, 5);
   });
 });
