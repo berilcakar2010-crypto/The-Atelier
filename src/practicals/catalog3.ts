@@ -28,6 +28,7 @@ import { CantorMeasure, EscapingMass, FubiniBlowup } from './experiments/mt';
 import { KernelEigen, L2Projection, SquareEnergy } from './experiments/fa';
 import { DerangementCount, No11Strings, SpanningTrees } from './experiments/dm';
 import { CheegerCycles, GiantComponent, GreedyMatching } from './experiments/agt';
+import { BinomialPower, IntervalCoverage, UniformEstimators } from './experiments/ms';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1181,5 +1182,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Compute the Laplacian eigenvalues.', 'Read μ₂.', 'Divide h by √(4μ₂).', 'Repeat for other n and plot.'],
     assumptions: ['Both quantities are exact up to rounding.', 'Theory predicts h = 4/n and μ₂ = 2 − 2cos(2π/n) for even n.'],
     component: CheegerCycles,
+  }),
+  /* ---------------- Statistics: Mathematical Statistics ---------------- */
+  P({
+    id: 'interval-coverage',
+    title: 'How Often Does a 95% Interval Cover?',
+    discipline: 'Statistics',
+    emblem: 'bell',
+    summary: 'For a true proportion p = 0.1 and samples of 10, 20, 50 and 100, add up the exact binomial probability of every count whose Wald interval contains p, and compare with the Wilson interval.',
+    researchQuestion: 'Does the textbook 95% interval for a proportion really cover the truth 95% of the time?',
+    hypothesisPrompt: 'e.g. "The Wald interval covers far less than 95% for small samples; Wilson stays close."',
+    independent: 'Sample size n (10, 20, 50, 100).',
+    dependent: 'The exact coverage of the Wald and Wilson intervals.',
+    controlled: 'True proportion p = 0.1; z = 1.959964; every count 0 to n is included, so nothing is sampled.',
+    procedure: ['Choose the method.', 'Build the interval for every count.', 'Add the probabilities of the counts that cover p.', 'Compare with Wilson.', 'Repeat for other n and plot.'],
+    assumptions: ['Coverage is exact up to rounding.', 'Coverage of both intervals jumps up and down with n; the pattern at p = 0.1 does not hold for every p.'],
+    component: IntervalCoverage,
+  }),
+  P({
+    id: 'uniform-estimators',
+    title: 'Two Estimators of an Endpoint',
+    discipline: 'Statistics',
+    emblem: 'bell',
+    summary: 'Draw 20,000 seeded samples of size 2, 5, 10 and 20 from Uniform(0, 1) and compare the mean squared error of the method-of-moments estimator 2X̄ with the unbiased maximum (n + 1)/n · max.',
+    researchQuestion: 'Two unbiased estimators of θ in Uniform(0, θ): how much better is the one built on the maximum?',
+    hypothesisPrompt: 'e.g. "The maximum wins by a factor that grows with n."',
+    independent: 'Sample size n (2, 5, 10, 20).',
+    dependent: 'The simulated MSE of each estimator and their ratio, next to the theory (n + 2)/3.',
+    controlled: 'θ = 1; 20,000 samples per condition from a fixed-seed Park–Miller generator.',
+    procedure: ['Choose the method.', 'Draw the samples.', 'Read the MSE of 2X̄.', 'Divide by the MSE of the maximum estimator.', 'Repeat for other n and plot.'],
+    assumptions: ['Theory: MSE(2X̄) = θ²/(3n) and MSE((n + 1)/n · max) = θ²/(n(n + 2)).', 'The simulation has sampling error of about 1 per cent.'],
+    component: UniformEstimators,
+  }),
+  P({
+    id: 'binomial-power',
+    title: 'Power of a Binomial Test',
+    discipline: 'Statistics',
+    emblem: 'bell',
+    summary: 'Test H₀: p = 0.5 with 20 trials, rejecting when there are 15 or more successes, and add up the exact probability of rejection when the true p is 0.6, 0.7, 0.8 and 0.9.',
+    researchQuestion: 'How does the power of a fixed test grow as the truth moves away from the null?',
+    hypothesisPrompt: 'e.g. "Power is low near p = 0.5 and climbs steeply to almost 1."',
+    independent: 'True success probability p (0.6, 0.7, 0.8, 0.9).',
+    dependent: 'The power P(X ≥ 15) and the type II error 1 − power.',
+    controlled: 'n = 20; rejection region X ≥ 15, whose size under p = 0.5 is about 0.0207.',
+    procedure: ['Choose the method.', 'Sum the binomial probabilities of the rejection region.', 'Read the power.', 'Find the type II error.', 'Repeat for other p and plot.'],
+    assumptions: ['The power is exact up to rounding.', 'A discrete test cannot hit a size of exactly 0.05 without randomisation.'],
+    component: BinomialPower,
   }),
 ];

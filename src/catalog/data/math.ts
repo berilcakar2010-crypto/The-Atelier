@@ -257,6 +257,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   prob('mathematical-statistics', 'Mathematical Statistics', {
     lv: 'AG',
+    subjectId: 'ms',
     sum: 'The theory behind statistical inference: estimation, likelihood, hypothesis testing and linear models.',
     units: [
       'Sampling Distributions :: Statistics and sampling distributions; Chi-square, t and F distributions',

@@ -2,6 +2,25 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m28 — 2026-12-03 (Mathematical Statistics at the full standard)
+
+### Added
+- **Mathematical Statistics** is now a built-in course, with 6 units and 17 topics. It covers:
+  - statistics and sampling distributions, and the χ², t and F distributions;
+  - the method of moments, maximum likelihood, bias, variance and MSE, and sufficiency;
+  - pivotal quantities and asymptotic intervals (Wald, Wilson, the delta method);
+  - the Neyman–Pearson lemma, likelihood-ratio tests and power;
+  - least squares, inference in regression and one-way ANOVA;
+  - priors and posteriors, conjugacy and credible intervals.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a section of Penn State’s STAT 415 notes (CC BY-NC 4.0).
+- **17 statistics lab games**. Among them: shrink a standard error, find the MLE on a likelihood curve, count the sequences behind a sufficient statistic, size a study for 80% power, fit a slope by least squares, run an ANOVA and update a coin’s posterior.
+- **Three hands-on experiments**:
+  - the exact coverage of Wald and Wilson intervals for a proportion, summed over every possible count;
+  - 20,000 seeded uniform samples comparing the estimators 2X̄ and (n + 1)/n · max;
+  - the exact power curve of a binomial test.
+- **Verified independently.** The checker recomputes all 85 numeric answers, 60 prose statements, 77 lab-game list items (58 by computation), every slider and every experiment model, with SciPy, SymPy, exact fractions and numerical integration; 303 of 303 checks agree (`docs/verification/mathematical_statistics_check.py`; report `docs/verification/mathematical-statistics.md`).
+
 ## 2.0.0-m27 — 2026-12-03 (Advanced Graph Theory at the full standard)
 
 ### Added

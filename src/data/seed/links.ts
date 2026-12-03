@@ -133,6 +133,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'giant-component': ['agt-u6-6-3', 'agt-u6-6-2'],
   'greedy-vs-maximum': ['agt-u1-1-1', 'agt-u1-1-2'],
   'cheeger-cycles': ['agt-u5-5-3', 'agt-u5-5-2'],
+  'interval-coverage': ['ms-u3-3-2', 'ms-u3-3-1'],
+  'uniform-estimators': ['ms-u2-2-3', 'ms-u2-2-1'],
+  'binomial-power': ['ms-u4-4-3', 'ms-u4-4-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

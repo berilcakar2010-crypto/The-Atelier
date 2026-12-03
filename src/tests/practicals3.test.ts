@@ -29,6 +29,7 @@ import { absDouble, absDoubleExact, cantorIntervals, cantorLength, spike, spikeI
 import { absFitError, MIN_TOP, minKernelTop, squareCoeff, squareShare } from '../practicals/experiments/fa';
 import { countDerangements, countNo11, countSpanningTrees, no11Ratio, PHI as GOLDEN } from '../practicals/experiments/dm';
 import { bipartiteGraph, cheegerRatio, cycleData, greedyMatching, largestShare, maximumMatching, zeta } from '../practicals/experiments/agt';
+import { binomPower, coverage, POWER_CUT, POWER_N, uniformMse } from '../practicals/experiments/ms';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -804,5 +805,27 @@ describe('advanced graph theory practicals measure the giant component, matching
       expect(h).toBeLessThanOrEqual(Math.sqrt(4 * mu));
       expect(cheegerRatio(n)).toBeCloseTo(1 / (n * Math.sin(Math.PI / n)), 8);
     }
+  });
+});
+
+describe('mathematical statistics practicals compute coverage, estimator MSE and power', () => {
+  it('Wald coverage at p = 0.1 falls well short of 95% for small n, and Wilson does better', () => {
+    expect(coverage(10, 0.1, 'wald')).toBeCloseTo(0.6497, 3);
+    expect(coverage(20, 0.1, 'wald')).toBeCloseTo(0.876, 3);
+    expect(coverage(10, 0.1, 'wilson')).toBeCloseTo(0.9298, 3);
+    for (const n of [10, 20, 50]) expect(coverage(n, 0.1, 'wilson')).toBeGreaterThan(coverage(n, 0.1, 'wald'));
+  });
+  it('the maximum-based estimator beats 2X̄ by about (n + 2)/3', () => {
+    for (const n of [2, 5, 10, 20]) {
+      const { mom, max } = uniformMse(n, 20000);
+      expect(mom).toBeCloseTo(1 / (3 * n), 1);
+      expect(Math.abs(mom / max / ((n + 2) / 3) - 1)).toBeLessThan(0.1);
+    }
+  });
+  it('the binomial test has size 0.0207 and the power listed in the notes', () => {
+    expect(POWER_N).toBe(20);
+    expect(POWER_CUT).toBe(15);
+    expect(binomPower(0.5)).toBeCloseTo(0.0207, 4);
+    expect([0.6, 0.7, 0.8, 0.9].map((p) => Number(binomPower(p).toFixed(4)))).toEqual([0.1256, 0.4164, 0.8042, 0.9887]);
   });
 });
