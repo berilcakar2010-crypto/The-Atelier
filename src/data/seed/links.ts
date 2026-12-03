@@ -103,6 +103,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'prime-sieve': ['fm-u3-3-1', 'fm-u1-1-4'],
   'euclid-steps': ['fm-u3-3-1', 'fm-u4-4-2', 'fm-u1-1-5'],
   'compound-e': ['fm-u4-4-2', 'fm-u4-4-4', 'fm-u3-3-3'],
+  'necklace-count': ['aa-u3-3-1', 'aa-u1-1-1'],
+  'primitive-roots': ['aa-u1-1-3', 'aa-u5-5-2', 'aa-u1-1-5'],
+  'commuting-pairs': ['aa-u2-2-2', 'aa-u1-1-4', 'aa-u1-1-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

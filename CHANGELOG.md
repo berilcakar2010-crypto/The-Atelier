@@ -2,6 +2,24 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m18 — 2026-12-03 (Abstract Algebra at the full standard)
+
+### Added
+- **Abstract Algebra** is now a built-in course, with 5 units and 20 topics. It runs from the group axioms, subgroups, cyclic and permutation groups and Lagrange’s theorem, through homomorphisms, normal subgroups, quotients and the isomorphism theorems, group actions, Burnside’s lemma, the Sylow theorems and finite abelian groups, to rings, ideals, polynomial rings, integral domains and unique factorisation, and finally field extensions, finite fields, the Galois correspondence and the insolvability of the quintic.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Each topic cites chapters of Judson’s free *Abstract Algebra: Theory and Applications*.
+- **20 algebra lab games**. Among them:
+  - find element orders on a clock and count subgroups and generators;
+  - restore a shuffled deck, run Fermat’s little theorem and forge homomorphisms;
+  - sort conjugacy classes, build quotients, count necklaces and run a Sylow census;
+  - find square roots mod 7, factor Gaussian integers and climb a tower of fields;
+  - forge finite fields, match a Galois lattice, and chase a root of a quintic that has no formula.
+- **Three hands-on experiments**:
+  - counting necklaces by brute force against Burnside’s lemma;
+  - hunting primitive roots mod p against φ(p − 1)/(p − 1);
+  - measuring how often random elements of S₃, D₄, S₄ and S₅ commute against k(G)/|G|.
+- **Verified independently.** The checker recomputes all 100 numeric answers, 42 statements in prose, every lab-game slider and every experiment model. It uses brute-force enumeration, SymPy permutation groups, polynomial factorisation over ℤₚ, minimal polynomials and a hand-built GF(81). All 230 checks agree (`docs/verification/abstract_algebra_check.py`; report `docs/verification/abstract-algebra.md`).
+
 ## 2.0.0-m17 — 2026-12-03 (Foundations of Mathematics at the full standard)
 
 ### Added

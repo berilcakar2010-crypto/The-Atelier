@@ -103,6 +103,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   alg('abstract-algebra', 'Abstract Algebra', {
     lv: 'AG',
+    subjectId: 'aa',
     sum: 'Groups, rings and fields: the algebraic structures behind symmetry, arithmetic and equations.',
     units: [
       'Groups :: Definition and examples; Subgroups; Cyclic groups; Permutation groups; Cosets and Lagrange’s theorem',

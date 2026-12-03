@@ -18,6 +18,7 @@ import { GdCondition, GreenPolygon, SteinmetzVolume } from './experiments/mvc';
 import { LotkaVolterra, Resonance, SirFinalSize } from './experiments/de';
 import { BirthdayMatch, CltDice, GamblersRuin } from './experiments/pt';
 import { CompoundE, EuclidSteps, PrimeSieve } from './experiments/fm';
+import { CommutingPairs, NecklaceCount, PrimitiveRoots } from './experiments/aa';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -711,5 +712,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Set the compounding rule.', 'Compound for a year.', 'Read the balance.', 'Measure n times the gap to e.', 'Repeat for other n and plot.'],
     assumptions: ['The computation is exact up to double-precision rounding.', 'Real accounts round to the cent and rarely pay 100%; the rate is chosen so that the limit is exactly e.'],
     component: CompoundE,
+  }),
+  /* ---------------- Mathematics: Abstract Algebra ---------------- */
+  P({
+    id: 'necklace-count',
+    title: 'Counting Necklaces',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'List every two-colour necklace of n beads, sort them into rotation orbits by brute force, and check the count against Burnside’s lemma.',
+    researchQuestion: 'How many genuinely different necklaces are there once rotations are ignored?',
+    hypothesisPrompt: 'e.g. "There are more necklaces than 2ⁿ/n, because symmetric ones have fewer rotated copies."',
+    independent: 'Number of beads n (4, 6, 8, 10), two colours.',
+    dependent: 'Number of orbits found by brute force, against Burnside’s average of fixed colourings and the naive 2ⁿ/n.',
+    controlled: 'Two colours; rotations only (no flips); every colouring is listed.',
+    procedure: ['Choose the counting method.', 'List and rotate every colouring.', 'Read the number of orbits.', 'Apply Burnside’s lemma.', 'Repeat for other n and plot.'],
+    assumptions: ['The enumeration is exact; no sampling is involved.', 'Necklaces that are mirror images count as different, because only rotations are allowed.'],
+    component: NecklaceCount,
+  }),
+  P({
+    id: 'primitive-roots',
+    title: 'Hunting Primitive Roots',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'Test 2,000 random residues mod p for generating the cyclic group U(p), and compare the share with φ(p − 1)/(p − 1).',
+    researchQuestion: 'What fraction of the nonzero residues mod a prime generate every other one?',
+    hypothesisPrompt: 'e.g. "The share is φ(p − 1)/(p − 1), so it is lower when p − 1 has many small prime factors."',
+    independent: 'Prime p (11, 101, 1,009, 10,007).',
+    dependent: 'Share of sampled residues that are primitive roots, against φ(p − 1)/(p − 1).',
+    controlled: '2,000 residues drawn uniformly from 1..p − 1 with a seeded generator; the same order test.',
+    procedure: ['Choose the order test.', 'Test the sampled residues.', 'Read the share.', 'Compute φ(p − 1)/(p − 1).', 'Repeat for other p and plot.'],
+    assumptions: ['Residues come from a seeded generator, so the share varies a little between runs; the order test itself is exact.', 'Residues are drawn with replacement.'],
+    component: PrimitiveRoots,
+  }),
+  P({
+    id: 'commuting-pairs',
+    title: 'Do They Commute?',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'Draw 2,000 random pairs of elements from S₃, D₄, S₄ and S₅, test gh = hg, and compare with the exact probability: conjugacy classes divided by the order.',
+    researchQuestion: 'How far from abelian are the small symmetric and dihedral groups?',
+    hypothesisPrompt: 'e.g. "The share of commuting pairs falls as the group grows, from 1/2 in S₃ to under 1/10 in S₅."',
+    independent: 'Group (S₃, D₄, S₄, S₅).',
+    dependent: 'Share of sampled pairs with gh = hg, against k(G)/|G|.',
+    controlled: '2,000 pairs drawn uniformly with replacement from a seeded generator; elements stored as permutations.',
+    procedure: ['Choose the commuting test.', 'Multiply the sampled pairs both ways.', 'Read the share.', 'Compute k(G)/|G|.', 'Repeat for other groups and plot.'],
+    assumptions: ['Pairs come from a seeded generator; the products are computed exactly.', 'The number of conjugacy classes is computed in the browser by conjugating every element by every element.'],
+    component: CommutingPairs,
   }),
 ];

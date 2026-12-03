@@ -19,6 +19,7 @@ import { circulation, curlIntegral, DISC, gdBestEta, gdBestOnDial, gdRun, gdStar
 import { finalSize, lvLinear, lvRun, lvSetup, resAmpMax, resAmpTheory, resPeak, resSim, resStart, sirRun, sirSetup } from '../practicals/experiments/de';
 import { birthdayExact, birthdayRun, diceClt, diceExact, diceRun, ROOMS, ruinDuration, ruinExact, ruinRun, SUMS, GAMES } from '../practicals/experiments/pt';
 import { compound, euclidLead, euclidRun, euclidSteps, primeCount, scaledGap } from '../practicals/experiments/fm';
+import { burnside, classCount, commuteExact, commuteRun, GROUPS, isPrimitive, necklaceOrbits, PAIRS as COMM_PAIRS, primitiveRun, primitiveShare, SAMPLES } from '../practicals/experiments/aa';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -595,5 +596,24 @@ describe('foundations practicals sieve, divide and compound', () => {
     expect(compound(1)).toBe(2);
     expect(compound(365)).toBeLessThan(Math.E);
     expect(Math.abs(scaledGap(100000) - Math.E / 2)).toBeLessThan(0.001);
+  });
+});
+
+describe('abstract algebra practicals count orbits, generators and commuting pairs', () => {
+  const within = (share: number, p: number, n: number) => Math.abs(share - p) < 4 * Math.sqrt((p * (1 - p)) / n) + 1e-9;
+  it('brute-force necklace counts match Burnside', () => {
+    expect([4, 6, 8, 10].map(necklaceOrbits)).toEqual([6, 14, 36, 108]);
+    for (const n of [4, 6, 8, 10]) expect(burnside(n)).toBe(necklaceOrbits(n));
+  });
+  it('primitive roots are found by the order test, in the right proportion', () => {
+    expect([2, 6, 7, 8].every((a) => isPrimitive(a, 11))).toBe(true);
+    expect([1, 3, 4, 5, 9, 10].some((a) => isPrimitive(a, 11))).toBe(false);
+    expect(primitiveShare(11)).toBeCloseTo(0.4, 12);
+    for (const p of [11, 101, 1009, 10007]) for (const seed of [2, 9]) expect(within(primitiveRun(p, seed).share, primitiveShare(p), SAMPLES), `p = ${p}`).toBe(true);
+  });
+  it('commuting pairs match k(G)/|G|', () => {
+    expect([1, 2, 3, 4].map((c) => classCount(GROUPS[c].elements))).toEqual([3, 5, 5, 7]);
+    expect([1, 2, 3, 4].map((c) => GROUPS[c].elements.length)).toEqual([6, 8, 24, 120]);
+    for (const c of [1, 2, 3, 4]) for (const seed of [4, 31]) expect(within(commuteRun(c, seed).share, commuteExact(c), COMM_PAIRS), `group ${c}`).toBe(true);
   });
 });
