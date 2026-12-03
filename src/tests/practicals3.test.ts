@@ -23,6 +23,7 @@ import { burnside, classCount, commuteExact, commuteRun, GROUPS, isPrimitive, ne
 import { coprimeExact, coprimeRun, liarFormula, liarRun, liarShare, PAIRS as COP_PAIRS, BASES, primeRace, threeShare } from '../practicals/experiments/nt';
 import { blockError, cantorRun, CODEWORDS, enumerateTopologies, hammingRun, minDistance, nearest, WORDS } from '../practicals/experiments/top';
 import { angleSum, capDegrees, ELLIPSE_LENGTH, polygonLength, SPHERE_POINTS, sphereRun, transport } from '../practicals/experiments/dg';
+import { bernstein, bernsteinError, darboux, GAUSS_INTEGRAL, leibniz } from '../practicals/experiments/ra';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -682,5 +683,27 @@ describe('differential geometry practicals measure curves, triangles and holonom
   it('parallel transport turns a vector by the enclosed area', () => {
     for (const c of [30, 45, 60, 75]) expect(transport(c), `θ0 = ${c}`).toBeCloseTo(capDegrees(c), 6);
     expect(capDegrees(60)).toBeCloseTo(180, 9);
+  });
+});
+
+describe('real analysis practicals trap an integral, sum a series and approximate a corner', () => {
+  it('Darboux sums bracket the integral with gap (1 − 1/e)/n', () => {
+    expect(GAUSS_INTEGRAL).toBeCloseTo(0.746824132812427, 10);
+    for (const n of [4, 8, 16, 32]) {
+      const { U, L, gap } = darboux(n);
+      expect(L).toBeLessThan(GAUSS_INTEGRAL);
+      expect(U).toBeGreaterThan(GAUSS_INTEGRAL);
+      expect(gap).toBeCloseTo((1 - Math.exp(-1)) / n, 12);
+    }
+  });
+  it('the Leibniz partial sums have error close to 1/N', () => {
+    expect(leibniz(10)).toBeCloseTo(3.0418396189, 9);
+    for (const n of [100, 1000, 10000]) expect(n * Math.abs(Math.PI - leibniz(n))).toBeCloseTo(1, 3);
+  });
+  it('Bernstein polynomials reproduce lines and miss the corner by about 1/√(2πn)', () => {
+    expect(bernstein((x) => 3 * x - 1, 7, 0.3)).toBeCloseTo(-0.1, 12);
+    expect(bernstein((x) => x * x, 10, 0.5)).toBeCloseTo(0.275, 12);
+    expect(bernsteinError(4)).toBeCloseTo(0.1875, 12);
+    expect(bernsteinError(256) * Math.sqrt(256)).toBeCloseTo(1 / Math.sqrt(2 * Math.PI), 2);
   });
 });

@@ -82,6 +82,8 @@ import { TOP_NOTES } from './topAll';
 import { withTopRefs } from './topRefs';
 import { DG_NOTES } from './dgAll';
 import { withDgRefs } from './dgRefs';
+import { RA_NOTES } from './raAll';
+import { withRaRefs } from './raRefs';
 
 const BIO_REFS = [{ id: 'ref-os-bio-ap', title: 'Biology for AP® Courses', author: 'OpenStax', url: 'https://openstax.org/details/books/biology-ap-courses' }];
 const CALC_REFS = [
@@ -139,7 +141,7 @@ const NEURO_REFS = [
 const STATS_REFS = [{ id: 'ref-os-stats', title: 'Introductory Statistics 2e', author: 'OpenStax', url: 'https://openstax.org/details/books/introductory-statistics-2e' }];
 
 /** Every note spec, exported for tests. */
-export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD, ...deA, ...deB, ...deC, ...deD, ...cmA, ...cmB, ...cmC, ...cmD, ...qmA, ...qmB, ...qmC, ...qmD, ...neuroA, ...neuroB, ...neuroC, ...neuroD, ...cnsA, ...cnsB, ...cnsC, ...cnsD, ...cnsE, ...PROG_NOTES, ...SCI_NOTES, ...ML_NOTES, ...RM_NOTES, ...WH_NOTES, ...HP_NOTES, ...PT_NOTES, ...FM_NOTES, ...AA_NOTES, ...NT_NOTES, ...TOP_NOTES, ...DG_NOTES];
+export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD, ...deA, ...deB, ...deC, ...deD, ...cmA, ...cmB, ...cmC, ...cmD, ...qmA, ...qmB, ...qmC, ...qmD, ...neuroA, ...neuroB, ...neuroC, ...neuroD, ...cnsA, ...cnsB, ...cnsC, ...cnsD, ...cnsE, ...PROG_NOTES, ...SCI_NOTES, ...ML_NOTES, ...RM_NOTES, ...WH_NOTES, ...HP_NOTES, ...PT_NOTES, ...FM_NOTES, ...AA_NOTES, ...NT_NOTES, ...TOP_NOTES, ...DG_NOTES, ...RA_NOTES];
 
 const bio = buildNotes([...bioA, ...bioB, extinctionNote], BIO_REFS);
 /** Extra questions that bring every topic to at least four, with a transfer item. */
@@ -168,6 +170,7 @@ const aa = buildNotes(withAaRefs(AA_NOTES), []);
 const nt = buildNotes(withNtRefs(NT_NOTES), []);
 const top = buildNotes(withTopRefs(TOP_NOTES), []);
 const dg = buildNotes(withDgRefs(DG_NOTES), []);
+const ra = buildNotes(withRaRefs(RA_NOTES), []);
 
-export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons, ...de.lessons, ...cm.lessons, ...qm.lessons, ...neuro.lessons, ...cns.lessons, ...prog.lessons, ...sci.lessons, ...ml.lessons, ...rm.lessons, ...wh.lessons, ...hp.lessons, ...pt.lessons, ...fm.lessons, ...aa.lessons, ...nt.lessons, ...top.lessons, ...dg.lessons];
-export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...de.questions, ...cm.questions, ...qm.questions, ...neuro.questions, ...cns.questions, ...prog.questions, ...sci.questions, ...ml.questions, ...rm.questions, ...wh.questions, ...hp.questions, ...pt.questions, ...fm.questions, ...aa.questions, ...nt.questions, ...top.questions, ...dg.questions, ...extra];
+export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons, ...de.lessons, ...cm.lessons, ...qm.lessons, ...neuro.lessons, ...cns.lessons, ...prog.lessons, ...sci.lessons, ...ml.lessons, ...rm.lessons, ...wh.lessons, ...hp.lessons, ...pt.lessons, ...fm.lessons, ...aa.lessons, ...nt.lessons, ...top.lessons, ...dg.lessons, ...ra.lessons];
+export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...de.questions, ...cm.questions, ...qm.questions, ...neuro.questions, ...cns.questions, ...prog.questions, ...sci.questions, ...ml.questions, ...rm.questions, ...wh.questions, ...hp.questions, ...pt.questions, ...fm.questions, ...aa.questions, ...nt.questions, ...top.questions, ...dg.questions, ...ra.questions, ...extra];

@@ -2,6 +2,31 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m22 — 2026-12-03 (Real Analysis at the full standard)
+
+### Added
+- **Real Analysis** is now a built-in course, with 6 units and 22 topics. It covers:
+  - ordered fields, the completeness axiom, suprema and infima, and the Archimedean property;
+  - convergence, the monotone convergence theorem, subsequences and Bolzano–Weierstrass, and Cauchy sequences;
+  - ε–δ limits, continuity, the intermediate and extreme value theorems, and uniform continuity;
+  - the derivative as a limit, the mean value theorem and Taylor’s theorem;
+  - Darboux sums, integrability criteria and the fundamental theorem of calculus;
+  - pointwise and uniform convergence, power series and Weierstrass approximation.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites sections of Lebl’s free *Basic Analysis I: Introduction to Real Analysis*.
+- **22 real-analysis lab games**. Among them:
+  - minimise x + 1/x, trap √2 by bisection, find a least upper bound and a fraction in a gap;
+  - find N, run the Babylonian square root, hunt subsequential limits and measure the harmonic gap;
+  - choose δ, fill a hole, bisect for a root and watch δ shrink near 0;
+  - shrink a secant, find the parallel tangent and count the terms for e;
+  - squeeze Darboux sums, move a step and find the Fresnel peak;
+  - see where xⁿ lags, meet a uniform deadline, differentiate the geometric series and build Bernstein polynomials.
+- **Three hands-on experiments**:
+  - upper and lower Darboux sums trapping ∫₀¹ e^(−x²);
+  - partial sums of the Leibniz series, with error about 1/N;
+  - Bernstein polynomials rounding the corner of |x − ½|, with error about 1/√(2πn).
+- **Verified independently.** The checker recomputes all 110 numeric answers, 39 prose statements, 85 lab-game list items, every slider and every experiment model; 313 of 313 checks agree (`docs/verification/real_analysis_check.py`; report `docs/verification/real-analysis.md`).
+
 ## 2.0.0-m21 — 2026-12-03 (Differential Geometry at the full standard)
 
 ### Added

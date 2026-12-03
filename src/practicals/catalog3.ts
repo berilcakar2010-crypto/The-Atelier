@@ -22,6 +22,7 @@ import { CommutingPairs, NecklaceCount, PrimitiveRoots } from './experiments/aa'
 import { CoprimeChance, FermatLiars, PrimeRace } from './experiments/nt';
 import { CantorDimension, FiniteTopologies, HammingDecoder } from './experiments/top';
 import { CurvePolygons, ParallelTransport, SphereTriangles } from './experiments/dg';
+import { BernsteinApprox, DarbouxSums, LeibnizSeries } from './experiments/ra';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -899,5 +900,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose how to carry the vector.', 'Integrate the transport equations once round.', 'Read the turn.', 'Compute the enclosed area.', 'Repeat for other θ₀ and plot.'],
     assumptions: ['The equations da/dφ = cos θ₀ b, db/dφ = −cos θ₀ a come from the Christoffel symbols of the sphere in the orthonormal frame e_θ, e_φ.', 'Runge–Kutta with 360 steps is accurate to far better than 0.01°.'],
     component: ParallelTransport,
+  }),
+  /* ---------------- Mathematics: Real Analysis ---------------- */
+  P({
+    id: 'darboux-sums',
+    title: 'Trapping an Integral between Sums',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Compute upper and lower Darboux sums of e^(−x²) on [0, 1] with 4 to 32 pieces and watch the gap close on the integral.',
+    researchQuestion: 'How fast does the gap between upper and lower sums shrink for a monotone function?',
+    hypothesisPrompt: 'e.g. "The gap halves each time the number of pieces doubles."',
+    independent: 'Number of equal pieces n (4, 8, 16, 32).',
+    dependent: 'Upper sum U, lower sum L and the gap U − L, against (1 − 1/e)/n.',
+    controlled: 'The function e^(−x²) on [0, 1]; equal pieces; suprema at left ends and infima at right ends because f decreases.',
+    procedure: ['Choose the heights.', 'Compute the sums.', 'Read the upper sum.', 'Compute the gap.', 'Repeat for other n and plot.'],
+    assumptions: ['The reference integral is computed by Simpson’s rule with 20,000 panels, accurate far beyond the digits shown.', 'The computation is exact up to rounding, so repeated runs give the same numbers.'],
+    component: DarbouxSums,
+  }),
+  P({
+    id: 'leibniz-series',
+    title: 'Summing the Leibniz Series',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Add 10 to 10,000 terms of 4(1 − 1/3 + 1/5 − …) and measure how fast the partial sums approach π.',
+    researchQuestion: 'How does the error of an alternating series depend on the number of terms?',
+    hypothesisPrompt: 'e.g. "Ten times as many terms make the error ten times smaller."',
+    independent: 'Number of terms N (10, 100, 1,000, 10,000).',
+    dependent: 'Partial sum S_N, its error |π − S_N| and the scaled error N · |π − S_N|.',
+    controlled: 'Terms added in their natural order in double-precision arithmetic.',
+    procedure: ['Choose how to sum.', 'Add the terms.', 'Read the partial sum.', 'Scale the error.', 'Repeat for other N and plot.'],
+    assumptions: ['Rounding error in double precision is far below the series error for N ≤ 10,000.', 'The alternating series test bounds the error by the first omitted term, 4/(2N + 1).'],
+    component: LeibnizSeries,
+  }),
+  P({
+    id: 'bernstein-approx',
+    title: 'Polynomials round a Corner',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Build Bernstein polynomials of degree 4 to 256 for |x − ½| and measure how slowly they close in on the corner.',
+    researchQuestion: 'How fast do Bernstein polynomials approximate a continuous function with a corner?',
+    hypothesisPrompt: 'e.g. "Quadrupling the degree only halves the error."',
+    independent: 'Degree n (4, 16, 64, 256).',
+    dependent: 'Error at x = ½ and the scaled error × √n, against 1/√(2π).',
+    controlled: 'The function |x − ½| on [0, 1]; binomial weights computed recursively in double precision.',
+    procedure: ['Choose the construction.', 'Build the polynomial.', 'Read the error at the corner.', 'Scale the error.', 'Repeat for other n and plot.'],
+    assumptions: ['The error is largest at x = ½, where the function has its corner.', 'The limit 1/√(2π) for error × √n comes from the normal approximation to the binomial distribution (mean absolute deviation).'],
+    component: BernsteinApprox,
   }),
 ];

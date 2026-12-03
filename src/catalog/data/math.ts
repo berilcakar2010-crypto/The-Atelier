@@ -156,6 +156,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   anal('real-analysis', 'Real Analysis', {
     lv: 'AG',
+    subjectId: 'ra',
     sum: 'Calculus made rigorous: the real numbers, sequences, limits, continuity, differentiation, Riemann integration and uniform convergence.',
     units: [
       'The Real Number System :: Ordered fields; Completeness axiom; Supremum and infimum; Archimedean property',
