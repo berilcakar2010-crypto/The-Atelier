@@ -68,6 +68,8 @@ import { RM_NOTES } from './rmAll';
 import { withRmRefs } from './rmRefs';
 import { WH_NOTES } from './whAll';
 import { withWhRefs } from './whRefs';
+import { HP_NOTES } from './hpAll';
+import { withHpRefs } from './hpRefs';
 
 const BIO_REFS = [{ id: 'ref-os-bio-ap', title: 'Biology for AP® Courses', author: 'OpenStax', url: 'https://openstax.org/details/books/biology-ap-courses' }];
 const CALC_REFS = [
@@ -125,7 +127,7 @@ const NEURO_REFS = [
 const STATS_REFS = [{ id: 'ref-os-stats', title: 'Introductory Statistics 2e', author: 'OpenStax', url: 'https://openstax.org/details/books/introductory-statistics-2e' }];
 
 /** Every note spec, exported for tests. */
-export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD, ...deA, ...deB, ...deC, ...deD, ...cmA, ...cmB, ...cmC, ...cmD, ...qmA, ...qmB, ...qmC, ...qmD, ...neuroA, ...neuroB, ...neuroC, ...neuroD, ...cnsA, ...cnsB, ...cnsC, ...cnsD, ...cnsE, ...PROG_NOTES, ...SCI_NOTES, ...ML_NOTES, ...RM_NOTES, ...WH_NOTES];
+export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD, ...deA, ...deB, ...deC, ...deD, ...cmA, ...cmB, ...cmC, ...cmD, ...qmA, ...qmB, ...qmC, ...qmD, ...neuroA, ...neuroB, ...neuroC, ...neuroD, ...cnsA, ...cnsB, ...cnsC, ...cnsD, ...cnsE, ...PROG_NOTES, ...SCI_NOTES, ...ML_NOTES, ...RM_NOTES, ...WH_NOTES, ...HP_NOTES];
 
 const bio = buildNotes([...bioA, ...bioB, extinctionNote], BIO_REFS);
 /** Extra questions that bring every topic to at least four, with a transfer item. */
@@ -147,6 +149,7 @@ const sci = buildNotes(withSciRefs(SCI_NOTES), SCI_REFS);
 const ml = buildNotes(withMlRefs(ML_NOTES), ML_REFS);
 const rm = buildNotes(withRmRefs(RM_NOTES), RM_REFS);
 const wh = buildNotes(withWhRefs(WH_NOTES), []);
+const hp = buildNotes(withHpRefs(HP_NOTES), []);
 
-export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons, ...de.lessons, ...cm.lessons, ...qm.lessons, ...neuro.lessons, ...cns.lessons, ...prog.lessons, ...sci.lessons, ...ml.lessons, ...rm.lessons, ...wh.lessons];
-export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...de.questions, ...cm.questions, ...qm.questions, ...neuro.questions, ...cns.questions, ...prog.questions, ...sci.questions, ...ml.questions, ...rm.questions, ...wh.questions, ...extra];
+export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons, ...de.lessons, ...cm.lessons, ...qm.lessons, ...neuro.lessons, ...cns.lessons, ...prog.lessons, ...sci.lessons, ...ml.lessons, ...rm.lessons, ...wh.lessons, ...hp.lessons];
+export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...de.questions, ...cm.questions, ...qm.questions, ...neuro.questions, ...cns.questions, ...prog.questions, ...sci.questions, ...ml.questions, ...rm.questions, ...wh.questions, ...hp.questions, ...extra];

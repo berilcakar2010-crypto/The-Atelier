@@ -126,13 +126,9 @@ describe('academic catalog data', () => {
     expect(units('ap-biology')).toHaveLength(8);
   });
 
-  it('gives every priority course a topic-level structure', () => {
-    const priority = COURSES.filter((c) => c.priority && !c.subjectId);
-    expect(priority.map((c) => c.id).sort()).toEqual(
-      [
-        'history-of-philosophy',
-      ].sort(),
-    );
+  it('builds every priority course, and the humanities ones keep a topic-level outline', () => {
+    expect(COURSES.filter((c) => c.priority && !c.subjectId).map((c) => c.id)).toEqual([]);
+    const priority = ['world-history', 'history-of-philosophy'].map((id) => COURSE_BY_ID[id]);
     for (const c of priority) for (const u of c.outline) expect(u.topics.length, `${c.id}: ${u.title}`).toBeGreaterThanOrEqual(2);
   });
 

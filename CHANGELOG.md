@@ -2,6 +2,18 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m14 — 2026-12-03 (History of Philosophy at the full standard)
+
+### Added
+- **History of Philosophy** is now a built-in course: 12 units and 51 topics, read as a world conversation. It runs from the Presocratics, Socrates, Plato, Aristotle and the Hellenistic schools; through the Upanishads, Buddhism, Jainism, Nyāya–Vaiśeṣika and Vedānta; Confucius, Mencius, the Daoists, Mohists and Legalists, and Neo-Confucianism; al-Kindī, al-Fārābī, Ibn Sīnā, al-Ghazālī, Ibn Rushd and Ibn Khaldūn; Augustine, Boethius, Anselm, Aquinas and Ockham; Descartes, Spinoza, Leibniz and the British empiricists; and the social contract, Rousseau, Kant and Wollstonecraft. It continues with Fichte, Schelling, Hegel, Schopenhauer and Marx; Kierkegaard, Nietzsche, Sartre, Beauvoir and Camus; Husserl, Heidegger and Merleau-Ponty; Frege, Russell, Wittgenstein, the logical positivists, Quine and ordinary-language philosophy; and ends with philosophy of mind, feminist philosophy, Africana and decolonial philosophy, and applied ethics. Every topic is studied under the same seven headings (context, central question, key ideas, an argument, primary texts, objections and debates, connections). Each also has a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **51 philosophy lab games**: put thinkers in order of birth, set a year on a dial, match ideas to thinkers, sort sayings into schools and judgements into Kant’s classes, test syllogisms, rebuild arguments step by step, and work the numbers behind the ideas. These include Jain combinations, the well-field share, Fortune’s wheel, Laplace’s rule, Bayes’ rule, the jury theorem, surplus value, truth tables and QALYs.
+- **Three hands-on experiments**:
+  - check 500 random argument forms row by row and watch validity become rare as atoms are added;
+  - run a prisoner’s dilemma tournament to see when tit for tat beats always defect (Hobbes’s state of nature);
+  - simulate 2,000 juries to test Condorcet’s jury theorem (Rousseau’s general will).
+- **Verified against sources.** Every date used in a numeric answer or a lab game (82 people and events) was checked on 2026-12-03 against named pages. All 255 numeric answers, every chronology round, every dial and the three experiment models are recomputed (518/518 agree, `docs/verification/history_of_philosophy_check.py`). Each topic cites its Stanford Encyclopedia of Philosophy entries by title and address (111 entries, each confirmed), as well as the pages used to check its dates. Dates and details in the prose that were not checked are listed in the report, `docs/verification/history-of-philosophy.md`.
+- The catalog course *History of Philosophy* now opens the live course, so every priority course in the catalog is now built. Content pack 22 adds it to saved data without touching existing progress.
+
 ## 2.0.0-m13 — 2026-12-03 (World History at the full standard)
 
 ### Added

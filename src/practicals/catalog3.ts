@@ -12,6 +12,7 @@ import { FitDecay, MonteCarloPi, RkOrder } from './experiments/sci';
 import { GdRate, KnnChoice, ThresholdSweep } from './experiments/ml';
 import { Attenuation, Peeking, PowerN } from './experiments/rm';
 import { Radiocarbon, SourceSurvival, TreeRings } from './experiments/wh';
+import { CondorcetJury, IteratedDilemma, ValidityTable } from './experiments/hp';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -429,5 +430,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Decide how to use the surviving documents.', 'Follow every document through the centuries.', 'Measure the elite share of the survivors.', 'Compute the over-representation.', 'Repeat for other spans and compare with the expected curve.'],
     assumptions: ['A model, not data: the writing and survival rates are illustrative.', 'Each document’s survival is independent; real losses come in events such as fires and wars that destroy whole archives.'],
     component: SourceSurvival,
+  }),
+  /* ---------------- Philosophy: History of Philosophy ---------------- */
+  P({
+    id: 'validity-table',
+    title: 'Truth Tables and Validity',
+    discipline: 'Philosophy',
+    emblem: 'owl',
+    summary: 'Build 500 random argument forms, check every row of their truth tables, and see how quickly validity becomes rare as atoms are added.',
+    researchQuestion: 'How does the number of atomic sentences affect the chance that a randomly built argument form is valid?',
+    hypothesisPrompt: 'e.g. "Adding atoms makes no difference to how often a random form is valid."',
+    independent: 'Number of atomic sentences (1 to 4).',
+    dependent: 'Share of the 500 forms that are valid, compared with (7/8) raised to the number of rows.',
+    controlled: 'Two premises and one conclusion per form, each truth table chosen uniformly at random; validity checked on every row.',
+    procedure: ['Decide what validity requires.', 'Check every row of every form.', 'Read the share of valid forms.', 'Compute the theoretical probability.', 'Repeat for other numbers of atoms and plot.'],
+    assumptions: ['Forms are generated in the browser with a seeded generator; they are random truth tables, not arguments from real texts.', 'Each truth table is equally likely, so each row fails independently with probability 1/8; real arguments are not random.'],
+    component: ValidityTable,
+  }),
+  P({
+    id: 'iterated-dilemma',
+    title: 'The Shadow of the Future',
+    discipline: 'Philosophy',
+    emblem: 'owl',
+    summary: 'Run a round-robin prisoner’s dilemma tournament between five strategies and test when reciprocity beats exploitation.',
+    researchQuestion: 'How does the length of repeated play change whether tit for tat or always defect does better, as a model of Hobbes’s state of nature?',
+    hypothesisPrompt: 'e.g. "Defecting always pays, however long people interact."',
+    independent: 'Rounds per match (1 to 100).',
+    dependent: 'Average payoff per round of tit for tat and always defect, and their gap.',
+    controlled: 'Payoffs T = 5, R = 3, P = 1, S = 0; five fixed strategies (always cooperate, always defect, tit for tat, grim trigger, random); every pair plays, including self-play.',
+    procedure: ['Decide what the one-shot game shows.', 'Run the tournament.', 'Read tit for tat’s average payoff.', 'Compute the gap with always defect.', 'Repeat for other match lengths and plot.'],
+    assumptions: ['The tournament is computed in the browser; only the random strategy uses the seeded generator.', 'The population of strategies is small and fixed; results depend on which strategies are present, as Axelrod’s tournaments showed.'],
+    component: IteratedDilemma,
+  }),
+  P({
+    id: 'condorcet-jury',
+    title: 'The Wisdom of Juries',
+    discipline: 'Philosophy',
+    emblem: 'owl',
+    summary: 'Simulate 2,000 juries of independent voters who are each right 60% of the time, and test Condorcet’s jury theorem.',
+    researchQuestion: 'How does the size of a group change the chance that its majority is right, when each member is only slightly better than chance?',
+    hypothesisPrompt: 'e.g. "A large group is no more reliable than a single voter."',
+    independent: 'Number of voters (1 to 101, odd).',
+    dependent: 'Share of juries whose majority is right, compared with the exact binomial probability.',
+    controlled: 'Each voter right with probability 0.6, independently; simple majority rule; 2,000 juries per condition.',
+    procedure: ['Choose the assumptions the theorem needs.', 'Simulate the juries.', 'Read the share of correct majorities.', 'Compute the exact probability.', 'Repeat for other sizes and plot.'],
+    assumptions: ['Votes are simulated in the browser with a seeded generator; no real jury is modelled.', 'Independence and equal competence are idealisations; real voters influence each other, which can make large groups much less reliable.'],
+    component: CondorcetJury,
   }),
 ];

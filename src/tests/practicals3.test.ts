@@ -13,6 +13,7 @@ import { bestK, decayData, odeErr, piEstimate, profile } from '../practicals/exp
 import { aucOf, atThreshold, gdBest, gdLoss, knnPredict, knnScores, moons } from '../practicals/experiments/ml';
 import { attenuation, peekStudies, phi, powerStudies, powerTheory } from '../practicals/experiments/rm';
 import { c14Measure, c14SigmaTheory, climate, dendroRun, master, survival, survivalTheory } from '../practicals/experiments/wh';
+import { classicForms, juryRun, juryTheory, tournament, validityRun, validityTheory } from '../practicals/experiments/hp';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -400,5 +401,34 @@ describe('world history practicals simulate dating and archives', () => {
     expect(survivalTheory(0)).toBeCloseTo(5000 / 14500, 9);
     const def = defOf('source-survival');
     for (const c of def.conditions) expect(play(def, c, 6).row.share as number).toBeCloseTo(survival(c.value, 6).share, 9);
+  });
+});
+
+describe('history of philosophy practicals compute logic, games and juries', () => {
+  it('random argument forms are valid less often as atoms are added, as (7/8)^(2^n) predicts', () => {
+    expect(classicForms()).toEqual({ modusPonens: true, modusTollens: true, affirmingConsequent: false, denyingAntecedent: false });
+    expect(validityTheory(1)).toBeCloseTo(0.765625, 9);
+    for (const seed of [1, 7]) {
+      const shares = [1, 2, 3, 4].map((n) => validityRun(n, seed).share);
+      for (let i = 1; i < shares.length; i++) expect(shares[i]).toBeLessThan(shares[i - 1]);
+      for (const [i, n] of [1, 2, 3, 4].entries()) expect(Math.abs(shares[i] - validityTheory(n))).toBeLessThan(0.06);
+    }
+    const def = defOf('validity-table');
+    for (const c of def.conditions) expect(play(def, c, 2).row.share as number).toBeCloseTo(validityRun(c.value, 2).share, 9);
+  });
+  it('always defect wins one-shot games but tit for tat wins long matches', () => {
+    for (const seed of [1, 2, 3, 7]) {
+      expect(tournament(1, seed).gap).toBeLessThan(0);
+      expect(tournament(100, seed).gap).toBeGreaterThan(0);
+    }
+    const def = defOf('iterated-dilemma');
+    for (const c of def.conditions) expect(play(def, c, 3).row.tft as number).toBeCloseTo(tournament(c.value, 3).tft, 9);
+  });
+  it('majorities of 0.6-competent voters become reliable as juries grow', () => {
+    expect(juryTheory(3)).toBeCloseTo(0.648, 9);
+    expect(juryTheory(5)).toBeCloseTo(0.68256, 9);
+    for (const seed of [1, 7]) for (const n of [1, 5, 25, 101]) expect(Math.abs(juryRun(n, seed).share - juryTheory(n))).toBeLessThan(0.04);
+    const def = defOf('condorcet-jury');
+    for (const c of def.conditions) expect(play(def, c, 4).row.share as number).toBeCloseTo(juryRun(c.value, 4).share, 9);
   });
 });

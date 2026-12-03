@@ -57,6 +57,7 @@ export const HUM_COURSES: CatalogCourse[] = [
   }),
   phil('history-of-philosophy', 'History of Philosophy', {
     lv: 'UA',
+    subjectId: 'hp',
     priority: true,
     sum: 'Philosophy as a world conversation: Greek, Indian, Chinese, Islamic, medieval, early modern and contemporary traditions read in their contexts.',
     units: [
