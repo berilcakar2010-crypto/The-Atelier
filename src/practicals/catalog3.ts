@@ -26,6 +26,7 @@ import { BernsteinApprox, DarbouxSums, LeibnizSeries } from './experiments/ra';
 import { ResidueIntegral, TrapezoidContour, ZeroCounting } from './experiments/ca';
 import { CantorMeasure, EscapingMass, FubiniBlowup } from './experiments/mt';
 import { KernelEigen, L2Projection, SquareEnergy } from './experiments/fa';
+import { DerangementCount, No11Strings, SpanningTrees } from './experiments/dm';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1087,5 +1088,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Build the matrix and iterate.', 'Read the top eigenvalue.', 'Scale the error by n².', 'Repeat for other n and plot.'],
     assumptions: ['500 power-iteration steps converge far beyond the digits shown, because the second eigenvalue is about a ninth of the first.', 'The exact eigenvalues of the operator are 4/((2k − 1)²π²), with eigenfunctions sin((2k − 1)πx/2).'],
     component: KernelEigen,
+  }),
+  /* ---------------- Mathematics: Discrete Mathematics ---------------- */
+  P({
+    id: 'derangement-count',
+    title: 'Letters in the Wrong Envelopes',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'List every permutation of 3, 4, 6 and 8 objects, count those with no fixed point, and compare the share with 1/e.',
+    researchQuestion: 'What share of random arrangements leaves no object in its own place, and how does it depend on n?',
+    hypothesisPrompt: 'e.g. "The share settles near 1/e ≈ 0.368 almost at once."',
+    independent: 'Number of objects n (3, 4, 6, 8).',
+    dependent: 'The number of derangements, their share of all n! permutations, and the share minus 1/e.',
+    controlled: 'Every permutation is listed exactly once (Heap’s algorithm).',
+    procedure: ['Choose the method.', 'List the permutations and count derangements.', 'Read the share.', 'Subtract 1/e.', 'Repeat for other n and plot.'],
+    assumptions: ['The count is exact, not sampled.', 'Inclusion–exclusion predicts Dₙ/n! = Σ (−1)ᵏ/k!, within 1/(n + 1)! of 1/e.'],
+    component: DerangementCount,
+  }),
+  P({
+    id: 'no-adjacent-ones',
+    title: 'Strings without Two 1s in a Row',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'Test every binary string of length 4, 8, 12 and 16, count those with no two adjacent 1s, and watch the ratio of consecutive counts approach the golden ratio.',
+    researchQuestion: 'How fast does the ratio of consecutive counts approach φ?',
+    hypothesisPrompt: 'e.g. "The counts are Fibonacci numbers, and the gap to φ shrinks by a constant factor at each step."',
+    independent: 'String length n (4, 8, 12, 16).',
+    dependent: 'The number of good strings, the ratio sₙ/sₙ₋₁, and log₁₀(φ − ratio).',
+    controlled: 'Every string of the length is tested with a bit test for adjacent 1s.',
+    procedure: ['Choose the method.', 'Test all strings and count.', 'Read the ratio.', 'Take the logarithm of the gap.', 'Repeat for other lengths and plot.'],
+    assumptions: ['The counts are exact; the recurrence sₙ = sₙ₋₁ + sₙ₋₂ predicts sₙ = Fₙ₊₂.', 'For these lengths the ratio lies just below φ.'],
+    component: No11Strings,
+  }),
+  P({
+    id: 'spanning-trees',
+    title: 'Counting Spanning Trees',
+    discipline: 'Mathematics',
+    emblem: 'lattice',
+    summary: 'Test every set of n − 1 edges of the complete graph K₃ to K₆ for cycles, count the spanning trees and compare with Cayley’s formula nⁿ⁻².',
+    researchQuestion: 'How many spanning trees does Kₙ have, and what share of edge sets of the right size are trees?',
+    hypothesisPrompt: 'e.g. "The counts are 3, 16, 125 and 1296, and the share of edge sets that are trees falls."',
+    independent: 'Number of vertices n (3, 4, 5, 6).',
+    dependent: 'The number of spanning trees and their share of all sets of n − 1 edges.',
+    controlled: 'Every edge set is tested with union–find.',
+    procedure: ['Choose the method.', 'Test every edge set.', 'Read the number of trees.', 'Divide by the number of edge sets.', 'Repeat for other n and plot.'],
+    assumptions: ['n − 1 edges on n vertices form a tree exactly when they contain no cycle.', 'The counts are exact, not sampled.'],
+    component: SpanningTrees,
   }),
 ];

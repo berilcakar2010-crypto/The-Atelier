@@ -127,6 +127,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'l2-projection': ['fa-u2-2-2', 'fa-u2-2-3'],
   'square-energy': ['fa-u2-2-3', 'fa-u4-4-2'],
   'kernel-eigen': ['fa-u5-5-3', 'fa-u5-5-2'],
+  'derangement-count': ['dm-u2-2-3', 'dm-u5-5-2'],
+  'no-adjacent-ones': ['dm-u3-3-1', 'dm-u3-3-2'],
+  'spanning-trees': ['dm-u4-4-3', 'dm-u2-2-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

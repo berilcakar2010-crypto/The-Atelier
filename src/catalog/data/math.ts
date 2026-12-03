@@ -212,6 +212,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   disc('discrete-mathematics', 'Discrete Mathematics', {
     lv: 'IUA',
+    subjectId: 'dm',
     sum: 'Logic, counting, recurrences, graphs and discrete probability: the mathematics of computer science.',
     units: [
       'Logic and Proof :: Propositional and predicate logic; Proof strategies; Induction and recursion',

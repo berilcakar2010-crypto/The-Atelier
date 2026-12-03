@@ -27,6 +27,7 @@ import { bernstein, bernsteinError, darboux, GAUSS_INTEGRAL, leibniz } from '../
 import { QUARTIC_EXACT, quarticIntegral, trapezoidCauchy, windingDegrees } from '../practicals/experiments/ca';
 import { absDouble, absDoubleExact, cantorIntervals, cantorLength, spike, spikeIntegral } from '../practicals/experiments/mt';
 import { absFitError, MIN_TOP, minKernelTop, squareCoeff, squareShare } from '../practicals/experiments/fa';
+import { countDerangements, countNo11, countSpanningTrees, no11Ratio, PHI as GOLDEN } from '../practicals/experiments/dm';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -760,5 +761,20 @@ describe('functional analysis practicals project |x|, sum Fourier energy and fin
   it('the min(x, y) eigenvalue approaches 4/π² from above, with n² × error near 1/12', () => {
     for (const n of [5, 10, 20, 40]) expect(minKernelTop(n)).toBeGreaterThan(MIN_TOP);
     expect((minKernelTop(40) - MIN_TOP) * 1600).toBeCloseTo(1 / 12, 3);
+  });
+});
+
+describe('discrete mathematics practicals count derangements, strings without 11 and spanning trees', () => {
+  it('derangements of 3, 4, 6 and 8 objects are 2, 9, 265 and 14833', () => {
+    expect([3, 4, 6, 8].map(countDerangements)).toEqual([2, 9, 265, 14833]);
+  });
+  it('strings without 11 are Fibonacci numbers and their ratio approaches φ from below', () => {
+    expect([4, 8, 12, 16].map(countNo11)).toEqual([8, 55, 377, 2584]);
+    for (const n of [4, 8, 12, 16]) expect(no11Ratio(n)).toBeLessThan(GOLDEN);
+    expect(GOLDEN - no11Ratio(16)).toBeLessThan(1e-6);
+  });
+  it('Kₙ has nⁿ⁻² spanning trees among C(C(n, 2), n − 1) edge sets', () => {
+    expect([3, 4, 5, 6].map((n) => countSpanningTrees(n).trees)).toEqual([3, 16, 125, 1296]);
+    expect([3, 4, 5, 6].map((n) => countSpanningTrees(n).subsets)).toEqual([3, 20, 210, 3003]);
   });
 });

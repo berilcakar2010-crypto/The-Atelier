@@ -2,6 +2,29 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m26 — 2026-12-03 (Discrete Mathematics at the full standard)
+
+### Added
+- **Discrete Mathematics** is now a built-in course, with 5 units and 17 topics. It covers:
+  - propositional and predicate logic, proof strategies, and induction and recursion;
+  - permutations and combinations, the pigeonhole principle, inclusion–exclusion and generating functions;
+  - recurrence relations, solving linear recurrences, and divide-and-conquer recurrences with the master theorem;
+  - graph terminology, paths, cycles and connectivity, trees, and planarity and colouring;
+  - sample spaces, expectation and the probabilistic method.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Units 1–4 cite chapters of Levin’s *Discrete Mathematics: An Open Introduction* (CC BY-SA 4.0); unit 5 cites Grinstead & Snell’s *Introduction to Probability*.
+- **17 discrete-mathematics lab games**. Among them:
+  - count truth-table rows, build squares from odd numbers and stack the Tower of Hanoi;
+  - count handshakes, crowd birth months, derange letters and read coefficients of generating functions;
+  - double savings, solve a recurrence with roots 2 and −1 and sort by halves;
+  - count hypercube edges, walks in K₄, labelled trees and the edges a planar graph allows;
+  - meet the birthday surprise, collect every coupon and colour Kₙ at random.
+- **Three hands-on experiments**:
+  - every permutation of 3, 4, 6 and 8 objects listed, with the share of derangements approaching 1/e;
+  - every binary string of length 4 to 16 tested for adjacent 1s, with the ratio of counts approaching the golden ratio;
+  - every set of n − 1 edges of K₃ to K₆ tested for cycles, matching Cayley’s formula nⁿ⁻².
+- **Verified independently.** The checker recomputes all 85 numeric answers, 55 prose statements, 80 lab-game list items (70 by computation), every slider and every experiment model, mostly by brute-force enumeration; 284 of 284 checks agree (`docs/verification/discrete_mathematics_check.py`; report `docs/verification/discrete-mathematics.md`).
+
 ## 2.0.0-m25 — 2026-12-03 (Functional Analysis at the full standard)
 
 ### Added
