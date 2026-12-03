@@ -76,6 +76,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'mc-pi': ['sci-u5-5-2', 'sci-u5-5-1'],
   'rk-order': ['sci-u4-4-1', 'sci-u4-4-2', 'sci-u8-8-4'],
   'fit-decay': ['sci-u7-7-1', 'sci-u7-7-2'],
+  'knn-k': ['ml-u4-4-2', 'ml-u1-1-4', 'ml-u1-1-2'],
+  'gd-rate': ['ml-u3-3-2', 'ml-u3-3-1', 'ml-u9-9-4'],
+  'pr-threshold': ['ml-u5-5-2', 'ml-u5-5-3'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

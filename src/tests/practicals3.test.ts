@@ -10,6 +10,7 @@ import { eK, ghkVm, ncv, pTwo, SITES } from '../practicals/experiments/neuro';
 import { detErrors, falseAlarms, lifF, lifIsi, SIGMA_N, tmPpr } from '../practicals/experiments/cns';
 import { binaryCount, driftErr, eulerErrAgainst, linearCount, loopSum, searchCounts } from '../practicals/experiments/prog';
 import { bestK, decayData, odeErr, piEstimate, profile } from '../practicals/experiments/sci';
+import { aucOf, atThreshold, gdBest, gdLoss, knnPredict, knnScores, moons } from '../practicals/experiments/ml';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -274,5 +275,52 @@ describe('scientific computing practicals measure real computations', () => {
     expect(s).toBeLessThan(0.3);
     const exact = decayData(0, 1);
     expect(bestK(exact)).toBeCloseTo(0.7, 5);
+  });
+});
+
+describe('machine learning practicals run real learners', () => {
+  it('k-NN memorises at k = 1 and peaks at a middle k', () => {
+    const train = moons(50, 0.3, 4);
+    expect(train.every((p) => knnPredict(train, p[0], p[1], 1) === p[2])).toBe(true);
+    for (const seed of [1, 7]) {
+      const acc = [1, 3, 9, 27, 81].map((k) => knnScores(k, seed));
+      expect(acc[0].train).toBe(1);
+      expect(acc[0].train - acc[0].val).toBeGreaterThan(0.08);
+      const best = Math.max(...acc.map((a) => a.val));
+      expect(best).toBeGreaterThan(acc[0].val);
+      expect(best).toBeGreaterThan(acc[4].val);
+    }
+    const def = defOf('knn-k');
+    for (const c of def.conditions) {
+      const row = play(def, c, 3).row;
+      expect(row.val as number).toBeCloseTo(knnScores(c.value, 3).val, 6);
+    }
+  });
+  it('gradient descent converges below eta = 1 and diverges above it', () => {
+    for (const seed of [1, 7]) {
+      const best = gdBest(seed);
+      expect(best).toBeGreaterThan(0.15);
+      expect(best).toBeLessThan(0.35);
+      expect(gdLoss(0.01, seed)).toBeGreaterThan(3 * best);
+      expect(gdLoss(0.2, seed) / best).toBeLessThan(1.001);
+      expect(gdLoss(0.5, seed) / best).toBeLessThan(1.001);
+      expect(gdLoss(1.05, seed)).toBeGreaterThan(1e6);
+      expect(gdLoss(0.05, seed, 50, 10)).toBeGreaterThan(1e6);
+    }
+    const def = defOf('gd-rate');
+    for (const c of def.conditions) expect(play(def, c, 2).row.logLoss as number).toBeLessThanOrEqual(6);
+  });
+  it('raising the threshold trades recall for precision; AUC stays near 0.92', () => {
+    for (const seed of [1, 7]) {
+      const m = [0, 0.5, 1, 1.5, 2, 2.5].map((t) => atThreshold(t, seed));
+      for (let i = 1; i < m.length; i++) {
+        expect(m[i].precision).toBeGreaterThan(m[i - 1].precision);
+        expect(m[i].recall).toBeLessThanOrEqual(m[i - 1].recall);
+      }
+      expect(m[0].tp + m[0].fn).toBe(200);
+      expect(Math.abs(aucOf(seed) - 0.9214)).toBeLessThan(0.03);
+    }
+    const def = defOf('pr-threshold');
+    for (const c of def.conditions) expect(play(def, c, 5).row.recall as number).toBeCloseTo(atThreshold(c.value, 5).recall, 6);
   });
 });

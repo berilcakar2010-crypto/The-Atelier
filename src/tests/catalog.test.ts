@@ -130,7 +130,7 @@ describe('academic catalog data', () => {
     const priority = COURSES.filter((c) => c.priority && !c.subjectId);
     expect(priority.map((c) => c.id).sort()).toEqual(
       [
-        'history-of-philosophy', 'machine-learning',
+        'history-of-philosophy',
         'research-methodology',
         'world-history',
       ].sort(),

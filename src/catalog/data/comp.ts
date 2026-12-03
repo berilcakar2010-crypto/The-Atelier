@@ -106,6 +106,7 @@ export const COMP_COURSES: CatalogCourse[] = [
   }),
   ai('machine-learning', 'Machine Learning', {
     lv: 'UAG',
+    subjectId: 'ml',
     priority: true,
     sum: 'Learning from data: the learning problem, regression, classification, model selection, kernels, ensembles, clustering, dimensionality reduction and neural networks, with small reproducible datasets.',
     units: [

@@ -9,6 +9,7 @@ import { NerveConduction, RestingPotentialK, TwoPoint } from './experiments/neur
 import { LifFiCurve, SpikeThreshold, TmPairedPulse } from './experiments/cns';
 import { EulerConvergence, FloatDrift, SearchRace } from './experiments/prog';
 import { FitDecay, MonteCarloPi, RkOrder } from './experiments/sci';
+import { GdRate, KnnChoice, ThresholdSweep } from './experiments/ml';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -288,5 +289,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the fitting approach.', 'Turn k to minimise the RSS (A is fitted exactly for each k).', 'Read the residual standard deviation.', 'Repeat for other noise levels and compare the fitted k with 0.7.'],
     assumptions: ['The data are generated with seeded normal noise (Box–Muller) in the browser; the least-squares fit is computed exactly.', 'The choice of a log-linear fit is scored but the dial always uses direct least squares.'],
     component: FitDecay,
+  }),
+  /* ---------------- Computing: Machine Learning ---------------- */
+  P({
+    id: 'knn-k',
+    title: 'Choosing k for Nearest Neighbours',
+    discipline: 'Computing',
+    emblem: 'gear',
+    summary: 'Classify 400 new points on two noisy half-moons by a vote of their k nearest training points, and find the k that generalises best.',
+    researchQuestion: 'How does the number of neighbours k affect accuracy on new data and the gap to training accuracy?',
+    hypothesisPrompt: 'e.g. "k = 1 will be the most accurate because it uses the closest point."',
+    independent: 'Number of neighbours k (1 to 81).',
+    dependent: 'Validation accuracy and the training − validation gap.',
+    controlled: 'The 200 training and 400 validation points (noise 0.3), Euclidean distance, majority vote.',
+    procedure: ['Choose which data to score on.', 'Classify every point by its k nearest training points.', 'Read the accuracy.', 'Compute the generalisation gap.', 'Repeat for other k and plot accuracy against log k.'],
+    assumptions: ['The classifier is real: the browser computes every distance and vote; the moons come from a seeded generator (mulberry32 with Box–Muller noise), so they differ point by point from scikit-learn’s make_moons.', 'Training accuracy counts each training point as its own neighbour, as scoring k-NN on its training set does.'],
+    component: KnnChoice,
+  }),
+  P({
+    id: 'gd-rate',
+    title: 'The Learning Rate',
+    discipline: 'Computing',
+    emblem: 'gear',
+    summary: 'Run 50 steps of gradient descent on a linear regression at five learning rates and watch the loss crawl, converge or blow up.',
+    researchQuestion: 'How does the learning rate decide whether gradient descent converges, and how fast?',
+    hypothesisPrompt: 'e.g. "A bigger learning rate always reaches a lower loss in 50 steps."',
+    independent: 'Learning rate η (0.01 to 1.05).',
+    dependent: 'log₁₀ of the mean squared error after 50 steps, and its ratio to the least-squares minimum.',
+    controlled: '100 seeded points from y = 3 + 2z + noise (SD 0.5), start at w = b = 0, full-batch gradients, 50 steps.',
+    procedure: ['Choose how to scale the feature.', 'Run 50 gradient steps.', 'Read log₁₀ of the final loss.', 'Compare with the exact least-squares minimum.', 'Repeat for other η and find where descent diverges.'],
+    assumptions: ['Gradient descent is computed exactly in double precision in the browser.', 'Divergent runs are capped at log₁₀ loss = 6 for plotting.', 'Choosing raw x is modelled as x multiplied by 10, which multiplies the curvature by 100.'],
+    component: GdRate,
+  }),
+  P({
+    id: 'pr-threshold',
+    title: 'Moving the Threshold',
+    discipline: 'Computing',
+    emblem: 'gear',
+    summary: 'Apply six decision thresholds to the scores of 2,000 cases with 10% positives and map the trade-off between precision and recall.',
+    researchQuestion: 'How do precision, recall and the false positive rate change as the decision threshold rises?',
+    hypothesisPrompt: 'e.g. "Raising the threshold will improve both precision and recall."',
+    independent: 'Decision threshold t (0 to 2.5).',
+    dependent: 'Precision, recall and the false positive rate.',
+    controlled: 'The 2,000 scores (negatives N(0, 1), positives N(2, 1), 10% positives) and the rule “positive if score ≥ t”.',
+    procedure: ['Choose the metrics.', 'Apply the threshold and count TP, FP, FN, TN.', 'Compute precision.', 'Compute recall.', 'Repeat for other thresholds and plot.'],
+    assumptions: ['The scores are simulated from two normal distributions with a seeded generator; no real classifier or patients are involved.', 'The counting is exact; the theoretical AUC of these distributions is Φ(2/√2) ≈ 0.921.'],
+    component: ThresholdSweep,
   }),
 ];

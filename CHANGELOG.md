@@ -2,6 +2,15 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m11 — 2026-12-03 (Machine Learning at the full standard)
+
+### Added
+- **Machine Learning** is now a built-in course: 10 units and 36 topics, from supervised and unsupervised learning, training, validation and test sets, loss functions and the bias–variance trade-off, through dataset exploration, preprocessing pipelines, feature engineering and missing data, linear regression, gradient descent, ridge and lasso, logistic regression, k-nearest neighbours, decision trees and naive Bayes, cross-validation, precision and recall, ROC curves and model comparison, support vector machines, kernels and Gaussian processes, random forests and boosting, k-means, hierarchical clustering, Gaussian mixtures and PCA, the perceptron, multilayer networks, backpropagation and training dynamics, to fairness, interpretability and data ethics and privacy. Every algorithm is written once from scratch and then used from scikit-learn. Every topic has study notes with runnable code, a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **36 machine learning lab games**, many with a live plot: size a test set for a given standard error, find the minimiser of squared and absolute loss, pick the complexity at the bottom of a U-shaped curve, tune a gradient-descent rate, set a ridge penalty, choose a polynomial degree from a validation curve, hit a target probability, measure the curse of dimensionality, set a cost-based threshold, reach an AUC, pass McNemar’s test, size an SVM margin, read a GP’s uncertainty, plan a forest, place a k-means centre, cut a dendrogram, set a GMM responsibility, count network weights, choose He initialisation and set a differential-privacy budget.
+- **Three hands-on experiments that run real learners**: choose k for nearest neighbours on noisy half-moons and watch validation accuracy rise and fall, run gradient descent at five learning rates from crawling to divergence, and sweep a decision threshold to trade recall for precision on imbalanced data.
+- **Verified by running it.** Every code block in the notes is executed and its output compared, and every numeric answer, lab-game target and experiment model is recomputed, many with scikit-learn (291/291 agree, `docs/verification/machine_learning_check.py`). Each topic cites its sections of the scikit-learn User Guide and original papers, 79 of them with DOIs checked against Crossref. Report: `docs/verification/machine-learning.md`.
+- The catalog course *Machine Learning* now opens the live course. Content pack 19 adds it to saved data without touching existing progress.
+
 ## 2.0.0-m10 — 2026-12-03 (Scientific Computing at the full standard; saving fixed)
 
 ### Fixed
