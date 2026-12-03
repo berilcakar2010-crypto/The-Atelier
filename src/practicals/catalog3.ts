@@ -17,6 +17,7 @@ import { HilbertCondition, PagerankSurfer, PowerIteration } from './experiments/
 import { GdCondition, GreenPolygon, SteinmetzVolume } from './experiments/mvc';
 import { LotkaVolterra, Resonance, SirFinalSize } from './experiments/de';
 import { BirthdayMatch, CltDice, GamblersRuin } from './experiments/pt';
+import { CompoundE, EuclidSteps, PrimeSieve } from './experiments/fm';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -664,5 +665,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Fix the rules of play.', 'Play the games.', 'Read the share won.', 'Compute the exact probability.', 'Repeat for other p and plot.'],
     assumptions: ['Bets are simulated with a seeded generator; no real game or money is involved.', 'This is a model for learning random walks, not betting advice: no staking system can turn an unfavourable game into a favourable one.'],
     component: GamblersRuin,
+  }),
+  /* ---------------- Mathematics: Foundations of Mathematics ---------------- */
+  P({
+    id: 'prime-sieve',
+    title: 'Sieving for Primes',
+    discipline: 'Mathematics',
+    emblem: 'compass',
+    summary: 'Run the sieve of Eratosthenes up to N, count the primes, and test the prime number theorem’s density 1/ln N.',
+    researchQuestion: 'How does the share of numbers that are prime change as the numbers get larger?',
+    hypothesisPrompt: 'e.g. "The share falls roughly like 1/ln N, so primes thin out slowly."',
+    independent: 'Sieve limit N (100, 1,000, 10,000, 100,000).',
+    dependent: 'Number of primes π(N) and the share π(N)/N, against 1/ln N.',
+    controlled: 'The same sieve; every whole number from 2 to N.',
+    procedure: ['Choose the method.', 'Run the sieve.', 'Read the share of primes.', 'Compute 1/ln N.', 'Repeat for other N and plot.'],
+    assumptions: ['The sieve runs exactly in the browser; no sampling is involved.', 'The prime number theorem is a limit statement; at these sizes π(N)/(N/ln N) is still noticeably above 1.'],
+    component: PrimeSieve,
+  }),
+  P({
+    id: 'euclid-steps',
+    title: 'How Long Does Euclid Take?',
+    discipline: 'Mathematics',
+    emblem: 'compass',
+    summary: 'Run the Euclidean algorithm on 2,000 random pairs of numbers, average the division steps, and compare with the logarithmic law (12 ln 2/π²) ln N.',
+    researchQuestion: 'How does the number of steps of the Euclidean algorithm grow with the size of the numbers?',
+    hypothesisPrompt: 'e.g. "Each factor of 10 in N adds about two steps on average."',
+    independent: 'Largest number N (10 to 100,000).',
+    dependent: 'Average number of division steps, against (12 ln 2/π²) ln N.',
+    controlled: 'Pairs drawn uniformly from 1..N with a seeded generator; 2,000 pairs; divisions counted after ordering the pair.',
+    procedure: ['Choose the step rule.', 'Run the algorithm on the pairs.', 'Read the average.', 'Compute the leading term.', 'Repeat for other N and plot.'],
+    assumptions: ['Pairs come from a seeded generator; the algorithm itself is exact.', 'The law gives only the leading term; for these random pairs the average sits a roughly constant amount (about 0.4 steps) below it.'],
+    component: EuclidSteps,
+  }),
+  P({
+    id: 'compound-e',
+    title: 'Compound Interest and e',
+    discipline: 'Mathematics',
+    emblem: 'compass',
+    summary: 'Compound one unit at 100% a year over more and more periods, watch the balance close in on e, and measure how fast the gap shrinks.',
+    researchQuestion: 'What limit does (1 + 1/n)ⁿ approach, and how quickly?',
+    hypothesisPrompt: 'e.g. "The balance approaches e ≈ 2.718, and the gap shrinks like e/(2n)."',
+    independent: 'Compounding periods per year n (1, 12, 365, 100,000).',
+    dependent: 'Balance after one year, and n times its gap to e.',
+    controlled: '100% annual interest; one unit deposited; one year.',
+    procedure: ['Set the compounding rule.', 'Compound for a year.', 'Read the balance.', 'Measure n times the gap to e.', 'Repeat for other n and plot.'],
+    assumptions: ['The computation is exact up to double-precision rounding.', 'Real accounts round to the cent and rarely pay 100%; the rate is chosen so that the limit is exactly e.'],
+    component: CompoundE,
   }),
 ];

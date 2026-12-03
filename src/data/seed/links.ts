@@ -100,6 +100,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'birthday-match': ['pt-u1-1-3', 'pt-u1-1-2', 'pt-u7-7-2'],
   'clt-dice': ['pt-u7-7-3', 'pt-u6-6-2', 'pt-u3-3-1'],
   'gamblers-ruin': ['pt-u8-8-4', 'pt-u8-8-2', 'pt-u2-2-3'],
+  'prime-sieve': ['fm-u3-3-1', 'fm-u1-1-4'],
+  'euclid-steps': ['fm-u3-3-1', 'fm-u4-4-2', 'fm-u1-1-5'],
+  'compound-e': ['fm-u4-4-2', 'fm-u4-4-4', 'fm-u3-3-3'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

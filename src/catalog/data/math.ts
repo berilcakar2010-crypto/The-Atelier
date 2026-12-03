@@ -11,6 +11,7 @@ const appl = dept('math', 'math-appl');
 export const MATH_COURSES: CatalogCourse[] = [
   calc('foundations-of-mathematics', 'Foundations of Mathematics', {
     lv: 'FIU',
+    subjectId: 'fm',
     sum: 'The language of mathematics: logic, sets, functions, proof techniques and the number systems everything else is built on.',
     units: [
       'Logic and Proof :: Propositions and connectives; Quantifiers; Direct proof; Contradiction and contrapositive; Mathematical induction',

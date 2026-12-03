@@ -2,6 +2,17 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m17 — 2026-12-03 (Foundations of Mathematics at the full standard)
+
+### Added
+- **Foundations of Mathematics** is now a built-in course: 4 units and 17 topics. They run from propositions, quantifiers and the main proof methods (direct, contrapositive, contradiction, induction) through sets, relations, functions and cardinality, the number systems from the integers to the complex numbers, and a review of polynomials, exponentials, logarithms, trigonometry and sigma notation. Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game. Each topic cites chapters of Hammack’s free *Book of Proof* or sections of OpenStax *Precalculus 2e*.
+- **17 foundations lab games**. In them you size truth tables, hunt counterexamples, find where $n^2+n+41$ stops being prime, apply the pigeonhole principle, balance a Venn diagram, count partitions and injections, walk Cantor’s diagonal, run Euclid’s algorithm, find repeating decimals, bisect towards √2, rotate complex numbers, find the roots of a cubic, set a doubling rate, read the unit circle and sum geometric series.
+- **Three hands-on experiments**:
+  - the sieve of Eratosthenes up to 100,000, against the prime number theorem’s density 1/ln N;
+  - the average number of steps of Euclid’s algorithm on 2,000 random pairs, against the logarithmic law (12 ln 2/π²) ln N;
+  - compound interest approaching e as the compounding gets finer, with the gap shrinking like e/(2n).
+- **Verified independently.** The script recomputes all 85 numeric answers, 21 numbers in prose, every lab-game slider and every experiment model. It uses truth tables, brute-force enumeration, SymPy, exact fractions, complex arithmetic and an independent simulation. All 193 checks agree (`docs/verification/foundations_of_mathematics_check.py`; report `docs/verification/foundations-of-mathematics.md`).
+
 ## 2.0.0-m16 — 2026-12-03 (Probability Theory at the full standard)
 
 ### Added

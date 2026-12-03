@@ -18,6 +18,7 @@ import { EPS, gaussSolve, hilbert, hilbertCond, hilbertInverse, hilbertRun, page
 import { circulation, curlIntegral, DISC, gdBestEta, gdBestOnDial, gdRun, gdStart, gdTheory, greenTheory, polygon, STEINMETZ, steinmetz } from '../practicals/experiments/mvc';
 import { finalSize, lvLinear, lvRun, lvSetup, resAmpMax, resAmpTheory, resPeak, resSim, resStart, sirRun, sirSetup } from '../practicals/experiments/de';
 import { birthdayExact, birthdayRun, diceClt, diceExact, diceRun, ROOMS, ruinDuration, ruinExact, ruinRun, SUMS, GAMES } from '../practicals/experiments/pt';
+import { compound, euclidLead, euclidRun, euclidSteps, primeCount, scaledGap } from '../practicals/experiments/fm';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -578,5 +579,21 @@ describe('probability theory practicals simulate rooms, dice and random walks', 
       expect(within(g.share, ruinExact(p), GAMES), `p = ${p}`).toBe(true);
       expect(Math.abs(g.meanSteps / ruinDuration(p) - 1), `p = ${p}`).toBeLessThan(0.08);
     }
+  });
+});
+
+describe('foundations practicals sieve, divide and compound', () => {
+  it('the sieve counts the known numbers of primes', () => {
+    expect([100, 1000, 10000, 100000].map(primeCount)).toEqual([25, 168, 1229, 9592]);
+  });
+  it('Euclid’s average grows like the logarithmic law plus a roughly constant gap', () => {
+    expect(euclidSteps(252, 198)).toBe(4);
+    const gaps = [100, 1000, 10000, 100000].map((N) => euclidRun(N, 3).mean - euclidLead(N));
+    for (const g of gaps) expect(Math.abs(g - gaps[3])).toBeLessThan(0.5);
+  });
+  it('compounding approaches e from below, with n times the gap near e/2', () => {
+    expect(compound(1)).toBe(2);
+    expect(compound(365)).toBeLessThan(Math.E);
+    expect(Math.abs(scaledGap(100000) - Math.E / 2)).toBeLessThan(0.001);
   });
 });
