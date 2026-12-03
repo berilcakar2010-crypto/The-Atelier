@@ -11,6 +11,7 @@ import { EulerConvergence, FloatDrift, SearchRace } from './experiments/prog';
 import { FitDecay, MonteCarloPi, RkOrder } from './experiments/sci';
 import { GdRate, KnnChoice, ThresholdSweep } from './experiments/ml';
 import { Attenuation, Peeking, PowerN } from './experiments/rm';
+import { Radiocarbon, SourceSurvival, TreeRings } from './experiments/wh';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -382,5 +383,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose how to deal with unreliable measures.', 'Simulate the true and observed scores.', 'Compute r from the covariance and SDs.', 'Apply Spearman’s correction.', 'Repeat for other reliabilities and plot r against ρ.'],
     assumptions: ['Data are simulated in the browser with a seeded generator; no real questionnaire is involved.', 'Errors are independent of the true scores and of each other, as classical test theory assumes; the correction uses the known reliability.'],
     component: Attenuation,
+  }),
+  /* ---------------- History: World History ---------------- */
+  P({
+    id: 'radiocarbon',
+    title: 'Dating with Carbon-14',
+    discipline: 'History',
+    emblem: 'book',
+    summary: 'Count the decays from samples between 2,000 and 40,000 years old, turn the counts into ages, and see why precision falls with age.',
+    researchQuestion: 'How does the counting uncertainty of a radiocarbon date change with the age of the sample?',
+    hypothesisPrompt: 'e.g. "A 40,000-year-old sample can be dated as precisely as a 2,000-year-old one."',
+    independent: 'True age of the sample (2,000 to 40,000 years).',
+    dependent: 'Measured age and its one-sigma counting uncertainty.',
+    controlled: 'Half-life 5,730 years, 10,000 decays from a modern sample in the counting period, a sealed sample with no contamination.',
+    procedure: ['Choose a sample that is tied to the event.', 'Count its decays.', 'Convert the count to an age.', 'Compute the counting uncertainty.', 'Repeat at other ages and plot σ against age.'],
+    assumptions: ['Counts are simulated in the browser with a seeded generator (Poisson counting, normal approximation); no real sample is measured.', 'Ages are uncalibrated radiocarbon years; real dates are calibrated with tree-ring and other records because atmospheric carbon-14 has varied.', 'Only counting error is modelled; laboratory and contamination errors add to it.'],
+    component: Radiocarbon,
+  }),
+  P({
+    id: 'tree-rings',
+    title: 'Cross-Dating Tree Rings',
+    discipline: 'History',
+    emblem: 'book',
+    summary: 'Slide a beam’s ring pattern along a 400-year master chronology to find when its last ring grew, and test how often short samples are dated wrongly.',
+    researchQuestion: 'How does the number of rings in a timber affect the reliability of cross-dating?',
+    hypothesisPrompt: 'e.g. "Twenty rings are enough to date a beam reliably."',
+    independent: 'Number of rings in the sample (10 to 80).',
+    dependent: 'Share of 200 samples dated to the correct year, and the best correlation.',
+    controlled: 'A fixed 400-year master chronology (1500–1899) with little noise, one tree’s noise equal to the climate signal, matching by correlation at every position.',
+    procedure: ['Decide how to compare the sample with the master.', 'Slide the sample to the best-matching position.', 'Read the felling year.', 'Cross-date 200 more samples of the same length.', 'Repeat for other lengths and plot the success rate.'],
+    assumptions: ['The climate signal and ring widths are simulated with a seeded generator; the years are illustrative, not a real chronology.', 'Ring widths are already standardised (age trends removed); real cross-dating also uses statistical tests and visual checks.', 'The sample’s outer ring is taken as the felling year, which needs the bark edge to survive.'],
+    component: TreeRings,
+  }),
+  P({
+    id: 'source-survival',
+    title: 'Which Voices Survive?',
+    discipline: 'History',
+    emblem: 'book',
+    summary: 'Follow 14,500 documents of a model society through the centuries and measure how the surviving archive over-represents its elite.',
+    researchQuestion: 'How does unequal writing and preservation change whose voices fill the archive over time?',
+    hypothesisPrompt: 'e.g. "After a few centuries, surviving documents still reflect the population fairly."',
+    independent: 'Centuries elapsed (1 to 10).',
+    dependent: 'Elite share of surviving documents and their over-representation factor.',
+    controlled: '500 elite writers with 10 documents each, 9,500 others with one each, survival 0.9 (archive) and 0.6 (household) per century.',
+    procedure: ['Decide how to use the surviving documents.', 'Follow every document through the centuries.', 'Measure the elite share of the survivors.', 'Compute the over-representation.', 'Repeat for other spans and compare with the expected curve.'],
+    assumptions: ['A model, not data: the writing and survival rates are illustrative.', 'Each document’s survival is independent; real losses come in events such as fires and wars that destroy whole archives.'],
+    component: SourceSurvival,
   }),
 ];

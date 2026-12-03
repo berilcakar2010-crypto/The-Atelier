@@ -12,6 +12,7 @@ import { binaryCount, driftErr, eulerErrAgainst, linearCount, loopSum, searchCou
 import { bestK, decayData, odeErr, piEstimate, profile } from '../practicals/experiments/sci';
 import { aucOf, atThreshold, gdBest, gdLoss, knnPredict, knnScores, moons } from '../practicals/experiments/ml';
 import { attenuation, peekStudies, phi, powerStudies, powerTheory } from '../practicals/experiments/rm';
+import { c14Measure, c14SigmaTheory, climate, dendroRun, master, survival, survivalTheory } from '../practicals/experiments/wh';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -360,5 +361,44 @@ describe('research methodology practicals simulate real studies', () => {
     expect(phi(1.959964)).toBeCloseTo(0.975, 5);
     const def = defOf('reliability-r');
     for (const c of def.conditions) expect(play(def, c, 4).row.robs as number).toBeCloseTo(attenuation(c.value, 4).robs, 9);
+  });
+});
+
+describe('world history practicals simulate dating and archives', () => {
+  it('radiocarbon ages recover the true age and precision falls with age', () => {
+    for (const seed of [1, 7]) {
+      for (const T of [2000, 5000, 10000, 20000, 40000]) {
+        const m = c14Measure(T, seed);
+        expect(Math.abs(m.age - T)).toBeLessThan(4 * c14SigmaTheory(T));
+        expect(m.sigma / c14SigmaTheory(T)).toBeGreaterThan(0.75);
+        expect(m.sigma / c14SigmaTheory(T)).toBeLessThan(1.3);
+      }
+    }
+    expect(c14SigmaTheory(0)).toBeCloseTo(82.67, 1);
+    expect(c14SigmaTheory(40000) / c14SigmaTheory(2000)).toBeCloseTo(Math.exp(38000 / (2 * 8266.64)), 3);
+    const def = defOf('radiocarbon');
+    for (const c of def.conditions) expect(play(def, c, 3).row.sigma as number).toBeCloseTo(c14Measure(c.value, 3).sigma, 9);
+  });
+  it('cross-dating succeeds far more often with long samples', () => {
+    expect(climate).toHaveLength(400);
+    expect(master).toHaveLength(400);
+    for (const seed of [1, 7]) {
+      const short = dendroRun(10, seed).success;
+      const long = dendroRun(80, seed).success;
+      expect(short).toBeLessThan(0.6);
+      expect(long).toBeGreaterThan(0.95);
+    }
+    const def = defOf('tree-rings');
+    for (const c of def.conditions) expect(play(def, c, 5).row.success as number).toBeCloseTo(dendroRun(c.value, 5).success, 9);
+  });
+  it('the surviving archive tilts towards the elite as centuries pass', () => {
+    for (const seed of [1, 7]) {
+      const shares = [1, 2, 5, 10].map((c) => survival(c, seed).share);
+      for (let i = 1; i < shares.length; i++) expect(shares[i]).toBeGreaterThan(shares[i - 1]);
+      for (const [i, c] of [1, 2, 5, 10].entries()) expect(Math.abs(shares[i] - survivalTheory(c))).toBeLessThan(0.03);
+    }
+    expect(survivalTheory(0)).toBeCloseTo(5000 / 14500, 9);
+    const def = defOf('source-survival');
+    for (const c of def.conditions) expect(play(def, c, 6).row.share as number).toBeCloseTo(survival(c.value, 6).share, 9);
   });
 });

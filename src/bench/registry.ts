@@ -37,14 +37,16 @@ import { ML_BENCHES_1 } from './specs/ml1';
 import { ML_BENCHES_2 } from './specs/ml2';
 import { RM_BENCHES_1 } from './specs/rm1';
 import { RM_BENCHES_2 } from './specs/rm2';
+import { WH_BENCHES_1 } from './specs/wh1';
+import { WH_BENCHES_2 } from './specs/wh2';
 import { makeBench } from './TopicBench';
 import type { BenchSpec } from './types';
 
-export const BENCH_SPECS: BenchSpec[] = [...BIO_BENCHES, ...CALC_BENCHES_1, ...CALC_BENCHES_2, ...CALC_BENCHES_3, ...STATS_BENCHES_1, ...STATS_BENCHES_2, ...BOT_BENCHES_1, ...BOT_BENCHES_2, ...PHIL_BENCHES_1, ...PHIL_BENCHES_2, ...LA_BENCHES_1, ...LA_BENCHES_2, ...MVC_BENCHES_1, ...MVC_BENCHES_2, ...DE_BENCHES_1, ...DE_BENCHES_2, ...CM_BENCHES_1, ...CM_BENCHES_2, ...QM_BENCHES_1, ...QM_BENCHES_2, ...NEURO_BENCHES_1, ...NEURO_BENCHES_2, ...CNS_BENCHES_1, ...CNS_BENCHES_2, ...PROG_BENCHES_1, ...PROG_BENCHES_2, ...SCI_BENCHES_1, ...SCI_BENCHES_2, ...ML_BENCHES_1, ...ML_BENCHES_2, ...RM_BENCHES_1, ...RM_BENCHES_2];
+export const BENCH_SPECS: BenchSpec[] = [...BIO_BENCHES, ...CALC_BENCHES_1, ...CALC_BENCHES_2, ...CALC_BENCHES_3, ...STATS_BENCHES_1, ...STATS_BENCHES_2, ...BOT_BENCHES_1, ...BOT_BENCHES_2, ...PHIL_BENCHES_1, ...PHIL_BENCHES_2, ...LA_BENCHES_1, ...LA_BENCHES_2, ...MVC_BENCHES_1, ...MVC_BENCHES_2, ...DE_BENCHES_1, ...DE_BENCHES_2, ...CM_BENCHES_1, ...CM_BENCHES_2, ...QM_BENCHES_1, ...QM_BENCHES_2, ...NEURO_BENCHES_1, ...NEURO_BENCHES_2, ...CNS_BENCHES_1, ...CNS_BENCHES_2, ...PROG_BENCHES_1, ...PROG_BENCHES_2, ...SCI_BENCHES_1, ...SCI_BENCHES_2, ...ML_BENCHES_1, ...ML_BENCHES_2, ...RM_BENCHES_1, ...RM_BENCHES_2, ...WH_BENCHES_1, ...WH_BENCHES_2];
 
 export const benchId = (nodeId: string) => `bench-${nodeId}`;
 
-const DISC: Record<string, [Discipline, EmblemKey]> = { bio: ['Biology', 'microscope'], calc: ['Mathematics', 'curve'], stats: ['Statistics', 'bell'], bot: ['Botany', 'leaf'], phil: ['Philosophy', 'owl'], la: ['Mathematics', 'compass'], mvc: ['Mathematics', 'curve'], de: ['Mathematics', 'gear'], cm: ['Physics', 'scales'], qm: ['Physics', 'atom'], neuro: ['Biology', 'lattice'], cns: ['Biology', 'lattice'], prog: ['Computing', 'gear'], sci: ['Computing', 'gear'], ml: ['Computing', 'gear'], rm: ['Research', 'quill'] };
+const DISC: Record<string, [Discipline, EmblemKey]> = { bio: ['Biology', 'microscope'], calc: ['Mathematics', 'curve'], stats: ['Statistics', 'bell'], bot: ['Botany', 'leaf'], phil: ['Philosophy', 'owl'], la: ['Mathematics', 'compass'], mvc: ['Mathematics', 'curve'], de: ['Mathematics', 'gear'], cm: ['Physics', 'scales'], qm: ['Physics', 'atom'], neuro: ['Biology', 'lattice'], cns: ['Biology', 'lattice'], prog: ['Computing', 'gear'], sci: ['Computing', 'gear'], ml: ['Computing', 'gear'], rm: ['Research', 'quill'], wh: ['History', 'book'] };
 
 export const BENCH_SIMS: SimulationMeta[] = BENCH_SPECS.map((b) => {
   const [discipline, emblem] = DISC[b.id.split('-')[0]] ?? ['Biology', 'flasks'];

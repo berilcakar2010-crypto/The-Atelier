@@ -24,6 +24,7 @@ export const HISTORY_LENSES = [
 export const HUM_COURSES: CatalogCourse[] = [
   hist('world-history', 'World History', {
     lv: 'IUA',
+    subjectId: 'wh',
     priority: true,
     sum:
       'A chronological, interdisciplinary and non-Eurocentric history of humanity in 33 periods. Every period is studied through regional context, political systems, economic structures, social organisation, science and technology, culture and art, primary sources, historical debates and multiple perspectives.',

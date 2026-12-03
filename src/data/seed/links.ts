@@ -82,6 +82,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'power-n': ['rm-u5-5-3', 'rm-u10-10-2', 'rm-u2-2-2'],
   'peeking': ['rm-u7-7-2', 'rm-u10-10-2', 'rm-u4-4-1'],
   'reliability-r': ['rm-u5-5-4', 'rm-u6-6-1'],
+  'radiocarbon': ['wh-u1-1-1', 'wh-u1-1-3', 'wh-u1-1-2'],
+  'tree-rings': ['wh-u1-1-4', 'wh-u4-4-3', 'wh-u2-2-1'],
+  'source-survival': ['wh-u2-2-1', 'wh-u3-3-1', 'wh-u5-5-4', 'wh-u8-8-3'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

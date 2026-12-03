@@ -131,7 +131,6 @@ describe('academic catalog data', () => {
     expect(priority.map((c) => c.id).sort()).toEqual(
       [
         'history-of-philosophy',
-        'world-history',
       ].sort(),
     );
     for (const c of priority) for (const u of c.outline) expect(u.topics.length, `${c.id}: ${u.title}`).toBeGreaterThanOrEqual(2);

@@ -2,6 +2,15 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m13 — 2026-12-03 (World History at the full standard)
+
+### Added
+- **World History** is now a built-in course: 8 units and 33 periods, from human evolution, migration out of Africa and the Neolithic, through Mesopotamia, Egypt, the Indus, early China and ancient Africa, Greece, Rome, the ancient Americas, classical India and the great religious traditions, medieval Africa, Asia and Europe, the Islamic Golden Age, the Mongols and the trade networks, the Renaissance, the Scientific Revolution, the early modern empires, colonialism and the Enlightenment, industrialisation, the Atlantic revolutions and imperialism, to the two world wars, the Cold War, decolonisation and the world since 1991. Every period is read through the same nine lenses (regional context, political systems, economic structures, social organisation, science and technology, culture and art, primary sources, historical debates and multiple perspectives) and has a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game. The topics on the slave trade and on the Second World War and the Holocaust carry a content note.
+- **33 history lab games**: order events, place them on a timeline dial, match texts, scholars and states, sort evidence and institutions, and work the numbers historians use (radiocarbon half-lives, the Mesoamerican Calendar Round, the toll of the Middle Passage, compound growth in the Industrial Revolution).
+- **Three hands-on experiments on historical method**: date samples with carbon-14 and watch precision fall with age, cross-date a beam against a tree-ring chronology and see how often short samples are dated wrongly, and follow a model society’s documents through the centuries to measure how the surviving archive over-represents its elite.
+- **Verified against sources.** Every date used in a numeric answer (137 of them) was checked on 2026-12-03 against named Wikipedia pages, and all 165 numeric answers, the lab-game targets and the experiment models are recomputed (409/409 agree, `docs/verification/world_history_check.py`). Each period cites OpenStax World History Volume 1 or 2 by title (CC BY-NC-SA 4.0, no text copied) and the pages used to check its dates. Dates that appear only in the prose and were not checked are listed in the report, `docs/verification/world-history.md`.
+- The catalog course *World History* now opens the live course, and the Laboratory has a **History** shelf. Content pack 21 adds it to saved data without touching existing progress.
+
 ## 2.0.0-m12 — 2026-12-03 (Research Methodology at the full standard)
 
 ### Added
