@@ -88,6 +88,15 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'validity-table': ['hp-u11-11-2', 'hp-u11-11-1', 'hp-u1-1-4'],
   'iterated-dilemma': ['hp-u7-7-1', 'hp-u3-3-3'],
   'condorcet-jury': ['hp-u7-7-2', 'hp-u12-12-4'],
+  'power-iteration': ['la-u6-6-1', 'la-u6-6-5', 'la-u8-8-1'],
+  'hilbert-condition': ['la-u2-2-2', 'la-u2-2-4', 'la-u1-1-1'],
+  'pagerank-surfer': ['la-u6-6-5', 'la-u6-6-3'],
+  'steinmetz-volume': ['mvc-u6-6-4', 'mvc-u6-6-1'],
+  'gd-condition': ['mvc-u5-5-1', 'mvc-u4-4-3', 'mvc-u3-3-4'],
+  'green-polygon': ['mvc-u8-8-1', 'mvc-u7-7-3', 'mvc-u8-8-2'],
+  'lotka-volterra': ['de-u4-4-3', 'de-u4-4-1', 'de-u3-3-3'],
+  'resonance': ['de-u2-2-5', 'de-u2-2-3'],
+  'sir-final-size': ['de-u1-1-1', 'de-u4-4-1', 'de-u1-1-3'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

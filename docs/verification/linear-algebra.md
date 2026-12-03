@@ -65,3 +65,7 @@ The section titles were copied from the sources themselves, not from memory:
 - **Hefferon’s main text has no spectral theorem, SVD or PCA.** Unit 8 therefore cites Strang, the 18.06 lectures and the original papers.
 - **Conceptual statements have no numeric check.** Definitions, theorems and misconceptions were compared with the cited sections. Only numbers can be recomputed.
 - **The lab games use idealised models.** Examples are the two-stage Leslie matrix and the synthetic point cloud for PCA, whose sample covariance is exactly [[1, 0.8], [0.8, 1]] by construction. The games say so on screen.
+
+## 5. Hands-on experiments (added 2026-12-03)
+
+The course now has three hands-on experiments in the Laboratory: `power-iteration`, `hilbert-condition` and `pagerank-surfer`. Their models are recomputed independently with NumPy and SciPy in `docs/verification/math_practicals_check.py`, and the report is `docs/verification/math-practicals.md`.

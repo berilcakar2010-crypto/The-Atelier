@@ -53,7 +53,7 @@ export function Laboratory({ route }: { route: Route }) {
           <div className="row small">
             <span className="muted">Linked topics:</span>
             {linked.map((n) => (
-              <a key={n.id} className="btn small" href={href('study', n.id) + '?tab=explore'}>
+              <a key={n.id} className="btn small wrap" href={href('study', n.id) + '?tab=explore'}>
                 {state.curriculum.subjects[n.subjectId]?.shortName}: {nodeLabel(n)}
               </a>
             ))}

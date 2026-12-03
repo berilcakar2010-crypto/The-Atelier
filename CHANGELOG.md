@@ -2,6 +2,27 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m15 — 2026-12-03 (hands-on experiments for the mathematics courses)
+
+### Added
+- **Nine hands-on experiments**, three for each mathematics course. Each runs a real computation in the browser.
+  - **Linear Algebra**:
+    - count power-iteration steps against the eigenvalue ratio;
+    - watch correct digits vanish when solving with Hilbert matrices as the condition number grows;
+    - send a random surfer through a small web and compare it with the PageRank eigenvector.
+  - **Multivariable Calculus**:
+    - estimate the volume of two crossed cylinders by Monte Carlo against 16/3;
+    - tune gradient descent in a stretched bowl and see the condition number slow it down;
+    - check Green’s theorem around polygons and watch them close in on the disc.
+  - **Differential Equations**:
+    - measure predator–prey cycles against the linearised period;
+    - sweep a driven oscillator through resonance;
+    - follow an SIR outbreak to its final size and test the final-size equation.
+- **Verified independently.** Every model is recomputed with NumPy and SciPy from the same seeded inputs (343/343 agree, `docs/verification/math_practicals_check.py`; report `docs/verification/math-practicals.md`).
+
+### Fixed
+- On a phone, long linked-topic names on an experiment page and long answer options in an experiment step no longer run off the screen; they wrap.
+
 ## 2.0.0-m14 — 2026-12-03 (History of Philosophy at the full standard)
 
 ### Added
