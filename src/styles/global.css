@@ -520,6 +520,11 @@ hr {
   font-size: 0.78rem;
   padding: 0.22rem 0.55rem;
 }
+.btn.wrap {
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+}
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -1596,6 +1601,8 @@ details > summary {
 }
 .pk-option {
   text-align: left;
+  justify-content: flex-start;
+  white-space: normal;
   min-height: 48px;
   font-size: 1rem;
 }

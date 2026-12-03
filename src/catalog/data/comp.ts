@@ -106,6 +106,7 @@ export const COMP_COURSES: CatalogCourse[] = [
   }),
   ai('machine-learning', 'Machine Learning', {
     lv: 'UAG',
+    subjectId: 'ml',
     priority: true,
     sum: 'Learning from data: the learning problem, regression, classification, model selection, kernels, ensembles, clustering, dimensionality reduction and neural networks, with small reproducible datasets.',
     units: [
@@ -158,6 +159,7 @@ export const COMP_COURSES: CatalogCourse[] = [
   }),
   data('scientific-computing', 'Scientific Computing (Python)', {
     lv: 'UA',
+    subjectId: 'sci',
     priority: true,
     sum: 'Using Python as a scientific instrument: NumPy, plotting, numerical methods, simulation, data handling and reproducible workflows.',
     units: [

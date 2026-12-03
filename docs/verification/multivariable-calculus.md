@@ -73,3 +73,7 @@ The bibliographic details of the four papers below were checked against Crossref
 - **Historical remarks are not individually sourced.** The short “going further” notes mention dates such as Fourier’s heat equation (1807), Green’s essay (1828), Gauss’s Theorema Egregium (1827), Amsler’s planimeter (1854) and Dantzig’s simplex method (1947). They are standard history but were not checked against a primary source in this pass.
 - **Conceptual statements have no numeric check.** Definitions, theorems and misconceptions were compared with the cited sections. Only numbers can be recomputed.
 - **The lab games use simplified pictures.** For example, the gradient game draws the level curve and the gradient arrow at half length, the cone and flux games are 2D side views of 3D objects, and the hottest-point game draws the plate at a larger scale. The numbers they score are exact.
+
+## 5. Hands-on experiments (added 2026-12-03)
+
+The course now has three hands-on experiments in the Laboratory: `steinmetz-volume`, `gd-condition` and `green-polygon`. Their models are recomputed independently with NumPy and SciPy in `docs/verification/math_practicals_check.py`, and the report is `docs/verification/math-practicals.md`.

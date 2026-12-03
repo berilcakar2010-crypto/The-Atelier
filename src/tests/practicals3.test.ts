@@ -9,6 +9,14 @@ import { lamKV, PHI, passCount, N_PHOTONS, stopV } from '../practicals/experimen
 import { eK, ghkVm, ncv, pTwo, SITES } from '../practicals/experiments/neuro';
 import { detErrors, falseAlarms, lifF, lifIsi, SIGMA_N, tmPpr } from '../practicals/experiments/cns';
 import { binaryCount, driftErr, eulerErrAgainst, linearCount, loopSum, searchCounts } from '../practicals/experiments/prog';
+import { bestK, decayData, odeErr, piEstimate, profile } from '../practicals/experiments/sci';
+import { aucOf, atThreshold, gdBest, gdLoss, knnPredict, knnScores, moons } from '../practicals/experiments/ml';
+import { attenuation, peekStudies, phi, powerStudies, powerTheory } from '../practicals/experiments/rm';
+import { c14Measure, c14SigmaTheory, climate, dendroRun, master, survival, survivalTheory } from '../practicals/experiments/wh';
+import { classicForms, juryRun, juryTheory, tournament, validityRun, validityTheory } from '../practicals/experiments/hp';
+import { EPS, gaussSolve, hilbert, hilbertCond, hilbertInverse, hilbertRun, pagerank, powerRun, powerSetup, powerTheory as powerItTheory, surf, surfTv } from '../practicals/experiments/la';
+import { circulation, curlIntegral, DISC, gdBestEta, gdBestOnDial, gdRun, gdStart, gdTheory, greenTheory, polygon, STEINMETZ, steinmetz } from '../practicals/experiments/mvc';
+import { finalSize, lvLinear, lvRun, lvSetup, resAmpMax, resAmpTheory, resPeak, resSim, resStart, sirRun, sirSetup } from '../practicals/experiments/de';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -238,6 +246,310 @@ describe('programming practicals measure real computations', () => {
     for (const c of def.conditions) {
       const row = play(def, c, 6).row;
       expect(Math.abs((row.ratio as number) - eulerErrAgainst(c.value, 0) / c.value) / 200).toBeLessThan(0.05);
+    }
+  });
+});
+
+describe('scientific computing practicals measure real computations', () => {
+  it('Monte Carlo darts estimate pi with a standard error that falls like 1/sqrt(N)', () => {
+    const big = piEstimate(1_000_000, 3);
+    expect(Math.abs(big.est - Math.PI)).toBeLessThan(4 * big.se);
+    expect(big.se).toBeCloseTo(1.642e-3, 4);
+    expect(piEstimate(10_000, 3).se / piEstimate(1_000_000, 3).se).toBeCloseTo(10, 0);
+    const def = defOf('mc-pi');
+    for (const c of def.conditions) {
+      const row = play(def, c, 7).row;
+      expect(Math.abs((row.logSe as number) - Math.log10(piEstimate(c.value, 7).se))).toBeLessThan(0.1);
+    }
+  });
+  it('Euler is first order and RK4 fourth order on y\' = y cos t', () => {
+    expect(odeErr(0.1, 0) / odeErr(0.05, 0)).toBeGreaterThan(1.8);
+    expect(odeErr(0.1, 0) / odeErr(0.05, 0)).toBeLessThan(2.2);
+    expect(odeErr(0.1, 1) / odeErr(0.05, 1)).toBeGreaterThan(14);
+    expect(odeErr(0.1, 1) / odeErr(0.05, 1)).toBeLessThan(18);
+    const def = defOf('rk-order');
+    for (const c of def.conditions) expect(play(def, c, 2).row.gap as number).toBeGreaterThan(1);
+  });
+  it('least squares recovers the decay rate, with residual SD close to the noise', () => {
+    const y = decayData(0.2, 5);
+    const k = bestK(y);
+    expect(Math.abs(k - 0.7)).toBeLessThan(0.08);
+    expect(profile(k, y).rss).toBeLessThanOrEqual(profile(k + 0.01, y).rss);
+    expect(profile(k, y).rss).toBeLessThanOrEqual(profile(k - 0.01, y).rss);
+    const s = Math.sqrt(profile(k, y).rss / 23);
+    expect(s).toBeGreaterThan(0.1);
+    expect(s).toBeLessThan(0.3);
+    const exact = decayData(0, 1);
+    expect(bestK(exact)).toBeCloseTo(0.7, 5);
+  });
+});
+
+describe('machine learning practicals run real learners', () => {
+  it('k-NN memorises at k = 1 and peaks at a middle k', () => {
+    const train = moons(50, 0.3, 4);
+    expect(train.every((p) => knnPredict(train, p[0], p[1], 1) === p[2])).toBe(true);
+    for (const seed of [1, 7]) {
+      const acc = [1, 3, 9, 27, 81].map((k) => knnScores(k, seed));
+      expect(acc[0].train).toBe(1);
+      expect(acc[0].train - acc[0].val).toBeGreaterThan(0.08);
+      const best = Math.max(...acc.map((a) => a.val));
+      expect(best).toBeGreaterThan(acc[0].val);
+      expect(best).toBeGreaterThan(acc[4].val);
+    }
+    const def = defOf('knn-k');
+    for (const c of def.conditions) {
+      const row = play(def, c, 3).row;
+      expect(row.val as number).toBeCloseTo(knnScores(c.value, 3).val, 6);
+    }
+  });
+  it('gradient descent converges below eta = 1 and diverges above it', () => {
+    for (const seed of [1, 7]) {
+      const best = gdBest(seed);
+      expect(best).toBeGreaterThan(0.15);
+      expect(best).toBeLessThan(0.35);
+      expect(gdLoss(0.01, seed)).toBeGreaterThan(3 * best);
+      expect(gdLoss(0.2, seed) / best).toBeLessThan(1.001);
+      expect(gdLoss(0.5, seed) / best).toBeLessThan(1.001);
+      expect(gdLoss(1.05, seed)).toBeGreaterThan(1e6);
+      expect(gdLoss(0.05, seed, 50, 10)).toBeGreaterThan(1e6);
+    }
+    const def = defOf('gd-rate');
+    for (const c of def.conditions) expect(play(def, c, 2).row.logLoss as number).toBeLessThanOrEqual(6);
+  });
+  it('raising the threshold trades recall for precision; AUC stays near 0.92', () => {
+    for (const seed of [1, 7]) {
+      const m = [0, 0.5, 1, 1.5, 2, 2.5].map((t) => atThreshold(t, seed));
+      for (let i = 1; i < m.length; i++) {
+        expect(m[i].precision).toBeGreaterThan(m[i - 1].precision);
+        expect(m[i].recall).toBeLessThanOrEqual(m[i - 1].recall);
+      }
+      expect(m[0].tp + m[0].fn).toBe(200);
+      expect(Math.abs(aucOf(seed) - 0.9214)).toBeLessThan(0.03);
+    }
+    const def = defOf('pr-threshold');
+    for (const c of def.conditions) expect(play(def, c, 5).row.recall as number).toBeCloseTo(atThreshold(c.value, 5).recall, 6);
+  });
+});
+
+describe('research methodology practicals simulate real studies', () => {
+  it('power rises with n, follows theory, and small significant studies exaggerate', () => {
+    for (const seed of [1, 7]) {
+      const runs = [10, 20, 50, 100, 200].map((n) => powerStudies(n, seed));
+      for (let i = 1; i < runs.length; i++) expect(runs[i].power).toBeGreaterThan(runs[i - 1].power);
+      for (const [i, n] of [10, 20, 50, 100, 200].entries()) expect(Math.abs(runs[i].power - powerTheory(n))).toBeLessThan(0.08);
+      expect(runs[0].exaggeration).toBeGreaterThan(1.6);
+      expect(runs[4].exaggeration).toBeLessThan(1.1);
+    }
+    expect(powerTheory(100)).toBeCloseTo(0.8074, 3);
+    const def = defOf('power-n');
+    for (const c of def.conditions) expect(play(def, c, 3).row.power as number).toBeCloseTo(powerStudies(c.value, 3).power, 9);
+  });
+  it('peeking inflates false positives above 5%', () => {
+    for (const seed of [1, 7]) {
+      const rates = [1, 2, 5, 10, 20].map((k) => peekStudies(k, seed).rate);
+      expect(Math.abs(rates[0] - 0.05)).toBeLessThan(0.015);
+      expect(rates[4]).toBeGreaterThan(0.18);
+      expect(rates[4]).toBeGreaterThan(rates[0] * 3);
+    }
+    const def = defOf('peeking');
+    for (const c of def.conditions) expect(play(def, c, 2).row.rate as number).toBeCloseTo(peekStudies(c.value, 2).rate, 9);
+  });
+  it('unreliable measures attenuate the correlation and the correction recovers it', () => {
+    for (const seed of [1, 7]) {
+      for (const rel of [0.3, 0.5, 0.7, 0.9, 1]) {
+        const a = attenuation(rel, seed);
+        expect(Math.abs(a.robs - 0.5 * rel)).toBeLessThan(0.07);
+        expect(Math.abs(a.corrected - 0.5)).toBeLessThan(0.15);
+      }
+    }
+    expect(phi(1.959964)).toBeCloseTo(0.975, 5);
+    const def = defOf('reliability-r');
+    for (const c of def.conditions) expect(play(def, c, 4).row.robs as number).toBeCloseTo(attenuation(c.value, 4).robs, 9);
+  });
+});
+
+describe('world history practicals simulate dating and archives', () => {
+  it('radiocarbon ages recover the true age and precision falls with age', () => {
+    for (const seed of [1, 7]) {
+      for (const T of [2000, 5000, 10000, 20000, 40000]) {
+        const m = c14Measure(T, seed);
+        expect(Math.abs(m.age - T)).toBeLessThan(4 * c14SigmaTheory(T));
+        expect(m.sigma / c14SigmaTheory(T)).toBeGreaterThan(0.75);
+        expect(m.sigma / c14SigmaTheory(T)).toBeLessThan(1.3);
+      }
+    }
+    expect(c14SigmaTheory(0)).toBeCloseTo(82.67, 1);
+    expect(c14SigmaTheory(40000) / c14SigmaTheory(2000)).toBeCloseTo(Math.exp(38000 / (2 * 8266.64)), 3);
+    const def = defOf('radiocarbon');
+    for (const c of def.conditions) expect(play(def, c, 3).row.sigma as number).toBeCloseTo(c14Measure(c.value, 3).sigma, 9);
+  });
+  it('cross-dating succeeds far more often with long samples', () => {
+    expect(climate).toHaveLength(400);
+    expect(master).toHaveLength(400);
+    for (const seed of [1, 7]) {
+      const short = dendroRun(10, seed).success;
+      const long = dendroRun(80, seed).success;
+      expect(short).toBeLessThan(0.6);
+      expect(long).toBeGreaterThan(0.95);
+    }
+    const def = defOf('tree-rings');
+    for (const c of def.conditions) expect(play(def, c, 5).row.success as number).toBeCloseTo(dendroRun(c.value, 5).success, 9);
+  });
+  it('the surviving archive tilts towards the elite as centuries pass', () => {
+    for (const seed of [1, 7]) {
+      const shares = [1, 2, 5, 10].map((c) => survival(c, seed).share);
+      for (let i = 1; i < shares.length; i++) expect(shares[i]).toBeGreaterThan(shares[i - 1]);
+      for (const [i, c] of [1, 2, 5, 10].entries()) expect(Math.abs(shares[i] - survivalTheory(c))).toBeLessThan(0.03);
+    }
+    expect(survivalTheory(0)).toBeCloseTo(5000 / 14500, 9);
+    const def = defOf('source-survival');
+    for (const c of def.conditions) expect(play(def, c, 6).row.share as number).toBeCloseTo(survival(c.value, 6).share, 9);
+  });
+});
+
+describe('history of philosophy practicals compute logic, games and juries', () => {
+  it('random argument forms are valid less often as atoms are added, as (7/8)^(2^n) predicts', () => {
+    expect(classicForms()).toEqual({ modusPonens: true, modusTollens: true, affirmingConsequent: false, denyingAntecedent: false });
+    expect(validityTheory(1)).toBeCloseTo(0.765625, 9);
+    for (const seed of [1, 7]) {
+      const shares = [1, 2, 3, 4].map((n) => validityRun(n, seed).share);
+      for (let i = 1; i < shares.length; i++) expect(shares[i]).toBeLessThan(shares[i - 1]);
+      for (const [i, n] of [1, 2, 3, 4].entries()) expect(Math.abs(shares[i] - validityTheory(n))).toBeLessThan(0.06);
+    }
+    const def = defOf('validity-table');
+    for (const c of def.conditions) expect(play(def, c, 2).row.share as number).toBeCloseTo(validityRun(c.value, 2).share, 9);
+  });
+  it('always defect wins one-shot games but tit for tat wins long matches', () => {
+    for (const seed of [1, 2, 3, 7]) {
+      expect(tournament(1, seed).gap).toBeLessThan(0);
+      expect(tournament(100, seed).gap).toBeGreaterThan(0);
+    }
+    const def = defOf('iterated-dilemma');
+    for (const c of def.conditions) expect(play(def, c, 3).row.tft as number).toBeCloseTo(tournament(c.value, 3).tft, 9);
+  });
+  it('majorities of 0.6-competent voters become reliable as juries grow', () => {
+    expect(juryTheory(3)).toBeCloseTo(0.648, 9);
+    expect(juryTheory(5)).toBeCloseTo(0.68256, 9);
+    for (const seed of [1, 7]) for (const n of [1, 5, 25, 101]) expect(Math.abs(juryRun(n, seed).share - juryTheory(n))).toBeLessThan(0.04);
+    const def = defOf('condorcet-jury');
+    for (const c of def.conditions) expect(play(def, c, 4).row.share as number).toBeCloseTo(juryRun(c.value, 4).share, 9);
+  });
+});
+
+describe('linear algebra practicals compute eigenvectors, solves and random walks', () => {
+  it('power iteration needs the predicted number of steps and finds λ₁', () => {
+    for (const seed of [1, 7, 99]) {
+      const { theta, a0 } = powerSetup(seed);
+      let prev = Infinity;
+      for (const r of [0.2, 0.5, 0.7, 0.9]) {
+        const run = powerRun(r, theta, a0);
+        expect(run.k).toBe(Math.ceil(powerItTheory(r, a0)));
+        expect(run.rayleigh).toBeCloseTo(3, 9);
+        expect(run.k > prev || prev === Infinity).toBe(true);
+        prev = run.k;
+      }
+    }
+    const def = defOf('power-iteration');
+    for (const c of def.conditions) expect(play(def, c, 5).row.k as number).toBe(powerRun(c.value, powerSetup(5).theta, powerSetup(5).a0).k);
+  });
+  it('the Hilbert inverse is exact and the error tracks cond × ε while the residual stays tiny', () => {
+    for (const n of [3, 5, 8]) {
+      const H = hilbert(n);
+      const Hi = hilbertInverse(n);
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) expect(H[i].reduce((s, v, k) => s + v * Hi[k][j], 0)).toBeCloseTo(i === j ? 1 : 0, n < 8 ? 6 : 2);
+    }
+    expect(hilbertInverse(3)).toEqual([[9, -36, 30], [-36, 192, -180], [30, -180, 180]]);
+    expect(hilbertCond(3)).toBeCloseTo(748, 6);
+    expect(gaussSolve([[0, 1], [2, 0]], [3, 4])).toEqual([2, 3]);
+    let prev = -Infinity;
+    for (const n of [4, 6, 8, 10, 12]) {
+      for (const seed of [1, 7]) {
+        const { err, res } = hilbertRun(n, seed);
+        expect(err).toBeLessThan(10 * hilbertCond(n) * EPS);
+        expect(res).toBeLessThan(1e-14);
+      }
+      const e = Math.log10(hilbertRun(n, 1).err);
+      expect(e).toBeGreaterThan(prev);
+      prev = e;
+    }
+  });
+  it('the surfer’s visit shares converge to the PageRank eigenvector', () => {
+    const p = pagerank();
+    expect(p.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
+    expect(p[1]).toBeCloseTo(p[4], 12); // B and E are each reached only from A
+    expect(p.indexOf(Math.max(...p))).toBe(0);
+    const f = surf(200000, 3);
+    for (let i = 0; i < 5; i++) expect(Math.abs(f[i] - p[i])).toBeLessThan(0.01);
+    const mean = (N: number) => [1, 2, 3, 4, 5, 6, 7, 8].reduce((s, seed) => s + surfTv(N, seed), 0) / 8;
+    expect(mean(100) / mean(10000)).toBeGreaterThan(5);
+    const def = defOf('pagerank-surfer');
+    for (const c of def.conditions) expect(play(def, c, 2).row.fC as number).toBeCloseTo(surf(c.value, 2)[2], 9);
+  });
+});
+
+describe('multivariable calculus practicals integrate, descend and circulate', () => {
+  it('the Monte Carlo volume of the Steinmetz solid approaches 16/3', () => {
+    for (const seed of [1, 7, 99]) {
+      const { V, se } = steinmetz(100000, seed);
+      expect(Math.abs(V - STEINMETZ)).toBeLessThan(4 * se);
+    }
+    const def = defOf('steinmetz-volume');
+    for (const c of def.conditions) expect(play(def, c, 3).row.V as number).toBeCloseTo(steinmetz(c.value, 3).V, 9);
+  });
+  it('gradient descent at η = 2/(1 + κ) takes the predicted steps, and stretched bowls are slower', () => {
+    for (const seed of [1, 7]) {
+      const phi = gdStart(seed);
+      for (const k of [1, 4, 16, 64]) {
+        expect(gdRun(k, gdBestEta(k), phi).k).toBe(gdTheory(k));
+        expect(gdRun(k, 2.2 / k, phi).diverged).toBe(true);
+        const best = gdBestOnDial(k, phi);
+        expect(gdRun(k, best, phi).k).toBeLessThanOrEqual(gdTheory(k));
+        expect(Math.abs(Math.log10(best / gdBestEta(k)))).toBeLessThan(0.05);
+      }
+    }
+    expect(gdTheory(64)).toBeGreaterThan(10 * gdTheory(4));
+    const def = defOf('gd-condition');
+    for (const c of def.conditions) expect(play(def, c, 4).row.k as number).toBe(gdRun(c.value, gdBestOnDial(c.value, gdStart(4)), gdStart(4)).k);
+  });
+  it('circulation equals the curl integral, matches the closed form, and closes on 3π/2 like 1/n²', () => {
+    for (const n of [4, 8, 16, 32, 64]) {
+      const v = polygon(n, 0.37);
+      expect(circulation(v)).toBeCloseTo(curlIntegral(v), 10);
+      expect(circulation(v)).toBeCloseTo(greenTheory(n), 10);
+      expect(circulation(polygon(n, 0.37, true))).toBeCloseTo(-circulation(v), 10);
+    }
+    expect(greenTheory(4)).toBeCloseTo(2, 12);
+    const gap = (n: number) => DISC - greenTheory(n);
+    expect(gap(32) / gap(64)).toBeCloseTo(4, 1);
+  });
+});
+
+describe('differential equations practicals integrate real ODEs', () => {
+  it('small Lotka–Volterra cycles match 2π/√(ac) and large ones are slower', () => {
+    for (const seed of [1, 7]) {
+      const { a, c } = lvSetup(seed);
+      const Ts = [0.05, 0.5, 2].map((A) => lvRun(A, a, c).T);
+      expect(Math.abs(Ts[0] / lvLinear(a, c) - 1)).toBeLessThan(0.002);
+      expect(Ts[1]).toBeGreaterThan(Ts[0]);
+      expect(Ts[2]).toBeGreaterThan(Ts[1]);
+    }
+    const def = defOf('lotka-volterra');
+    for (const c of def.conditions) expect(play(def, c, 2).row.T as number).toBeCloseTo(lvRun(c.value, lvSetup(2).a, lvSetup(2).c).T, 9);
+  });
+  it('the simulated steady state matches the undetermined-coefficients amplitude', () => {
+    for (const z of [0.05, 0.1, 0.2, 0.35]) {
+      const { x0, v0 } = resStart(3);
+      for (const W of [0.7, resPeak(z), 1.3]) expect(Math.abs(resSim(z, W, x0, v0) / resAmpTheory(z, W) - 1)).toBeLessThan(0.01);
+      expect(resAmpTheory(z, resPeak(z))).toBeCloseTo(resAmpMax(z), 9);
+    }
+  });
+  it('the SIR outbreak ends at the final-size equation’s value', () => {
+    expect(finalSize(2)).toBeCloseTo(0.7968, 4);
+    for (const R0 of [1.5, 2, 3, 5]) {
+      const { gamma, I0 } = sirSetup(5);
+      const run = sirRun(R0, gamma, I0);
+      expect(Math.abs(run.Rinf - finalSize(R0))).toBeLessThan(0.003);
+      expect(run.Rinf).toBeLessThan(1);
     }
   });
 });

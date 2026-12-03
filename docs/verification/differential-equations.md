@@ -92,3 +92,7 @@ The bibliographic details of the four papers below were checked against Crossref
   - The SIR curve uses one fixed initial infected fraction.
   
   The numbers the games score are exact.
+
+## 5. Hands-on experiments (added 2026-12-03)
+
+The course now has three hands-on experiments in the Laboratory: `lotka-volterra`, `resonance` and `sir-final-size`. Their models are recomputed independently with NumPy and SciPy in `docs/verification/math_practicals_check.py`, and the report is `docs/verification/math-practicals.md`.

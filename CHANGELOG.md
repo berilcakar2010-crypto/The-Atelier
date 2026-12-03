@@ -2,6 +2,78 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m15 — 2026-12-03 (hands-on experiments for the mathematics courses)
+
+### Added
+- **Nine hands-on experiments**, three for each mathematics course. Each runs a real computation in the browser.
+  - **Linear Algebra**:
+    - count power-iteration steps against the eigenvalue ratio;
+    - watch correct digits vanish when solving with Hilbert matrices as the condition number grows;
+    - send a random surfer through a small web and compare it with the PageRank eigenvector.
+  - **Multivariable Calculus**:
+    - estimate the volume of two crossed cylinders by Monte Carlo against 16/3;
+    - tune gradient descent in a stretched bowl and see the condition number slow it down;
+    - check Green’s theorem around polygons and watch them close in on the disc.
+  - **Differential Equations**:
+    - measure predator–prey cycles against the linearised period;
+    - sweep a driven oscillator through resonance;
+    - follow an SIR outbreak to its final size and test the final-size equation.
+- **Verified independently.** Every model is recomputed with NumPy and SciPy from the same seeded inputs (343/343 agree, `docs/verification/math_practicals_check.py`; report `docs/verification/math-practicals.md`).
+
+### Fixed
+- On a phone, long linked-topic names on an experiment page and long answer options in an experiment step no longer run off the screen; they wrap.
+
+## 2.0.0-m14 — 2026-12-03 (History of Philosophy at the full standard)
+
+### Added
+- **History of Philosophy** is now a built-in course: 12 units and 51 topics, read as a world conversation. It runs from the Presocratics, Socrates, Plato, Aristotle and the Hellenistic schools; through the Upanishads, Buddhism, Jainism, Nyāya–Vaiśeṣika and Vedānta; Confucius, Mencius, the Daoists, Mohists and Legalists, and Neo-Confucianism; al-Kindī, al-Fārābī, Ibn Sīnā, al-Ghazālī, Ibn Rushd and Ibn Khaldūn; Augustine, Boethius, Anselm, Aquinas and Ockham; Descartes, Spinoza, Leibniz and the British empiricists; and the social contract, Rousseau, Kant and Wollstonecraft. It continues with Fichte, Schelling, Hegel, Schopenhauer and Marx; Kierkegaard, Nietzsche, Sartre, Beauvoir and Camus; Husserl, Heidegger and Merleau-Ponty; Frege, Russell, Wittgenstein, the logical positivists, Quine and ordinary-language philosophy; and ends with philosophy of mind, feminist philosophy, Africana and decolonial philosophy, and applied ethics. Every topic is studied under the same seven headings (context, central question, key ideas, an argument, primary texts, objections and debates, connections). Each also has a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **51 philosophy lab games**: put thinkers in order of birth, set a year on a dial, match ideas to thinkers, sort sayings into schools and judgements into Kant’s classes, test syllogisms, rebuild arguments step by step, and work the numbers behind the ideas. These include Jain combinations, the well-field share, Fortune’s wheel, Laplace’s rule, Bayes’ rule, the jury theorem, surplus value, truth tables and QALYs.
+- **Three hands-on experiments**:
+  - check 500 random argument forms row by row and watch validity become rare as atoms are added;
+  - run a prisoner’s dilemma tournament to see when tit for tat beats always defect (Hobbes’s state of nature);
+  - simulate 2,000 juries to test Condorcet’s jury theorem (Rousseau’s general will).
+- **Verified against sources.** Every date used in a numeric answer or a lab game (82 people and events) was checked on 2026-12-03 against named pages. All 255 numeric answers, every chronology round, every dial and the three experiment models are recomputed (518/518 agree, `docs/verification/history_of_philosophy_check.py`). Each topic cites its Stanford Encyclopedia of Philosophy entries by title and address (111 entries, each confirmed), as well as the pages used to check its dates. Dates and details in the prose that were not checked are listed in the report, `docs/verification/history-of-philosophy.md`.
+- The catalog course *History of Philosophy* now opens the live course, so every priority course in the catalog is now built. Content pack 22 adds it to saved data without touching existing progress.
+
+## 2.0.0-m13 — 2026-12-03 (World History at the full standard)
+
+### Added
+- **World History** is now a built-in course: 8 units and 33 periods, from human evolution, migration out of Africa and the Neolithic, through Mesopotamia, Egypt, the Indus, early China and ancient Africa, Greece, Rome, the ancient Americas, classical India and the great religious traditions, medieval Africa, Asia and Europe, the Islamic Golden Age, the Mongols and the trade networks, the Renaissance, the Scientific Revolution, the early modern empires, colonialism and the Enlightenment, industrialisation, the Atlantic revolutions and imperialism, to the two world wars, the Cold War, decolonisation and the world since 1991. Every period is read through the same nine lenses (regional context, political systems, economic structures, social organisation, science and technology, culture and art, primary sources, historical debates and multiple perspectives) and has a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game. The topics on the slave trade and on the Second World War and the Holocaust carry a content note.
+- **33 history lab games**: order events, place them on a timeline dial, match texts, scholars and states, sort evidence and institutions, and work the numbers historians use (radiocarbon half-lives, the Mesoamerican Calendar Round, the toll of the Middle Passage, compound growth in the Industrial Revolution).
+- **Three hands-on experiments on historical method**: date samples with carbon-14 and watch precision fall with age, cross-date a beam against a tree-ring chronology and see how often short samples are dated wrongly, and follow a model society’s documents through the centuries to measure how the surviving archive over-represents its elite.
+- **Verified against sources.** Every date used in a numeric answer (137 of them) was checked on 2026-12-03 against named Wikipedia pages, and all 165 numeric answers, the lab-game targets and the experiment models are recomputed (409/409 agree, `docs/verification/world_history_check.py`). Each period cites OpenStax World History Volume 1 or 2 by title (CC BY-NC-SA 4.0, no text copied) and the pages used to check its dates. Dates that appear only in the prose and were not checked are listed in the report, `docs/verification/world-history.md`.
+- The catalog course *World History* now opens the live course, and the Laboratory has a **History** shelf. Content pack 21 adds it to saved data without touching existing progress.
+
+## 2.0.0-m12 — 2026-12-03 (Research Methodology at the full standard)
+
+### Added
+- **Research Methodology** is now a built-in course: 10 units and 35 topics, from kinds of research, the research cycle and paradigms of evidence, through turning a topic into an answerable question (FINER, PICO) and statistical investigative questions, searching databases, reading papers in passes, systematic reviews and meta-analysis and source management, hypotheses, variables (confounders, mediators, moderators) and models, experimental, observational and qualitative designs, sampling and power, validity and reliability, measurement and survey design, protocols and lab notebooks, data management plans and FAIR data, choosing an analysis, p-values, effect sizes and multiple testing, thematic and content analysis, honest figures, results against discussion, limitations and the E-value, drawing conclusions, writing the paper, figures and tables, citation, talks and posters, to ethics approval and consent, reproducibility, open science, and integrity and reflection. Every topic has study notes with runnable Python, a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **35 research methods lab games**, most with a live plot: size a sample for a standard error or a margin of error, find the prior odds that make a significant result believable, see losses compound across the research cycle, recruit within a deadline, set an effect size for 80% power, inflate a sample for clustering, trade recall against precision in a search, pool two studies, control false positives, split a total effect into direct and indirect paths, correct agreement for chance, lengthen a scale until it is reliable, plan backups and storage, watch familywise error grow, read a p-value off a confidence interval, compute an E-value, make a trivial effect “significant” with a huge sample, size figures and poster text, see how many people a trial needs to notice a rare harm, and size a replication.
+- **Three hands-on experiments that simulate real studies**: run 400 studies at five sample sizes and watch power rise while significant small studies exaggerate the effect; run 2,000 studies of an effect that does not exist and see peeking at the data push false positives from 5% to about 25%; and measure two correlated traits with unreliable instruments to see the correlation shrink, then correct it.
+- **Verified by running it.** Every code block is executed and its output compared, and every numeric answer, lab-game target and experiment model is recomputed independently (254/254 agree, `docs/verification/research_methodology_check.py`). Each topic cites original papers, 72 of them with DOIs checked against Crossref, plus the EQUATOR Network library for reporting guidelines. Report: `docs/verification/research-methodology.md`.
+- The catalog course *Research Methodology* now opens the live course, and the Laboratory has a **Research** shelf. Content pack 20 adds it to saved data without touching existing progress.
+
+## 2.0.0-m11 — 2026-12-03 (Machine Learning at the full standard)
+
+### Added
+- **Machine Learning** is now a built-in course: 10 units and 36 topics, from supervised and unsupervised learning, training, validation and test sets, loss functions and the bias–variance trade-off, through dataset exploration, preprocessing pipelines, feature engineering and missing data, linear regression, gradient descent, ridge and lasso, logistic regression, k-nearest neighbours, decision trees and naive Bayes, cross-validation, precision and recall, ROC curves and model comparison, support vector machines, kernels and Gaussian processes, random forests and boosting, k-means, hierarchical clustering, Gaussian mixtures and PCA, the perceptron, multilayer networks, backpropagation and training dynamics, to fairness, interpretability and data ethics and privacy. Every algorithm is written once from scratch and then used from scikit-learn. Every topic has study notes with runnable code, a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **36 machine learning lab games**, many with a live plot: size a test set for a given standard error, find the minimiser of squared and absolute loss, pick the complexity at the bottom of a U-shaped curve, tune a gradient-descent rate, set a ridge penalty, choose a polynomial degree from a validation curve, hit a target probability, measure the curse of dimensionality, set a cost-based threshold, reach an AUC, pass McNemar’s test, size an SVM margin, read a GP’s uncertainty, plan a forest, place a k-means centre, cut a dendrogram, set a GMM responsibility, count network weights, choose He initialisation and set a differential-privacy budget.
+- **Three hands-on experiments that run real learners**: choose k for nearest neighbours on noisy half-moons and watch validation accuracy rise and fall, run gradient descent at five learning rates from crawling to divergence, and sweep a decision threshold to trade recall for precision on imbalanced data.
+- **Verified by running it.** Every code block in the notes is executed and its output compared, and every numeric answer, lab-game target and experiment model is recomputed, many with scikit-learn (291/291 agree, `docs/verification/machine_learning_check.py`). Each topic cites its sections of the scikit-learn User Guide and original papers, 79 of them with DOIs checked against Crossref. Report: `docs/verification/machine-learning.md`.
+- The catalog course *Machine Learning* now opens the live course. Content pack 19 adds it to saved data without touching existing progress.
+
+## 2.0.0-m10 — 2026-12-03 (Scientific Computing at the full standard; saving fixed)
+
+### Fixed
+- **Progress is saved again.** With content pack 17 the built-in lessons and questions grew past the browser’s storage limit (about 5.2 million characters in Chrome), so saving stopped with “Browser storage is full”, and progress made after that update was not stored. Built-in content is now saved as a list of unchanged item ids plus the full text of anything you created or edited, about 0.7 MB in all, and progress, notes and settings are written first. Older saves are still read.
+
+### Added
+- **Scientific Computing (Python)** is now a built-in course: 8 units and 28 topics, from notebooks and scripts, NumPy arrays, vectorisation, broadcasting and performance, through Matplotlib figures, plots and publication-quality figures, root finding, quadrature, interpolation and linear algebra with SciPy, Euler and Runge–Kutta by hand, solve_ivp, stiff systems and phase portraits, random numbers and seeds, Monte Carlo integration and stochastic simulation (random walks, branching processes, the Gillespie algorithm), pandas, data cleaning and scientific file formats, to least-squares fitting, parameter uncertainty, model comparison, project structure, version control for research, environments and testing scientific code. Every topic has study notes with runnable code, a two-step guided activity, six questions (including a transfer and an interpretation question) and a lab game.
+- **28 scientific computing lab games**, many with a live plot: choose linspace points, use Amdahl’s law, size a figure, read a half-life from a semilog slope, count bisection halvings, choose trapezoid intervals, budget Euler steps, find the stability edge of a stiff decay, place a predator–prey equilibrium, plan darts for π, find the offspring mean for a 20% extinction risk, minimise a residual sum of squares by hand and break even on AIC.
+- **Three hands-on experiments that run real computations**: estimate π with up to a million seeded darts and watch the standard error fall like 1/√N, measure the orders of Euler’s method and RK4 against an exact solution, and fit a decay curve by least squares at four noise levels.
+- **Verified by running it.** Every code block and Git session in the notes is executed and its output compared, and every numeric answer, lab-game target and experiment model is recomputed (224/224 agree, `docs/verification/scientific_computing_check.py`). Each topic cites its sections of the NumPy, SciPy, Matplotlib and pandas user guides and original papers, with every DOI checked against Crossref. Report: `docs/verification/scientific-computing.md`.
+- The catalog course *Scientific Computing (Python)* now opens the live course. Content pack 18 adds it to saved data without touching existing progress.
+
 ## 2.0.0-m9 — 2026-12-02 (Programming Fundamentals at the full standard)
 
 ### Added
