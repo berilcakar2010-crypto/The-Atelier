@@ -170,6 +170,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   anal('complex-analysis', 'Complex Analysis', {
     lv: 'AG',
+    subjectId: 'ca',
     sum: 'Calculus of complex functions: analyticity, contour integration and the residue theorem.',
     units: [
       'Complex Functions :: Complex plane and polar form; Elementary complex functions; Mappings',

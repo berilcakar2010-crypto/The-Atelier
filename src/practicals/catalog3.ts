@@ -23,6 +23,7 @@ import { CoprimeChance, FermatLiars, PrimeRace } from './experiments/nt';
 import { CantorDimension, FiniteTopologies, HammingDecoder } from './experiments/top';
 import { CurvePolygons, ParallelTransport, SphereTriangles } from './experiments/dg';
 import { BernsteinApprox, DarbouxSums, LeibnizSeries } from './experiments/ra';
+import { ResidueIntegral, TrapezoidContour, ZeroCounting } from './experiments/ca';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -946,5 +947,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the construction.', 'Build the polynomial.', 'Read the error at the corner.', 'Scale the error.', 'Repeat for other n and plot.'],
     assumptions: ['The error is largest at x = ½, where the function has its corner.', 'The limit 1/√(2π) for error × √n comes from the normal approximation to the binomial distribution (mean absolute deviation).'],
     component: BernsteinApprox,
+  }),
+  /* ---------------- Mathematics: Complex Analysis ---------------- */
+  P({
+    id: 'trapezoid-contour',
+    title: 'Cauchy’s Formula by Sampling',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Evaluate (1/2πi)∮ eᶻ/z dz with 2 to 6 sample points on the unit circle and watch the error collapse.',
+    researchQuestion: 'How accurate is the trapezoid rule for a contour integral round a circle?',
+    hypothesisPrompt: 'e.g. "Doubling the points squares the accuracy, roughly."',
+    independent: 'Number of sample points N (2, 3, 4, 6).',
+    dependent: 'Approximation of e⁰ = 1 and its error, against 1/N! + 1/(2N)! + ….',
+    controlled: 'The integrand eᶻ/z on |z| = 1; equally spaced points starting at z = 1.',
+    procedure: ['Choose the method.', 'Sample the circle.', 'Read the approximation.', 'Compute the error.', 'Repeat for other N and plot.'],
+    assumptions: ['On |z| = 1, (1/2πi) dz/z = dt/2π, so the rule is the average of eᶻ over the N-th roots of unity.', 'The computation is exact up to rounding, so repeated runs give the same numbers.'],
+    component: TrapezoidContour,
+  }),
+  P({
+    id: 'zero-counting',
+    title: 'Counting Zeros by Winding',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Track how far the argument of z⁵ + 15z + 1 turns as z goes round circles of radius 0.5 to 2, and count the zeros inside.',
+    researchQuestion: 'How many zeros of a polynomial lie inside a circle, without solving it?',
+    hypothesisPrompt: 'e.g. "One zero inside |z| < 1 and all five inside |z| < 2, as Rouché predicts."',
+    independent: 'Radius R (0.5, 1, 1.5, 2).',
+    dependent: 'Total turn of p(z) round 0 and the number of zeros inside.',
+    controlled: 'The polynomial z⁵ + 15z + 1; 4,000 equal steps round the circle.',
+    procedure: ['Choose the method.', 'Walk round the circle.', 'Read the total turn.', 'Count the zeros.', 'Repeat for other R and plot.'],
+    assumptions: ['The steps are small enough that the argument never jumps by more than half a turn between steps.', 'No zero lies on the circles used.'],
+    component: ZeroCounting,
+  }),
+  P({
+    id: 'residue-integral',
+    title: 'Checking a Residue Integral',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Integrate 1/(1 + x⁴) over [−R, R] for R from 1 to 20 and compare with π/√2 from the residue theorem.',
+    researchQuestion: 'Does the residue value match a direct numerical integral, and how fast does the truncated integral approach it?',
+    hypothesisPrompt: 'e.g. "The shortfall shrinks like 2/(3R³)."',
+    independent: 'Half-width R (1, 2, 5, 20).',
+    dependent: 'Truncated integral, shortfall from π/√2, and R³ times the shortfall.',
+    controlled: 'Simpson’s rule with 20,000 panels.',
+    procedure: ['Choose the check.', 'Integrate numerically.', 'Read the truncated integral.', 'Scale the tail.', 'Repeat for other R and plot.'],
+    assumptions: ['Simpson’s rule with 20,000 panels is accurate far beyond the digits shown.', 'The residue value π/√2 comes from the poles e^(iπ/4) and e^(3iπ/4) in the upper half-plane.'],
+    component: ResidueIntegral,
   }),
 ];

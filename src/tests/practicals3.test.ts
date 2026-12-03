@@ -24,6 +24,7 @@ import { coprimeExact, coprimeRun, liarFormula, liarRun, liarShare, PAIRS as COP
 import { blockError, cantorRun, CODEWORDS, enumerateTopologies, hammingRun, minDistance, nearest, WORDS } from '../practicals/experiments/top';
 import { angleSum, capDegrees, ELLIPSE_LENGTH, polygonLength, SPHERE_POINTS, sphereRun, transport } from '../practicals/experiments/dg';
 import { bernstein, bernsteinError, darboux, GAUSS_INTEGRAL, leibniz } from '../practicals/experiments/ra';
+import { QUARTIC_EXACT, quarticIntegral, trapezoidCauchy, windingDegrees } from '../practicals/experiments/ca';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -705,5 +706,19 @@ describe('real analysis practicals trap an integral, sum a series and approximat
     expect(bernstein((x) => x * x, 10, 0.5)).toBeCloseTo(0.275, 12);
     expect(bernsteinError(4)).toBeCloseTo(0.1875, 12);
     expect(bernsteinError(256) * Math.sqrt(256)).toBeCloseTo(1 / Math.sqrt(2 * Math.PI), 2);
+  });
+});
+
+describe('complex analysis practicals sample a contour, count zeros and check a residue integral', () => {
+  it('the trapezoid rule on the circle has error 1/N! + 1/(2N)! + …', () => {
+    expect(trapezoidCauchy(2) - 1).toBeCloseTo(Math.cosh(1) - 1, 12);
+    expect(trapezoidCauchy(4) - 1).toBeCloseTo(1 / 24 + 1 / 40320 + 1 / 479001600, 12);
+  });
+  it('the winding count finds 1, 1, 1 and 5 zeros of z⁵ + 15z + 1', () => {
+    expect([0.5, 1, 1.5, 2].map((R) => Math.round(windingDegrees(R) / 360))).toEqual([1, 1, 1, 5]);
+  });
+  it('the truncated integral approaches π/√2 with tail about 2/(3R³)', () => {
+    expect(QUARTIC_EXACT).toBeCloseTo(2.221441469, 8);
+    expect((QUARTIC_EXACT - quarticIntegral(20)) * 8000).toBeCloseTo(2 / 3, 3);
   });
 });

@@ -118,6 +118,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'darboux-sums': ['ra-u5-5-1', 'ra-u5-5-2'],
   'leibniz-series': ['ra-u2-2-4', 'ra-u6-6-3'],
   'bernstein-approx': ['ra-u6-6-4', 'ra-u6-6-2'],
+  'trapezoid-contour': ['ca-u3-3-3', 'ca-u3-3-1'],
+  'zero-counting': ['ca-u5-5-3', 'ca-u3-3-2'],
+  'residue-integral': ['ca-u5-5-2', 'ca-u5-5-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

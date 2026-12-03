@@ -2,6 +2,29 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m23 — 2026-12-03 (Complex Analysis at the full standard)
+
+### Added
+- **Complex Analysis** is now a built-in course, with 5 units and 14 topics. It covers:
+  - the complex plane and polar form, elementary functions and mappings;
+  - complex differentiability, the Cauchy–Riemann equations and harmonic functions;
+  - contour integrals, Cauchy’s theorem and Cauchy’s integral formula;
+  - Taylor and Laurent series and the classification of singularities;
+  - the residue theorem, real integrals by residues and the argument principle.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites chapters of Beck, Marchesi, Pixton and Sabalka’s free *A First Course in Complex Analysis*.
+- **14 complex-analysis lab games**. Among them:
+  - turn by angles, find Euler’s turn and turn the plane inside out;
+  - approach from every side, balance the Cauchy–Riemann equations and find steady heat in a ring;
+  - grow a loop integral, move a loop and recover values from the boundary;
+  - find hidden singularities and order the poles;
+  - tune a residue, set the width of a resonance and count zeros by turning.
+- **Three hands-on experiments**:
+  - Cauchy’s integral formula evaluated by sampling 2 to 6 points on a circle, with error 1/N! + 1/(2N)! + …;
+  - zeros of z⁵ + 15z + 1 counted by the winding of its image curve;
+  - ∫ dx/(1 + x⁴) on [−R, R] approaching the residue value π/√2, with tail about 2/(3R³).
+- **Verified independently.** The checker recomputes all 70 numeric answers, 32 prose statements, 66 lab-game list items, every slider and every experiment model; 223 of 223 checks agree (`docs/verification/complex_analysis_check.py`; report `docs/verification/complex-analysis.md`).
+
 ## 2.0.0-m22 — 2026-12-03 (Real Analysis at the full standard)
 
 ### Added
