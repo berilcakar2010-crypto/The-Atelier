@@ -157,6 +157,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'einstein-sharing': ['sm-u3-3-1', 'sm-u1-1-1'],
   'ising-metropolis': ['sm-u5-5-1', 'sm-u5-5-3'],
   'maxwell-speeds': ['sm-u2-2-3', 'sm-u2-2-1'],
+  'young-huygens': ['opt-u3-3-1', 'opt-u4-4-1'],
+  'grating-doublet': ['opt-u4-4-2', 'opt-u3-3-3'],
+  'malus-photons': ['opt-u5-5-1', 'opt-u6-6-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

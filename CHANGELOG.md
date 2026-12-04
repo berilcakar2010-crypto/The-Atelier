@@ -2,6 +2,26 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m36 — 2026-12-04 (Optics & Photonics at the full standard)
+
+### Added
+- **Optics & Photonics** is now a built-in course, with 7 units and 17 topics. It covers:
+  - reflection, refraction and total internal reflection, mirrors and thin lenses, and optical instruments;
+  - light as an electromagnetic wave, superposition, phasors and coherence;
+  - two-slit interference, thin films and interferometers;
+  - single-slit, circular-aperture and grating diffraction;
+  - polarisers and Malus’s law, the Fresnel equations and Brewster’s angle, birefringence and wave plates;
+  - stimulated emission, laser cavities and Gaussian beams;
+  - optical fibres, LEDs and photodetectors.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter or section of OpenStax *University Physics Volume 3*, Peatross and Ware’s *Physics of Light and Optics*, Ellingson’s *Electromagnetics II* or Mitofsky’s *Direct Energy*; topics with no matching title say so.
+- **17 lab games**. Among them: bend a ray to 25° in glass, build a 60× telescope, space Young’s fringes 2 mm apart, tune a soap film to orange, count 500 Michelson fringes, set Brewster’s angle to 60°, cut a quartz half-wave plate, stabilise a cavity and find the single-mode edge of a fibre.
+- **Three hands-on experiments**:
+  - Young’s two-slit pattern built from 200 Huygens wavelets at exact distances;
+  - resolving the sodium doublet with a grating as the number of illuminated lines grows;
+  - Malus’s law fitted to seeded photon counts, with the error falling as 1/√N.
+- **Verified independently.** The checker recomputes all 85 numeric answers, 74 prose statements, the lab-game list items (1 by classification, the rest by computation), every slider and every experiment model; 334 of 334 checks agree (`docs/verification/optics_photonics_check.py`; report `docs/verification/optics-photonics.md`).
+
 ## 2.0.0-m35 — 2026-12-04 (Statistical Mechanics at the full standard)
 
 ### Added

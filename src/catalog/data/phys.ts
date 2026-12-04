@@ -127,6 +127,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   cl('optics-photonics', 'Optics & Photonics', {
     lv: 'UA',
+    subjectId: 'opt',
     sum: 'Geometric and wave optics, interference, diffraction, lasers and photonic devices.',
     units: ['Geometric Optics', 'Wave Optics and Superposition', 'Interference', 'Diffraction', 'Polarisation', 'Lasers', 'Fibre Optics and Photonic Devices'],
     rel: 'prerequisite:electromagnetism',

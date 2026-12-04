@@ -37,6 +37,7 @@ import { birthDeath, logisticOrbit, walkSpread } from '../practicals/experiments
 import { cubeFlux, orbitGain, relaxGrid } from '../practicals/experiments/em';
 import { carnotCycle, ladder, vapourFit } from '../practicals/experiments/thermo';
 import { isingRun, maxwellSample, sharing } from '../practicals/experiments/sm';
+import { doubletDip, malusFit, youngFringe } from '../practicals/experiments/opt';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -998,5 +999,23 @@ describe('statistical mechanics practicals share energy between solids, simulate
   });
   it('sampled mean speeds are within 1 % of √(8kT/πm)', () => {
     for (const t of [100, 300, 600, 1000]) expect(Math.abs(maxwellSample(t).ratio - 1)).toBeLessThan(0.01);
+  });
+});
+
+describe('optics practicals build two-slit fringes from wavelets, resolve the sodium doublet and fit Malus’s law to photon counts', () => {
+  it('the first bright fringe moves out in proportion to λ, within 1 % of λL/d', () => {
+    const runs = [450, 532, 633, 700].map(youngFringe);
+    for (const g of runs) expect(Math.abs(g.ratio - 1)).toBeLessThan(0.01);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].y).toBeGreaterThan(runs[i - 1].y);
+  });
+  it('the doublet is resolved only once N exceeds λ/Δλ ≈ 982', () => {
+    expect(doubletDip(500).dip).toBeGreaterThan(0.99);
+    expect(doubletDip(1000).dip).toBeLessThan(0.81);
+    expect(doubletDip(2000).dip).toBeLessThan(doubletDip(1000).dip);
+  });
+  it('the fitted I₀ lies within 3 standard errors of N₀, and the standard error falls with N₀', () => {
+    const runs = [100, 1000, 10000, 100000].map(malusFit);
+    for (const g of runs) expect(g.relErr).toBeLessThan(3 * g.relSe);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].relSe).toBeLessThan(runs[i - 1].relSe);
   });
 });

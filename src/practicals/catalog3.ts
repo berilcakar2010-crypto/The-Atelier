@@ -36,6 +36,7 @@ import { BirthDeathExtinction, LogisticMapOrbits, RandomWalkSpread } from './exp
 import { CyclotronOrbit, GaussFluxMc, LaplaceRelaxation } from './experiments/em';
 import { CarnotIntegration, ReservoirLadder, VapourPressureFit } from './experiments/thermo';
 import { EinsteinSharing, IsingMetropolis, MaxwellSpeeds } from './experiments/sm';
+import { GratingDoublet, MalusPhotons, YoungHuygens } from './experiments/opt';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1556,5 +1557,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the mean speed.', 'Compare with theory.', 'Repeat for other temperatures and plot.'],
     assumptions: ['The gas is ideal and classical.', 'One seeded sample per temperature, so the mean carries about 0.3 % sampling error.'],
     component: MaxwellSpeeds,
+  }),
+  P({
+    id: 'young-huygens',
+    title: 'Two-Slit Fringes from Huygens Wavelets',
+    discipline: 'Physics',
+    emblem: 'microscope',
+    summary: 'Build Young’s two-slit pattern by adding 200 wavelets at exact distances, and compare the first bright fringe with λL/d at four wavelengths.',
+    researchQuestion: 'How well does the small-angle formula λL/d predict the fringe spacing of real slits of finite width?',
+    hypothesisPrompt: 'e.g. "The fringe will move out in proportion to λ and sit within 1 % of λL/d."',
+    independent: 'Wavelength λ (450, 532, 633, 700 nm).',
+    dependent: 'Position of the first bright fringe beyond the centre, and its ratio to λL/d.',
+    controlled: 'Slits 0.04 mm wide and 0.25 mm apart, screen 1 m away, 100 wavelets per slit, 0.5 μm search grid.',
+    procedure: ['Choose the method.', 'Read the first bright fringe.', 'Compare with λL/d.', 'Repeat for other wavelengths and plot.'],
+    assumptions: ['Scalar waves from point sources across each slit; obliquity factors are ignored.', 'Monochromatic, fully coherent light.'],
+    component: YoungHuygens,
+  }),
+  P({
+    id: 'grating-doublet',
+    title: 'Resolving the Sodium Doublet',
+    discipline: 'Physics',
+    emblem: 'microscope',
+    summary: 'Compute the first-order pattern of a 600 lines/mm grating lit by the sodium doublet, and find how many illuminated lines it takes to see two lines.',
+    researchQuestion: 'How many grating lines are needed to resolve 589.0 nm from 589.6 nm?',
+    hypothesisPrompt: 'e.g. "The lines will separate once about a thousand lines are lit."',
+    independent: 'Number of illuminated lines N (250, 500, 1000, 2000).',
+    dependent: 'Intensity midway between the lines divided by the maximum.',
+    controlled: '600 lines/mm, first order, equal line strengths, the two wavelengths added incoherently.',
+    procedure: ['Choose the method.', 'Read the dip.', 'Compare N with λ/Δλ.', 'Repeat for other N and plot.'],
+    assumptions: ['Ideal narrow slits: the single-slit envelope is ignored over the tiny angular range.', 'Each line is perfectly monochromatic.'],
+    component: GratingDoublet,
+  }),
+  P({
+    id: 'malus-photons',
+    title: 'Malus’s Law from Photon Counts',
+    discipline: 'Physics',
+    emblem: 'microscope',
+    summary: 'Fit I₀ cos²θ to seeded photon counts at 13 polariser angles, and watch the error of I₀ shrink as the count grows from 100 to 100 000.',
+    researchQuestion: 'How does photon-counting noise limit a measurement of Malus’s law?',
+    hypothesisPrompt: 'e.g. "A hundred times more photons will make the error ten times smaller."',
+    independent: 'Expected photons at 0°, N₀ (100, 1000, 10 000, 100 000).',
+    dependent: 'Fitted I₀/N₀, its error and its standard error.',
+    controlled: 'Angles 0° to 180° every 15°, ideal polariser, seeded generator.',
+    procedure: ['Choose the method.', 'Read the fitted I₀.', 'Compare the error with the standard error.', 'Repeat for other N₀ and plot.'],
+    assumptions: ['Counts are drawn from a normal approximation to the Poisson distribution, rounded and kept non-negative.', 'One seeded run per condition, so errors scatter around the standard error.'],
+    component: MalusPhotons,
   }),
 ];
