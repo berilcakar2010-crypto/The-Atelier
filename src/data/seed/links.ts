@@ -169,6 +169,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'decay-chain': ['np-u2-2-1', 'np-u2-2-2'],
   'alpha-tunnelling': ['np-u2-2-2', 'np-u3-3-2'],
   'track-momentum': ['np-u4-4-3', 'np-u4-4-1'],
+  'drude-drift': ['cmp-u3-3-1', 'cmp-u3-3-2'],
+  'chain-modes': ['cmp-u2-2-1', 'cmp-u2-2-2'],
+  'ising-curie': ['cmp-u6-6-2', 'cmp-u6-6-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

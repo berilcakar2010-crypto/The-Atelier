@@ -2,6 +2,30 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m40 — 2026-12-04 (Condensed Matter Physics at the full standard)
+
+### Added
+- **Condensed Matter Physics** is now a built-in course, with 7 units and 14 topics. It covers:
+  - lattices and unit cells, and the reciprocal lattice and X-ray diffraction;
+  - vibrations of a chain, and the Einstein and Debye heat capacities;
+  - the Drude model, and the Fermi gas;
+  - Bloch’s theorem and band gaps, and tight binding with effective masses and holes;
+  - carriers and doping, and the p–n junction;
+  - diamagnetism and paramagnetism, and ferromagnetism in mean field and Onsager’s exact solution;
+  - zero resistance and the Meissner effect, and BCS theory with the Josephson effects.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a section of chapter 9 of OpenStax *University Physics Volume 3*, section 12.8 of *Volume 2*, or a chapter of David Tong’s *Solid State Physics* lecture notes; topics with no matching title say so.
+- **14 lab games**. Among them: size a copper cell, index iron’s first peak, freeze out the modes, time copper’s collisions, fill the Fermi sphere, weigh a band electron, warm up silicon, raise the barrier, melt the magnet and clock a Josephson junction.
+- **Three hands-on experiments**:
+  - 2000 seeded Drude electrons accelerated by a field and stopped at random collisions, compared with eτE/m;
+  - the 48 normal modes of a ring with alternating masses, found by Jacobi diagonalisation, with the gap between acoustic and optical branches;
+  - a 24 × 24 Ising magnet sampled by the Metropolis algorithm and compared with Onsager’s exact magnetisation.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 69 prose statements, the lab-game list items (11 by classification, the rest by computation), every slider and every experiment model; 297 of 297 checks agree (`docs/verification/condensed_matter_physics_check.py`; report `docs/verification/condensed-matter-physics.md`).
+
+### Fixed while writing
+- A Curie susceptibility was stated as 2.6 × 10⁻⁵; the checker gave 2.6 × 10⁻⁴, and the note and question were corrected.
+- The dipole energy between iron moments was given as about 1 K; the checker gave 0.2 K, and the note now says so.
+
 ## 2.0.0-m39 — 2026-12-04 (Nuclear & Particle Physics at the full standard)
 
 ### Added

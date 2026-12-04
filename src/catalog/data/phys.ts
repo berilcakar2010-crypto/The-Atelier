@@ -180,6 +180,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'Crystals, electrons in solids, magnetism and superconductivity.',
     units: ['Crystal Structure', 'Lattice Vibrations and Phonons', 'Free-Electron Model', 'Band Theory', 'Semiconductors', 'Magnetism', 'Superconductivity'],
     rel: 'prerequisite:quantum-mechanics, prerequisite:statistical-mechanics, applies:materials-science',
+    subjectId: 'cmp',
   }),
   mod('plasma-physics', 'Plasma Physics', {
     lv: 'AG',

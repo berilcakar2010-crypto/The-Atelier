@@ -4,6 +4,7 @@ import { PRACTICAL_LINKS_3 } from '../data/seed/links';
 import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
 import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/experiments/amp';
 import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
+import { drudeDrift, isingRun as cmpIsing, onsagerM, ringModes } from '../practicals/experiments/cmp';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1090,5 +1091,32 @@ describe('nuclear and particle practicals follow a decay chain, tunnel alphas an
     for (let i = 1; i < runs.length; i++) expect(runs[i].rms).toBeGreaterThan(runs[i - 1].rms);
     expect(runs[3].rms / runs[0].rms).toBeGreaterThan(7);
     expect(Math.abs(runs[3].ratio - 1)).toBeLessThan(0.15);
+  });
+});
+
+describe('condensed matter practicals drift electrons, diagonalise a chain and sample an Ising magnet', () => {
+  it('the simulated drift is proportional to τ and matches eτE/m within 3 errors of the start-up value', () => {
+    const runs = [10, 20, 30, 40].map(drudeDrift);
+    for (const g of runs) expect(Math.abs(g.ratio - g.expect)).toBeLessThan(3 * g.se);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].vd).toBeGreaterThan(runs[i - 1].vd);
+  });
+  it('the chain’s branch ends match the zone-edge and k = 0 formulas and the gap widens with M/m', () => {
+    const runs = [1, 2, 3, 5].map(ringModes);
+    for (const g of runs) {
+      expect(g.acTop).toBeCloseTo(g.acEdge, 9);
+      expect(g.opBottom).toBeCloseTo(g.opEdge, 9);
+      expect(g.opTop).toBeCloseTo(g.opZero, 9);
+    }
+    expect(runs[0].gap).toBeCloseTo(0, 9);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].gap).toBeGreaterThan(runs[i - 1].gap);
+  });
+  it('the Ising magnetisation follows Onsager below T_c and collapses above it', () => {
+    const runs = [1.5, 2, 2.5, 3].map(cmpIsing);
+    expect(Math.abs(runs[0].diff)).toBeLessThan(0.01);
+    expect(Math.abs(runs[1].diff)).toBeLessThan(0.02);
+    expect(runs[2].mOns).toBe(0);
+    expect(runs[3].mAbs).toBeLessThan(0.3);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].mAbs).toBeLessThan(runs[i - 1].mAbs);
+    expect(onsagerM(2.26)).toBeGreaterThan(0);
   });
 });

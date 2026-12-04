@@ -40,6 +40,7 @@ import { GratingDoublet, MalusPhotons, YoungHuygens } from './experiments/opt';
 import { HyperbolicRocket, MuonSurvival, PionPhotons } from './experiments/sr';
 import { EinsteinRates, MorseLevels, RotationalThermometry } from './experiments/amp';
 import { AlphaTunnelling, DecayChain, TrackMomentum } from './experiments/np';
+import { ChainModes, DrudeDrift, IsingCurie } from './experiments/cmp';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1740,5 +1741,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the resolution.', 'Compare with the Gluckstern formula.', 'Repeat for other momenta and plot.'],
     assumptions: ['Tracks start at the origin along the first layer’s normal, with no multiple scattering or energy loss.', 'Hit errors are Gaussian and independent; the circle fit is algebraic (Kåsa), which is slightly biased for short arcs.'],
     component: TrackMomentum,
+  }),
+  P({
+    id: 'drude-drift',
+    title: 'Electrons Drifting Between Collisions',
+    discipline: 'Physics',
+    emblem: 'lattice',
+    summary: 'Follow 2000 seeded electrons accelerated by a field and stopped at random collisions, and compare their drift velocity with Drude’s eτE/m at four mean free times.',
+    researchQuestion: 'How does the drift velocity of conduction electrons depend on the mean time between collisions?',
+    hypothesisPrompt: 'e.g. "Doubling the mean free time will double the drift velocity."',
+    independent: 'Mean free time τ (10, 20, 30 and 40 fs).',
+    dependent: 'Drift velocity, and its ratio to eτE/m.',
+    controlled: 'Field 1 V/m, electron charge and mass, 2000 electrons for 200 mean free times each, seeded generator.',
+    procedure: ['Choose the method.', 'Read the drift velocity.', 'Compare with Drude’s formula.', 'Repeat for other mean free times and plot.'],
+    assumptions: ['Collisions are random in time and stop the electron completely, as in Drude’s model.', 'The thermal (or Fermi) velocity, which averages to zero, is left out, so only the drift is simulated.'],
+    component: DrudeDrift,
+  }),
+  P({
+    id: 'chain-modes',
+    title: 'The Gap in a Diatomic Chain',
+    discipline: 'Physics',
+    emblem: 'lattice',
+    summary: 'Diagonalise the dynamical matrix of a ring of 48 atoms with alternating masses by Jacobi rotations, and measure the gap between the acoustic and optical branches at four mass ratios.',
+    researchQuestion: 'How does the gap between acoustic and optical vibrations depend on the ratio of the two masses?',
+    hypothesisPrompt: 'e.g. "The gap will open as soon as the masses differ and widen as M/m grows."',
+    independent: 'Mass ratio M/m (1, 2, 3 and 5).',
+    dependent: 'Gap between the highest acoustic and lowest optical frequency; the highest optical frequency.',
+    controlled: 'Springs 10 N/m, light mass 2 × 10⁻²⁶ kg, 24 cells in a ring.',
+    procedure: ['Choose the method.', 'Read the gap.', 'Find the top of the optical branch.', 'Repeat for other mass ratios and plot.'],
+    assumptions: ['Nearest-neighbour harmonic springs, all equal, in one dimension.', 'A ring of 24 cells has wavevectors that include both k = 0 and the zone edge, so the branch ends are sampled exactly.'],
+    component: ChainModes,
+  }),
+  P({
+    id: 'ising-curie',
+    title: 'An Ising Magnet Near Its Curie Point',
+    discipline: 'Physics',
+    emblem: 'lattice',
+    summary: 'Run the Metropolis algorithm on a 24 × 24 Ising lattice at four temperatures and compare the magnetisation with Onsager’s exact result.',
+    researchQuestion: 'How does the magnetisation of a two-dimensional Ising ferromagnet change as it is warmed through its Curie temperature?',
+    hypothesisPrompt: 'e.g. "The magnetisation will stay close to 1 below T = 2 and collapse near 2.27."',
+    independent: 'Temperature T (1.5, 2, 2.5 and 3 in units of J/k_B).',
+    dependent: 'Mean |m| over 1000 sweeps, and its difference from Onsager’s value.',
+    controlled: '24 × 24 periodic lattice, J = 1, all spins up at the start, 300 settling sweeps, seeded generator.',
+    procedure: ['Choose the method.', 'Read the magnetisation.', 'Compare with Onsager.', 'Repeat for other temperatures and plot.'],
+    assumptions: ['Nearest-neighbour Ising spins with no external field.', 'A finite lattice smooths the transition and leaves |m| well above zero just above T_c, where correlations span much of the 24-site lattice; one seeded run per temperature.'],
+    component: IsingCurie,
   }),
 ];
