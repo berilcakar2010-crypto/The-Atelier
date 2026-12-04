@@ -302,12 +302,21 @@ export const MATH_COURSES: CatalogCourse[] = [
   prob('stochastic-processes', 'Stochastic Processes', {
     kind: 'pathway',
     lv: 'GR',
+    subjectId: 'sp',
     sum: 'Random processes in time: Markov chains, Poisson processes, Brownian motion and stochastic calculus.',
-    units: ['Discrete-Time Markov Chains', 'Poisson Processes', 'Continuous-Time Markov Chains', 'Martingales', 'Brownian Motion', 'Introduction to Stochastic Calculus'],
+    units: [
+      'Discrete-Time Markov Chains :: Transition matrices and n-step probabilities; Recurrence, transience and periodicity; Stationary and limiting distributions',
+      'Poisson Processes :: Exponential interarrivals and Poisson counts; Thinning and superposition; Compound and non-homogeneous Poisson processes',
+      'Continuous-Time Markov Chains :: Generators and transition matrices; Birth–death chains and queues; Stationary distributions in continuous time',
+      'Martingales :: Definition and examples; Stopping times and optional stopping; Martingale inequalities and convergence',
+      'Brownian Motion :: Standard Brownian motion; Reflection principle and hitting times; Brownian bridge and geometric Brownian motion',
+      'Introduction to Stochastic Calculus :: Quadratic variation; The Itô integral; Itô’s formula',
+    ],
     rel: 'prerequisite:probability-theory, applies:computational-neuroscience, applies:statistical-mechanics',
   }),
   appl('numerical-analysis', 'Numerical Analysis', {
     lv: 'UA',
+    subjectId: 'na',
     sum: 'Algorithms for continuous mathematics and how their errors behave.',
     units: [
       'Error and Floating Point :: Floating-point arithmetic; Round-off and truncation error; Conditioning and stability; Error propagation',
@@ -322,6 +331,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   appl('optimization', 'Optimization & Operations Research', {
     lv: 'UAG',
+    subjectId: 'or',
     sum: 'Formulating and solving optimisation problems: linear, integer, convex and nonlinear programming.',
     units: [
       'Modelling Decisions :: Decision variables and constraints; Objective functions',

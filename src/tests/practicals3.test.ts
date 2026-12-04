@@ -30,6 +30,9 @@ import { absFitError, MIN_TOP, minKernelTop, squareCoeff, squareShare } from '..
 import { countDerangements, countNo11, countSpanningTrees, no11Ratio, PHI as GOLDEN } from '../practicals/experiments/dm';
 import { bipartiteGraph, cheegerRatio, cycleData, greedyMatching, largestShare, maximumMatching, zeta } from '../practicals/experiments/agt';
 import { binomPower, coverage, POWER_CUT, POWER_N, uniformMse } from '../practicals/experiments/ms';
+import { edgeRuinDuration, edgeRuinExact, edgeRuinSim, queueSim, queueTheory, reflectionExact, shareAbove } from '../practicals/experiments/sp';
+import { RACE_ROOT, rootRace, rungeError, rungeNodes, stiffEuler, stiffExact } from '../practicals/experiments/na';
+import { knapInstance, knapSolve, newsvendor, sgdMeanExcess, sgdRun } from '../practicals/experiments/or';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -827,5 +830,85 @@ describe('mathematical statistics practicals compute coverage, estimator MSE and
     expect(POWER_CUT).toBe(15);
     expect(binomPower(0.5)).toBeCloseTo(0.0207, 4);
     expect([0.6, 0.7, 0.8, 0.9].map((p) => Number(binomPower(p).toFixed(4)))).toEqual([0.1256, 0.4164, 0.8042, 0.9887]);
+  });
+});
+
+describe('stochastic processes practicals simulate ruin, a queue and Brownian maxima', () => {
+  it('gambler’s-ruin simulations agree with the exact formulas', () => {
+    expect(edgeRuinExact(5)).toBeCloseTo(0.2683, 4);
+    for (const i of [2, 4, 6, 8]) {
+      const s = edgeRuinSim(i);
+      expect(Math.abs(s.win - edgeRuinExact(i))).toBeLessThan(0.03);
+      expect(Math.abs(s.rounds / edgeRuinDuration(i) - 1)).toBeLessThan(0.05);
+    }
+  });
+  it('the simulated M/M/1 queue holds about ρ/(1 − ρ) customers', () => {
+    for (const m of [1.25, 1.5, 2, 3]) {
+      const s = queueSim(m);
+      expect(Math.abs(s.L / queueTheory(m) - 1)).toBeLessThan(0.1);
+      expect(Math.abs(s.busy - 1 / m)).toBeLessThan(0.02);
+    }
+  });
+  it('about twice as many Brownian paths touch a level as end above it', () => {
+    for (const a of [0.5, 1, 1.5, 2]) expect(Math.abs(shareAbove(a) - reflectionExact(a))).toBeLessThan(0.03);
+    expect(reflectionExact(1)).toBeCloseTo(0.3173, 4);
+  });
+});
+
+describe('numerical analysis practicals race root finders, interpolate Runge’s function and step a stiff equation', () => {
+  it('bisection needs ⌈d log₂ 10⌉ halvings while Newton and secant need a handful', () => {
+    for (const d of [2, 4, 8, 12]) {
+      const r = rootRace(d);
+      expect(r.bisect).toBe(Math.ceil(d * Math.log2(10)));
+      expect(r.newton).toBeLessThanOrEqual(6);
+      expect(r.secant).toBeLessThanOrEqual(7);
+      expect(Math.max(r.errB, r.errN, r.errS)).toBeLessThan(10 ** -d);
+    }
+    expect(Math.abs(RACE_ROOT ** 3 - 2 * RACE_ROOT - 5)).toBeLessThan(1e-12);
+  });
+  it('equispaced errors grow with degree while Chebyshev errors fall', () => {
+    const eq = [4, 8, 12, 16].map((n) => rungeError(n, 'equi'));
+    const ch = [4, 8, 12, 16].map((n) => rungeError(n, 'cheb'));
+    for (let i = 1; i < 4; i++) {
+      expect(eq[i]).toBeGreaterThan(eq[i - 1]);
+      expect(ch[i]).toBeLessThan(ch[i - 1]);
+    }
+    expect(eq[3]).toBeGreaterThan(14);
+    expect(rungeNodes(2, 'cheb')[0]).toBeCloseTo(Math.sqrt(3) / 2, 12);
+  });
+  it('explicit Euler blows up past h = 0.04 while implicit Euler stays accurate', () => {
+    expect(stiffEuler(0.01).errEx).toBeLessThan(1e-4);
+    expect(stiffEuler(0.05).errEx).toBeGreaterThan(1000);
+    for (const h of [0.01, 0.025, 0.04, 0.05]) expect(stiffEuler(h).errIm).toBeLessThan(5e-4);
+    expect(stiffExact(0)).toBeCloseTo(0, 12);
+  });
+});
+
+describe('optimization practicals bound a knapsack, batch SGD and simulate a newsvendor', () => {
+  it('branch and bound matches dynamic programming between the greedy value and the LP bound', () => {
+    for (const n of [10, 15, 20, 25]) {
+      const k = knapInstance(n);
+      const r = knapSolve(k);
+      expect(r.bb).toBe(r.opt);
+      expect(r.greedy).toBeLessThanOrEqual(r.opt);
+      expect(r.lp).toBeGreaterThanOrEqual(r.opt);
+      expect(r.nodes).toBeLessThan(2 ** (n + 1));
+      expect(r.nodes).toBeLessThanOrEqual(110);
+    }
+  });
+  it('larger batches leave a smaller excess loss', () => {
+    const ex = [1, 4, 16, 64].map(sgdMeanExcess);
+    for (let i = 1; i < 4; i++) expect(ex[i]).toBeLessThan(ex[i - 1]);
+    expect(sgdRun(1, 0).excess).toBeGreaterThan(0);
+    for (const e of ex) expect(Math.log10(e)).toBeGreaterThan(-4.5);
+    expect(Math.log10(ex[0])).toBeLessThan(-1);
+  });
+  it('the simulated best order is within 3 of the critical-ratio order', () => {
+    for (const c of [8, 6, 4, 2]) {
+      const r = newsvendor(c);
+      expect(r.qstar).toBeCloseTo(50 + 10 * (10 - c), 12);
+      expect(Math.abs(r.qsim - r.qstar)).toBeLessThanOrEqual(3);
+      expect(Math.abs(r.simProfit - r.expProfit) / r.expProfit).toBeLessThan(0.03);
+    }
   });
 });

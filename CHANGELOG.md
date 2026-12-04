@@ -2,6 +2,63 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m31 — 2026-12-04 (Optimization & Operations Research at the full standard)
+
+### Added
+- **Optimization & Operations Research** is now a built-in course, with 5 units and 14 topics. It covers:
+  - decision variables, constraints and objective functions;
+  - the geometry of linear programs, the simplex method, duality and sensitivity analysis;
+  - integer programming with branch and bound, shortest paths and maximum flows;
+  - convex sets and functions and the KKT conditions;
+  - gradient descent, stochastic gradient descent, and queues and simulation.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of Griffin’s *Linear Programming* lecture notes (CC BY-NC-SA 3.0 US), *Applied Combinatorics* (CC BY-SA 4.0) or Siegrist’s *Random* (CC BY 2.0); topics with no matching section say so.
+- **14 lab games**. Among them: tilt the profit line until two vertices tie, run the ratio test, slide along the dual to its minimum, buy more of a resource inside its range, widen a network outlet, find the edge of convexity and choose the best gradient-descent step.
+- **Three hands-on experiments**:
+  - branch and bound against the LP bound and the greedy answer on knapsacks of 10 to 25 items;
+  - minibatch size and the noise floor of stochastic gradient descent;
+  - a newsvendor solved by simulation and by the critical ratio.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 39 prose statements, 78 lab-game list items (64 by computation), every slider and every experiment model; 277 of 277 checks agree (`docs/verification/optimization_check.py`; report `docs/verification/optimization.md`).
+
+## 2.0.0-m30 — 2026-12-04 (Numerical Analysis at the full standard)
+
+### Added
+- **Numerical Analysis** is now a built-in course, with 7 units and 28 topics. It covers:
+  - floating-point arithmetic, round-off and truncation error, conditioning and stability, and error propagation;
+  - bisection, fixed-point iteration, Newton’s and the secant method, and orders of convergence;
+  - polynomial interpolation in Lagrange and Newton form, cubic splines, and Runge’s phenomenon with Chebyshev nodes;
+  - finite differences, the trapezoidal and Simpson’s rules, Gaussian quadrature and Richardson extrapolation;
+  - Gaussian elimination with pivoting, Jacobi and Gauss–Seidel iterations, and power and inverse iteration;
+  - Euler’s and Runge–Kutta methods, stiffness and implicit methods, and adaptive step size;
+  - gradient descent, Newton’s method for optimisation, line searches and convergence rates.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites named sections of Kaw’s *Numerical Methods with Applications* (CC BY-NC-SA 4.0), Driscoll and Braun’s *Fundamentals of Numerical Computation* or Persson et al.’s *Programming for Mathematical Applications*.
+- **28 lab games**. Among them: find the step where round-off meets truncation, tune a fixed-point iteration to Newton speed, aim a Newton tangent, crowd Chebyshev nodes towards the ends, place the two Gauss nodes, choose a shift for inverse iteration, balance explicit Euler on the edge of stability and find the best gradient-descent step.
+- **Three hands-on experiments**:
+  - bisection, the secant method and Newton’s method racing to tolerances from 10⁻² to 10⁻¹²;
+  - the Runge function interpolated at equispaced and Chebyshev nodes up to degree 16;
+  - explicit and implicit Euler on a stiff equation, against its exact solution.
+- **Verified independently.** The checker recomputes all 140 numeric answers, 81 prose statements, 153 lab-game list items (117 by computation), every slider and every experiment model; 495 of 495 checks agree (`docs/verification/numerical_analysis_check.py`; report `docs/verification/numerical-analysis.md`).
+
+## 2.0.0-m29 — 2026-12-04 (Stochastic Processes at the full standard)
+
+### Added
+- **Stochastic Processes** is now a built-in course, with 6 units and 18 topics. It covers:
+  - transition matrices, recurrence, periodicity and stationary distributions of Markov chains;
+  - Poisson processes, thinning and superposition, and compound and time-varying Poisson processes;
+  - generators, birth–death chains, the M/M/1 queue and stationary distributions in continuous time;
+  - martingales, stopping times, optional stopping, Wald’s identity, Doob’s inequality and Pólya’s urn;
+  - Brownian motion, the reflection principle, hitting times, the Brownian bridge and geometric Brownian motion;
+  - quadratic variation, the Itô integral and Itô’s formula.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter and sections of Siegrist’s *Probability, Mathematical Statistics, Stochastic Processes* (CC BY 2.0).
+- **18 lab games**. Among them: forecast two days of weather, set a gambler’s target, thin a call stream, tune a queue’s service rate, make a price a martingale, settle Pólya’s urn, touch a level with Brownian motion and find the volatility that flattens a stock’s median.
+- **Three hands-on experiments**:
+  - 4,000 seeded games of an unfavourable gambler’s ruin against the exact formulas;
+  - an M/M/1 queue simulated event by event for 50,000 time units against ρ/(1 − ρ);
+  - 2,000 seeded Brownian paths whose maxima test the reflection principle.
+- **Verified independently.** The checker recomputes all 90 numeric answers, 62 prose statements, 93 lab-game list items (81 by computation), every slider and every experiment model; 328 of 328 checks agree (`docs/verification/stochastic_processes_check.py`; report `docs/verification/stochastic-processes.md`).
+
 ## 2.0.0-m28 — 2026-12-03 (Mathematical Statistics at the full standard)
 
 ### Added
