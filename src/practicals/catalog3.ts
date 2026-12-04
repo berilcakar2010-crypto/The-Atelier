@@ -29,6 +29,7 @@ import { KernelEigen, L2Projection, SquareEnergy } from './experiments/fa';
 import { DerangementCount, No11Strings, SpanningTrees } from './experiments/dm';
 import { CheegerCycles, GiantComponent, GreedyMatching } from './experiments/agt';
 import { BinomialPower, IntervalCoverage, UniformEstimators } from './experiments/ms';
+import { BrownianMaximum, QueueSimulation, UnfavourableGame } from './experiments/sp';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1228,5 +1229,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Sum the binomial probabilities of the rejection region.', 'Read the power.', 'Find the type II error.', 'Repeat for other p and plot.'],
     assumptions: ['The power is exact up to rounding.', 'A discrete test cannot hit a size of exactly 0.05 without randomisation.'],
     component: BinomialPower,
+  }),
+  /* ---------------- Mathematics: Stochastic Processes ---------------- */
+  P({
+    id: 'unfavourable-game',
+    title: 'An Unfavourable Game',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Play 4,000 seeded games that win each round with probability 0.45 and stop at 0 or 10, from fortunes 2, 4, 6 and 8, and compare the share of wins and the mean length with the exact formulas.',
+    researchQuestion: 'How much does a small edge against the player change the chance of reaching a target?',
+    hypothesisPrompt: 'e.g. "Even from the middle, the player reaches 10 well under half the time."',
+    independent: 'Starting fortune i (2, 4, 6, 8).',
+    dependent: 'The share of games reaching 10 and the mean number of rounds, next to the formulas.',
+    controlled: 'Win probability 0.45 per round; stops at 0 and 10; 4,000 games from a fixed-seed generator.',
+    procedure: ['Choose the method.', 'Play the games.', 'Read the share of wins.', 'Subtract the formula.', 'Repeat for other i and plot against the exact curve.'],
+    assumptions: ['The rounds are independent.', 'With 4,000 games the share has a standard error of about 0.008.'],
+    component: UnfavourableGame,
+  }),
+  P({
+    id: 'mm1-queue',
+    title: 'An M/M/1 Queue near Capacity',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Simulate a single-server queue with arrival rate 1 and service rate 1.25, 1.5, 2 or 3 event by event for 50,000 time units, and compare the time-average number present with ρ/(1 − ρ).',
+    researchQuestion: 'How does the mean number in a queue grow as the server approaches full utilisation?',
+    hypothesisPrompt: 'e.g. "Doubling the utilisation from 40% to 80% multiplies the queue by six."',
+    independent: 'Service rate μ (1.25, 1.5, 2, 3), with arrival rate 1.',
+    dependent: 'The time-average number in the system and the busy fraction, next to theory.',
+    controlled: 'Exponential interarrival and service times from a fixed-seed generator; 50,000 time units from an empty start.',
+    procedure: ['Choose the method.', 'Run the event simulation.', 'Read the mean number present.', 'Divide by ρ/(1 − ρ).', 'Repeat for other μ and plot.'],
+    assumptions: ['One long run per condition; near capacity the queue has long memory, so the estimate is less precise there.', 'The empty start biases the average slightly downwards.'],
+    component: QueueSimulation,
+  }),
+  P({
+    id: 'brownian-maximum',
+    title: 'The Maximum of Brownian Motion',
+    discipline: 'Mathematics',
+    emblem: 'curve',
+    summary: 'Build 2,000 seeded random-walk approximations of Brownian motion on [0, 1] with 500 normal steps each, and compare the share whose maximum reaches 0.5, 1, 1.5 or 2 with the reflection principle.',
+    researchQuestion: 'How likely is Brownian motion to touch a level, compared with ending above it?',
+    hypothesisPrompt: 'e.g. "About twice as many paths touch the level as end above it."',
+    independent: 'Level a (0.5, 1, 1.5, 2).',
+    dependent: 'The share of paths reaching a, next to 2(1 − Φ(a)) and Pr(B₁ ≥ a).',
+    controlled: 'The same 2,000 paths for every level; steps N(0, 1/500) by Box–Muller from a fixed-seed generator.',
+    procedure: ['Choose the method.', 'Build the paths and record their maxima.', 'Read the share reaching a.', 'Subtract the reflection value.', 'Repeat for other a and plot.'],
+    assumptions: ['Checking only the 500 grid times misses short excursions, so shares run slightly below the continuous value.', 'The share has a standard error of about 0.01.'],
+    component: BrownianMaximum,
   }),
 ];

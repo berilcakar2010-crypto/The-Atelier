@@ -30,6 +30,7 @@ import { absFitError, MIN_TOP, minKernelTop, squareCoeff, squareShare } from '..
 import { countDerangements, countNo11, countSpanningTrees, no11Ratio, PHI as GOLDEN } from '../practicals/experiments/dm';
 import { bipartiteGraph, cheegerRatio, cycleData, greedyMatching, largestShare, maximumMatching, zeta } from '../practicals/experiments/agt';
 import { binomPower, coverage, POWER_CUT, POWER_N, uniformMse } from '../practicals/experiments/ms';
+import { edgeRuinDuration, edgeRuinExact, edgeRuinSim, queueSim, queueTheory, reflectionExact, shareAbove } from '../practicals/experiments/sp';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -827,5 +828,27 @@ describe('mathematical statistics practicals compute coverage, estimator MSE and
     expect(POWER_CUT).toBe(15);
     expect(binomPower(0.5)).toBeCloseTo(0.0207, 4);
     expect([0.6, 0.7, 0.8, 0.9].map((p) => Number(binomPower(p).toFixed(4)))).toEqual([0.1256, 0.4164, 0.8042, 0.9887]);
+  });
+});
+
+describe('stochastic processes practicals simulate ruin, a queue and Brownian maxima', () => {
+  it('gambler’s-ruin simulations agree with the exact formulas', () => {
+    expect(edgeRuinExact(5)).toBeCloseTo(0.2683, 4);
+    for (const i of [2, 4, 6, 8]) {
+      const s = edgeRuinSim(i);
+      expect(Math.abs(s.win - edgeRuinExact(i))).toBeLessThan(0.03);
+      expect(Math.abs(s.rounds / edgeRuinDuration(i) - 1)).toBeLessThan(0.05);
+    }
+  });
+  it('the simulated M/M/1 queue holds about ρ/(1 − ρ) customers', () => {
+    for (const m of [1.25, 1.5, 2, 3]) {
+      const s = queueSim(m);
+      expect(Math.abs(s.L / queueTheory(m) - 1)).toBeLessThan(0.1);
+      expect(Math.abs(s.busy - 1 / m)).toBeLessThan(0.02);
+    }
+  });
+  it('about twice as many Brownian paths touch a level as end above it', () => {
+    for (const a of [0.5, 1, 1.5, 2]) expect(Math.abs(shareAbove(a) - reflectionExact(a))).toBeLessThan(0.03);
+    expect(reflectionExact(1)).toBeCloseTo(0.3173, 4);
   });
 });

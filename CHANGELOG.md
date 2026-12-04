@@ -2,6 +2,25 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m29 — 2026-12-04 (Stochastic Processes at the full standard)
+
+### Added
+- **Stochastic Processes** is now a built-in course, with 6 units and 18 topics. It covers:
+  - transition matrices, recurrence, periodicity and stationary distributions of Markov chains;
+  - Poisson processes, thinning and superposition, and compound and time-varying Poisson processes;
+  - generators, birth–death chains, the M/M/1 queue and stationary distributions in continuous time;
+  - martingales, stopping times, optional stopping, Wald’s identity, Doob’s inequality and Pólya’s urn;
+  - Brownian motion, the reflection principle, hitting times, the Brownian bridge and geometric Brownian motion;
+  - quadratic variation, the Itô integral and Itô’s formula.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter and sections of Siegrist’s *Probability, Mathematical Statistics, Stochastic Processes* (CC BY 2.0).
+- **18 lab games**. Among them: forecast two days of weather, set a gambler’s target, thin a call stream, tune a queue’s service rate, make a price a martingale, settle Pólya’s urn, touch a level with Brownian motion and find the volatility that flattens a stock’s median.
+- **Three hands-on experiments**:
+  - 4,000 seeded games of an unfavourable gambler’s ruin against the exact formulas;
+  - an M/M/1 queue simulated event by event for 50,000 time units against ρ/(1 − ρ);
+  - 2,000 seeded Brownian paths whose maxima test the reflection principle.
+- **Verified independently.** The checker recomputes all 90 numeric answers, 62 prose statements, 93 lab-game list items (81 by computation), every slider and every experiment model; 328 of 328 checks agree (`docs/verification/stochastic_processes_check.py`; report `docs/verification/stochastic-processes.md`).
+
 ## 2.0.0-m28 — 2026-12-03 (Mathematical Statistics at the full standard)
 
 ### Added

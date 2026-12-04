@@ -136,6 +136,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'interval-coverage': ['ms-u3-3-2', 'ms-u3-3-1'],
   'uniform-estimators': ['ms-u2-2-3', 'ms-u2-2-1'],
   'binomial-power': ['ms-u4-4-3', 'ms-u4-4-1'],
+  'unfavourable-game': ['sp-u1-1-2', 'sp-u4-4-2'],
+  'mm1-queue': ['sp-u3-3-2', 'sp-u3-3-3'],
+  'brownian-maximum': ['sp-u5-5-2', 'sp-u5-5-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {
