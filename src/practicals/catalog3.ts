@@ -39,6 +39,7 @@ import { EinsteinSharing, IsingMetropolis, MaxwellSpeeds } from './experiments/s
 import { GratingDoublet, MalusPhotons, YoungHuygens } from './experiments/opt';
 import { HyperbolicRocket, MuonSurvival, PionPhotons } from './experiments/sr';
 import { EinsteinRates, MorseLevels, RotationalThermometry } from './experiments/amp';
+import { AlphaTunnelling, DecayChain, TrackMomentum } from './experiments/np';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1694,5 +1695,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the rates.', 'Read the population ratio.', 'Compare with the Boltzmann factor.', 'Repeat for other temperatures and plot.'],
     assumptions: ['The light has the Planck photon number n̄ at the transition frequency.', 'Time steps are short enough that at most one jump per atom per step matters.'],
     component: EinsteinRates,
+  }),
+  P({
+    id: 'decay-chain',
+    title: 'A Parent and Its Unstable Daughter',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Follow 20 000 seeded parent nuclei through an unstable daughter, count the daughters every 0.02 h, and compare the peak with the Bateman equation.',
+    researchQuestion: 'When does the number of daughter nuclei peak, and how well does the Bateman equation predict it?',
+    hypothesisPrompt: 'e.g. "A longer-lived daughter will peak later and higher."',
+    independent: 'Daughter half-life (0.25, 0.5, 2 and 4 times the parent’s 1 h).',
+    dependent: 'Time of the daughter peak, and the daughter count at the Bateman t_max against the prediction.',
+    controlled: 'Parent half-life 1 h, 20 000 parents, time grid 0.02 h to 8 h, seeded generator.',
+    procedure: ['Choose the method.', 'Read the peak time.', 'Compare the count with Bateman.', 'Repeat for other half-lives and plot.'],
+    assumptions: ['Each nucleus decays independently with a fixed decay constant.', 'One seeded run per condition, so the counts scatter by their binomial error and the peak time by a few grid steps.'],
+    component: DecayChain,
+  }),
+  P({
+    id: 'alpha-tunnelling',
+    title: 'Alpha Particles Tunnelling Out of Uranium',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Integrate the WKB Gamow factor through the Coulomb barrier of a Z = 92 nucleus by Simpson’s rule, and turn it into a half-life at four values of Q.',
+    researchQuestion: 'How strongly does the alpha-decay half-life depend on the energy released?',
+    hypothesisPrompt: 'e.g. "Raising Q from 4.27 to 7 MeV will shorten the half-life by more than ten orders of magnitude."',
+    independent: 'Energy release Q (4.27, 5, 6 and 7 MeV).',
+    dependent: 'Gamow factor G and log₁₀ of the half-life in years.',
+    controlled: 'Daughter Z = 90 and A = 234, R = 1.2(234^(1/3) + 4^(1/3)) fm, 400 Simpson intervals.',
+    procedure: ['Choose the method.', 'Read the Gamow factor.', 'Compute the half-life.', 'Repeat for other Q and plot.'],
+    assumptions: ['A preformed alpha particle hits a sharp nuclear surface at rate v/2R.', 'The barrier is pure Coulomb outside R, with no centrifugal term or nuclear deformation.'],
+    component: AlphaTunnelling,
+  }),
+  P({
+    id: 'track-momentum',
+    title: 'Momentum from Curved Tracks',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Draw 300 seeded tracks through 20 detector layers in a 1 T field, smear the hits by 200 μm, fit circles and measure the momentum resolution at four momenta.',
+    researchQuestion: 'How does a tracker’s momentum resolution depend on the momentum of the track?',
+    hypothesisPrompt: 'e.g. "The resolution will get worse in proportion to p."',
+    independent: 'Track momentum p (0.5, 1, 2 and 5 GeV/c).',
+    dependent: 'Spread of p_fit/p − 1, and its ratio to the Gluckstern formula.',
+    controlled: '1 T field, 20 layers 5 cm apart, 200 μm hit resolution, 300 tracks, seeded generator.',
+    procedure: ['Choose the method.', 'Read the resolution.', 'Compare with the Gluckstern formula.', 'Repeat for other momenta and plot.'],
+    assumptions: ['Tracks start at the origin along the first layer’s normal, with no multiple scattering or energy loss.', 'Hit errors are Gaussian and independent; the circle fit is algebraic (Kåsa), which is slightly biased for short arcs.'],
+    component: TrackMomentum,
   }),
 ];

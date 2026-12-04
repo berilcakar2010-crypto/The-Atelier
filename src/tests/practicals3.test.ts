@@ -3,6 +3,7 @@ import { createSeedState } from '../data/seed';
 import { PRACTICAL_LINKS_3 } from '../data/seed/links';
 import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
 import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/experiments/amp';
+import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1068,5 +1069,26 @@ describe('atomic and molecular practicals solve a Morse bond, fit a Boltzmann pl
       expect(Math.abs(g.rel - 1)).toBeLessThan(0.03);
       expect(g.ratio).toBeLessThan(1);
     }
+  });
+});
+
+
+describe('nuclear and particle practicals follow a decay chain, tunnel alphas and fit tracks', () => {
+  it('the daughter count at the Bateman peak is within 3 binomial errors and the peak moves later for longer-lived daughters', () => {
+    const runs = [0.25, 0.5, 2, 4].map(decayChain);
+    for (const g of runs) expect(Math.abs(g.ratio - 1)).toBeLessThan(3 * g.se);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].tPeak).toBeGreaterThan(runs[i - 1].tPeak);
+  });
+  it('Simpson’s Gamow factor matches the closed form and higher Q means far shorter half-lives', () => {
+    const runs = [4.27, 5, 6, 7].map(alphaWkb);
+    for (const g of runs) expect(Math.abs(g.G - g.Gexact)).toBeLessThan(1e-5);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].logT).toBeLessThan(runs[i - 1].logT - 3);
+    expect(Math.abs(runs[0].logT - 9.65)).toBeLessThan(0.5);
+  });
+  it('the momentum resolution grows roughly in proportion to p', () => {
+    const runs = [0.5, 1, 2, 5].map(trackFit);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].rms).toBeGreaterThan(runs[i - 1].rms);
+    expect(runs[3].rms / runs[0].rms).toBeGreaterThan(7);
+    expect(Math.abs(runs[3].ratio - 1)).toBeLessThan(0.15);
   });
 });

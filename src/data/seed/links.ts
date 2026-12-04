@@ -166,6 +166,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'morse-levels': ['amp-u4-4-2', 'amp-u5-5-2'],
   'rotational-thermometry': ['amp-u5-5-1', 'amp-u6-6-2'],
   'einstein-rates': ['amp-u6-6-1', 'amp-u1-1-1'],
+  'decay-chain': ['np-u2-2-1', 'np-u2-2-2'],
+  'alpha-tunnelling': ['np-u2-2-2', 'np-u3-3-2'],
+  'track-momentum': ['np-u4-4-3', 'np-u4-4-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

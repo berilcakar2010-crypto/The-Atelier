@@ -2,6 +2,25 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m39 — 2026-12-04 (Nuclear & Particle Physics at the full standard)
+
+### Added
+- **Nuclear & Particle Physics** is now a built-in course, with 6 units and 14 topics. It covers:
+  - nuclear sizes and densities, binding energy and the semi-empirical mass formula, and the shell model;
+  - the decay law and activity, and alpha, beta and gamma decay;
+  - nuclear reactions and fission, and fusion;
+  - the particle zoo, forces and Feynman diagrams, and accelerators and detectors;
+  - conservation laws, and quarks and isospin;
+  - colour and QCD, and electroweak theory.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a section of chapter 10 or 11 of OpenStax *University Physics Volume 3*, or a chapter (and, for chapter 3, a section) of Niels Walet’s *Nuclear and Particle Physics*; topics with no matching title say so.
+- **14 lab games**. Among them: size a nucleus, weigh helium-4, date charcoal, reach Rutherford’s threshold, find the Gamow window, weigh Yukawa’s particle, make a neutral pion, weigh a constituent quark, run the strong coupling and time a heavy lepton.
+- **Three hands-on experiments**:
+  - 20 000 seeded parent nuclei decaying through an unstable daughter, compared with the Bateman equation;
+  - alpha particles tunnelling out of uranium, with the Gamow factor integrated by Simpson’s rule;
+  - 300 seeded charged tracks per momentum fitted with circles to measure a tracker’s momentum resolution.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 41 prose statements, the lab-game list items (15 by classification, the rest by computation), every slider and every experiment model; 264 of 264 checks agree (`docs/verification/nuclear_particle_physics_check.py`; report `docs/verification/nuclear-particle-physics.md`).
+
 ## 2.0.0-m38 — 2026-12-04 (Atomic & Molecular Physics at the full standard)
 
 ### Added

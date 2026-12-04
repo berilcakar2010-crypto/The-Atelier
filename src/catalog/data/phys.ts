@@ -170,6 +170,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   mod('nuclear-particle-physics', 'Nuclear & Particle Physics', {
     lv: 'AG',
+    subjectId: 'np',
     sum: 'Nuclei, radioactivity, the particle zoo and the Standard Model.',
     units: ['Nuclear Structure', 'Radioactive Decay', 'Fission and Fusion', 'Particles and Interactions', 'Symmetries and Conservation Laws', 'The Standard Model'],
     rel: 'prerequisite:quantum-mechanics, prerequisite:special-relativity, extends:particle-physics',
