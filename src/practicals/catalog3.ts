@@ -43,6 +43,7 @@ import { AlphaTunnelling, DecayChain, TrackMomentum } from './experiments/np';
 import { ChainModes, DrudeDrift, IsingCurie } from './experiments/cmp';
 import { GradBDrift, MirrorLoss, PlasmaOscillation } from './experiments/pla';
 import { CasimirModes, KgPacket, ZeroDimPhi4 } from './experiments/qft';
+import { Bb84Eve, ChshTest, GroverSearch } from './experiments/qin';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1878,5 +1879,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the exact ⟨x²⟩.', 'Find the best truncation order.', 'Repeat for other couplings and plot.'],
     assumptions: ['A zero-dimensional toy: the same combinatorics as Feynman diagrams, but no spacetime, momenta or divergences.', 'Series coefficients are built from Gaussian moments in floating point, which stays accurate to order 16.'],
     component: ZeroDimPhi4,
+  }),
+  P({
+    id: 'chsh-test',
+    title: 'A CHSH Bell Test',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Sample 2500 singlet pairs at each of four analyser settings, estimate the correlations and test the CHSH inequality |S| ≤ 2 at four setting spacings.',
+    researchQuestion: 'By how much do entangled pairs violate the local bound |S| ≤ 2, and how does the violation depend on the analyser angles?',
+    hypothesisPrompt: 'e.g. "The violation will be largest at 45°, near 2√2."',
+    independent: 'Setting spacing δ (15°, 30°, 45° and 60°), with a = 0, b = δ, a′ = 2δ, b′ = −δ.',
+    dependent: 'Measured |S| and how many standard errors it lies above 2.',
+    controlled: 'Ideal singlet pairs, 2500 pairs per setting pair, perfect detectors, fixed random seed.',
+    procedure: ['Choose the method.', 'Read |S|.', 'Count standard errors above the local bound.', 'Repeat for other spacings and plot.'],
+    assumptions: ['Outcomes are sampled from the quantum probabilities, so the experiment tests the statistics, not nature: it shows what a real Bell test would see.', 'No noise, loss or loopholes; a real test must also close the locality and detection loopholes.'],
+    component: ChshTest,
+  }),
+  P({
+    id: 'grover-search',
+    title: 'Grover’s Search, Simulated',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Simulate every amplitude of a 4- to 10-qubit register through Grover iterations, find when the success probability peaks, and compare with (π/4)√N.',
+    researchQuestion: 'How many Grover iterations find a marked item among N, and how does that number grow with N?',
+    hypothesisPrompt: 'e.g. "The best count will double each time N grows fourfold."',
+    independent: 'Number of qubits n (4, 6, 8 and 10; N = 16 to 1024).',
+    dependent: 'Iteration count at the peak and the success probability there.',
+    controlled: 'One marked item chosen by a fixed seed, ideal gates, no noise.',
+    procedure: ['Choose the method.', 'Find the best number of iterations.', 'Read the success probability.', 'Repeat for other sizes and plot.'],
+    assumptions: ['An exact state-vector simulation of an ideal circuit; the oracle is a sign flip, not a built circuit.', 'One marked item; with M marked items the count falls as √(N/M).'],
+    component: GroverSearch,
+  }),
+  P({
+    id: 'bb84-eve',
+    title: 'BB84 with an Eavesdropper',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Run 4000 rounds of BB84 with an intercept–resend eavesdropper on 0 to 100 % of the photons, sift the key and measure the error rate against f/4.',
+    researchQuestion: 'How large an error rate does an intercept–resend eavesdropper leave, and how much secret key survives it?',
+    hypothesisPrompt: 'e.g. "The error rate will grow in proportion to the fraction Eve intercepts, up to 25 %."',
+    independent: 'Fraction of photons Eve intercepts (0, 25, 50 and 100 %).',
+    dependent: 'Quantum bit error rate of the sifted key, and the secret fraction 1 − 2h(Q).',
+    controlled: '4000 rounds, random bases for Alice, Eve and Bob, a fixed random seed, no channel noise or loss.',
+    procedure: ['Choose the method.', 'Read the error rate.', 'Find the secret fraction.', 'Repeat for other interception rates and plot.'],
+    assumptions: ['Ideal single photons and detectors; real systems also see errors from noise, which must be attributed to Eve.', 'Eve uses the simple intercept–resend attack; the secret fraction 1 − 2h(Q) covers any attack asymptotically.'],
+    component: Bb84Eve,
   }),
 ];

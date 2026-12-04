@@ -2,6 +2,29 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m43 — 2026-12-04 (Quantum Information at the full standard)
+
+### Added
+- **Quantum Information** is now a built-in course, with 6 units and 13 topics. It covers:
+  - qubits and the Bloch sphere, and single-qubit gates and measurement;
+  - composite systems and Bell states, Bell inequalities and CHSH, and density matrices with entanglement entropy;
+  - two-qubit gates and universality, and teleportation and superdense coding;
+  - oracle algorithms and Grover’s search, and the quantum Fourier transform with Shor’s algorithm;
+  - the bit-flip and Shor codes, and stabiliser codes with fault tolerance;
+  - no-cloning and BB84, and entanglement-based key distribution with privacy amplification.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of John Preskill’s Caltech *Quantum Computation* notes or a section of the Open University’s OpenLearn *Introduction to quantum computing* (CC BY-NC-SA 4.0); topics with no matching title say so.
+- **13 lab games**. Among them: tilt a qubit, beat the local bound, measure an ebit, teleport through noise, stop Grover in time, size a surface code, spot the eavesdropper and stretch the link.
+- **Three hands-on experiments**:
+  - a CHSH Bell test on 2500 sampled singlet pairs per setting, at four setting spacings;
+  - a state-vector simulation of Grover’s search on 4 to 10 qubits;
+  - 4000 rounds of BB84 with an intercept–resend eavesdropper, sifted and checked against f/4.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 42 prose statements, the lab-game list items (14 by classification, the rest by computation), every slider and every experiment model; 265 of 265 checks agree (`docs/verification/quantum_information_check.py`; report `docs/verification/quantum-information.md`).
+
+### Fixed while writing
+- The CHSH settings were first written with b′ = 3δ, which does not match the note’s formula; they are now b′ = −δ throughout.
+- A Grover question said 0.2 % where the simulation gives 0.02 %.
+
 ## 2.0.0-m42 — 2026-12-04 (Quantum Field Theory at the full standard)
 
 ### Added

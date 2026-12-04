@@ -178,6 +178,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'kg-packet': ['qft-u1-1-1', 'qft-u2-2-1'],
   'casimir-modes': ['qft-u2-2-1', 'qft-u5-5-1'],
   'zero-dim-phi4': ['qft-u3-3-1', 'qft-u3-3-2'],
+  'chsh-test': ['qin-u2-2-2', 'qin-u6-6-2'],
+  'grover-search': ['qin-u4-4-1'],
+  'bb84-eve': ['qin-u6-6-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

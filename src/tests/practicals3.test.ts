@@ -7,6 +7,7 @@ import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
 import { drudeDrift, isingRun as cmpIsing, onsagerM, ringModes } from '../practicals/experiments/cmp';
 import { gradBDrift, mirrorRun, picRun } from '../practicals/experiments/pla';
 import { casimirSum, kgPacket, z0Run } from '../practicals/experiments/qft';
+import { bb84Run, chshRun, groverRun } from '../practicals/experiments/qin';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1165,5 +1166,29 @@ describe('quantum field theory practicals', () => {
     const runs = [0.1, 0.2, 0.3, 0.5].map(z0Run);
     for (let i = 1; i < runs.length; i++) expect(runs[i].best).toBeLessThan(runs[i - 1].best);
     expect(runs[0].bestErr).toBeLessThan(1e-5);
+  });
+});
+
+describe('quantum information practicals', () => {
+  it('the sampled singlet pairs violate CHSH as quantum mechanics predicts', () => {
+    const runs = [15, 30, 45, 60].map(chshRun);
+    for (const r of runs) {
+      expect(Math.abs(r.absS - r.theory)).toBeLessThan(4 * r.se);
+      expect(r.z).toBeGreaterThan(3);
+    }
+    expect(runs[2].absS).toBeGreaterThan(runs[0].absS);
+  });
+  it('the Grover simulation peaks where the rotation formula says', () => {
+    const runs = [4, 6, 8, 10].map(groverRun);
+    for (const r of runs) {
+      expect(r.dev).toBeLessThan(1e-9);
+      expect(r.best).toBe(r.formula);
+      expect(r.pBest).toBeGreaterThan(0.95);
+    }
+  });
+  it('an intercept–resend eavesdropper leaves an error rate near f/4', () => {
+    const runs = [0, 0.25, 0.5, 1].map(bb84Run);
+    expect(runs[0].qber).toBe(0);
+    for (const r of runs.slice(1)) expect(Math.abs(r.qber - r.expected)).toBeLessThan(4 * Math.max(r.se, 0.002));
   });
 });

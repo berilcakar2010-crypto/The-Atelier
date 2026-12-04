@@ -203,6 +203,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'Qubits, entanglement, quantum circuits, algorithms and error correction.',
     units: ['Qubits and Quantum Gates', 'Entanglement', 'Quantum Circuits', 'Quantum Algorithms', 'Quantum Error Correction', 'Quantum Cryptography'],
     rel: 'prerequisite:quantum-mechanics, prerequisite:linear-algebra, related:information-theory',
+    subjectId: 'qin',
   }),
   mod('particle-physics', 'Particle Physics', {
     kind: 'pathway',
