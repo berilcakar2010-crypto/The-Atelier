@@ -44,6 +44,7 @@ import { ChainModes, DrudeDrift, IsingCurie } from './experiments/cmp';
 import { GradBDrift, MirrorLoss, PlasmaOscillation } from './experiments/pla';
 import { CasimirModes, KgPacket, ZeroDimPhi4 } from './experiments/qft';
 import { Bb84Eve, ChshTest, GroverSearch } from './experiments/qin';
+import { InvariantMassPeak, MuonLifetime, NeutrinoOscillation } from './experiments/pp';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1924,5 +1925,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the error rate.', 'Find the secret fraction.', 'Repeat for other interception rates and plot.'],
     assumptions: ['Ideal single photons and detectors; real systems also see errors from noise, which must be attributed to Eve.', 'Eve uses the simple intercept–resend attack; the secret fraction 1 − 2h(Q) covers any attack asymptotically.'],
     component: Bb84Eve,
+  }),
+  /* ---------------- Physics: Particle Physics ---------------- */
+  P({
+    id: 'invariant-mass-peak',
+    title: 'Rebuilding the Z Peak',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Make 2000 Z → μ⁺μ⁻ decays, smear each muon momentum by a tracker resolution of 0.5 to 4 %, rebuild the pair mass and compare its spread with σ/√2.',
+    researchQuestion: 'How does the tracker’s momentum resolution set the width of a rebuilt mass peak?',
+    hypothesisPrompt: 'e.g. "Doubling the momentum resolution will double the mass spread."',
+    independent: 'Relative momentum resolution σ (0.5, 1, 2 and 4 %).',
+    dependent: 'Mean rebuilt mass and the RMS of m_rebuilt/m_true − 1.',
+    controlled: '2000 events, Breit–Wigner Z masses (91.1876 GeV, width 2.4955 GeV), boosts along the beam up to |β| = 0.5, isotropic decays, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the mean rebuilt mass.', 'Compare the spread with σ/√2.', 'Repeat for other resolutions and plot.'],
+    assumptions: ['Generated events, not collider data: no background, no photon radiation and no detector acceptance.', 'Momentum smearing is Gaussian and independent for the two muons; angles are measured perfectly.'],
+    component: InvariantMassPeak,
+  }),
+  P({
+    id: 'neutrino-oscillation',
+    title: 'Neutrino Oscillation over Several Baselines',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Send 5000 muon neutrinos with energies spread around 0.6 GeV to detectors at 150 to 810 km, count the survivors and compare with the single-energy formula.',
+    researchQuestion: 'How does the fraction of surviving muon neutrinos depend on the baseline, and how does the beam’s energy spread change the pattern?',
+    hypothesisPrompt: 'e.g. "The fewest will survive near 300 km, and the dip will be shallower than the formula at 0.6 GeV says."',
+    independent: 'Baseline L (150, 295, 500 and 810 km).',
+    dependent: 'Fraction of muon neutrinos that survive.',
+    controlled: 'Two-flavour oscillation with maximal mixing and Δm² = 2.5 × 10⁻³ eV², a log-normal spectrum peaking at 0.6 GeV, 5000 neutrinos, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the surviving fraction.', 'Compare with the formula at the peak energy.', 'Repeat for other baselines and plot.'],
+    assumptions: ['Two flavours in vacuum; real long-baseline beams need three flavours and matter effects.', 'Perfect detection and no flux uncertainty; real experiments use a near detector to fix the unoscillated rate.'],
+    component: NeutrinoOscillation,
+  }),
+  P({
+    id: 'muon-lifetime',
+    title: 'Measuring the Muon Lifetime',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Record 100 to 6400 muon decay times in a 10 μs window, fit the lifetime by maximum likelihood and watch the error fall as 1/√N.',
+    researchQuestion: 'How precisely does a counting experiment fix the muon lifetime, and how does the precision grow with the number of decays?',
+    hypothesisPrompt: 'e.g. "Four times as many decays will halve the error."',
+    independent: 'Number of recorded decays N (100, 400, 1600 and 6400).',
+    dependent: 'Fitted lifetime, its statistical error and the pull from 2.197 μs.',
+    controlled: 'True lifetime 2.197 μs, a 10 μs timing window, no background, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the fitted lifetime.', 'Estimate its error.', 'Repeat for other sample sizes and plot.'],
+    assumptions: ['Decay times are drawn from an exponential, not measured; real stopped-muon data have a flat background and, for μ⁻, capture on nuclei, which shortens the apparent lifetime.', 'The error τ̂/√N is the large-sample estimate; the window makes the true error slightly larger.'],
+    component: MuonLifetime,
   }),
 ];

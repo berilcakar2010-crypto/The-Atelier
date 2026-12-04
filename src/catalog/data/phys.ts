@@ -211,6 +211,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'The Standard Model in depth and its experimental tests.',
     units: ['Relativistic Kinematics', 'Quarks and Hadrons', 'Electroweak Theory', 'Quantum Chromodynamics', 'Detectors and Experiments', 'Beyond the Standard Model'],
     rel: 'prerequisite:nuclear-particle-physics, prerequisite:quantum-field-theory',
+    subjectId: 'pp',
   }),
   mod('computational-physics', 'Computational Physics', {
     kind: 'pathway',

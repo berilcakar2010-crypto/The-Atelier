@@ -2,6 +2,29 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m44 — 2026-12-04 (Particle Physics at the full standard)
+
+### Added
+- **Particle Physics** is now a built-in course, with 6 units and 13 topics. It covers:
+  - four-vectors and invariant mass, and decays, thresholds and collisions;
+  - the quark model and hadron multiplets, and conservation laws and selection rules;
+  - weak interactions and parity violation, the W, Z and the Higgs mechanism, and quark mixing with CP violation;
+  - colour and asymptotic freedom, and jets, hadronisation and parton distributions;
+  - particles passing through matter, and detectors, triggers and discoveries;
+  - neutrino oscillations, and dark matter with the open questions.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter or section of Niels Walet’s *Nuclear and Particle Physics* (LibreTexts, CC BY-NC-SA 2.0) or a review of the Particle Data Group’s *Review of Particle Physics 2024* (linked only); topics with no matching title say so.
+- **13 lab games**. Among them: find the Higgs angle, predict the Omega, weigh the tau, mix a B meson, run the strong coupling, open the Cherenkov cone, reach five sigma and place the far detector.
+- **Three hands-on experiments**:
+  - rebuilding the Z peak from 2000 Z → μ⁺μ⁻ decays with a momentum resolution of 0.5 to 4 %;
+  - a muon-neutrino beam with a spread of energies sent to detectors at 150 to 810 km;
+  - the muon lifetime fitted by maximum likelihood from 100 to 6400 decays in a 10 μs window.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 43 prose statements, the lab-game list items (8 by classification, the rest by computation), every slider and every experiment model; 246 of 246 checks agree (`docs/verification/particle_physics_check.py`; report `docs/verification/particle-physics.md`).
+
+### Fixed while writing
+- The note first said the one-loop five-flavour coupling is about 0.3 at 2 GeV; it gives 0.26, and the note now says so.
+- A question called the measured R near 10 GeV “about 3.8”; with the QCD correction it is about 3.9.
+
 ## 2.0.0-m43 — 2026-12-04 (Quantum Information at the full standard)
 
 ### Added

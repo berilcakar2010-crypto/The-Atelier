@@ -181,6 +181,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'chsh-test': ['qin-u2-2-2', 'qin-u6-6-2'],
   'grover-search': ['qin-u4-4-1'],
   'bb84-eve': ['qin-u6-6-1'],
+  'invariant-mass-peak': ['pp-u1-1-1', 'pp-u5-5-2'],
+  'neutrino-oscillation': ['pp-u6-6-1'],
+  'muon-lifetime': ['pp-u3-3-1', 'pp-u1-1-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

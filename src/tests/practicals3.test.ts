@@ -8,6 +8,7 @@ import { drudeDrift, isingRun as cmpIsing, onsagerM, ringModes } from '../practi
 import { gradBDrift, mirrorRun, picRun } from '../practicals/experiments/pla';
 import { casimirSum, kgPacket, z0Run } from '../practicals/experiments/qft';
 import { bb84Run, chshRun, groverRun } from '../practicals/experiments/qin';
+import { muonRun, oscRun, zPeakRun } from '../practicals/experiments/pp';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1190,5 +1191,25 @@ describe('quantum information practicals', () => {
     const runs = [0, 0.25, 0.5, 1].map(bb84Run);
     expect(runs[0].qber).toBe(0);
     for (const r of runs.slice(1)) expect(Math.abs(r.qber - r.expected)).toBeLessThan(4 * Math.max(r.se, 0.002));
+  });
+});
+
+describe('particle physics practicals', () => {
+  it('the rebuilt Z mass spreads by about σ/√2', () => {
+    const runs = [0.5, 1, 2, 4].map(zPeakRun);
+    for (const r of runs) {
+      expect(Math.abs(r.meanM - 91.1876)).toBeLessThan(0.6);
+      expect(Math.abs(r.resPct / r.predicted - 1)).toBeLessThan(0.08);
+    }
+  });
+  it('muon neutrinos disappear most near the first oscillation maximum', () => {
+    const runs = [150, 295, 500, 810].map(oscRun);
+    for (const r of runs) expect(Math.abs(r.frac - r.expected)).toBeLessThan(4 * r.se + 1e-9);
+    expect(runs[1].frac).toBeLessThan(Math.min(runs[0].frac, runs[2].frac, runs[3].frac));
+  });
+  it('the windowed maximum-likelihood fit recovers the muon lifetime', () => {
+    const runs = [100, 400, 1600, 6400].map(muonRun);
+    for (const r of runs) expect(Math.abs(r.pull)).toBeLessThan(3.5);
+    expect(runs[3].err).toBeLessThan(runs[0].err / 7);
   });
 });
