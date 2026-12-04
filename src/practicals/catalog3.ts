@@ -37,6 +37,7 @@ import { CyclotronOrbit, GaussFluxMc, LaplaceRelaxation } from './experiments/em
 import { CarnotIntegration, ReservoirLadder, VapourPressureFit } from './experiments/thermo';
 import { EinsteinSharing, IsingMetropolis, MaxwellSpeeds } from './experiments/sm';
 import { GratingDoublet, MalusPhotons, YoungHuygens } from './experiments/opt';
+import { HyperbolicRocket, MuonSurvival, PionPhotons } from './experiments/sr';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1602,5 +1603,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the fitted I₀.', 'Compare the error with the standard error.', 'Repeat for other N₀ and plot.'],
     assumptions: ['Counts are drawn from a normal approximation to the Poisson distribution, rounded and kept non-negative.', 'One seeded run per condition, so errors scatter around the standard error.'],
     component: MalusPhotons,
+  }),
+  P({
+    id: 'muon-survival',
+    title: 'Muons Surviving the Atmosphere',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Draw 20 000 seeded muon decay times, stretch them by γ, and count how many muons cross 10 km of atmosphere at four speeds.',
+    researchQuestion: 'How does time dilation let cosmic-ray muons reach the ground?',
+    hypothesisPrompt: 'e.g. "Without dilation almost none survive; with it most do near 0.999c."',
+    independent: 'Muon speed β (0.9, 0.99, 0.995, 0.999).',
+    dependent: 'Fraction of muons that travel more than 10 km before decaying, and its ratio to e^(−L/γβcτ).',
+    controlled: 'Rest-frame mean life 2.197 μs, 10 km path, 20 000 muons, seeded generator.',
+    procedure: ['Choose the method.', 'Read the surviving fraction.', 'Compare with the dilated decay law.', 'Repeat for other speeds and plot.'],
+    assumptions: ['All muons start at the same height and fly straight down at one speed, with no energy loss in the air.', 'One seeded run per condition, so the fraction scatters around the prediction by its binomial error.'],
+    component: MuonSurvival,
+  }),
+  P({
+    id: 'hyperbolic-rocket',
+    title: 'A Rocket at a Steady 1 g',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Integrate a rocket with constant proper acceleration 9.81 m/s² by fourth-order Runge–Kutta in the crew’s proper time, and compare its Earth time, speed and distance with exact hyperbolic motion.',
+    researchQuestion: 'How far and how fast does a rocket get when its crew feel a steady 1 g for up to 4 years?',
+    hypothesisPrompt: 'e.g. "The distance will grow far faster than the crew’s time, but the speed will stay below c."',
+    independent: 'Proper time on board τ (0.5, 1, 2, 4 years).',
+    dependent: 'Earth time, distance from Earth and speed β.',
+    controlled: 'Proper acceleration 9.81 m/s², 4000 Runge–Kutta steps, year of 365.25 days.',
+    procedure: ['Choose the method.', 'Read the Earth time.', 'Read the distance.', 'Repeat for other proper times and plot.'],
+    assumptions: ['Straight-line motion in flat spacetime with no fuel limit.', 'The rocket starts from rest at Earth.'],
+    component: HyperbolicRocket,
+  }),
+  P({
+    id: 'pion-photons',
+    title: 'Photon Pairs from Neutral Pions',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Decay 4000 seeded neutral pions isotropically in their rest frame, boost the photons into the lab, and measure the smallest opening angle and the invariant mass of every pair.',
+    researchQuestion: 'How does the opening angle of π⁰ → γγ shrink with energy, and does the invariant mass stay fixed?',
+    hypothesisPrompt: 'e.g. "The smallest angle will fall like 2/γ while the pair mass stays at 135 MeV/c²."',
+    independent: 'Pion energy E (200, 500, 1000, 5000 MeV).',
+    dependent: 'Smallest opening angle, its ratio to 2 arcsin(1/γ), and the mean invariant mass.',
+    controlled: 'π⁰ mass 134.98 MeV/c², 4000 decays, seeded generator.',
+    procedure: ['Choose the method.', 'Read the smallest opening angle.', 'Compare with 2 arcsin(1/γ).', 'Repeat for other energies and plot.'],
+    assumptions: ['Ideal photon measurements with no detector resolution.', 'All pions move along one axis with one energy.'],
+    component: PionPhotons,
   }),
 ];

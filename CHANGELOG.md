@@ -2,6 +2,23 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m37 — 2026-12-04 (Special Relativity at the full standard)
+
+### Added
+- **Special Relativity** is now a built-in course, with 4 units and 14 topics. It covers:
+  - Einstein’s postulates, the relativity of simultaneity and spacetime diagrams with the Lorentz transformation;
+  - time dilation, length contraction, velocity addition and the invariant interval;
+  - four-vectors and the relativistic Doppler effect, relativistic momentum and energy, E = mc² and particle collisions;
+  - index notation, the metric tensor and electromagnetism in covariant form.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a section of chapter 5 of OpenStax *University Physics Volume 3*, or a listed topic of chapter 7 of David Tong’s *Lectures on Dynamics and Relativity* or chapter 4 of his *Lectures on Electromagnetism*; topics with no matching title say so.
+- **14 lab games**. Among them: design the Michelson–Morley arm, pull two lightning strikes 2 μs apart, send a muon 5 km, halve a ship, Doppler-shift red light to 500 nm, rebuild a neutral pion from two photons and grow a field to 1500 V/m by boosting.
+- **Three hands-on experiments**:
+  - 20 000 seeded cosmic-ray muons decaying with dilated lifetimes through 10 km of air;
+  - a rocket at a steady 1 g, integrated by fourth-order Runge–Kutta in the crew’s proper time;
+  - seeded neutral-pion decays boosted into the lab, measuring photon opening angles and invariant mass.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 75 prose statements, the lab-game list items (34 by classification, the rest by computation), every slider and every experiment model; 314 of 314 checks agree (`docs/verification/special_relativity_check.py`; report `docs/verification/special-relativity.md`).
+
 ## 2.0.0-m36 — 2026-12-04 (Optics & Photonics at the full standard)
 
 ### Added

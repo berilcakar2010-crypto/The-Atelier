@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createSeedState } from '../data/seed';
 import { PRACTICAL_LINKS_3 } from '../data/seed/links';
+import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1017,5 +1018,31 @@ describe('optics practicals build two-slit fringes from wavelets, resolve the so
     const runs = [100, 1000, 10000, 100000].map(malusFit);
     for (const g of runs) expect(g.relErr).toBeLessThan(3 * g.relSe);
     for (let i = 1; i < runs.length; i++) expect(runs[i].relSe).toBeLessThan(runs[i - 1].relSe);
+  });
+});
+
+
+describe('relativity practicals count dilated muon decays, integrate a 1 g rocket and boost pion decays', () => {
+  it('the surviving muon fraction rises with speed and stays within 3 binomial errors of e^(−L/γβcτ)', () => {
+    const runs = [0.9, 0.99, 0.995, 0.999].map(muonSurvival);
+    for (const g of runs) expect(Math.abs(g.f - g.theory)).toBeLessThan(3 * g.se);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].f).toBeGreaterThan(runs[i - 1].f);
+    for (const g of runs) expect(g.galilean).toBeLessThan(1e-6);
+  });
+  it('the Runge–Kutta rocket matches exact hyperbolic motion and never reaches c', () => {
+    for (const t of [0.5, 1, 2, 4]) {
+      const g = rocket(t);
+      expect(Math.abs(g.x - g.xExact)).toBeLessThan(1e-6 * Math.max(1, g.xExact));
+      expect(Math.abs(g.t - g.tExact)).toBeLessThan(1e-6 * Math.max(1, g.tExact));
+      expect(g.beta).toBeLessThan(1);
+    }
+  });
+  it('every photon pair reconstructs the π⁰ mass and none opens narrower than 2 arcsin(1/γ)', () => {
+    for (const e of [200, 500, 1000, 5000]) {
+      const g = pionDecays(e);
+      expect(g.maxMassErr).toBeLessThan(1e-6);
+      expect(g.ratio).toBeGreaterThanOrEqual(1 - 1e-9);
+      expect(g.ratio).toBeLessThan(1.001);
+    }
   });
 });

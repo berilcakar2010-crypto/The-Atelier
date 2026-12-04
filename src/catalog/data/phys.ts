@@ -151,6 +151,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   mod('special-relativity', 'Special Relativity', {
     lv: 'UA',
+    subjectId: 'sr',
     sum: 'Spacetime, Lorentz transformations and relativistic dynamics.',
     units: [
       'Postulates and Spacetime :: Einstein’s postulates; Simultaneity; Spacetime diagrams',

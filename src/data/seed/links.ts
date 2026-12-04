@@ -160,6 +160,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'young-huygens': ['opt-u3-3-1', 'opt-u4-4-1'],
   'grating-doublet': ['opt-u4-4-2', 'opt-u3-3-3'],
   'malus-photons': ['opt-u5-5-1', 'opt-u6-6-1'],
+  'muon-survival': ['sr-u2-2-1', 'sr-u2-2-2'],
+  'hyperbolic-rocket': ['sr-u2-2-4', 'sr-u2-2-3'],
+  'pion-photons': ['sr-u3-3-4', 'sr-u3-3-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {
