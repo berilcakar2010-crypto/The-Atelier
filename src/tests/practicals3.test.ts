@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createSeedState } from '../data/seed';
 import { PRACTICAL_LINKS_3 } from '../data/seed/links';
 import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
+import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/experiments/amp';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1043,6 +1044,29 @@ describe('relativity practicals count dilated muon decays, integrate a 1 g rocke
       expect(g.maxMassErr).toBeLessThan(1e-6);
       expect(g.ratio).toBeGreaterThanOrEqual(1 - 1e-9);
       expect(g.ratio).toBeLessThan(1.001);
+    }
+  });
+});
+
+
+describe('atomic and molecular practicals solve a Morse bond, fit a Boltzmann plot and run Einstein’s rates', () => {
+  it('the finite-difference Morse ground state converges to the exact value about fourfold per doubling', () => {
+    const ex = morseExact();
+    const errs = [50, 100, 200, 400].map((n) => Math.abs(morseFD(n).E0 - ex.E0));
+    for (let i = 1; i < errs.length; i++) expect(errs[i - 1] / errs[i]).toBeGreaterThan(3.5);
+    expect(errs[3]).toBeLessThan(1e-4);
+    expect(Math.abs(morseFD(400).gap - ex.gap)).toBeLessThan(5e-4);
+  });
+  it('the Boltzmann plot recovers each temperature within 3 standard errors and the peak moves up with T', () => {
+    const runs = [20, 77, 300, 1000].map(rotThermo);
+    for (const g of runs) expect(Math.abs(g.ratio - 1)).toBeLessThan(3 * g.relSe + 0.002);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].peak).toBeGreaterThan(runs[i - 1].peak);
+  });
+  it('Einstein’s rates bring the populations to the Boltzmann ratio and never invert them', () => {
+    for (const t of [300, 1000, 3000, 10000]) {
+      const g = einsteinRates(t);
+      expect(Math.abs(g.rel - 1)).toBeLessThan(0.03);
+      expect(g.ratio).toBeLessThan(1);
     }
   });
 });

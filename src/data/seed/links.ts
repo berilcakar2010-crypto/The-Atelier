@@ -163,6 +163,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'muon-survival': ['sr-u2-2-1', 'sr-u2-2-2'],
   'hyperbolic-rocket': ['sr-u2-2-4', 'sr-u2-2-3'],
   'pion-photons': ['sr-u3-3-4', 'sr-u3-3-1'],
+  'morse-levels': ['amp-u4-4-2', 'amp-u5-5-2'],
+  'rotational-thermometry': ['amp-u5-5-1', 'amp-u6-6-2'],
+  'einstein-rates': ['amp-u6-6-1', 'amp-u1-1-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

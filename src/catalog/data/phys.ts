@@ -163,6 +163,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   mod('atomic-molecular-physics', 'Atomic & Molecular Physics', {
     lv: 'AG',
+    subjectId: 'amp',
     sum: 'Structure and spectra of atoms and molecules.',
     units: ['Hydrogen Atom and Fine Structure', 'Multi-Electron Atoms', 'Atoms in Fields', 'Molecular Bonding', 'Rotational and Vibrational Spectra', 'Light–Matter Interaction'],
     rel: 'prerequisite:quantum-mechanics, related:physical-chemistry',

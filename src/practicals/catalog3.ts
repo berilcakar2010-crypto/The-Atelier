@@ -38,6 +38,7 @@ import { CarnotIntegration, ReservoirLadder, VapourPressureFit } from './experim
 import { EinsteinSharing, IsingMetropolis, MaxwellSpeeds } from './experiments/sm';
 import { GratingDoublet, MalusPhotons, YoungHuygens } from './experiments/opt';
 import { HyperbolicRocket, MuonSurvival, PionPhotons } from './experiments/sr';
+import { EinsteinRates, MorseLevels, RotationalThermometry } from './experiments/amp';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1648,5 +1649,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the smallest opening angle.', 'Compare with 2 arcsin(1/γ).', 'Repeat for other energies and plot.'],
     assumptions: ['Ideal photon measurements with no detector resolution.', 'All pions move along one axis with one energy.'],
     component: PionPhotons,
+  }),
+  P({
+    id: 'morse-levels',
+    title: 'Vibrational Levels of a Morse Bond',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Solve the Schrödinger equation for a Morse model of H₂ on a grid of N points, find the two lowest levels by Sturm-sequence bisection, and compare them with the exact Morse formula.',
+    researchQuestion: 'How quickly do finite-difference vibrational levels converge to the exact Morse values as the grid is refined?',
+    hypothesisPrompt: 'e.g. "Each doubling of N will cut the ground-state error about fourfold."',
+    independent: 'Number of grid points N (50, 100, 200, 400).',
+    dependent: 'Ground-state energy, its error against the exact formula, and the first vibrational gap.',
+    controlled: 'D_e = 4.75 eV, a = 1.94 Å⁻¹, r_e = 0.741 Å, μ = 0.504 u, grid from 0.2 to 3.0 Å.',
+    procedure: ['Choose the method.', 'Read the ground-state energy.', 'Compare with the exact Morse value.', 'Repeat for other grids and plot.'],
+    assumptions: ['The bond is a one-dimensional Morse oscillator with no rotation.', 'The wavefunction vanishes at the ends of the grid, which lie far outside the low levels’ classical turning points.'],
+    component: MorseLevels,
+  }),
+  P({
+    id: 'rotational-thermometry',
+    title: 'Taking the Temperature of CO Gas',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Draw seeded counts for the rotational levels of CO at four temperatures and recover each temperature from the slope of a weighted Boltzmann plot.',
+    researchQuestion: 'How well does a Boltzmann plot of rotational line counts recover the temperature of a gas?',
+    hypothesisPrompt: 'e.g. "The fitted temperature will land within a few percent of the true one at every temperature."',
+    independent: 'Gas temperature T (20, 77, 300, 1000 K).',
+    dependent: 'Fitted temperature, its ratio to the true one, and the J of the brightest line.',
+    controlled: 'B̃ = 1.9313 cm⁻¹, 100 000 counts, lines with at least 10 counts, seeded generator.',
+    procedure: ['Choose the method.', 'Read the fitted temperature.', 'Find the brightest line.', 'Repeat for other temperatures and plot.'],
+    assumptions: ['Counts are proportional to level populations, with Gaussian counting noise of size √n.', 'CO is a rigid rotor; centrifugal distortion and line strengths are ignored.'],
+    component: RotationalThermometry,
+  }),
+  P({
+    id: 'einstein-rates',
+    title: 'Two-Level Atoms in Thermal Light',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Simulate 1000 two-level atoms in black-body light, jumping up and down with Einstein’s absorption, stimulated and spontaneous rates, and compare the population ratio with the Boltzmann factor.',
+    researchQuestion: 'Do Einstein’s three rates bring atoms in thermal light to the Boltzmann population ratio?',
+    hypothesisPrompt: 'e.g. "The ratio N₂/N₁ will match e^(−hν/kT) at every temperature."',
+    independent: 'Radiation temperature T (300, 1000, 3000, 10 000 K).',
+    dependent: 'Time-averaged N₂/N₁ and its ratio to e^(−hν/kT).',
+    controlled: 'Transition wavelength 10 μm, equal level weights, 3000 steps of 0.02/A with the first 1000 discarded, seeded generator.',
+    procedure: ['Choose the rates.', 'Read the population ratio.', 'Compare with the Boltzmann factor.', 'Repeat for other temperatures and plot.'],
+    assumptions: ['The light has the Planck photon number n̄ at the transition frequency.', 'Time steps are short enough that at most one jump per atom per step matters.'],
+    component: EinsteinRates,
   }),
 ];

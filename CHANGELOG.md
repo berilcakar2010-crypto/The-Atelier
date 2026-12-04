@@ -2,6 +2,25 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m38 — 2026-12-04 (Atomic & Molecular Physics at the full standard)
+
+### Added
+- **Atomic & Molecular Physics** is now a built-in course, with 6 units and 13 topics. It covers:
+  - the hydrogen spectrum, and fine and hyperfine structure with the 21 cm line;
+  - spin and the exclusion principle, term symbols and Hund’s rules, and X-ray spectra with Moseley’s law;
+  - the Zeeman effect with Landé g-factors, and the linear and quadratic Stark effects;
+  - ionic, covalent and weak bonds, and the Morse potential;
+  - rotational spectra, and vibrational and rovibrational spectra;
+  - Einstein coefficients, selection rules and line shapes.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a section of chapter 8 or 9 of OpenStax *University Physics Volume 3*, chapter 11 of Richard Fitzpatrick’s *Introductory Quantum Mechanics* or chapter 13 of the LibreTexts *Physical Chemistry* text; topics with no matching title say so.
+- **13 lab games**. Among them: split a silver beam by 1 mm, tune a receiver to 21 cm, space a ³P triplet, find each atom’s ground term, shape the Morse well of H₂, measure CO from its 115 GHz line and narrow H-α to 40 pm.
+- **Three hands-on experiments**:
+  - the vibrational levels of a Morse model of H₂, solved on a grid by Sturm-sequence bisection and compared with the exact formula;
+  - the temperature of CO gas read from seeded rotational line counts with a weighted Boltzmann plot;
+  - 1000 two-level atoms in thermal light, jumping with Einstein’s absorption, stimulated and spontaneous rates.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 42 prose statements, the lab-game list items (28 by classification, the rest by computation), every slider and every experiment model; 251 of 251 checks agree (`docs/verification/atomic_molecular_physics_check.py`; report `docs/verification/atomic-molecular-physics.md`).
+
 ## 2.0.0-m37 — 2026-12-04 (Special Relativity at the full standard)
 
 ### Added
