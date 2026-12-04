@@ -32,6 +32,7 @@ import { BinomialPower, IntervalCoverage, UniformEstimators } from './experiment
 import { BrownianMaximum, QueueSimulation, UnfavourableGame } from './experiments/sp';
 import { RootRace, RungeNodes, StiffStep } from './experiments/na';
 import { KnapsackBound, NewsvendorSim, SgdBatch } from './experiments/or';
+import { BirthDeathExtinction, LogisticMapOrbits, RandomWalkSpread } from './experiments/mod';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1368,5 +1369,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Run the simulation and read the best order.', 'Apply the critical ratio.', 'Repeat for other costs and plot.'],
     assumptions: ['Demand is uniform on [50, 150]; unsold units are worthless and there is no penalty for shortage beyond lost profit.', 'Common random numbers: every order is scored on the same demands.'],
     component: NewsvendorSim,
+  }),
+  /* ---------------- Mathematics: Mathematical Modeling ---------------- */
+  P({
+    id: 'logistic-map-orbits',
+    title: 'Period Doubling and Chaos in the Logistic Map',
+    discipline: 'Mathematics',
+    emblem: 'gear',
+    summary: 'Iterate x → rx(1 − x) at r = 2.8, 3.2, 3.5 and 3.9, count the values the orbit settles on and estimate the Lyapunov exponent, from a fixed point through 2- and 4-cycles to chaos.',
+    researchQuestion: 'How does the long-run behaviour of the logistic map change as r grows?',
+    hypothesisPrompt: 'e.g. "The number of values visited will double from 1 to 2 to 4, then the orbit will become chaotic with a positive exponent."',
+    independent: 'The parameter r (2.8, 3.2, 3.5, 3.9).',
+    dependent: 'The number of distinct values visited and the Lyapunov exponent.',
+    controlled: 'Start x₀ = 0.2, 1000 transient steps, 64 sampled values, 4000 steps for the exponent, double precision.',
+    procedure: ['Choose the method.', 'Count the distinct values visited.', 'Estimate the Lyapunov exponent.', 'Repeat for other r and plot.'],
+    assumptions: ['Values are counted as distinct to six decimals.', 'A 64-step sample cannot distinguish chaos from a very long cycle; the exponent’s sign settles it.'],
+    component: LogisticMapOrbits,
+  }),
+  P({
+    id: 'random-walk-spread',
+    title: 'The Square-Root Law of a Random Walk',
+    discipline: 'Mathematics',
+    emblem: 'gear',
+    summary: 'Simulate 2000 seeded symmetric random walks of 16, 64, 256 and 1024 steps and compare their root-mean-square spread with √n.',
+    researchQuestion: 'How does the typical distance of a random walk grow with the number of steps?',
+    hypothesisPrompt: 'e.g. "Quadrupling the number of steps will double the RMS distance."',
+    independent: 'Number of steps n (16, 64, 256, 1024).',
+    dependent: 'The RMS and mean absolute final distance.',
+    controlled: '2000 walks per condition, steps of ±1 with probability ½, seeded generator.',
+    procedure: ['Choose the method.', 'Read the RMS distance.', 'Divide by √n.', 'Repeat for other n and plot.'],
+    assumptions: ['Steps are independent and fair.', 'The RMS over 2000 walks estimates √E[S²] with a sampling error of a few per cent.'],
+    component: RandomWalkSpread,
+  }),
+  P({
+    id: 'birth-death-extinction',
+    title: 'Extinction of a Growing Population',
+    discipline: 'Mathematics',
+    emblem: 'gear',
+    summary: 'Follow 4000 seeded birth–death populations from one founder with birth rate 1 and death rates 0.2 to 0.8, and compare the fraction that die out with μ/λ.',
+    researchQuestion: 'How likely is a small population to die out even when its average grows?',
+    hypothesisPrompt: 'e.g. "The fraction that die out will be close to μ/λ, even though the deterministic model predicts growth."',
+    independent: 'Death rate μ (0.2, 0.4, 0.6, 0.8), with birth rate 1.',
+    dependent: 'The fraction of populations that die out.',
+    controlled: 'One founder, 4000 runs, a population of 100 counted as surviving, seeded generator.',
+    procedure: ['Choose the method.', 'Read the fraction extinct.', 'Compare with μ/λ.', 'Repeat for other death rates and plot.'],
+    assumptions: ['Only the sequence of births and deaths matters for extinction, so event times are not simulated.', 'From 100 individuals the chance of later extinction, (μ/λ)¹⁰⁰, is negligible.'],
+    component: BirthDeathExtinction,
   }),
 ];

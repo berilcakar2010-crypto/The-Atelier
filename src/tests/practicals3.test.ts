@@ -33,6 +33,7 @@ import { binomPower, coverage, POWER_CUT, POWER_N, uniformMse } from '../practic
 import { edgeRuinDuration, edgeRuinExact, edgeRuinSim, queueSim, queueTheory, reflectionExact, shareAbove } from '../practicals/experiments/sp';
 import { RACE_ROOT, rootRace, rungeError, rungeNodes, stiffEuler, stiffExact } from '../practicals/experiments/na';
 import { knapInstance, knapSolve, newsvendor, sgdMeanExcess, sgdRun } from '../practicals/experiments/or';
+import { birthDeath, logisticOrbit, walkSpread } from '../practicals/experiments/mod';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -910,5 +911,21 @@ describe('optimization practicals bound a knapsack, batch SGD and simulate a new
       expect(Math.abs(r.qsim - r.qstar)).toBeLessThanOrEqual(3);
       expect(Math.abs(r.simProfit - r.expProfit) / r.expProfit).toBeLessThan(0.03);
     }
+  });
+});
+
+describe('modelling practicals iterate the logistic map, spread random walks and count extinctions', () => {
+  it('the logistic map goes from a fixed point through 2- and 4-cycles to chaos', () => {
+    expect([2.8, 3.2, 3.5].map((r) => logisticOrbit(r).period)).toEqual([1, 2, 4]);
+    expect(logisticOrbit(3.9).period).toBeGreaterThan(32);
+    for (const r of [2.8, 3.2, 3.5]) expect(logisticOrbit(r).lyap).toBeLessThan(0);
+    expect(logisticOrbit(3.9).lyap).toBeGreaterThan(0.3);
+    expect(logisticOrbit(2.8).lyap).toBeCloseTo(Math.log(Math.abs(2 - 2.8)), 6);
+  });
+  it('random walks spread like √n', () => {
+    for (const n of [16, 64, 256, 1024]) expect(Math.abs(walkSpread(n).rms / Math.sqrt(n) - 1)).toBeLessThan(0.05);
+  });
+  it('the extinct fraction is close to μ/λ', () => {
+    for (const mu of [0.2, 0.4, 0.6, 0.8]) expect(Math.abs(birthDeath(mu).frac - mu)).toBeLessThan(0.02);
   });
 });

@@ -345,8 +345,16 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   appl('mathematical-modeling', 'Mathematical Modeling', {
     lv: 'UA',
+    subjectId: 'mod',
     sum: 'Turning real problems into mathematics: dimensional analysis, dynamical models, stochastic models and model criticism.',
-    units: ['The Modelling Cycle', 'Dimensional Analysis and Scaling', 'Discrete and Continuous Dynamical Models', 'Population and Epidemic Models', 'Stochastic and Agent-Based Models', 'Fitting, Validation and Sensitivity'],
+    units: [
+      'The Modelling Cycle :: The modelling cycle; Estimation and units',
+      'Dimensional Analysis and Scaling :: Dimensional analysis; Scaling and nondimensionalisation',
+      'Discrete and Continuous Dynamical Models :: Difference equations; Differential equation models; Phase plane and stability',
+      'Population and Epidemic Models :: Logistic growth and harvesting; Predator–prey models; SIR models',
+      'Stochastic and Agent-Based Models :: Random walks and Monte Carlo; Stochastic population models; Cellular automata and agent-based models',
+      'Fitting, Validation and Sensitivity :: Least-squares fitting; Validation and model selection; Sensitivity analysis',
+    ],
     rel: 'prerequisite:differential-equations, applies:systems-biology, applies:computational-modeling',
   }),
 ];

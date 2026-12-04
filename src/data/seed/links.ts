@@ -145,6 +145,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'knapsack-bound': ['or-u3-3-1'],
   'sgd-batch': ['or-u5-5-2', 'or-u5-5-1'],
   'newsvendor-sim': ['or-u5-5-3', 'or-u1-1-2'],
+  'logistic-map-orbits': ['mod-u3-3-1'],
+  'random-walk-spread': ['mod-u5-5-1'],
+  'birth-death-extinction': ['mod-u5-5-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

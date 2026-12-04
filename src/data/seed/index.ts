@@ -34,6 +34,7 @@ import { mathematicalStatistics } from './mathematicalStatistics';
 import { stochasticProcesses } from './stochasticProcesses';
 import { numericalAnalysis } from './numericalAnalysis';
 import { optimization } from './optimization';
+import { mathematicalModeling } from './mathematicalModeling';
 import { seedLessons } from './lessons';
 import { seedQuestions } from './questions';
 import { SIM_LINKS } from './links';
@@ -45,7 +46,7 @@ import { applyEnrichment, BUILTIN_STAMPS, enrichmentQuestions } from './enrich/k
 
 export const SCHEMA_VERSION = 1;
 /** Bump whenever built-in lessons, questions or links are added. */
-export const CONTENT_PACK = 38;
+export const CONTENT_PACK = 39;
 
 export const DEFAULT_MASTERY: MasteryCriteria = {
   minIndependent: 4,
@@ -60,7 +61,7 @@ export function createSeedState(): AppState {
   const subjects: Record<ID, Subject> = {};
   const nodes: Record<ID, CurriculumNode> = {};
   const order: ID[] = [];
-  for (const spec of [apBiology, apCalculusBC, apStatistics, botanics, philosophy, linearAlgebra, multivariableCalculus, differentialEquations, classicalMechanics, quantumMechanics, neuroscience, computationalNeuroscience, programmingFundamentals, scientificComputing, machineLearning, researchMethodology, worldHistory, historyOfPhilosophy, probabilityTheory, foundationsOfMathematics, abstractAlgebra, numberTheory, topology, differentialGeometry, realAnalysis, complexAnalysis, measureTheory, functionalAnalysis, discreteMathematics, advancedGraphTheory, mathematicalStatistics, stochasticProcesses, numericalAnalysis, optimization]) {
+  for (const spec of [apBiology, apCalculusBC, apStatistics, botanics, philosophy, linearAlgebra, multivariableCalculus, differentialEquations, classicalMechanics, quantumMechanics, neuroscience, computationalNeuroscience, programmingFundamentals, scientificComputing, machineLearning, researchMethodology, worldHistory, historyOfPhilosophy, probabilityTheory, foundationsOfMathematics, abstractAlgebra, numberTheory, topology, differentialGeometry, realAnalysis, complexAnalysis, measureTheory, functionalAnalysis, discreteMathematics, advancedGraphTheory, mathematicalStatistics, stochasticProcesses, numericalAnalysis, optimization, mathematicalModeling]) {
     const built = buildCourse(spec);
     subjects[built.subject.id] = built.subject;
     Object.assign(nodes, built.nodes);

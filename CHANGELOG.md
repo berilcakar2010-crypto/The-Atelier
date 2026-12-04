@@ -2,6 +2,25 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m32 — 2026-12-04 (Mathematical Modeling at the full standard)
+
+### Added
+- **Mathematical Modeling** is now a built-in course, with 6 units and 16 topics. It covers:
+  - the modelling cycle, estimation and units;
+  - dimensional analysis with the Buckingham π theorem, and scaling;
+  - difference equations, differential-equation models, and the phase plane;
+  - logistic growth with harvesting, predator–prey models and SIR models (purely mathematical);
+  - random walks and Monte Carlo, stochastic population models, and cellular automata and agent-based models;
+  - least-squares fitting, validation and model selection with AIC, and sensitivity analysis.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of Sayama’s *Introduction to the Modeling and Analysis of Complex Systems* (CC BY-NC-SA 3.0) or Chasnov’s *Mathematical Biology* (CC BY 3.0); topics with no matching chapter say so.
+- **16 lab games**. Among them: drop a stone for 3 seconds, tune a two-second pendulum, find the first period doubling, set a harvest quota, tune R₀, grow Rule 90 to eight live cells and decide whether an extra parameter is worth its AIC.
+- **Three hands-on experiments**:
+  - orbits and Lyapunov exponents of the logistic map from a fixed point to chaos;
+  - how far 2000 random walks spread compared with √n;
+  - how often a growing birth–death population still dies out, compared with μ/λ.
+- **Verified independently.** The checker recomputes all 80 numeric answers, 21 prose statements, 88 lab-game list items (75 by computation), every slider and every experiment model; 280 of 280 checks agree (`docs/verification/mathematical_modeling_check.py`; report `docs/verification/mathematical-modeling.md`).
+
 ## 2.0.0-m31 — 2026-12-04 (Optimization & Operations Research at the full standard)
 
 ### Added
