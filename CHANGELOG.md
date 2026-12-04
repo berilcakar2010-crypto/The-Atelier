@@ -2,6 +2,29 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m41 — 2026-12-04 (Plasma Physics at the full standard)
+
+### Added
+- **Plasma Physics** is now a built-in course, with 6 units and 13 topics. It covers:
+  - Debye shielding and the plasma parameter, and plasma oscillations and Coulomb collisions;
+  - gyration, guiding-centre drifts, and magnetic mirrors with adiabatic invariants;
+  - the two-fluid equations, and magnetohydrodynamics;
+  - electron waves and cutoffs, and ion-acoustic and Alfvén waves;
+  - the Vlasov equation and Maxwellian distributions, and Landau damping;
+  - fusion power and the Lawson criterion, and magnetic and inertial confinement.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of Richard Fitzpatrick’s *Plasma Physics* or Ian Hutchinson’s MIT OpenCourseWare notes, section 1.11 of Wevers’ *Physics Formulas*, or section 10.7 of OpenStax *University Physics Volume 3*; topics with no matching title say so.
+- **13 lab games**. Among them: shrink the Debye sphere, set the gyrotron field, close the loss cone, hold the pressure, pluck a field line, damp the Langmuir wave, reach the triple product and keep the tokamak safe.
+- **Three hands-on experiments**:
+  - a charged particle pushed by the Boris algorithm through a field gradient, with its guiding-centre drift compared with W⊥/(qBL);
+  - 400 seeded particles in a magnetic mirror, counted as they escape, compared with the loss cone;
+  - a one-dimensional particle-in-cell plasma of 2048 electrons, timed from the zero crossings of its field and compared with ω_pe.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 42 prose statements, the lab-game list items (10 by classification, the rest by computation), every slider and every experiment model; 244 of 244 checks agree (`docs/verification/plasma_physics_check.py`; report `docs/verification/plasma-physics.md`).
+
+### Fixed while writing
+- The Landau-damping note gave only the small-kλ_D formula. The checker solved the full Vlasov dispersion relation, which gives rates about a third lower at kλ_D = 0.3 and 0.4; the note now shows both, and the questions say they use the formula.
+- The energy of fusion fuel was compared with “about ten million” kilograms of oil; at 42 MJ/kg it is about eight million, and the note now says so.
+
 ## 2.0.0-m40 — 2026-12-04 (Condensed Matter Physics at the full standard)
 
 ### Added

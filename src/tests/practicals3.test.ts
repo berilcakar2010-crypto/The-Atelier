@@ -5,6 +5,7 @@ import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
 import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/experiments/amp';
 import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
 import { drudeDrift, isingRun as cmpIsing, onsagerM, ringModes } from '../practicals/experiments/cmp';
+import { gradBDrift, mirrorRun, picRun } from '../practicals/experiments/pla';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1118,5 +1119,32 @@ describe('condensed matter practicals drift electrons, diagonalise a chain and s
     expect(runs[3].mAbs).toBeLessThan(0.3);
     for (let i = 1; i < runs.length; i++) expect(runs[i].mAbs).toBeLessThan(runs[i - 1].mAbs);
     expect(onsagerM(2.26)).toBeGreaterThan(0);
+  });
+});
+
+describe('plasma physics practicals', () => {
+  it('the grad-B drift approaches W⊥/(qBL) as the gradient lengthens', () => {
+    const runs = [5, 10, 20, 40].map(gradBDrift);
+    for (const r of runs) {
+      expect(Math.abs(r.ratio - 1)).toBeLessThan(0.01);
+      expect(Math.abs(r.energy - 1)).toBeLessThan(1e-9);
+    }
+    for (let i = 1; i < runs.length; i++) {
+      expect(runs[i].drift).toBeLessThan(runs[i - 1].drift);
+      expect(Math.abs(runs[i].ratio - 1)).toBeLessThan(Math.abs(runs[i - 1].ratio - 1));
+    }
+  });
+  it('mirror losses match the particles launched inside the loss cone', () => {
+    const runs = [2, 4, 8, 16].map(mirrorRun);
+    for (const r of runs) {
+      expect(Math.abs(r.frac - r.cone)).toBeLessThan(0.01);
+      expect(Math.abs(r.frac - r.theory)).toBeLessThan(3 * r.se);
+    }
+    for (let i = 1; i < runs.length; i++) expect(runs[i].frac).toBeLessThan(runs[i - 1].frac);
+  });
+  it('the particle-in-cell plasma oscillates at √n₀', () => {
+    const runs = [0.25, 1, 2.25, 4].map(picRun);
+    for (const r of runs) expect(Math.abs(r.ratio - 1)).toBeLessThan(0.002);
+    expect(runs[0].crossings).toBeGreaterThanOrEqual(5);
   });
 });

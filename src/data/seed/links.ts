@@ -172,6 +172,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'drude-drift': ['cmp-u3-3-1', 'cmp-u3-3-2'],
   'chain-modes': ['cmp-u2-2-1', 'cmp-u2-2-2'],
   'ising-curie': ['cmp-u6-6-2', 'cmp-u6-6-1'],
+  'gradb-drift': ['pla-u2-2-2', 'pla-u2-2-1'],
+  'mirror-loss': ['pla-u2-2-3', 'pla-u2-2-1'],
+  'plasma-oscillation': ['pla-u1-1-2', 'pla-u5-5-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

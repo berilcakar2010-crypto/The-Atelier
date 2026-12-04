@@ -41,6 +41,7 @@ import { HyperbolicRocket, MuonSurvival, PionPhotons } from './experiments/sr';
 import { EinsteinRates, MorseLevels, RotationalThermometry } from './experiments/amp';
 import { AlphaTunnelling, DecayChain, TrackMomentum } from './experiments/np';
 import { ChainModes, DrudeDrift, IsingCurie } from './experiments/cmp';
+import { GradBDrift, MirrorLoss, PlasmaOscillation } from './experiments/pla';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1786,5 +1787,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the magnetisation.', 'Compare with Onsager.', 'Repeat for other temperatures and plot.'],
     assumptions: ['Nearest-neighbour Ising spins with no external field.', 'A finite lattice smooths the transition and leaves |m| well above zero just above T_c, where correlations span much of the 24-site lattice; one seeded run per temperature.'],
     component: IsingCurie,
+  }),
+  P({
+    id: 'gradb-drift',
+    title: 'A Particle Drifting in a Field Gradient',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Push a charged particle through a magnetic field that strengthens across it with the Boris algorithm, and compare its guiding-centre drift with W⊥/(qBL) at four gradient lengths.',
+    researchQuestion: 'How does the grad-B drift of a gyrating particle depend on how quickly the field changes across its orbit?',
+    hypothesisPrompt: 'e.g. "Halving the gradient length will double the drift."',
+    independent: 'Gradient length L (5, 10, 20 and 40 Larmor radii).',
+    dependent: 'Guiding-centre drift speed, and its ratio to 1/(2L).',
+    controlled: 'Unit charge, mass, speed and central field; all velocity perpendicular to B; 50 gyrations at a step of 0.02.',
+    procedure: ['Choose the method.', 'Read the drift speed.', 'Compare with the drift formula.', 'Repeat for other gradient lengths and plot.'],
+    assumptions: ['The field B_z = 1 + x/L is static and has no curvature; a real field with a gradient must also have curl or curvature somewhere.', 'The guiding centre is computed with the local cyclotron frequency, which is exact only to first order in r_L/L.'],
+    component: GradBDrift,
+  }),
+  P({
+    id: 'mirror-loss',
+    title: 'Particles Escaping a Magnetic Mirror',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Launch 400 seeded particles in random directions inside a magnetic mirror, follow each with the Boris algorithm, and compare the fraction that escapes with the loss-cone formula at four mirror ratios.',
+    researchQuestion: 'How does the fraction of particles lost from a magnetic mirror depend on its mirror ratio?',
+    hypothesisPrompt: 'e.g. "A stronger mirror will lose fewer particles but never none."',
+    independent: 'Mirror ratio R_m (2, 4, 8 and 16).',
+    dependent: 'Fraction of particles lost through the throats, and its difference from 1 − √(1 − 1/R_m).',
+    controlled: 'Unit speed and central field, throats 50 Larmor radii from the centre, 400 particles, step 0.05 for up to 600 time units, seeded generator.',
+    procedure: ['Choose the method.', 'Read the lost fraction.', 'Compare with the loss-cone formula.', 'Repeat for other mirror ratios and plot.'],
+    assumptions: ['No collisions, so a trapped particle stays trapped; real mirrors also lose particles scattered into the cone.', 'The field is the paraxial form B_z = 1 + (R − 1)(z/L)² with the radial components that keep ∇·B = 0; with 400 particles the sampling error is 1 to 2 percentage points.'],
+    component: MirrorLoss,
+  }),
+  P({
+    id: 'plasma-oscillation',
+    title: 'Timing a Plasma Oscillation',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Run a one-dimensional particle-in-cell plasma of 2048 electrons, time its oscillation from the zero crossings of the field, and compare with the plasma frequency at four densities.',
+    researchQuestion: 'How does the oscillation frequency of a cold plasma depend on its density?',
+    hypothesisPrompt: 'e.g. "Quadrupling the density will double the frequency."',
+    independent: 'Density n₀ (0.25, 1, 2.25 and 4 in normalised units).',
+    dependent: 'Oscillation frequency ω, and its ratio to ω_pe = √n₀.',
+    controlled: '64 grid cells over a periodic box of length 2π, 2048 electrons, displacement 0.01 sin x, 800 steps of 0.05.',
+    procedure: ['Choose the method.', 'Read the frequency.', 'Compare with the plasma frequency.', 'Repeat for other densities and plot.'],
+    assumptions: ['Cold electrons (no thermal motion), so there is no Bohm–Gross shift or Landau damping; ions are a fixed uniform background.', 'Cloud-in-cell weighting and the grid field lower ω by about 0.1 %, and the leapfrog step raises it by up to 0.04 %.'],
+    component: PlasmaOscillation,
   }),
 ];

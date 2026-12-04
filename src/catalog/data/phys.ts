@@ -187,6 +187,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'The fourth state of matter: single-particle motion, fluid and kinetic descriptions, and fusion.',
     units: ['What Is a Plasma?', 'Single-Particle Motion', 'Plasma as a Fluid', 'Waves in Plasmas', 'Kinetic Theory', 'Controlled Fusion'],
     rel: 'prerequisite:electromagnetism',
+    subjectId: 'pla',
   }),
   mod('quantum-field-theory', 'Quantum Field Theory', {
     kind: 'pathway',
