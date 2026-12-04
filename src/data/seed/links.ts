@@ -154,6 +154,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'reservoir-ladder': ['thermo-u2-2-3', 'thermo-u2-2-2'],
   'carnot-integration': ['thermo-u4-4-1', 'thermo-u1-1-3'],
   'vapour-pressure-fit': ['thermo-u5-5-2'],
+  'einstein-sharing': ['sm-u3-3-1', 'sm-u1-1-1'],
+  'ising-metropolis': ['sm-u5-5-1', 'sm-u5-5-3'],
+  'maxwell-speeds': ['sm-u2-2-3', 'sm-u2-2-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

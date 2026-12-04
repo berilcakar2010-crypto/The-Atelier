@@ -113,6 +113,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   cl('statistical-mechanics', 'Statistical Mechanics', {
     lv: 'AG',
+    subjectId: 'sm',
     sum: 'Thermodynamics derived from microscopic states: Boltzmann statistics, ensembles and phase transitions.',
     units: [
       'Microstates and Macrostates :: Counting states; Statistical definition of entropy; Two-state systems',

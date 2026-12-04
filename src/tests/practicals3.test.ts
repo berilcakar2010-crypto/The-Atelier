@@ -36,6 +36,7 @@ import { knapInstance, knapSolve, newsvendor, sgdMeanExcess, sgdRun } from '../p
 import { birthDeath, logisticOrbit, walkSpread } from '../practicals/experiments/mod';
 import { cubeFlux, orbitGain, relaxGrid } from '../practicals/experiments/em';
 import { carnotCycle, ladder, vapourFit } from '../practicals/experiments/thermo';
+import { isingRun, maxwellSample, sharing } from '../practicals/experiments/sm';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -977,5 +978,25 @@ describe('thermodynamics practicals climb a reservoir ladder, integrate a Carnot
       const f = vapourFit(s);
       expect(Math.abs(f.L - 40.7)).toBeLessThan(3 * f.seL);
     }
+  });
+});
+
+describe('statistical mechanics practicals share energy between solids, simulate the Ising model and sample molecular speeds', () => {
+  it('the relative spread of the energy split falls as 1/√N', () => {
+    const runs = [10, 30, 100, 300].map(sharing);
+    for (const s of runs) {
+      expect(s.p.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
+      expect(Math.abs(s.scaled - 1)).toBeLessThan(0.03);
+    }
+    for (let i = 1; i < runs.length; i++) expect(runs[i].rel).toBeLessThan(runs[i - 1].rel);
+  });
+  it('the simulated lattice orders below T_c, close to Onsager, and disorders above it', () => {
+    for (const t of [1.5, 2.0]) expect(Math.abs(isingRun(t).m - isingRun(t).exact)).toBeLessThan(0.02);
+    expect(isingRun(2.5).exact).toBe(0);
+    expect(isingRun(3.5).m).toBeLessThan(isingRun(2.5).m);
+    expect(isingRun(2.5).m).toBeLessThan(isingRun(2.0).m);
+  });
+  it('sampled mean speeds are within 1 % of √(8kT/πm)', () => {
+    for (const t of [100, 300, 600, 1000]) expect(Math.abs(maxwellSample(t).ratio - 1)).toBeLessThan(0.01);
   });
 });

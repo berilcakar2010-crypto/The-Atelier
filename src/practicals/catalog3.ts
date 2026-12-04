@@ -35,6 +35,7 @@ import { KnapsackBound, NewsvendorSim, SgdBatch } from './experiments/or';
 import { BirthDeathExtinction, LogisticMapOrbits, RandomWalkSpread } from './experiments/mod';
 import { CyclotronOrbit, GaussFluxMc, LaplaceRelaxation } from './experiments/em';
 import { CarnotIntegration, ReservoirLadder, VapourPressureFit } from './experiments/thermo';
+import { EinsteinSharing, IsingMetropolis, MaxwellSpeeds } from './experiments/sm';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1509,5 +1510,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the fitted latent heat.', 'Compare with the true value.', 'Repeat for other noise levels and plot.'],
     assumptions: ['The readings are generated from the Clausius–Clapeyron equation with constant L, so real water’s varying L is not modelled.', 'The noise is normal and independent between readings.'],
     component: VapourPressureFit,
+  }),
+  /* ---------------- Physics: Statistical Mechanics ---------------- */
+  P({
+    id: 'einstein-sharing',
+    title: 'Sharing Energy Between Two Einstein Solids',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Compute exactly how two Einstein solids of 10 to 300 oscillators share their energy, and watch the most probable split sharpen as the solids grow.',
+    researchQuestion: 'How does the spread of the energy division between two solids depend on their size?',
+    hypothesisPrompt: 'e.g. "Ten times as many oscillators will make the relative spread about three times smaller."',
+    independent: 'Oscillators per solid N (10, 30, 100, 300), with 2N quanta shared.',
+    dependent: 'Relative spread σ/mean of solid A’s share, and the probability of the most likely split.',
+    controlled: 'Two identical solids, one quantum per oscillator on average, exact multiplicities.',
+    procedure: ['Choose the method.', 'Read the relative spread.', 'Multiply by √N.', 'Repeat for other N and plot.'],
+    assumptions: ['Every microstate of the combined isolated system is equally likely.', 'The oscillators are independent and identical.'],
+    component: EinsteinSharing,
+  }),
+  P({
+    id: 'ising-metropolis',
+    title: 'Metropolis Simulation of the 2D Ising Model',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Run a seeded Metropolis simulation of a 16 × 16 Ising lattice at four temperatures around T_c ≈ 2.27 and compare its magnetisation with Onsager’s exact result.',
+    researchQuestion: 'Does a small simulated lattice show the order–disorder transition that Onsager found for an infinite one?',
+    hypothesisPrompt: 'e.g. "Below 2.27 the magnetisation will match Onsager closely; above it the small lattice will keep a little magnetisation."',
+    independent: 'Temperature T in units of J/k (1.5, 2.0, 2.5, 3.5).',
+    dependent: 'Average |m| over 1000 sweeps, and its gap from Onsager’s value.',
+    controlled: '16 × 16 periodic lattice, J = 1, h = 0, start all up, 500 sweeps discarded, seeded generator.',
+    procedure: ['Choose the method.', 'Read the average |m|.', 'Compare with Onsager.', 'Repeat for other temperatures and plot.'],
+    assumptions: ['A 16 × 16 lattice has finite-size effects: |m| does not vanish above T_c.', 'One seeded run per temperature, so values carry sampling noise.'],
+    component: IsingMetropolis,
+  }),
+  P({
+    id: 'maxwell-speeds',
+    title: 'Maxwell–Boltzmann Speeds of Nitrogen',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Draw 20 000 nitrogen molecules with Gaussian velocity components at 100 to 1000 K and compare their mean speed with √(8kT/πm).',
+    researchQuestion: 'Do speeds built from Boltzmann-distributed velocity components reproduce the Maxwell–Boltzmann mean speed, and how does it scale with temperature?',
+    hypothesisPrompt: 'e.g. "The mean speed will grow as √T and match theory within 1 %."',
+    independent: 'Temperature T (100, 300, 600, 1000 K).',
+    dependent: 'Mean and rms speed of the sample.',
+    controlled: 'Nitrogen (28 u), 20 000 molecules, seeded generator.',
+    procedure: ['Choose the method.', 'Read the mean speed.', 'Compare with theory.', 'Repeat for other temperatures and plot.'],
+    assumptions: ['The gas is ideal and classical.', 'One seeded sample per temperature, so the mean carries about 0.3 % sampling error.'],
+    component: MaxwellSpeeds,
   }),
 ];

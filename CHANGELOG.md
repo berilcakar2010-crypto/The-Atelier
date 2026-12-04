@@ -2,6 +2,24 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m35 — 2026-12-04 (Statistical Mechanics at the full standard)
+
+### Added
+- **Statistical Mechanics** is now a built-in course, with 5 units and 15 topics. It covers:
+  - counting microstates, Boltzmann’s entropy and two-state systems;
+  - the Boltzmann factor, the partition function and equipartition;
+  - the microcanonical, canonical and grand canonical ensembles;
+  - Fermi–Dirac and Bose–Einstein statistics, blackbody radiation and degenerate Fermi and Bose gases;
+  - the Ising model, mean-field theory and critical exponents.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of Arovas’s *Thermodynamics and Statistical Mechanics* (LibreTexts) or Tong’s *Lectures on Statistical Physics*; topics with no matching chapter say so.
+- **15 lab games**. Among them: align 90 % of electron moments, heat nitrogen to 600 m/s, fill an adsorption site 75 % of the time, make a blackbody peak at 700 nm, set copper-like electrons to a 5 eV Fermi energy and find where mean-field magnetisation halves.
+- **Three hands-on experiments**:
+  - two Einstein solids sharing energy, with the relative spread falling as 1/√N;
+  - a seeded Metropolis simulation of the 2D Ising model, compared with Onsager’s exact magnetisation;
+  - 20 000 nitrogen speeds drawn from seeded normal velocities, compared with the Maxwell–Boltzmann mean.
+- **Verified independently.** The checker recomputes all 75 numeric answers, 47 prose statements, the lab-game list items (13 by classification, the rest by computation), every slider and every experiment model; 290 of 290 checks agree (`docs/verification/statistical_mechanics_check.py`; report `docs/verification/statistical-mechanics.md`).
+
 ## 2.0.0-m34 — 2026-12-04 (Thermodynamics at the full standard)
 
 ### Added
