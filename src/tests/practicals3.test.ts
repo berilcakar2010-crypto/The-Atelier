@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createSeedState } from '../data/seed';
 import { PRACTICAL_LINKS_3 } from '../data/seed/links';
+import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
+import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/experiments/amp';
+import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -33,6 +36,11 @@ import { binomPower, coverage, POWER_CUT, POWER_N, uniformMse } from '../practic
 import { edgeRuinDuration, edgeRuinExact, edgeRuinSim, queueSim, queueTheory, reflectionExact, shareAbove } from '../practicals/experiments/sp';
 import { RACE_ROOT, rootRace, rungeError, rungeNodes, stiffEuler, stiffExact } from '../practicals/experiments/na';
 import { knapInstance, knapSolve, newsvendor, sgdMeanExcess, sgdRun } from '../practicals/experiments/or';
+import { birthDeath, logisticOrbit, walkSpread } from '../practicals/experiments/mod';
+import { cubeFlux, orbitGain, relaxGrid } from '../practicals/experiments/em';
+import { carnotCycle, ladder, vapourFit } from '../practicals/experiments/thermo';
+import { isingRun, maxwellSample, sharing } from '../practicals/experiments/sm';
+import { doubletDip, malusFit, youngFringe } from '../practicals/experiments/opt';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -910,5 +918,177 @@ describe('optimization practicals bound a knapsack, batch SGD and simulate a new
       expect(Math.abs(r.qsim - r.qstar)).toBeLessThanOrEqual(3);
       expect(Math.abs(r.simProfit - r.expProfit) / r.expProfit).toBeLessThan(0.03);
     }
+  });
+});
+
+describe('modelling practicals iterate the logistic map, spread random walks and count extinctions', () => {
+  it('the logistic map goes from a fixed point through 2- and 4-cycles to chaos', () => {
+    expect([2.8, 3.2, 3.5].map((r) => logisticOrbit(r).period)).toEqual([1, 2, 4]);
+    expect(logisticOrbit(3.9).period).toBeGreaterThan(32);
+    for (const r of [2.8, 3.2, 3.5]) expect(logisticOrbit(r).lyap).toBeLessThan(0);
+    expect(logisticOrbit(3.9).lyap).toBeGreaterThan(0.3);
+    expect(logisticOrbit(2.8).lyap).toBeCloseTo(Math.log(Math.abs(2 - 2.8)), 6);
+  });
+  it('random walks spread like √n', () => {
+    for (const n of [16, 64, 256, 1024]) expect(Math.abs(walkSpread(n).rms / Math.sqrt(n) - 1)).toBeLessThan(0.05);
+  });
+  it('the extinct fraction is close to μ/λ', () => {
+    for (const mu of [0.2, 0.4, 0.6, 0.8]) expect(Math.abs(birthDeath(mu).frac - mu)).toBeLessThan(0.02);
+  });
+});
+
+describe('electromagnetism practicals relax Laplace’s equation, step a cyclotron orbit and estimate flux', () => {
+  it('relaxation converges to the symmetric centre value 25 V, with sweeps growing with the grid', () => {
+    const runs = [9, 17, 25, 33].map(relaxGrid);
+    for (const g of runs) expect(Math.abs(g.centre - 25)).toBeLessThan(0.05);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].sweeps).toBeGreaterThan(runs[i - 1].sweeps);
+  });
+  it('Euler gains speed by (1 + (2π/N)²)^(N/2) while Boris keeps it', () => {
+    for (const n of [20, 50, 100, 200]) {
+      const o = orbitGain(n);
+      expect(o.euler / (1 + ((2 * Math.PI) / n) ** 2) ** (n / 2)).toBeCloseTo(1, 9);
+      expect(Math.abs(o.boris - 1)).toBeLessThan(1e-9);
+    }
+  });
+  it('the flux through the cube is 1 inside and 0 outside, within 3 standard errors', () => {
+    for (const s of [0, 0.25, 0.75, 1.25]) {
+      const f = cubeFlux(s);
+      expect(Math.abs(f.flux - (s < 0.5 ? 1 : 0))).toBeLessThan(3 * f.se);
+    }
+  });
+});
+
+describe('thermodynamics practicals climb a reservoir ladder, integrate a Carnot cycle and fit vapour pressures', () => {
+  it('entropy generated is positive and falls roughly as 1/N towards 41.67/N', () => {
+    const runs = [1, 2, 5, 20].map(ladder);
+    for (const l of runs) {
+      expect(l.gen).toBeGreaterThan(0);
+      expect(l.body).toBeCloseTo(1000 * Math.log(4 / 3), 9);
+    }
+    for (let i = 1; i < runs.length; i++) expect(runs[i].gen).toBeLessThan(runs[i - 1].gen);
+    expect(Math.abs(runs[3].scaled - 41.667)).toBeLessThan(0.5);
+  });
+  it('the integrated cycle reproduces the Carnot efficiency and Q_c/Q_h = T_c/T_h', () => {
+    for (const t of [400, 500, 600, 800]) {
+      const c = carnotCycle(t);
+      expect(c.e).toBeCloseTo(1 - 300 / t, 6);
+      expect(c.Qc / c.Qh).toBeCloseTo(300 / t, 6);
+      expect(c.Qh).toBeCloseTo(8.314 * t * Math.log(2), 3);
+    }
+  });
+  it('the fitted latent heat is exact without noise and within 3 standard errors with it', () => {
+    expect(vapourFit(0).L).toBeCloseTo(40.7, 9);
+    for (const s of [0.01, 0.03, 0.05]) {
+      const f = vapourFit(s);
+      expect(Math.abs(f.L - 40.7)).toBeLessThan(3 * f.seL);
+    }
+  });
+});
+
+describe('statistical mechanics practicals share energy between solids, simulate the Ising model and sample molecular speeds', () => {
+  it('the relative spread of the energy split falls as 1/√N', () => {
+    const runs = [10, 30, 100, 300].map(sharing);
+    for (const s of runs) {
+      expect(s.p.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
+      expect(Math.abs(s.scaled - 1)).toBeLessThan(0.03);
+    }
+    for (let i = 1; i < runs.length; i++) expect(runs[i].rel).toBeLessThan(runs[i - 1].rel);
+  });
+  it('the simulated lattice orders below T_c, close to Onsager, and disorders above it', () => {
+    for (const t of [1.5, 2.0]) expect(Math.abs(isingRun(t).m - isingRun(t).exact)).toBeLessThan(0.02);
+    expect(isingRun(2.5).exact).toBe(0);
+    expect(isingRun(3.5).m).toBeLessThan(isingRun(2.5).m);
+    expect(isingRun(2.5).m).toBeLessThan(isingRun(2.0).m);
+  });
+  it('sampled mean speeds are within 1 % of √(8kT/πm)', () => {
+    for (const t of [100, 300, 600, 1000]) expect(Math.abs(maxwellSample(t).ratio - 1)).toBeLessThan(0.01);
+  });
+});
+
+describe('optics practicals build two-slit fringes from wavelets, resolve the sodium doublet and fit Malus’s law to photon counts', () => {
+  it('the first bright fringe moves out in proportion to λ, within 1 % of λL/d', () => {
+    const runs = [450, 532, 633, 700].map(youngFringe);
+    for (const g of runs) expect(Math.abs(g.ratio - 1)).toBeLessThan(0.01);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].y).toBeGreaterThan(runs[i - 1].y);
+  });
+  it('the doublet is resolved only once N exceeds λ/Δλ ≈ 982', () => {
+    expect(doubletDip(500).dip).toBeGreaterThan(0.99);
+    expect(doubletDip(1000).dip).toBeLessThan(0.81);
+    expect(doubletDip(2000).dip).toBeLessThan(doubletDip(1000).dip);
+  });
+  it('the fitted I₀ lies within 3 standard errors of N₀, and the standard error falls with N₀', () => {
+    const runs = [100, 1000, 10000, 100000].map(malusFit);
+    for (const g of runs) expect(g.relErr).toBeLessThan(3 * g.relSe);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].relSe).toBeLessThan(runs[i - 1].relSe);
+  });
+});
+
+
+describe('relativity practicals count dilated muon decays, integrate a 1 g rocket and boost pion decays', () => {
+  it('the surviving muon fraction rises with speed and stays within 3 binomial errors of e^(−L/γβcτ)', () => {
+    const runs = [0.9, 0.99, 0.995, 0.999].map(muonSurvival);
+    for (const g of runs) expect(Math.abs(g.f - g.theory)).toBeLessThan(3 * g.se);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].f).toBeGreaterThan(runs[i - 1].f);
+    for (const g of runs) expect(g.galilean).toBeLessThan(1e-6);
+  });
+  it('the Runge–Kutta rocket matches exact hyperbolic motion and never reaches c', () => {
+    for (const t of [0.5, 1, 2, 4]) {
+      const g = rocket(t);
+      expect(Math.abs(g.x - g.xExact)).toBeLessThan(1e-6 * Math.max(1, g.xExact));
+      expect(Math.abs(g.t - g.tExact)).toBeLessThan(1e-6 * Math.max(1, g.tExact));
+      expect(g.beta).toBeLessThan(1);
+    }
+  });
+  it('every photon pair reconstructs the π⁰ mass and none opens narrower than 2 arcsin(1/γ)', () => {
+    for (const e of [200, 500, 1000, 5000]) {
+      const g = pionDecays(e);
+      expect(g.maxMassErr).toBeLessThan(1e-6);
+      expect(g.ratio).toBeGreaterThanOrEqual(1 - 1e-9);
+      expect(g.ratio).toBeLessThan(1.001);
+    }
+  });
+});
+
+
+describe('atomic and molecular practicals solve a Morse bond, fit a Boltzmann plot and run Einstein’s rates', () => {
+  it('the finite-difference Morse ground state converges to the exact value about fourfold per doubling', () => {
+    const ex = morseExact();
+    const errs = [50, 100, 200, 400].map((n) => Math.abs(morseFD(n).E0 - ex.E0));
+    for (let i = 1; i < errs.length; i++) expect(errs[i - 1] / errs[i]).toBeGreaterThan(3.5);
+    expect(errs[3]).toBeLessThan(1e-4);
+    expect(Math.abs(morseFD(400).gap - ex.gap)).toBeLessThan(5e-4);
+  });
+  it('the Boltzmann plot recovers each temperature within 3 standard errors and the peak moves up with T', () => {
+    const runs = [20, 77, 300, 1000].map(rotThermo);
+    for (const g of runs) expect(Math.abs(g.ratio - 1)).toBeLessThan(3 * g.relSe + 0.002);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].peak).toBeGreaterThan(runs[i - 1].peak);
+  });
+  it('Einstein’s rates bring the populations to the Boltzmann ratio and never invert them', () => {
+    for (const t of [300, 1000, 3000, 10000]) {
+      const g = einsteinRates(t);
+      expect(Math.abs(g.rel - 1)).toBeLessThan(0.03);
+      expect(g.ratio).toBeLessThan(1);
+    }
+  });
+});
+
+
+describe('nuclear and particle practicals follow a decay chain, tunnel alphas and fit tracks', () => {
+  it('the daughter count at the Bateman peak is within 3 binomial errors and the peak moves later for longer-lived daughters', () => {
+    const runs = [0.25, 0.5, 2, 4].map(decayChain);
+    for (const g of runs) expect(Math.abs(g.ratio - 1)).toBeLessThan(3 * g.se);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].tPeak).toBeGreaterThan(runs[i - 1].tPeak);
+  });
+  it('Simpson’s Gamow factor matches the closed form and higher Q means far shorter half-lives', () => {
+    const runs = [4.27, 5, 6, 7].map(alphaWkb);
+    for (const g of runs) expect(Math.abs(g.G - g.Gexact)).toBeLessThan(1e-5);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].logT).toBeLessThan(runs[i - 1].logT - 3);
+    expect(Math.abs(runs[0].logT - 9.65)).toBeLessThan(0.5);
+  });
+  it('the momentum resolution grows roughly in proportion to p', () => {
+    const runs = [0.5, 1, 2, 5].map(trackFit);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].rms).toBeGreaterThan(runs[i - 1].rms);
+    expect(runs[3].rms / runs[0].rms).toBeGreaterThan(7);
+    expect(Math.abs(runs[3].ratio - 1)).toBeLessThan(0.15);
   });
 });

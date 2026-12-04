@@ -84,6 +84,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   cl('electromagnetism', 'Electromagnetism', {
     lv: 'UA',
+    subjectId: 'em',
     sum: 'Electrostatics, magnetostatics and electrodynamics culminating in Maxwell’s equations and electromagnetic waves.',
     units: [
       'Electric Fields :: Coulomb’s law; Field of continuous distributions; Field lines and flux',
@@ -98,6 +99,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   cl('thermodynamics', 'Thermodynamics', {
     lv: 'UA',
+    subjectId: 'thermo',
     sum: 'The laws of thermodynamics, entropy, free energy and heat engines.',
     units: [
       'Thermodynamic Laws :: Temperature and the zeroth law; First law, work and heat; Second law; Third law',
@@ -111,6 +113,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   cl('statistical-mechanics', 'Statistical Mechanics', {
     lv: 'AG',
+    subjectId: 'sm',
     sum: 'Thermodynamics derived from microscopic states: Boltzmann statistics, ensembles and phase transitions.',
     units: [
       'Microstates and Macrostates :: Counting states; Statistical definition of entropy; Two-state systems',
@@ -124,6 +127,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   cl('optics-photonics', 'Optics & Photonics', {
     lv: 'UA',
+    subjectId: 'opt',
     sum: 'Geometric and wave optics, interference, diffraction, lasers and photonic devices.',
     units: ['Geometric Optics', 'Wave Optics and Superposition', 'Interference', 'Diffraction', 'Polarisation', 'Lasers', 'Fibre Optics and Photonic Devices'],
     rel: 'prerequisite:electromagnetism',
@@ -147,6 +151,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   mod('special-relativity', 'Special Relativity', {
     lv: 'UA',
+    subjectId: 'sr',
     sum: 'Spacetime, Lorentz transformations and relativistic dynamics.',
     units: [
       'Postulates and Spacetime :: Einstein’s postulates; Simultaneity; Spacetime diagrams',
@@ -158,12 +163,14 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   mod('atomic-molecular-physics', 'Atomic & Molecular Physics', {
     lv: 'AG',
+    subjectId: 'amp',
     sum: 'Structure and spectra of atoms and molecules.',
     units: ['Hydrogen Atom and Fine Structure', 'Multi-Electron Atoms', 'Atoms in Fields', 'Molecular Bonding', 'Rotational and Vibrational Spectra', 'Light–Matter Interaction'],
     rel: 'prerequisite:quantum-mechanics, related:physical-chemistry',
   }),
   mod('nuclear-particle-physics', 'Nuclear & Particle Physics', {
     lv: 'AG',
+    subjectId: 'np',
     sum: 'Nuclei, radioactivity, the particle zoo and the Standard Model.',
     units: ['Nuclear Structure', 'Radioactive Decay', 'Fission and Fusion', 'Particles and Interactions', 'Symmetries and Conservation Laws', 'The Standard Model'],
     rel: 'prerequisite:quantum-mechanics, prerequisite:special-relativity, extends:particle-physics',

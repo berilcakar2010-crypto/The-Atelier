@@ -2,6 +2,156 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m39 — 2026-12-04 (Nuclear & Particle Physics at the full standard)
+
+### Added
+- **Nuclear & Particle Physics** is now a built-in course, with 6 units and 14 topics. It covers:
+  - nuclear sizes and densities, binding energy and the semi-empirical mass formula, and the shell model;
+  - the decay law and activity, and alpha, beta and gamma decay;
+  - nuclear reactions and fission, and fusion;
+  - the particle zoo, forces and Feynman diagrams, and accelerators and detectors;
+  - conservation laws, and quarks and isospin;
+  - colour and QCD, and electroweak theory.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a section of chapter 10 or 11 of OpenStax *University Physics Volume 3*, or a chapter (and, for chapter 3, a section) of Niels Walet’s *Nuclear and Particle Physics*; topics with no matching title say so.
+- **14 lab games**. Among them: size a nucleus, weigh helium-4, date charcoal, reach Rutherford’s threshold, find the Gamow window, weigh Yukawa’s particle, make a neutral pion, weigh a constituent quark, run the strong coupling and time a heavy lepton.
+- **Three hands-on experiments**:
+  - 20 000 seeded parent nuclei decaying through an unstable daughter, compared with the Bateman equation;
+  - alpha particles tunnelling out of uranium, with the Gamow factor integrated by Simpson’s rule;
+  - 300 seeded charged tracks per momentum fitted with circles to measure a tracker’s momentum resolution.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 41 prose statements, the lab-game list items (15 by classification, the rest by computation), every slider and every experiment model; 264 of 264 checks agree (`docs/verification/nuclear_particle_physics_check.py`; report `docs/verification/nuclear-particle-physics.md`).
+
+## 2.0.0-m38 — 2026-12-04 (Atomic & Molecular Physics at the full standard)
+
+### Added
+- **Atomic & Molecular Physics** is now a built-in course, with 6 units and 13 topics. It covers:
+  - the hydrogen spectrum, and fine and hyperfine structure with the 21 cm line;
+  - spin and the exclusion principle, term symbols and Hund’s rules, and X-ray spectra with Moseley’s law;
+  - the Zeeman effect with Landé g-factors, and the linear and quadratic Stark effects;
+  - ionic, covalent and weak bonds, and the Morse potential;
+  - rotational spectra, and vibrational and rovibrational spectra;
+  - Einstein coefficients, selection rules and line shapes.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a section of chapter 8 or 9 of OpenStax *University Physics Volume 3*, chapter 11 of Richard Fitzpatrick’s *Introductory Quantum Mechanics* or chapter 13 of the LibreTexts *Physical Chemistry* text; topics with no matching title say so.
+- **13 lab games**. Among them: split a silver beam by 1 mm, tune a receiver to 21 cm, space a ³P triplet, find each atom’s ground term, shape the Morse well of H₂, measure CO from its 115 GHz line and narrow H-α to 40 pm.
+- **Three hands-on experiments**:
+  - the vibrational levels of a Morse model of H₂, solved on a grid by Sturm-sequence bisection and compared with the exact formula;
+  - the temperature of CO gas read from seeded rotational line counts with a weighted Boltzmann plot;
+  - 1000 two-level atoms in thermal light, jumping with Einstein’s absorption, stimulated and spontaneous rates.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 42 prose statements, the lab-game list items (28 by classification, the rest by computation), every slider and every experiment model; 251 of 251 checks agree (`docs/verification/atomic_molecular_physics_check.py`; report `docs/verification/atomic-molecular-physics.md`).
+
+## 2.0.0-m37 — 2026-12-04 (Special Relativity at the full standard)
+
+### Added
+- **Special Relativity** is now a built-in course, with 4 units and 14 topics. It covers:
+  - Einstein’s postulates, the relativity of simultaneity and spacetime diagrams with the Lorentz transformation;
+  - time dilation, length contraction, velocity addition and the invariant interval;
+  - four-vectors and the relativistic Doppler effect, relativistic momentum and energy, E = mc² and particle collisions;
+  - index notation, the metric tensor and electromagnetism in covariant form.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a section of chapter 5 of OpenStax *University Physics Volume 3*, or a listed topic of chapter 7 of David Tong’s *Lectures on Dynamics and Relativity* or chapter 4 of his *Lectures on Electromagnetism*; topics with no matching title say so.
+- **14 lab games**. Among them: design the Michelson–Morley arm, pull two lightning strikes 2 μs apart, send a muon 5 km, halve a ship, Doppler-shift red light to 500 nm, rebuild a neutral pion from two photons and grow a field to 1500 V/m by boosting.
+- **Three hands-on experiments**:
+  - 20 000 seeded cosmic-ray muons decaying with dilated lifetimes through 10 km of air;
+  - a rocket at a steady 1 g, integrated by fourth-order Runge–Kutta in the crew’s proper time;
+  - seeded neutral-pion decays boosted into the lab, measuring photon opening angles and invariant mass.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 75 prose statements, the lab-game list items (34 by classification, the rest by computation), every slider and every experiment model; 314 of 314 checks agree (`docs/verification/special_relativity_check.py`; report `docs/verification/special-relativity.md`).
+
+## 2.0.0-m36 — 2026-12-04 (Optics & Photonics at the full standard)
+
+### Added
+- **Optics & Photonics** is now a built-in course, with 7 units and 17 topics. It covers:
+  - reflection, refraction and total internal reflection, mirrors and thin lenses, and optical instruments;
+  - light as an electromagnetic wave, superposition, phasors and coherence;
+  - two-slit interference, thin films and interferometers;
+  - single-slit, circular-aperture and grating diffraction;
+  - polarisers and Malus’s law, the Fresnel equations and Brewster’s angle, birefringence and wave plates;
+  - stimulated emission, laser cavities and Gaussian beams;
+  - optical fibres, LEDs and photodetectors.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter or section of OpenStax *University Physics Volume 3*, Peatross and Ware’s *Physics of Light and Optics*, Ellingson’s *Electromagnetics II* or Mitofsky’s *Direct Energy*; topics with no matching title say so.
+- **17 lab games**. Among them: bend a ray to 25° in glass, build a 60× telescope, space Young’s fringes 2 mm apart, tune a soap film to orange, count 500 Michelson fringes, set Brewster’s angle to 60°, cut a quartz half-wave plate, stabilise a cavity and find the single-mode edge of a fibre.
+- **Three hands-on experiments**:
+  - Young’s two-slit pattern built from 200 Huygens wavelets at exact distances;
+  - resolving the sodium doublet with a grating as the number of illuminated lines grows;
+  - Malus’s law fitted to seeded photon counts, with the error falling as 1/√N.
+- **Verified independently.** The checker recomputes all 85 numeric answers, 74 prose statements, the lab-game list items (1 by classification, the rest by computation), every slider and every experiment model; 334 of 334 checks agree (`docs/verification/optics_photonics_check.py`; report `docs/verification/optics-photonics.md`).
+
+## 2.0.0-m35 — 2026-12-04 (Statistical Mechanics at the full standard)
+
+### Added
+- **Statistical Mechanics** is now a built-in course, with 5 units and 15 topics. It covers:
+  - counting microstates, Boltzmann’s entropy and two-state systems;
+  - the Boltzmann factor, the partition function and equipartition;
+  - the microcanonical, canonical and grand canonical ensembles;
+  - Fermi–Dirac and Bose–Einstein statistics, blackbody radiation and degenerate Fermi and Bose gases;
+  - the Ising model, mean-field theory and critical exponents.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of Arovas’s *Thermodynamics and Statistical Mechanics* (LibreTexts) or Tong’s *Lectures on Statistical Physics*; topics with no matching chapter say so.
+- **15 lab games**. Among them: align 90 % of electron moments, heat nitrogen to 600 m/s, fill an adsorption site 75 % of the time, make a blackbody peak at 700 nm, set copper-like electrons to a 5 eV Fermi energy and find where mean-field magnetisation halves.
+- **Three hands-on experiments**:
+  - two Einstein solids sharing energy, with the relative spread falling as 1/√N;
+  - a seeded Metropolis simulation of the 2D Ising model, compared with Onsager’s exact magnetisation;
+  - 20 000 nitrogen speeds drawn from seeded normal velocities, compared with the Maxwell–Boltzmann mean.
+- **Verified independently.** The checker recomputes all 75 numeric answers, 47 prose statements, the lab-game list items (13 by classification, the rest by computation), every slider and every experiment model; 290 of 290 checks agree (`docs/verification/statistical_mechanics_check.py`; report `docs/verification/statistical-mechanics.md`).
+
+## 2.0.0-m34 — 2026-12-04 (Thermodynamics at the full standard)
+
+### Added
+- **Thermodynamics** is now a built-in course, with 5 units and 15 topics. It covers:
+  - temperature and the zeroth law, the first law with work and heat, the second law and the third law;
+  - Clausius’s definition of entropy, entropy changes, and irreversibility with lost work;
+  - the Helmholtz and Gibbs free energies, Maxwell relations and the chemical potential;
+  - the Carnot cycle, refrigerators and heat pumps, and the Otto, Brayton and other real cycles;
+  - phase diagrams with the phase and lever rules, and the Clausius–Clapeyron equation.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of OpenStax *University Physics Volume 2* (CC BY 4.0) or Tatum’s *Heat and Thermodynamics* (CC BY-NC 4.0); topics with no matching chapter say so.
+- **15 lab games**. Among them: calibrate a gas thermometer, find the reservoir for 60 % efficiency, melt 500 J/K of ice, find where ice gives way, set an equilibrium constant to 1000, choose an Otto compression ratio and boil water at 120 °C in a pressure cooker.
+- **Three hands-on experiments**:
+  - heating through a ladder of 1 to 20 reservoirs, with the entropy generated falling as 1/N;
+  - a Carnot cycle of an ideal gas integrated stroke by stroke;
+  - the latent heat of water recovered from noisy vapour pressures by a Clausius–Clapeyron fit.
+- **Verified independently.** The checker recomputes all 75 numeric answers, 69 prose statements, the lab-game list items (25 by classification, the rest by computation), every slider and every experiment model; 311 of 311 checks agree (`docs/verification/thermodynamics_check.py`; report `docs/verification/thermodynamics.md`).
+
+## 2.0.0-m33 — 2026-12-04 (Electromagnetism at the full standard)
+
+### Added
+- **Electromagnetism** is now a built-in course, with 7 units and 23 topics. It covers:
+  - Coulomb’s law, fields of continuous distributions, field lines and flux;
+  - Gauss’s law in integral and differential form, with symmetric charge distributions;
+  - the potential, Poisson’s and Laplace’s equations, conductors and capacitance;
+  - the Lorentz force, the Biot–Savart and Ampère laws, and the vector potential;
+  - Faraday’s law, inductance and magnetic energy;
+  - the displacement current, Maxwell’s equations in vacuum and matter, and conservation laws;
+  - the wave equation, plane waves and polarisation, the energy and momentum of light, and radiation.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of OpenStax *University Physics Volume 2* (CC BY 4.0) or Ellingson’s *Electromagnetics I* (CC BY-SA 4.0); topics with no matching chapter say so.
+- **23 lab games**. Among them: find a ring’s peak field, turn a window in a field, relax a grid to 30 V, bend a proton into a 5 cm circle, wind a solenoid, tune a radio, slow light in a dielectric, sail on sunlight and find the wavelength that makes the sky bluer.
+- **Three hands-on experiments**:
+  - Gauss’s law checked by Monte Carlo flux through a cube;
+  - Laplace’s equation relaxed on finer and finer grids;
+  - a cyclotron orbit stepped by forward Euler, which gains energy, and by the Boris method, which does not.
+- **Verified independently.** The checker recomputes all 115 numeric answers, 42 prose statements, 127 lab-game list items (106 by computation), every slider and every experiment model; 406 of 406 checks agree (`docs/verification/electromagnetism_check.py`; report `docs/verification/electromagnetism.md`).
+
+## 2.0.0-m32 — 2026-12-04 (Mathematical Modeling at the full standard)
+
+### Added
+- **Mathematical Modeling** is now a built-in course, with 6 units and 16 topics. It covers:
+  - the modelling cycle, estimation and units;
+  - dimensional analysis with the Buckingham π theorem, and scaling;
+  - difference equations, differential-equation models, and the phase plane;
+  - logistic growth with harvesting, predator–prey models and SIR models (purely mathematical);
+  - random walks and Monte Carlo, stochastic population models, and cellular automata and agent-based models;
+  - least-squares fitting, validation and model selection with AIC, and sensitivity analysis.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of Sayama’s *Introduction to the Modeling and Analysis of Complex Systems* (CC BY-NC-SA 3.0) or Chasnov’s *Mathematical Biology* (CC BY 3.0); topics with no matching chapter say so.
+- **16 lab games**. Among them: drop a stone for 3 seconds, tune a two-second pendulum, find the first period doubling, set a harvest quota, tune R₀, grow Rule 90 to eight live cells and decide whether an extra parameter is worth its AIC.
+- **Three hands-on experiments**:
+  - orbits and Lyapunov exponents of the logistic map from a fixed point to chaos;
+  - how far 2000 random walks spread compared with √n;
+  - how often a growing birth–death population still dies out, compared with μ/λ.
+- **Verified independently.** The checker recomputes all 80 numeric answers, 21 prose statements, 88 lab-game list items (75 by computation), every slider and every experiment model; 280 of 280 checks agree (`docs/verification/mathematical_modeling_check.py`; report `docs/verification/mathematical-modeling.md`).
+
 ## 2.0.0-m31 — 2026-12-04 (Optimization & Operations Research at the full standard)
 
 ### Added
