@@ -42,6 +42,7 @@ import { EinsteinRates, MorseLevels, RotationalThermometry } from './experiments
 import { AlphaTunnelling, DecayChain, TrackMomentum } from './experiments/np';
 import { ChainModes, DrudeDrift, IsingCurie } from './experiments/cmp';
 import { GradBDrift, MirrorLoss, PlasmaOscillation } from './experiments/pla';
+import { CasimirModes, KgPacket, ZeroDimPhi4 } from './experiments/qft';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1832,5 +1833,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the frequency.', 'Compare with the plasma frequency.', 'Repeat for other densities and plot.'],
     assumptions: ['Cold electrons (no thermal motion), so there is no Bohm–Gross shift or Landau damping; ions are a fixed uniform background.', 'Cloud-in-cell weighting and the grid field lower ω by about 0.1 %, and the leapfrog step raises it by up to 0.04 %.'],
     component: PlasmaOscillation,
+  }),
+  P({
+    id: 'kg-packet',
+    title: 'A Klein–Gordon Wave Packet on a Lattice',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Step a Klein–Gordon field on a 480-site lattice, time the energy centroid of a wave packet, and compare its speed with the group velocity at four masses.',
+    researchQuestion: 'How fast does a wave packet of a massive relativistic field travel, and how does a lattice change that speed?',
+    hypothesisPrompt: 'e.g. "Heavier fields will carry the packet more slowly, below the speed of light."',
+    independent: 'Field mass m (0, 0.25, 0.5 and 1 in lattice units).',
+    dependent: 'Speed of the energy centroid, and its ratio to the lattice group velocity.',
+    controlled: 'Wavenumber 0.5, Gaussian width 12 sites, lattice spacing 1, time step 0.2, 750 steps.',
+    procedure: ['Choose the method.', 'Read the packet speed.', 'Compare with the lattice group velocity.', 'Repeat for other masses and plot.'],
+    assumptions: ['A classical field on a one-dimensional lattice with fixed ends far from the packet; the field is not quantised.', 'The lattice and time step change the dispersion, so the packet follows the lattice group velocity, about 3 % below the continuum value at this wavenumber.'],
+    component: KgPacket,
+  }),
+  P({
+    id: 'casimir-modes',
+    title: 'The Casimir Energy from a Sum over Modes',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Sum the zero-point energies of a one-dimensional cavity’s modes with a cutoff, subtract the bulk part, and see the finite Casimir energy −π/24a emerge at four cutoffs.',
+    researchQuestion: 'Does a finite, cutoff-independent energy survive when the divergent zero-point energy of a cavity is regulated and its bulk part removed?',
+    hypothesisPrompt: 'e.g. "The remainder will settle to −π/24 however large the cutoff."',
+    independent: 'Cutoff Λ (5, 10, 20 and 40).',
+    dependent: 'Finite remainder of the regulated sum, and its ratio to −π/24.',
+    controlled: 'Massless scalar field, walls 1 unit apart, exponential cutoff e^(−ω/Λ), terms summed until negligible.',
+    procedure: ['Choose the method.', 'Read the Casimir energy.', 'Compare with −π/24a.', 'Repeat for other cutoffs and plot.'],
+    assumptions: ['A one-dimensional massless scalar with ideal walls; the electromagnetic Casimir effect between plates has a different coefficient.', 'The cutoff is exponential; at Λ = 5 the finite remainder still differs from −π/24 by about 2 %, a correction that falls as 1/Λ².'],
+    component: CasimirModes,
+  }),
+  P({
+    id: 'zero-dim-phi4',
+    title: 'Feynman Diagrams Against an Exact Answer',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Compute ⟨x²⟩ in zero-dimensional φ⁴ theory exactly by integration and compare it with its perturbation series to order 16 at four couplings.',
+    researchQuestion: 'How well does the Feynman-diagram series reproduce an exact answer, and where should it be cut off?',
+    hypothesisPrompt: 'e.g. "The series will improve up to some order and then get worse, sooner for larger λ."',
+    independent: 'Coupling λ (0.1, 0.2, 0.3 and 0.5).',
+    dependent: 'Exact ⟨x²⟩ and the order at which the partial sums come closest to it.',
+    controlled: 'Action x²/2 + λx⁴/24, Simpson’s rule with 4800 intervals on [−12, 12], series to order 16.',
+    procedure: ['Choose the method.', 'Read the exact ⟨x²⟩.', 'Find the best truncation order.', 'Repeat for other couplings and plot.'],
+    assumptions: ['A zero-dimensional toy: the same combinatorics as Feynman diagrams, but no spacetime, momenta or divergences.', 'Series coefficients are built from Gaussian moments in floating point, which stays accurate to order 16.'],
+    component: ZeroDimPhi4,
   }),
 ];

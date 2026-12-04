@@ -6,6 +6,7 @@ import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/exp
 import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
 import { drudeDrift, isingRun as cmpIsing, onsagerM, ringModes } from '../practicals/experiments/cmp';
 import { gradBDrift, mirrorRun, picRun } from '../practicals/experiments/pla';
+import { casimirSum, kgPacket, z0Run } from '../practicals/experiments/qft';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1146,5 +1147,23 @@ describe('plasma physics practicals', () => {
     const runs = [0.25, 1, 2.25, 4].map(picRun);
     for (const r of runs) expect(Math.abs(r.ratio - 1)).toBeLessThan(0.002);
     expect(runs[0].crossings).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('quantum field theory practicals', () => {
+  it('the lattice wave packet moves at the lattice group velocity', () => {
+    const runs = [0, 0.25, 0.5, 1].map(kgPacket);
+    for (const r of runs) expect(Math.abs(r.ratio - 1)).toBeLessThan(0.005);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].speed).toBeLessThan(runs[i - 1].speed);
+  });
+  it('the regulated mode sum leaves −π/24 once the bulk part is removed', () => {
+    const runs = [5, 10, 20, 40].map((L) => casimirSum(L));
+    for (const r of runs) expect(Math.abs(r.ratio - 1)).toBeLessThan(0.03);
+    expect(Math.abs(runs[3].ratio - 1)).toBeLessThan(0.001);
+  });
+  it('the diagram series is asymptotic, with the best order falling as λ grows', () => {
+    const runs = [0.1, 0.2, 0.3, 0.5].map(z0Run);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].best).toBeLessThan(runs[i - 1].best);
+    expect(runs[0].bestErr).toBeLessThan(1e-5);
   });
 });

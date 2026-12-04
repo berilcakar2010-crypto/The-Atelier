@@ -175,6 +175,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'gradb-drift': ['pla-u2-2-2', 'pla-u2-2-1'],
   'mirror-loss': ['pla-u2-2-3', 'pla-u2-2-1'],
   'plasma-oscillation': ['pla-u1-1-2', 'pla-u5-5-1'],
+  'kg-packet': ['qft-u1-1-1', 'qft-u2-2-1'],
+  'casimir-modes': ['qft-u2-2-1', 'qft-u5-5-1'],
+  'zero-dim-phi4': ['qft-u3-3-1', 'qft-u3-3-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

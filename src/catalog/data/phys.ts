@@ -195,6 +195,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'Quantised fields, Feynman diagrams and renormalisation.',
     units: ['Classical Field Theory', 'Canonical Quantisation', 'Interactions and Feynman Diagrams', 'Quantum Electrodynamics', 'Renormalisation'],
     rel: 'prerequisite:quantum-mechanics, prerequisite:special-relativity',
+    subjectId: 'qft',
   }),
   mod('quantum-information', 'Quantum Information', {
     kind: 'pathway',

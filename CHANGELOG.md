@@ -2,6 +2,27 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m42 — 2026-12-04 (Quantum Field Theory at the full standard)
+
+### Added
+- **Quantum Field Theory** is now a built-in course, with 5 units and 13 topics. It covers:
+  - Lagrangian field theory and the Klein–Gordon equation, and symmetries with Noether’s theorem;
+  - the free scalar field as oscillators, particles and Fock space, and causality and the propagator;
+  - the interaction picture and the S-matrix, Feynman rules, and cross-sections and decay rates;
+  - the Dirac equation, quantising the Dirac field, and QED processes;
+  - loops, divergences and regularisation, and running couplings and the renormalisation group.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of David Tong’s *Quantum Field Theory* notes or John Collins’ *Renormalization*, or section 9.1 of Arovas’ LibreTexts notes; topics with no matching title say so.
+- **13 lab games**. Among them: weigh a force carrier, feel the vacuum push, count the contractions, tilt the scattering angle, make muon pairs, find the critical dimension and run the strong coupling.
+- **Three hands-on experiments**:
+  - a Klein–Gordon wave packet on a 480-site lattice, timed by its energy centroid and compared with the lattice group velocity;
+  - the regulated zero-point energy of a cavity’s modes, with the cutoff-dependent bulk removed, approaching −π/24a;
+  - zero-dimensional φ⁴ theory, where the exact integral is compared with the divergent diagram series order by order.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 38 prose statements, the lab-game list items (10 by classification, the rest by computation), every slider and every experiment model; 247 of 247 checks agree (`docs/verification/quantum_field_theory_check.py`; report `docs/verification/quantum-field-theory.md`).
+
+### Fixed while writing
+- The muon-pair cross-section was given as 86.8 nb/(s/GeV²); integrating dσ/dΩ gives 86.85, so the note and the lab game now say 86.9.
+
 ## 2.0.0-m41 — 2026-12-04 (Plasma Physics at the full standard)
 
 ### Added
