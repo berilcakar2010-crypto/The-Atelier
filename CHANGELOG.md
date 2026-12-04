@@ -2,6 +2,24 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m31 — 2026-12-04 (Optimization & Operations Research at the full standard)
+
+### Added
+- **Optimization & Operations Research** is now a built-in course, with 5 units and 14 topics. It covers:
+  - decision variables, constraints and objective functions;
+  - the geometry of linear programs, the simplex method, duality and sensitivity analysis;
+  - integer programming with branch and bound, shortest paths and maximum flows;
+  - convex sets and functions and the KKT conditions;
+  - gradient descent, stochastic gradient descent, and queues and simulation.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of Griffin’s *Linear Programming* lecture notes (CC BY-NC-SA 3.0 US), *Applied Combinatorics* (CC BY-SA 4.0) or Siegrist’s *Random* (CC BY 2.0); topics with no matching section say so.
+- **14 lab games**. Among them: tilt the profit line until two vertices tie, run the ratio test, slide along the dual to its minimum, buy more of a resource inside its range, widen a network outlet, find the edge of convexity and choose the best gradient-descent step.
+- **Three hands-on experiments**:
+  - branch and bound against the LP bound and the greedy answer on knapsacks of 10 to 25 items;
+  - minibatch size and the noise floor of stochastic gradient descent;
+  - a newsvendor solved by simulation and by the critical ratio.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 39 prose statements, 78 lab-game list items (64 by computation), every slider and every experiment model; 277 of 277 checks agree (`docs/verification/optimization_check.py`; report `docs/verification/optimization.md`).
+
 ## 2.0.0-m30 — 2026-12-04 (Numerical Analysis at the full standard)
 
 ### Added

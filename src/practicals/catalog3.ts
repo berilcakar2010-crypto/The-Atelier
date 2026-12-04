@@ -31,6 +31,7 @@ import { CheegerCycles, GiantComponent, GreedyMatching } from './experiments/agt
 import { BinomialPower, IntervalCoverage, UniformEstimators } from './experiments/ms';
 import { BrownianMaximum, QueueSimulation, UnfavourableGame } from './experiments/sp';
 import { RootRace, RungeNodes, StiffStep } from './experiments/na';
+import { KnapsackBound, NewsvendorSim, SgdBatch } from './experiments/or';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1321,5 +1322,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Run both Euler methods.', 'Read log₁₀ of the explicit error.', 'Read the implicit error.', 'Repeat for other steps and plot.'],
     assumptions: ['The exact solution is (2500 cos t + 50 sin t − 2500 e^(−50t))/2501.', 'At h = 0.04 the explicit factor is exactly −1, so the initial transient never decays.'],
     component: StiffStep,
+  }),
+  /* ---------------- Mathematics: Optimization & Operations Research ---------------- */
+  P({
+    id: 'knapsack-bound',
+    title: 'Branch and Bound on a Knapsack',
+    discipline: 'Mathematics',
+    emblem: 'gear',
+    summary: 'Solve seeded 0/1 knapsacks with 10, 15, 20 and 25 items exactly by branch and bound, and compare the optimum with the LP-relaxation bound, the greedy answer and the number of nodes visited.',
+    researchQuestion: 'How tight is the LP bound on a knapsack, and how much of the search tree does branch and bound need?',
+    hypothesisPrompt: 'e.g. "The LP bound will be within a few per cent of the optimum, so branch and bound will visit only a tiny part of the 2ⁿ subsets."',
+    independent: 'Number of items n (10, 15, 20, 25).',
+    dependent: 'The optimum, the LP bound, the greedy value, the integrality gap and the nodes visited.',
+    controlled: 'Seeded weights 5–30 and values 10–50; capacity half the total weight; the same branching rule.',
+    procedure: ['Choose the method.', 'Run branch and bound and read the optimum.', 'Compute the integrality gap.', 'Repeat for other sizes and plot the nodes visited.'],
+    assumptions: ['The optimum is confirmed independently by dynamic programming over capacities.', 'Branch and bound takes items in order of value per weight and the “take” branch first.'],
+    component: KnapsackBound,
+  }),
+  P({
+    id: 'sgd-batch',
+    title: 'Minibatch Size in Stochastic Gradient Descent',
+    discipline: 'Mathematics',
+    emblem: 'gear',
+    summary: 'Fit a line to 100 seeded points by stochastic gradient descent with batches of 1, 4, 16 and 64, averaging the excess loss over 20 runs, and see the noise floor fall as the batch grows.',
+    researchQuestion: 'How does the batch size affect how close constant-step SGD gets to the least-squares solution?',
+    hypothesisPrompt: 'e.g. "The leftover loss will fall roughly in proportion to 1/b."',
+    independent: 'Batch size b (1, 4, 16, 64).',
+    dependent: 'The mean excess loss over the least-squares line after 300 steps.',
+    controlled: 'Data set, step size 0.5, 300 steps, start (0, 0), 20 seeds per batch size.',
+    procedure: ['Choose the method.', 'Run SGD and read log₁₀ of the excess loss.', 'Compare with batch size 1.', 'Repeat for other batch sizes and plot.'],
+    assumptions: ['Batches are drawn with replacement.', 'The least-squares line is computed exactly from the normal equations.'],
+    component: SgdBatch,
+  }),
+  P({
+    id: 'newsvendor-sim',
+    title: 'The Newsvendor by Simulation',
+    discipline: 'Mathematics',
+    emblem: 'gear',
+    summary: 'Simulate 2000 days of uniform demand, find the order quantity with the highest mean profit for unit costs 8, 6, 4 and 2, and compare it with the critical-ratio rule.',
+    researchQuestion: 'Does a simulation find the same best order as the critical-ratio formula, and how does the order depend on cost?',
+    hypothesisPrompt: 'e.g. "The best order will fall as the cost rises, close to 50 + 100 × (10 − c)/10."',
+    independent: 'Unit cost c (8, 6, 4, 2), with price 10.',
+    dependent: 'The simulated best order, the theoretical order Q*, and their profits.',
+    controlled: 'The same 2000 seeded demands for every order and cost; orders from 50 to 150.',
+    procedure: ['Choose the method.', 'Run the simulation and read the best order.', 'Apply the critical ratio.', 'Repeat for other costs and plot.'],
+    assumptions: ['Demand is uniform on [50, 150]; unsold units are worthless and there is no penalty for shortage beyond lost profit.', 'Common random numbers: every order is scored on the same demands.'],
+    component: NewsvendorSim,
   }),
 ];

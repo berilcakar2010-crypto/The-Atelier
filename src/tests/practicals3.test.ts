@@ -32,6 +32,7 @@ import { bipartiteGraph, cheegerRatio, cycleData, greedyMatching, largestShare, 
 import { binomPower, coverage, POWER_CUT, POWER_N, uniformMse } from '../practicals/experiments/ms';
 import { edgeRuinDuration, edgeRuinExact, edgeRuinSim, queueSim, queueTheory, reflectionExact, shareAbove } from '../practicals/experiments/sp';
 import { RACE_ROOT, rootRace, rungeError, rungeNodes, stiffEuler, stiffExact } from '../practicals/experiments/na';
+import { knapInstance, knapSolve, newsvendor, sgdMeanExcess, sgdRun } from '../practicals/experiments/or';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -880,5 +881,34 @@ describe('numerical analysis practicals race root finders, interpolate Runge’s
     expect(stiffEuler(0.05).errEx).toBeGreaterThan(1000);
     for (const h of [0.01, 0.025, 0.04, 0.05]) expect(stiffEuler(h).errIm).toBeLessThan(5e-4);
     expect(stiffExact(0)).toBeCloseTo(0, 12);
+  });
+});
+
+describe('optimization practicals bound a knapsack, batch SGD and simulate a newsvendor', () => {
+  it('branch and bound matches dynamic programming between the greedy value and the LP bound', () => {
+    for (const n of [10, 15, 20, 25]) {
+      const k = knapInstance(n);
+      const r = knapSolve(k);
+      expect(r.bb).toBe(r.opt);
+      expect(r.greedy).toBeLessThanOrEqual(r.opt);
+      expect(r.lp).toBeGreaterThanOrEqual(r.opt);
+      expect(r.nodes).toBeLessThan(2 ** (n + 1));
+      expect(r.nodes).toBeLessThanOrEqual(110);
+    }
+  });
+  it('larger batches leave a smaller excess loss', () => {
+    const ex = [1, 4, 16, 64].map(sgdMeanExcess);
+    for (let i = 1; i < 4; i++) expect(ex[i]).toBeLessThan(ex[i - 1]);
+    expect(sgdRun(1, 0).excess).toBeGreaterThan(0);
+    for (const e of ex) expect(Math.log10(e)).toBeGreaterThan(-4.5);
+    expect(Math.log10(ex[0])).toBeLessThan(-1);
+  });
+  it('the simulated best order is within 3 of the critical-ratio order', () => {
+    for (const c of [8, 6, 4, 2]) {
+      const r = newsvendor(c);
+      expect(r.qstar).toBeCloseTo(50 + 10 * (10 - c), 12);
+      expect(Math.abs(r.qsim - r.qstar)).toBeLessThanOrEqual(3);
+      expect(Math.abs(r.simProfit - r.expProfit) / r.expProfit).toBeLessThan(0.03);
+    }
   });
 });

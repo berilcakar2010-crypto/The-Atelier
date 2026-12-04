@@ -331,6 +331,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   appl('optimization', 'Optimization & Operations Research', {
     lv: 'UAG',
+    subjectId: 'or',
     sum: 'Formulating and solving optimisation problems: linear, integer, convex and nonlinear programming.',
     units: [
       'Modelling Decisions :: Decision variables and constraints; Objective functions',

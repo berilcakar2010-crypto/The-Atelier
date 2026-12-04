@@ -142,6 +142,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'root-race': ['na-u2-2-5', 'na-u2-2-1', 'na-u2-2-3'],
   'runge-nodes': ['na-u3-3-4', 'na-u3-3-1'],
   'stiff-step': ['na-u6-6-3', 'na-u6-6-1'],
+  'knapsack-bound': ['or-u3-3-1'],
+  'sgd-batch': ['or-u5-5-2', 'or-u5-5-1'],
+  'newsvendor-sim': ['or-u5-5-3', 'or-u1-1-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {
