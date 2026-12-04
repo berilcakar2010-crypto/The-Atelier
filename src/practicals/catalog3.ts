@@ -30,6 +30,7 @@ import { DerangementCount, No11Strings, SpanningTrees } from './experiments/dm';
 import { CheegerCycles, GiantComponent, GreedyMatching } from './experiments/agt';
 import { BinomialPower, IntervalCoverage, UniformEstimators } from './experiments/ms';
 import { BrownianMaximum, QueueSimulation, UnfavourableGame } from './experiments/sp';
+import { RootRace, RungeNodes, StiffStep } from './experiments/na';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1275,5 +1276,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Build the paths and record their maxima.', 'Read the share reaching a.', 'Subtract the reflection value.', 'Repeat for other a and plot.'],
     assumptions: ['Checking only the 500 grid times misses short excursions, so shares run slightly below the continuous value.', 'The share has a standard error of about 0.01.'],
     component: BrownianMaximum,
+  }),
+  P({
+    id: 'root-race',
+    title: 'A Race Between Root Finders',
+    discipline: 'Mathematics',
+    emblem: 'gear',
+    summary: 'Run bisection, the secant method and Newton’s method on x³ − 2x − 5 until each meets a tolerance of 10⁻², 10⁻⁴, 10⁻⁸ or 10⁻¹², and count their iterations.',
+    researchQuestion: 'How does the number of iterations grow with the accuracy demanded, for linear, superlinear and quadratic methods?',
+    hypothesisPrompt: 'e.g. "Bisection’s count grows in proportion to the digits; Newton’s barely grows."',
+    independent: 'Tolerance 10^(−d), d = 2, 4, 8, 12.',
+    dependent: 'Iterations for each method, next to ⌈d log₂ 10⌉ for bisection.',
+    controlled: 'The same function, bracket [2, 3] and starts (3 for Newton; 2 and 3 for the secant method) in double precision.',
+    procedure: ['Choose the method.', 'Run the three root finders.', 'Read the bisection count.', 'Divide it by Newton’s count.', 'Repeat for other tolerances and plot.'],
+    assumptions: ['Newton and secant stop when the step is below the tolerance, bisection when the bracket is; the final errors are reported to show all three met it.', 'At 10⁻¹² round-off is still far below the tolerance.'],
+    component: RootRace,
+  }),
+  P({
+    id: 'runge-nodes',
+    title: 'Runge’s Phenomenon and Chebyshev Nodes',
+    discipline: 'Mathematics',
+    emblem: 'gear',
+    summary: 'Interpolate 1/(1 + 25x²) on [−1, 1] at equally spaced and at Chebyshev nodes for degrees 4, 8, 12 and 16, and measure the largest error on 1001 points.',
+    researchQuestion: 'Does raising the degree of an interpolating polynomial always improve it?',
+    hypothesisPrompt: 'e.g. "With equal spacing the error grows with degree; with Chebyshev nodes it falls."',
+    independent: 'Degree n (4, 8, 12, 16) and the node set.',
+    dependent: 'The maximum error over 1001 equally spaced points, for both node sets.',
+    controlled: 'The same function, interval and evaluation grid; the barycentric formula in double precision.',
+    procedure: ['Choose the method.', 'Build both interpolants.', 'Read the equispaced error.', 'Divide by the Chebyshev error.', 'Repeat for other degrees and plot.'],
+    assumptions: ['A 1001-point grid can miss the exact peak slightly, so values are lower bounds on the true maximum.', 'At these degrees round-off is negligible next to the interpolation error.'],
+    component: RungeNodes,
+  }),
+  P({
+    id: 'stiff-step',
+    title: 'Explicit and Implicit Euler on a Stiff Equation',
+    discipline: 'Mathematics',
+    emblem: 'gear',
+    summary: 'Solve y′ = −50(y − cos t), y(0) = 0, to t = 1 with explicit and implicit Euler at steps 0.01, 0.025, 0.04 and 0.05, and compare both with the exact solution.',
+    researchQuestion: 'Why does explicit Euler fail on a stiff equation at step sizes that are accurate enough for the solution?',
+    hypothesisPrompt: 'e.g. "Above h = 0.04 explicit Euler blows up while implicit Euler stays accurate."',
+    independent: 'Step size h (0.01, 0.025, 0.04, 0.05).',
+    dependent: 'The error at t = 1 of each method against the exact solution.',
+    controlled: 'The same equation, initial value and end time; double precision.',
+    procedure: ['Choose the method.', 'Run both Euler methods.', 'Read log₁₀ of the explicit error.', 'Read the implicit error.', 'Repeat for other steps and plot.'],
+    assumptions: ['The exact solution is (2500 cos t + 50 sin t − 2500 e^(−50t))/2501.', 'At h = 0.04 the explicit factor is exactly −1, so the initial transient never decays.'],
+    component: StiffStep,
   }),
 ];

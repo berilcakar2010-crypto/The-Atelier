@@ -2,6 +2,26 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m30 — 2026-12-04 (Numerical Analysis at the full standard)
+
+### Added
+- **Numerical Analysis** is now a built-in course, with 7 units and 28 topics. It covers:
+  - floating-point arithmetic, round-off and truncation error, conditioning and stability, and error propagation;
+  - bisection, fixed-point iteration, Newton’s and the secant method, and orders of convergence;
+  - polynomial interpolation in Lagrange and Newton form, cubic splines, and Runge’s phenomenon with Chebyshev nodes;
+  - finite differences, the trapezoidal and Simpson’s rules, Gaussian quadrature and Richardson extrapolation;
+  - Gaussian elimination with pivoting, Jacobi and Gauss–Seidel iterations, and power and inverse iteration;
+  - Euler’s and Runge–Kutta methods, stiffness and implicit methods, and adaptive step size;
+  - gradient descent, Newton’s method for optimisation, line searches and convergence rates.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites named sections of Kaw’s *Numerical Methods with Applications* (CC BY-NC-SA 4.0), Driscoll and Braun’s *Fundamentals of Numerical Computation* or Persson et al.’s *Programming for Mathematical Applications*.
+- **28 lab games**. Among them: find the step where round-off meets truncation, tune a fixed-point iteration to Newton speed, aim a Newton tangent, crowd Chebyshev nodes towards the ends, place the two Gauss nodes, choose a shift for inverse iteration, balance explicit Euler on the edge of stability and find the best gradient-descent step.
+- **Three hands-on experiments**:
+  - bisection, the secant method and Newton’s method racing to tolerances from 10⁻² to 10⁻¹²;
+  - the Runge function interpolated at equispaced and Chebyshev nodes up to degree 16;
+  - explicit and implicit Euler on a stiff equation, against its exact solution.
+- **Verified independently.** The checker recomputes all 140 numeric answers, 81 prose statements, 153 lab-game list items (117 by computation), every slider and every experiment model; 495 of 495 checks agree (`docs/verification/numerical_analysis_check.py`; report `docs/verification/numerical-analysis.md`).
+
 ## 2.0.0-m29 — 2026-12-04 (Stochastic Processes at the full standard)
 
 ### Added

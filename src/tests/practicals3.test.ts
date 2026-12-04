@@ -31,6 +31,7 @@ import { countDerangements, countNo11, countSpanningTrees, no11Ratio, PHI as GOL
 import { bipartiteGraph, cheegerRatio, cycleData, greedyMatching, largestShare, maximumMatching, zeta } from '../practicals/experiments/agt';
 import { binomPower, coverage, POWER_CUT, POWER_N, uniformMse } from '../practicals/experiments/ms';
 import { edgeRuinDuration, edgeRuinExact, edgeRuinSim, queueSim, queueTheory, reflectionExact, shareAbove } from '../practicals/experiments/sp';
+import { RACE_ROOT, rootRace, rungeError, rungeNodes, stiffEuler, stiffExact } from '../practicals/experiments/na';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -850,5 +851,34 @@ describe('stochastic processes practicals simulate ruin, a queue and Brownian ma
   it('about twice as many Brownian paths touch a level as end above it', () => {
     for (const a of [0.5, 1, 1.5, 2]) expect(Math.abs(shareAbove(a) - reflectionExact(a))).toBeLessThan(0.03);
     expect(reflectionExact(1)).toBeCloseTo(0.3173, 4);
+  });
+});
+
+describe('numerical analysis practicals race root finders, interpolate Runge’s function and step a stiff equation', () => {
+  it('bisection needs ⌈d log₂ 10⌉ halvings while Newton and secant need a handful', () => {
+    for (const d of [2, 4, 8, 12]) {
+      const r = rootRace(d);
+      expect(r.bisect).toBe(Math.ceil(d * Math.log2(10)));
+      expect(r.newton).toBeLessThanOrEqual(6);
+      expect(r.secant).toBeLessThanOrEqual(7);
+      expect(Math.max(r.errB, r.errN, r.errS)).toBeLessThan(10 ** -d);
+    }
+    expect(Math.abs(RACE_ROOT ** 3 - 2 * RACE_ROOT - 5)).toBeLessThan(1e-12);
+  });
+  it('equispaced errors grow with degree while Chebyshev errors fall', () => {
+    const eq = [4, 8, 12, 16].map((n) => rungeError(n, 'equi'));
+    const ch = [4, 8, 12, 16].map((n) => rungeError(n, 'cheb'));
+    for (let i = 1; i < 4; i++) {
+      expect(eq[i]).toBeGreaterThan(eq[i - 1]);
+      expect(ch[i]).toBeLessThan(ch[i - 1]);
+    }
+    expect(eq[3]).toBeGreaterThan(14);
+    expect(rungeNodes(2, 'cheb')[0]).toBeCloseTo(Math.sqrt(3) / 2, 12);
+  });
+  it('explicit Euler blows up past h = 0.04 while implicit Euler stays accurate', () => {
+    expect(stiffEuler(0.01).errEx).toBeLessThan(1e-4);
+    expect(stiffEuler(0.05).errEx).toBeGreaterThan(1000);
+    for (const h of [0.01, 0.025, 0.04, 0.05]) expect(stiffEuler(h).errIm).toBeLessThan(5e-4);
+    expect(stiffExact(0)).toBeCloseTo(0, 12);
   });
 });

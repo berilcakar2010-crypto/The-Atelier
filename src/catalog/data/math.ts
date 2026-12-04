@@ -316,6 +316,7 @@ export const MATH_COURSES: CatalogCourse[] = [
   }),
   appl('numerical-analysis', 'Numerical Analysis', {
     lv: 'UA',
+    subjectId: 'na',
     sum: 'Algorithms for continuous mathematics and how their errors behave.',
     units: [
       'Error and Floating Point :: Floating-point arithmetic; Round-off and truncation error; Conditioning and stability; Error propagation',
