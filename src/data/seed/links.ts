@@ -148,6 +148,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'logistic-map-orbits': ['mod-u3-3-1'],
   'random-walk-spread': ['mod-u5-5-1'],
   'birth-death-extinction': ['mod-u5-5-2'],
+  'laplace-relaxation': ['em-u3-3-2'],
+  'cyclotron-orbit': ['em-u4-4-1'],
+  'gauss-flux-mc': ['em-u2-2-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

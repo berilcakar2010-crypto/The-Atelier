@@ -2,6 +2,26 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m33 — 2026-12-04 (Electromagnetism at the full standard)
+
+### Added
+- **Electromagnetism** is now a built-in course, with 7 units and 23 topics. It covers:
+  - Coulomb’s law, fields of continuous distributions, field lines and flux;
+  - Gauss’s law in integral and differential form, with symmetric charge distributions;
+  - the potential, Poisson’s and Laplace’s equations, conductors and capacitance;
+  - the Lorentz force, the Biot–Savart and Ampère laws, and the vector potential;
+  - Faraday’s law, inductance and magnetic energy;
+  - the displacement current, Maxwell’s equations in vacuum and matter, and conservation laws;
+  - the wave equation, plane waves and polarisation, the energy and momentum of light, and radiation.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of OpenStax *University Physics Volume 2* (CC BY 4.0) or Ellingson’s *Electromagnetics I* (CC BY-SA 4.0); topics with no matching chapter say so.
+- **23 lab games**. Among them: find a ring’s peak field, turn a window in a field, relax a grid to 30 V, bend a proton into a 5 cm circle, wind a solenoid, tune a radio, slow light in a dielectric, sail on sunlight and find the wavelength that makes the sky bluer.
+- **Three hands-on experiments**:
+  - Gauss’s law checked by Monte Carlo flux through a cube;
+  - Laplace’s equation relaxed on finer and finer grids;
+  - a cyclotron orbit stepped by forward Euler, which gains energy, and by the Boris method, which does not.
+- **Verified independently.** The checker recomputes all 115 numeric answers, 42 prose statements, 127 lab-game list items (106 by computation), every slider and every experiment model; 406 of 406 checks agree (`docs/verification/electromagnetism_check.py`; report `docs/verification/electromagnetism.md`).
+
 ## 2.0.0-m32 — 2026-12-04 (Mathematical Modeling at the full standard)
 
 ### Added

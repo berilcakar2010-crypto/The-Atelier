@@ -34,6 +34,7 @@ import { edgeRuinDuration, edgeRuinExact, edgeRuinSim, queueSim, queueTheory, re
 import { RACE_ROOT, rootRace, rungeError, rungeNodes, stiffEuler, stiffExact } from '../practicals/experiments/na';
 import { knapInstance, knapSolve, newsvendor, sgdMeanExcess, sgdRun } from '../practicals/experiments/or';
 import { birthDeath, logisticOrbit, walkSpread } from '../practicals/experiments/mod';
+import { cubeFlux, orbitGain, relaxGrid } from '../practicals/experiments/em';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -927,5 +928,26 @@ describe('modelling practicals iterate the logistic map, spread random walks and
   });
   it('the extinct fraction is close to μ/λ', () => {
     for (const mu of [0.2, 0.4, 0.6, 0.8]) expect(Math.abs(birthDeath(mu).frac - mu)).toBeLessThan(0.02);
+  });
+});
+
+describe('electromagnetism practicals relax Laplace’s equation, step a cyclotron orbit and estimate flux', () => {
+  it('relaxation converges to the symmetric centre value 25 V, with sweeps growing with the grid', () => {
+    const runs = [9, 17, 25, 33].map(relaxGrid);
+    for (const g of runs) expect(Math.abs(g.centre - 25)).toBeLessThan(0.05);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].sweeps).toBeGreaterThan(runs[i - 1].sweeps);
+  });
+  it('Euler gains speed by (1 + (2π/N)²)^(N/2) while Boris keeps it', () => {
+    for (const n of [20, 50, 100, 200]) {
+      const o = orbitGain(n);
+      expect(o.euler / (1 + ((2 * Math.PI) / n) ** 2) ** (n / 2)).toBeCloseTo(1, 9);
+      expect(Math.abs(o.boris - 1)).toBeLessThan(1e-9);
+    }
+  });
+  it('the flux through the cube is 1 inside and 0 outside, within 3 standard errors', () => {
+    for (const s of [0, 0.25, 0.75, 1.25]) {
+      const f = cubeFlux(s);
+      expect(Math.abs(f.flux - (s < 0.5 ? 1 : 0))).toBeLessThan(3 * f.se);
+    }
   });
 });

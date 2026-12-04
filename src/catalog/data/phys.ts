@@ -84,6 +84,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   cl('electromagnetism', 'Electromagnetism', {
     lv: 'UA',
+    subjectId: 'em',
     sum: 'Electrostatics, magnetostatics and electrodynamics culminating in Maxwell’s equations and electromagnetic waves.',
     units: [
       'Electric Fields :: Coulomb’s law; Field of continuous distributions; Field lines and flux',

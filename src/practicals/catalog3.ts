@@ -33,6 +33,7 @@ import { BrownianMaximum, QueueSimulation, UnfavourableGame } from './experiment
 import { RootRace, RungeNodes, StiffStep } from './experiments/na';
 import { KnapsackBound, NewsvendorSim, SgdBatch } from './experiments/or';
 import { BirthDeathExtinction, LogisticMapOrbits, RandomWalkSpread } from './experiments/mod';
+import { CyclotronOrbit, GaussFluxMc, LaplaceRelaxation } from './experiments/em';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1415,5 +1416,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the fraction extinct.', 'Compare with μ/λ.', 'Repeat for other death rates and plot.'],
     assumptions: ['Only the sequence of births and deaths matters for extinction, so event times are not simulated.', 'From 100 individuals the chance of later extinction, (μ/λ)¹⁰⁰, is negligible.'],
     component: BirthDeathExtinction,
+  }),
+  /* ---------------- Physics: Electromagnetism ---------------- */
+  P({
+    id: 'gauss-flux-mc',
+    title: 'Gauss’s Law by Monte Carlo',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Estimate the flux of a point charge through a cube by sampling 20 000 seeded points on its surface, with the charge at the centre, inside off-centre, and outside.',
+    researchQuestion: 'Does the flux through a closed surface depend on where the charge sits, or only on whether it is enclosed?',
+    hypothesisPrompt: 'e.g. "The flux will be q/ε₀ for every position inside and zero for every position outside."',
+    independent: 'Charge position s along the x-axis (0, 0.25, 0.75, 1.25; the face is at 0.5).',
+    dependent: 'The estimated flux in units of q/ε₀ and its standard error.',
+    controlled: 'A cube of side 1, 20 000 surface points per estimate, seeded generator.',
+    procedure: ['Choose the method.', 'Read the flux estimate.', 'Compare with Gauss’s law in standard errors.', 'Repeat for other positions and plot.'],
+    assumptions: ['Points are spread uniformly over the six faces.', 'The estimate has sampling error; agreement means within a few standard errors.'],
+    component: GaussFluxMc,
+  }),
+  P({
+    id: 'laplace-relaxation',
+    title: 'Relaxing Laplace’s Equation',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Solve Laplace’s equation in a square with one edge at 100 V by repeated neighbour averaging on grids from 9 × 9 to 33 × 33, and see how the number of sweeps grows.',
+    researchQuestion: 'How does the work needed to relax Laplace’s equation grow as the grid is refined?',
+    hypothesisPrompt: 'e.g. "Doubling the grid size will need about four times as many sweeps."',
+    independent: 'Grid size n × n (9, 17, 25, 33).',
+    dependent: 'Sweeps until no value changes by 10⁻⁴ V, and the centre potential.',
+    controlled: 'Top edge 100 V, other edges 0 V, Jacobi updates, the same stopping rule.',
+    procedure: ['Choose the method.', 'Read the centre potential.', 'Divide the sweeps by (n − 1)².', 'Repeat for other grids and plot.'],
+    assumptions: ['The stopping rule leaves a small error, which is why the centre is slightly below 25 V.', 'Jacobi iteration is the simplest, slowest relaxation; faster methods exist.'],
+    component: LaplaceRelaxation,
+  }),
+  P({
+    id: 'cyclotron-orbit',
+    title: 'Stepping a Cyclotron Orbit',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Step a proton around one orbit in a 0.5 T field with 20 to 200 steps, by forward Euler and by the Boris rotation, and watch Euler create energy the magnetic force never supplies.',
+    researchQuestion: 'Does a simple numerical method respect the fact that a magnetic force does no work?',
+    hypothesisPrompt: 'e.g. "Euler’s speed will grow, less so with more steps, while Boris keeps it fixed."',
+    independent: 'Steps per orbit N (20, 50, 100, 200).',
+    dependent: 'Final speed as a multiple of the starting speed, for each method.',
+    controlled: 'Proton, 10⁵ m/s, 0.5 T, one cyclotron period.',
+    procedure: ['Choose the method.', 'Read Euler’s speed gain.', 'Read the Boris speed.', 'Repeat for other N and plot.'],
+    assumptions: ['Non-relativistic motion in a uniform field.', 'Only the velocity is stepped; the speed alone measures the energy error.'],
+    component: CyclotronOrbit,
   }),
 ];
