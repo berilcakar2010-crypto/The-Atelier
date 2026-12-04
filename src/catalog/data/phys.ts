@@ -99,6 +99,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
   }),
   cl('thermodynamics', 'Thermodynamics', {
     lv: 'UA',
+    subjectId: 'thermo',
     sum: 'The laws of thermodynamics, entropy, free energy and heat engines.',
     units: [
       'Thermodynamic Laws :: Temperature and the zeroth law; First law, work and heat; Second law; Third law',

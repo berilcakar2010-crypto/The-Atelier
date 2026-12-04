@@ -2,6 +2,24 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m34 — 2026-12-04 (Thermodynamics at the full standard)
+
+### Added
+- **Thermodynamics** is now a built-in course, with 5 units and 15 topics. It covers:
+  - temperature and the zeroth law, the first law with work and heat, the second law and the third law;
+  - Clausius’s definition of entropy, entropy changes, and irreversibility with lost work;
+  - the Helmholtz and Gibbs free energies, Maxwell relations and the chemical potential;
+  - the Carnot cycle, refrigerators and heat pumps, and the Otto, Brayton and other real cycles;
+  - phase diagrams with the phase and lever rules, and the Clausius–Clapeyron equation.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of OpenStax *University Physics Volume 2* (CC BY 4.0) or Tatum’s *Heat and Thermodynamics* (CC BY-NC 4.0); topics with no matching chapter say so.
+- **15 lab games**. Among them: calibrate a gas thermometer, find the reservoir for 60 % efficiency, melt 500 J/K of ice, find where ice gives way, set an equilibrium constant to 1000, choose an Otto compression ratio and boil water at 120 °C in a pressure cooker.
+- **Three hands-on experiments**:
+  - heating through a ladder of 1 to 20 reservoirs, with the entropy generated falling as 1/N;
+  - a Carnot cycle of an ideal gas integrated stroke by stroke;
+  - the latent heat of water recovered from noisy vapour pressures by a Clausius–Clapeyron fit.
+- **Verified independently.** The checker recomputes all 75 numeric answers, 69 prose statements, the lab-game list items (25 by classification, the rest by computation), every slider and every experiment model; 311 of 311 checks agree (`docs/verification/thermodynamics_check.py`; report `docs/verification/thermodynamics.md`).
+
 ## 2.0.0-m33 — 2026-12-04 (Electromagnetism at the full standard)
 
 ### Added

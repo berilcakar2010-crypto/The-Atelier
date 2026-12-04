@@ -35,6 +35,7 @@ import { RACE_ROOT, rootRace, rungeError, rungeNodes, stiffEuler, stiffExact } f
 import { knapInstance, knapSolve, newsvendor, sgdMeanExcess, sgdRun } from '../practicals/experiments/or';
 import { birthDeath, logisticOrbit, walkSpread } from '../practicals/experiments/mod';
 import { cubeFlux, orbitGain, relaxGrid } from '../practicals/experiments/em';
+import { carnotCycle, ladder, vapourFit } from '../practicals/experiments/thermo';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
@@ -948,6 +949,33 @@ describe('electromagnetism practicals relax Laplace’s equation, step a cyclotr
     for (const s of [0, 0.25, 0.75, 1.25]) {
       const f = cubeFlux(s);
       expect(Math.abs(f.flux - (s < 0.5 ? 1 : 0))).toBeLessThan(3 * f.se);
+    }
+  });
+});
+
+describe('thermodynamics practicals climb a reservoir ladder, integrate a Carnot cycle and fit vapour pressures', () => {
+  it('entropy generated is positive and falls roughly as 1/N towards 41.67/N', () => {
+    const runs = [1, 2, 5, 20].map(ladder);
+    for (const l of runs) {
+      expect(l.gen).toBeGreaterThan(0);
+      expect(l.body).toBeCloseTo(1000 * Math.log(4 / 3), 9);
+    }
+    for (let i = 1; i < runs.length; i++) expect(runs[i].gen).toBeLessThan(runs[i - 1].gen);
+    expect(Math.abs(runs[3].scaled - 41.667)).toBeLessThan(0.5);
+  });
+  it('the integrated cycle reproduces the Carnot efficiency and Q_c/Q_h = T_c/T_h', () => {
+    for (const t of [400, 500, 600, 800]) {
+      const c = carnotCycle(t);
+      expect(c.e).toBeCloseTo(1 - 300 / t, 6);
+      expect(c.Qc / c.Qh).toBeCloseTo(300 / t, 6);
+      expect(c.Qh).toBeCloseTo(8.314 * t * Math.log(2), 3);
+    }
+  });
+  it('the fitted latent heat is exact without noise and within 3 standard errors with it', () => {
+    expect(vapourFit(0).L).toBeCloseTo(40.7, 9);
+    for (const s of [0.01, 0.03, 0.05]) {
+      const f = vapourFit(s);
+      expect(Math.abs(f.L - 40.7)).toBeLessThan(3 * f.seL);
     }
   });
 });
