@@ -88,6 +88,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     lv: 'AG',
     sum: 'Innate and adaptive immunity, antibodies, T cells, vaccines and immune disorders.',
     units: ['Innate Immunity', 'Antigens and Antibodies', 'B Cells and Humoral Immunity', 'T Cells and Cell-Mediated Immunity', 'Immunological Memory and Vaccines', 'Immune Disorders'],
+    subjectId: 'imm',
     rel: 'prerequisite:cell-biology, prerequisite:microbiology',
   }),
   bio('structural-biology', 'Structural Biology', {

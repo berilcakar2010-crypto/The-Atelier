@@ -2,6 +2,26 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m58 — 2026-12-05 (Immunology at the full standard)
+
+### Added
+- **Immunology** is now a built-in course, with 6 units and 13 topics; the catalog gives units only, so each has two topics and the unit on disorders a third:
+  - barriers and chemical defenses, and phagocytes, recognition and inflammation;
+  - antigens, epitopes and antibody structure, and affinity, avidity and binding assays;
+  - B cell development and the repertoire, and affinity maturation and class switching;
+  - MHC and antigen presentation, and T cell activation and effector function;
+  - memory and the secondary response, and vaccines, efficacy and coverage;
+  - hypersensitivities, autoimmunity and immunodeficiency, and transplantation and tumour immunology.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of OpenStax *Microbiology* (CC BY-NC-SA 4.0, as its preface states), chapters 17 to 20; the four topics with no matching section title say so.
+  - The clinical material is taught as mechanism with the numbers attached, and each of the three disorder notes says in its own text that it is not advice for any individual.
+- **13 lab games**: clear the airway, raise the temperature, convert the titre, fill the sites, build the repertoire, mutate the V region, load the groove, expand the clone, watch the titre fall, reach the threshold, cross-link the receptors, delete in the thymus and find a donor.
+- **Three hands-on experiments**:
+  - an ELISA titration of ten threefold dilutions in triplicate against eight blanks, fitted by least squares over a grid, at dissociation constants of 0.1 to 100 nM;
+  - sampling a model repertoire of 200 000 rearrangements at depths of 20 000 to 200 000 cells, read against the occupancy law;
+  - 100 replicate two-arm vaccine trials of 5000 people per arm, at true efficacies of 0 to 90 %.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 73 prose statements, the 53 lab-game list items (by classification or stated data), every slider and every experiment model; 302 of 302 checks agree (`docs/verification/immunology_check.py`; report `docs/verification/immunology.md`).
+
 ## 2.0.0-m57 — 2026-12-05 (Microbiology at the full standard)
 
 ### Added

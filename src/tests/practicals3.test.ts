@@ -20,6 +20,7 @@ import { bindRun, stepRun, walkRun } from '../practicals/experiments/cbio';
 import { driveRun, linkageRun, truncationRun } from '../practicals/experiments/ggen';
 import { clockRun, drifttRun, gradientRun } from '../practicals/experiments/dev';
 import { dilutionRun, fluctuationRun, oneStepRun } from '../practicals/experiments/micro';
+import { elisaRun, repertoireRun, trialRun, RP, VT } from '../practicals/experiments/imm';
 import { burstRun, qpcrRun, shotgunRun } from '../practicals/experiments/molb';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
@@ -1487,5 +1488,41 @@ describe('microbiology practicals', () => {
       expect(Math.abs(gs[i].p0Mu / mu - 1)).toBeLessThan(0.5);
       expect(Math.abs(gs[i].zero / (100 * Math.exp(-mu * N)) - 1)).toBeLessThan(0.3);
     }
+  });
+});
+
+describe('immunology practicals', () => {
+  it('recovers the dissociation constant from an ELISA titration', () => {
+    for (const kd of [0.1, 1, 10, 100]) {
+      const g = elisaRun(kd);
+      expect(Math.abs(g.fitKd / kd - 1), `kd ${kd}`).toBeLessThan(0.15);
+      expect(g.bSd).toBeGreaterThan(0);
+      expect(g.lodAbs).toBeGreaterThan(g.bMean);
+      expect(g.lodConc).toBeGreaterThan(0);
+      expect(g.lodConc).toBeLessThan(kd);
+    }
+  });
+  it('samples a repertoire along the occupancy law, with diminishing returns', () => {
+    const ns = [20000, 50000, 100000, 200000];
+    const gs = ns.map((n) => repertoireRun(n));
+    for (const [i, g] of gs.entries()) {
+      expect(Math.abs(g.distinct / g.expDistinct - 1), `n ${ns[i]}`).toBeLessThan(0.01);
+      expect(Math.abs(g.singles / g.expSingles - 1), `n ${ns[i]}`).toBeLessThan(0.02);
+      expect(g.distinct).toBeLessThanOrEqual(ns[i]);
+    }
+    expect(gs[3].distinct).toBeLessThan(2 * gs[2].distinct);
+    expect(gs[3].coverage).toBeLessThan(100 * (1 - Math.exp(-1)) + 1);
+    expect(RP.species).toBe(200000);
+  });
+  it('estimates vaccine efficacy with a scatter that grows with the efficacy', () => {
+    const ves = [0, 0.3, 0.6, 0.9];
+    const gs = ves.map((v) => trialRun(v));
+    for (const [i, g] of gs.entries()) {
+      expect(Math.abs(g.mean - 100 * ves[i]), `ve ${ves[i]}`).toBeLessThan(6);
+      expect(g.ests).toHaveLength(VT.trials);
+    }
+    expect(gs[0].power).toBeLessThan(10);
+    expect(gs[3].power).toBe(100);
+    expect(gs[3].sd).toBeLessThan(gs[0].sd);
   });
 });
