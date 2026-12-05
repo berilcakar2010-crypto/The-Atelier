@@ -2,6 +2,23 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m60 — 2026-12-05 (Synthetic Biology at the full standard)
+
+### Added
+- **Synthetic Biology** is now a built-in course, with 4 units and 9 topics; the catalog gives units only, so each has two and the unit on circuits three:
+  - parts, devices and assembly standards, and promoters, ribosome binding sites and expression strength;
+  - repression, Hill functions and the toggle switch, oscillators, delay and period, and noise, bursting and logic gates;
+  - pathway flux and stoichiometric balance, and yield, titre and productivity;
+  - containment, kill switches and escape rates, and governance, dual use and responsible design.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Sources are LibreTexts *Computational Biology: Genomes, Networks, and Evolution* (Kellis et al.; the book page states CC BY-NC-SA 4.0, its chapter pages none) and OpenStax *Microbiology* and *Biology 2e* (CC BY-NC-SA 4.0), cited by numbered chapter or section. Seven of the nine topics say in their references that their subject is not named in a title; the report explains why no better open source exists.
+- **9 lab games**: stock the registry, set the expression, sharpen the repression, time the ring, measure the burst, balance the carbon, cost the batch, contain the strain and screen the orders.
+- **Three hands-on experiments**:
+  - the symmetric toggle integrated from a 21 × 21 grid of starting points at α from 1.5 to 30, finding where one attractor becomes two;
+  - four thousand cells receiving geometrically distributed bursts of mean size 5 to 100, read against the Fano law;
+  - a chain of 3 to 12 reversible enzymes, each raised 1 % in turn, measuring flux control coefficients against the summation theorem.
+- **Verified independently.** The checker recomputes all 45 numeric answers, 63 prose statements, the 40 lab-game list items (by classification or stated data), every slider and every experiment model; 253 of 253 checks agree (`docs/verification/synthetic_biology_check.py`; report `docs/verification/synthetic-biology.md`).
+
 ## 2.0.0-m59 — 2026-12-05 (Structural Biology at the full standard)
 
 ### Added

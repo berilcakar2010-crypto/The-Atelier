@@ -104,6 +104,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     lv: 'GR',
     sum: 'Engineering biological systems: genetic parts, circuits and design principles.',
     units: ['Genetic Parts and Standards', 'Gene Circuits', 'Metabolic Engineering', 'Biosafety and Ethics'],
+    subjectId: 'synb',
     rel: 'prerequisite:molecular-biology, related:systems-biology',
   }),
   org('human-physiology', 'Human Physiology', {

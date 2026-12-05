@@ -22,6 +22,7 @@ import { clockRun, drifttRun, gradientRun } from '../practicals/experiments/dev'
 import { dilutionRun, fluctuationRun, oneStepRun } from '../practicals/experiments/micro';
 import { elisaRun, repertoireRun, trialRun, RP, VT } from '../practicals/experiments/imm';
 import { phaseRun, averageRun, modelRun, AV, HM } from '../practicals/experiments/strb';
+import { toggleScan, burstPopulation, controlRun, BU, FC } from '../practicals/experiments/synb';
 import { burstRun, qpcrRun, shotgunRun } from '../practicals/experiments/molb';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
@@ -1568,5 +1569,55 @@ describe('structural biology practicals', () => {
     expect(gs[0].within).toBeLessThan(90);
     expect(gs[3].within).toBeGreaterThan(99);
     expect(HM.atoms).toBe(400);
+  });
+});
+
+describe('synthetic biology practicals', () => {
+  it('finds one attractor below the critical alpha and two above it', () => {
+    const below = toggleScan(1.5);
+    expect(below.gap).toBeLessThan(1e-6);
+    expect(below.bistable).toBe(false);
+    for (const a of [2.5, 5, 30]) {
+      const g = toggleScan(a);
+      expect(g.bistable, `alpha ${a}`).toBe(true);
+      expect(g.gap, `alpha ${a}`).toBeGreaterThan(1);
+    }
+    // The gap widens with alpha.
+    expect(toggleScan(30).gap).toBeGreaterThan(toggleScan(5).gap);
+  });
+  it('places the symmetric fixed point where u + u^3 = alpha', () => {
+    for (const a of [1.5, 2.5, 5, 30]) {
+      const u = toggleScan(a).sym;
+      expect(u + u ** 3, `alpha ${a}`).toBeCloseTo(a, 8);
+    }
+    expect(toggleScan(30).sym).toBeCloseTo(3, 8);
+  });
+  it('gives a Fano factor of one plus the burst size', () => {
+    const bs = [5, 20, 50, 100];
+    const gs = bs.map((b) => burstPopulation(b));
+    for (const [i, g] of gs.entries()) {
+      expect(Math.abs(g.mean / g.meanTheory - 1), `b ${bs[i]}`).toBeLessThan(0.05);
+      expect(Math.abs(g.fano / g.fanoTheory - 1), `b ${bs[i]}`).toBeLessThan(0.1);
+      expect(g.cv, `b ${bs[i]}`).toBeGreaterThan(0);
+    }
+    // At a fixed burst count the mean grows with the burst size, and so does the Fano factor.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].fano, `step ${i}`).toBeGreaterThan(gs[i - 1].fano);
+    expect(BU.arrivals).toBe(5);
+  });
+  it('measures control coefficients that sum to one and match the resistance law', () => {
+    const ns = [3, 5, 8, 12];
+    for (const n of ns) {
+      const g = controlRun(n);
+      expect(g.measured).toHaveLength(n);
+      // The analytic shares sum to exactly one.
+      expect(g.predicted.reduce((s, x) => s + x, 0), `n ${n}`).toBeCloseTo(1, 10);
+      // The 1 % finite difference lands just under it.
+      expect(g.sum, `n ${n}`).toBeGreaterThan(0.98);
+      expect(g.sum, `n ${n}`).toBeLessThanOrEqual(1);
+      expect(g.worst, `n ${n}`).toBeLessThan(0.01);
+      expect(g.maxControl, `n ${n}`).toBeLessThan(1);
+      expect(g.flux, `n ${n}`).toBeGreaterThan(0);
+    }
+    expect(FC.spread).toBe(0.9);
   });
 });

@@ -56,6 +56,7 @@ import { KinesinSteps, MembraneWalk, ReceptorBinding } from './experiments/cbio'
 import { ClockWavefront, MorphogenGradient, NicheDrift } from './experiments/dev';
 import { ElisaCurve, RepertoireSampling, VaccineTrial } from './experiments/imm';
 import { PhaseSwap, ParticleAveraging, HomologyAccuracy } from './experiments/strb';
+import { ToggleBistability, BurstNoise, FluxControl } from './experiments/synb';
 import { FluctuationTest, OneStepGrowth, PlateCounts } from './experiments/micro';
 import { GeneDriveSpread, LinkagePower, TruncationSelection } from './experiments/ggen';
 import { QpcrCurve, ShotgunCoverage, TelegraphBursting } from './experiments/molb';
@@ -2620,5 +2621,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the expected shape of the fall.', 'Read the deviation at each identity.', 'Read the percentage within the cutoff.', 'Repeat and plot both against identity.'],
     assumptions: ['Error is isotropic and independent per atom, where a real model is accurate in its core and wrong in its loops.', 'The RMSD rule is an empirical fit to observed pairs, not a law.'],
     component: HomologyAccuracy,
+  }),
+  P({
+    id: 'toggle-switch-bistability',
+    title: 'Where the Switch Becomes a Switch',
+    discipline: 'Biology',
+    emblem: 'gear',
+    summary: 'Integrate the symmetric toggle from a grid of starting points and watch one attractor split into two as the promoter strength rises.',
+    researchQuestion: 'At what point does mutual repression stop being a dimmer and start being a switch?',
+    hypothesisPrompt: 'e.g. \u201cBelow a critical \u03b1 every starting point will reach the same state; above it they will split into two.\u201d',
+    independent: 'The dimensionless promoter strength \u03b1 (1.5, 2.5, 5 and 30).',
+    dependent: 'The span of the end states in u, the symmetric fixed point, and the share of starting points in which the first repressor wins.',
+    controlled: 'A Hill coefficient of 2, a 21 \u00d7 21 grid of starting points over 0 to 6 in each variable, forward Euler at a step of 0.005 for 40 000 steps.',
+    procedure: ['Choose the test.', 'Measure the separation of the end states.', 'Locate the symmetric fixed point.', 'Repeat at other \u03b1 and plot.'],
+    assumptions: ['The two arms are exactly symmetric and noise-free, where a real toggle is neither; a real circuit flips on its own at a finite rate.', 'The Hill form is a summary of binding and cooperativity, not a mechanism.'],
+    component: ToggleBistability,
+  }),
+  P({
+    id: 'burst-noise-fano',
+    title: 'Counting a Bursting Protein',
+    discipline: 'Biology',
+    emblem: 'gear',
+    summary: 'Build four thousand cells that receive protein in random bursts, and read the burst size straight off the variance.',
+    researchQuestion: 'How can a single snapshot of a population reveal that protein is made in bursts?',
+    hypothesisPrompt: 'e.g. \u201cThe variance divided by the mean will come out at one more than the burst size, whatever the mean is.\u201d',
+    independent: 'Mean burst size (5, 20, 50 and 100 proteins).',
+    dependent: 'Mean, variance, Fano factor and coefficient of variation across the population.',
+    controlled: 'Four thousand cells, a Poisson number of bursts with mean 5 per cell, geometrically distributed burst sizes, a fixed random seed.',
+    procedure: ['Choose what to measure.', 'Read the variance-to-mean ratio.', 'Read the coefficient of variation.', 'Repeat at other burst sizes and plot against 1 + b.'],
+    assumptions: ['Bursts arrive independently and their sizes are geometric, which is the standard two-state promoter model in its fast-switching limit.', 'Every cell is identical, so all the scatter here is intrinsic; a real population adds extrinsic variation on top.'],
+    component: BurstNoise,
+  }),
+  P({
+    id: 'flux-control-summation',
+    title: 'Who Controls the Flux',
+    discipline: 'Biology',
+    emblem: 'gear',
+    summary: 'Raise each enzyme of a pathway by one per cent in turn, measure what the flux does, and find that the shares add to one.',
+    researchQuestion: 'Does a pathway have a rate-limiting step, and how much does overexpressing it buy?',
+    hypothesisPrompt: 'e.g. \u201cNo single enzyme will hold most of the control, and the coefficients will sum to one however long the chain is.\u201d',
+    independent: 'Enzymes in the chain (3, 5, 8 and 12).',
+    dependent: 'Each enzyme\u2019s measured flux control coefficient, the largest of them, and their sum.',
+    controlled: 'Reversible first-order steps with an equilibrium constant of one, log-normally scattered activities of width 0.9, a 1 % perturbation per enzyme, a fixed random seed.',
+    procedure: ['Choose the measurement.', 'Find the largest control coefficient.', 'Add all the coefficients up.', 'Repeat at other chain lengths and plot.'],
+    assumptions: ['Every step is first order and reversible with the same equilibrium constant, so the chain behaves as resistances in series; real enzymes saturate.', 'The 1 % perturbation is treated as infinitesimal, which introduces a small second-order error in each coefficient.'],
+    component: FluxControl,
   }),
 ];
