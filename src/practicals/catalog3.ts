@@ -53,6 +53,7 @@ import { LaneEmden, PhotonSlab, SuperluminalJet } from './experiments/aph';
 import { BinaryPulsarDecay, HawkingEvaporation, MatchedFilter } from './experiments/grp';
 import { EnzymeKinetics, GeneticDrift, LogisticGrowth } from './experiments/gbio';
 import { KinesinSteps, MembraneWalk, ReceptorBinding } from './experiments/cbio';
+import { GeneDriveSpread, LinkagePower, TruncationSelection } from './experiments/ggen';
 import { QpcrCurve, ShotgunCoverage, TelegraphBursting } from './experiments/molb';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
@@ -2390,5 +2391,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the uncovered share.', 'Predict it from e^(−c).', 'Repeat for other coverages and plot.'],
     assumptions: ['Reads start uniformly at random with no sequence bias.', 'Every read maps uniquely; repeats and errors are ignored.'],
     component: ShotgunCoverage,
+  }),
+  P({
+    id: 'linkage-test-power',
+    title: 'Power to Detect Linkage',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Score 500 replicate test crosses of 200 offspring at several recombination fractions and count how often a chi-square test detects the linkage.',
+    researchQuestion: 'How close to 0.5 can a recombination fraction be and still be detected in 200 offspring?',
+    hypothesisPrompt: 'e.g. "Linkage will be detected almost always at r = 0.3 but rarely at r = 0.45."',
+    independent: 'True recombination fraction (0.5, 0.45, 0.4 and 0.3).',
+    dependent: 'Share of crosses with χ² above 3.841, and the mean χ².',
+    controlled: '200 offspring per cross, 500 replicate crosses, a 5 % threshold, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the power.', 'Predict the mean χ².', 'Repeat for other fractions and plot.'],
+    assumptions: ['Offspring are independent and the test cross reveals every gamete.', 'Chi-square with one degree of freedom is used, with no continuity correction.'],
+    component: LinkagePower,
+  }),
+  P({
+    id: 'truncation-selection',
+    title: 'Truncation Selection',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Select the best fifth of 2000 individuals, breed them, and recover the heritability from the response to selection.',
+    researchQuestion: 'How well does one generation of selection recover the heritability of a trait?',
+    hypothesisPrompt: 'e.g. "The realised heritability R/S will be close to the true h²."',
+    independent: 'True heritability (0.2, 0.4, 0.6 and 0.8).',
+    dependent: 'Selection differential S, response R and the realised heritability R/S.',
+    controlled: '2000 individuals, unit phenotypic variance, the top 20 % kept, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the realised heritability.', 'Predict the response.', 'Repeat for other heritabilities and plot.'],
+    assumptions: ['Purely additive genetics with normal breeding values and no dominance or epistasis.', 'The environment is the same for parents and offspring, and mating among the selected is at random.'],
+    component: TruncationSelection,
+  }),
+  P({
+    id: 'gene-drive-spread',
+    title: 'Gene Drive Spread',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Follow a homing construct through 20 replicate Wright–Fisher populations at several conversion efficiencies and compare the spread with the deterministic prediction.',
+    researchQuestion: 'How much germ-line conversion does a construct need to spread from a low frequency in eight generations?',
+    hypothesisPrompt: 'e.g. "Without conversion the allele stays near 0.05; with high efficiency it approaches fixation."',
+    independent: 'Conversion efficiency (0, 0.5, 0.8 and 0.95).',
+    dependent: 'Mean final frequency over replicates and the share of replicates past 0.99.',
+    controlled: '500 diploids, eight generations, a starting frequency of 0.05, 20 replicates, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the mean final frequency.', 'Predict it without drift.', 'Repeat for other efficiencies and plot.'],
+    assumptions: ['A laboratory model: no fitness cost, no resistance alleles and a single closed population.', 'Non-overlapping generations with random union of gametes.'],
+    component: GeneDriveSpread,
   }),
 ];

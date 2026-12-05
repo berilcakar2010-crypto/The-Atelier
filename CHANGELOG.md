@@ -2,6 +2,26 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m54 — 2026-12-05 (Genetics & Genomics at the full standard)
+
+### Added
+- **Genetics & Genomics** is now a built-in course, with 7 units and 14 topics; the catalog gives units only, so each has two topics:
+  - segregation and probability, and independent assortment with chi-square tests;
+  - sex linkage, and three-point mapping with interference;
+  - polygenic traits, and heritability and the response to selection;
+  - Hardy–Weinberg equilibrium, and drift, selection and divergence;
+  - genome size and content, and gene families and transposons;
+  - assembly and alignment, and expression profiling with multiple testing;
+  - CRISPR–Cas9 targeting, and editing outcomes and gene drives.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of OpenStax *Biology 2e* (CC BY-NC-SA 4.0, as its preface states); topics with no matching section title say so.
+- **14 lab games**. Among them: count the children, reach the critical value, mind the hemizygotes, measure the interference, build a bell curve, predict the response, fill the equilibrium, drift a population down, pack the genome, read the clock, close the gaps, correct for many tests, aim a guide RNA and spread a drive.
+- **Three hands-on experiments**:
+  - 500 replicate test crosses of 200 offspring at recombination fractions of 0.5 to 0.3, scored for the power of a chi-square test;
+  - truncation selection on 2000 individuals for heritabilities of 0.2 to 0.8, recovering h² from R/S;
+  - 20 replicate Wright–Fisher populations carrying a homing drive at conversion efficiencies of 0 to 0.95.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 62 prose statements, the lab-game list items (49 by classification or stated data, the rest by computation), every slider and every experiment model; 282 of 282 checks agree (`docs/verification/genetics_genomics_check.py`; report `docs/verification/genetics-genomics.md`).
+
 ## 2.0.0-m53 — 2026-12-05 (Molecular Biology at the full standard)
 
 ### Added

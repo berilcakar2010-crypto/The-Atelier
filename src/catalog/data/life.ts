@@ -65,6 +65,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
   }),
   bio('genetics-genomics', 'Genetics & Genomics', {
     lv: 'UA',
+    subjectId: 'ggen',
     sum: 'Inheritance from Mendel to genome sequencing, population genetics and functional genomics.',
     units: ['Mendelian Genetics', 'Chromosomes and Linkage', 'Quantitative Genetics', 'Population Genetics', 'Genome Structure', 'Sequencing and Genomics', 'Gene Editing'],
     rel: 'prerequisite:molecular-biology, counterpart:ap-biology, applies:bioinformatics, extends:neurogenetics',

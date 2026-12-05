@@ -17,6 +17,7 @@ import { jetRun, laneRun, slabRun } from '../practicals/experiments/aph';
 import { bpRun, hawkRun, mfRun } from '../practicals/experiments/grp';
 import { driftRun, logisticRun, mmRun } from '../practicals/experiments/gbio';
 import { bindRun, stepRun, walkRun } from '../practicals/experiments/cbio';
+import { driveRun, linkageRun, truncationRun } from '../practicals/experiments/ggen';
 import { burstRun, qpcrRun, shotgunRun } from '../practicals/experiments/molb';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
@@ -1385,6 +1386,31 @@ describe('cell biology practicals', () => {
       expect(Math.abs(g.bmax / 10000 - 1)).toBeLessThan(0.05);
     }
     expect(bindRun(2).b2).toBeCloseTo(5000, 6);
+  });
+});
+
+describe('genetics and genomics practicals', () => {
+  it('detects linkage more often the further r is from 0.5', () => {
+    const ps = [0.5, 0.45, 0.4, 0.3].map((r) => linkageRun(r).power);
+    expect(ps[0]).toBeLessThan(10);
+    expect(ps[3]).toBeGreaterThan(95);
+    for (let i = 1; i < ps.length; i++) expect(ps[i]).toBeGreaterThan(ps[i - 1]);
+    expect(linkageRun(0.4).expChi).toBeCloseTo(8.96, 9);
+  });
+  it('recovers the heritability from the response to truncation selection', () => {
+    for (const h2 of [0.2, 0.4, 0.6, 0.8]) {
+      const g = truncationRun(h2);
+      expect(Math.abs(g.S - 1.4)).toBeLessThan(0.1);
+      expect(Math.abs(g.realised - h2)).toBeLessThan(0.05);
+    }
+  });
+  it('spreads a drive only when the construct converts the other allele', () => {
+    expect(Math.abs(driveRun(0).mean - 0.05)).toBeLessThan(0.02);
+    for (const e of [0.5, 0.8, 0.95]) {
+      const g = driveRun(e);
+      expect(Math.abs(g.mean - g.det)).toBeLessThan(0.03);
+    }
+    expect(driveRun(0.95).mean).toBeGreaterThan(0.99);
   });
 });
 
