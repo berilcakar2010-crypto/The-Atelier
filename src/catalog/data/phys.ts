@@ -260,6 +260,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'Physics of stars, compact objects, galaxies and high-energy phenomena.',
     units: ['Radiative Processes', 'Stellar Structure', 'Compact Objects', 'Interstellar Medium', 'Galactic Dynamics', 'High-Energy Astrophysics'],
     rel: 'prerequisite:astronomy, prerequisite:statistical-mechanics',
+    subjectId: 'aph',
   }),
   astro('gravitational-physics', 'Gravitational Physics', {
     kind: 'pathway',

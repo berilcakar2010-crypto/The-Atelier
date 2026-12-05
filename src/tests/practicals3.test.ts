@@ -13,6 +13,7 @@ import { ftcsRun, omegaOpt, pendulumRun, sorRun } from '../practicals/experiment
 import { hubbleRun, parallaxRun, transitRun } from '../practicals/experiments/ast';
 import { bbnRun, cmbFitRun, friedmannRun } from '../practicals/experiments/cos';
 import { bendRun, chirpRun, precessRun } from '../practicals/experiments/gr';
+import { jetRun, laneRun, slabRun } from '../practicals/experiments/aph';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1292,5 +1293,24 @@ describe('general relativity practicals', () => {
   });
   it('chirp-mass fits lie within 4 errors of the truth', () => {
     for (const m of [1.2, 5, 15, 28.1]) expect(Math.abs(chirpRun(m).pull)).toBeLessThan(4);
+  });
+});
+
+describe('astrophysics practicals', () => {
+  it('finds the Lane–Emden surfaces, exactly π for n = 1', () => {
+    expect(laneRun(1).xi1).toBeCloseTo(Math.PI, 5);
+    expect(laneRun(1).ratio).toBeCloseTo(Math.PI ** 2 / 3, 4);
+    expect(laneRun(3).xi1).toBeCloseTo(6.89685, 4);
+    expect(laneRun(4).ratio).toBeGreaterThan(600);
+  });
+  it('lets far more photons through a scattering slab than e^(−τ)', () => {
+    for (const t of [0.5, 1, 2, 5]) {
+      const g = slabRun(t);
+      expect(g.trans).toBeGreaterThan(g.expDirect);
+      expect(g.trans + g.refl).toBeCloseTo(100, 6);
+    }
+  });
+  it('fits apparent jet speeds within 4 errors of the model', () => {
+    for (const t of [2, 5, 10, 30]) expect(Math.abs(jetRun(t).pull)).toBeLessThan(4);
   });
 });

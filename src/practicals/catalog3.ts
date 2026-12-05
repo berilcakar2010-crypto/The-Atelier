@@ -49,6 +49,7 @@ import { DiffusionStability, SorRelaxation, VerletPendulum } from './experiments
 import { ExoplanetTransit, HubbleDiagram, StellarParallax } from './experiments/ast';
 import { BbnFreezeout, CmbBlackbodyFit, FriedmannExpansion } from './experiments/cos';
 import { ChirpMassFit, LightBending, PerihelionShift } from './experiments/gr';
+import { LaneEmden, PhotonSlab, SuperluminalJet } from './experiments/aph';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -2159,5 +2160,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the chirp mass.', 'Find the total mass.', 'Repeat for other binaries and plot.'],
     assumptions: ['Leading-order (Newtonian) chirp only; real templates add post-Newtonian terms, spins and the merger.', 'Frequencies are read directly with independent noise; real detectors measure strain and fit whole waveforms. An unweighted fit of f^(−8/3) is biased by about 0.1 % at this noise level.'],
     component: ChirpMassFit,
+  }),
+  /* ---------------- Physics: Astrophysics ---------------- */
+  P({
+    id: 'lane-emden-polytrope',
+    title: 'Polytropic Stars',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Integrate the Lane–Emden equation for polytropes of index 1 to 4, and find each model star’s surface and central concentration.',
+    researchQuestion: 'How does the stiffness of a star’s gas set its structure and how centrally concentrated it is?',
+    hypothesisPrompt: 'e.g. "Softer stars (larger n) will be larger in ξ and much denser at the centre."',
+    independent: 'Polytropic index n (1, 1.5, 3 and 4).',
+    dependent: 'Surface ξ₁, slope θ′(ξ₁) and the central-to-mean density ratio.',
+    controlled: 'Runge–Kutta steps of 0.001, a series start at ξ = 0.001.',
+    procedure: ['Choose the method.', 'Find the surface.', 'Measure the concentration.', 'Repeat for other indices and plot.'],
+    assumptions: ['Pressure depends on density alone, P = Kρ^(1 + 1/n), with no rotation or magnetic fields.', 'Dimensionless units; real stars are only approximately polytropic.'],
+    component: LaneEmden,
+  }),
+  P({
+    id: 'photon-escape-slab',
+    title: 'Photons through a Scattering Slab',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Follow 5000 photons through slabs of optical depth 0.5 to 5 that scatter but never absorb, and compare what gets through with e^(−τ).',
+    researchQuestion: 'How much light gets through a scattering layer, compared with an absorbing one of the same optical depth?',
+    hypothesisPrompt: 'e.g. "Far more than e^(−τ) will get through, because scattered photons can still emerge."',
+    independent: 'Optical depth τ (0.5, 1, 2 and 5).',
+    dependent: 'Percentage transmitted, the unscattered share and the mean number of scatterings.',
+    controlled: '5000 photons entering straight up, isotropic scattering with no absorption, a fixed random seed.',
+    procedure: ['Choose the method.', 'Count the photons.', 'Compare with no scattering.', 'Repeat for other slabs and plot.'],
+    assumptions: ['A plane-parallel slab of pure isotropic scatterers; real media also absorb and scatter unevenly in angle.', 'Photons do not change frequency.'],
+    component: PhotonSlab,
+  }),
+  P({
+    id: 'superluminal-jet',
+    title: 'A Superluminal Jet',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Fit the apparent speed of a jet blob with Lorentz factor 10 from noisy positions, for jets at 2° to 30° from the line of sight.',
+    researchQuestion: 'How does a jet’s apparent speed across the sky depend on its angle to our line of sight?',
+    hypothesisPrompt: 'e.g. "The apparent speed will be largest near 6° and exceed the speed of light."',
+    independent: 'Angle to the line of sight (2°, 5°, 10° and 30°).',
+    dependent: 'Fitted apparent speed, its error and the Doppler factor.',
+    controlled: 'Lorentz factor 10, 13 epochs over 6 years, 0.3 light-years of Gaussian noise, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the apparent speed.', 'Compare with the formula.', 'Repeat for other angles and plot.'],
+    assumptions: ['The blob moves in a straight line at constant speed, and its distance is known.', 'Positions have independent Gaussian errors; real data also have blending and changing brightness.'],
+    component: SuperluminalJet,
   }),
 ];

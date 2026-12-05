@@ -196,6 +196,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'schwarzschild-precession': ['gr-u3-3-3', 'gr-u4-4-1'],
   'light-bending-sun': ['gr-u4-4-1', 'gr-u5-5-1'],
   'gw-chirp-fit': ['gr-u5-5-2'],
+  'lane-emden-polytrope': ['aph-u2-2-1'],
+  'photon-escape-slab': ['aph-u1-1-1', 'aph-u2-2-2'],
+  'superluminal-jet': ['aph-u6-6-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

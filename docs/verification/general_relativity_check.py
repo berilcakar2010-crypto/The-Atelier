@@ -74,14 +74,6 @@ def load():
 def root(f, lo, hi):
     return optimize.brentq(f, lo, hi, xtol=1e-14, rtol=1e-14, maxiter=500)
 
-def load():
-    out = subprocess.run(['npx', 'vite-node', 'docs/verification/dump_gr_notes.ts'], cwd=ROOT, capture_output=True, text=True, check=True)
-    return json.loads(out.stdout)
-
-
-def root(f, lo, hi):
-    return optimize.brentq(f, lo, hi, xtol=1e-14, rtol=1e-14, maxiter=500)
-
 
 # ------------------------------------------------------------ constants
 
@@ -519,6 +511,8 @@ def bench_checks(benches):
     for key in SOLVE:
         if key not in seen:
             record(key[0], f'round {key[1]} expected a slider', False)
+
+
 # ------------------------------------------------------------ lab-game lists
 
 def nums(s):
@@ -615,6 +609,8 @@ def gauss(rnd):
 
 def js_round(x):
     return math.floor(x + 0.5)
+
+
 def chirp_py(mc, n=40, f0=20, cap=250, noise=0.02, seed=2015):
     rnd = park_miller(seed + js_round(mc * 10))
     g = gauss(rnd)

@@ -2,6 +2,25 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m49 — 2026-12-05 (Astrophysics at the full standard)
+
+### Added
+- **Astrophysics** is now a built-in course, with 6 units and 12 topics, following the catalog’s units:
+  - radiative transfer, and line formation and broadening;
+  - hydrostatic equilibrium, and energy generation and transport;
+  - white dwarfs and degeneracy, and neutron stars and pulsars;
+  - the phases of the interstellar medium, and the Jeans instability and star formation;
+  - rotation curves and galaxy mass, and stellar encounters and relaxation;
+  - accretion and the Eddington limit, and synchrotron radiation and jets.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter and section of OpenStax *Astronomy 2e* (CC BY-NC-SA 4.0, as its preface states) and, for Unit 1, chapters of Jeremy Tatum’s *Stellar Atmospheres* (LibreTexts, CC BY-NC 4.0); topics with no matching title say so.
+- **12 lab games**. Among them: thin a beam, heat a line, squeeze the Sun, brake a pulsar, grow an HII region, collapse a cloud, weigh the Galaxy, feed a black hole and chase a blob.
+- **Three hands-on experiments**:
+  - a Runge–Kutta integration of the Lane–Emden equation for polytropes of index 1 to 4, giving their surfaces and central concentrations;
+  - a seeded Monte Carlo of 5000 photons scattering through slabs of optical depth 0.5 to 5;
+  - a least-squares fit of the apparent speed of a jet blob with Lorentz factor 10, seen at 2° to 30°.
+- **Verified independently.** The checker recomputes all 60 numeric answers, 62 prose statements, the lab-game list items (17 by classification or stated data, the rest by computation), every slider and every experiment model; 233 of 233 checks agree (`docs/verification/astrophysics_check.py`; report `docs/verification/astrophysics.md`).
+
 ## 2.0.0-m48 — 2026-12-05 (General Relativity at the full standard)
 
 ### Added
