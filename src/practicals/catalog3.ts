@@ -57,6 +57,7 @@ import { ClockWavefront, MorphogenGradient, NicheDrift } from './experiments/dev
 import { ElisaCurve, RepertoireSampling, VaccineTrial } from './experiments/imm';
 import { PhaseSwap, ParticleAveraging, HomologyAccuracy } from './experiments/strb';
 import { ToggleBistability, BurstNoise, FluxControl } from './experiments/synb';
+import { StrengthDuration, ClearancePrecision, ShuntCascade } from './experiments/hphy';
 import { FluctuationTest, OneStepGrowth, PlateCounts } from './experiments/micro';
 import { GeneDriveSpread, LinkagePower, TruncationSelection } from './experiments/ggen';
 import { QpcrCurve, ShotgunCoverage, TelegraphBursting } from './experiments/molb';
@@ -2666,5 +2667,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the measurement.', 'Find the largest control coefficient.', 'Add all the coefficients up.', 'Repeat at other chain lengths and plot.'],
     assumptions: ['Every step is first order and reversible with the same equilibrium constant, so the chain behaves as resistances in series; real enzymes saturate.', 'The 1 % perturbation is treated as infinitesimal, which introduces a small second-order error in each coefficient.'],
     component: FluxControl,
+  }),
+  /* ---------------- Biology: Human Physiology ---------------- */
+  P({
+    id: 'strength-duration-threshold',
+    title: 'How Much Current, for How Long',
+    discipline: 'Biology',
+    emblem: 'helix',
+    summary: 'Bisect on the stimulus amplitude at four durations and watch the threshold current fall towards a floor, tracing a strength\u2013duration curve from the Hodgkin\u2013Huxley equations.',
+    researchQuestion: 'Does a longer stimulus always need less current, and if so, down to what?',
+    hypothesisPrompt: 'e.g. \u201cThe threshold current will fall as the stimulus lengthens, but flatten out once the stimulus is longer than the membrane time constant.\u201d',
+    independent: 'Stimulus duration (0.2, 0.5, 1 and 5 ms).',
+    dependent: 'The threshold current, the charge it delivers, and the peak voltage just above threshold.',
+    controlled: 'Hodgkin\u2013Huxley conductances of 120, 36 and 0.3 mS/cm\u00b2 with reversal potentials of 50, \u221277 and \u221254.387 mV, a resting potential of \u221265 mV, forward Euler at 0.005 ms over 20 ms, and 40 bisection steps between 0 and 200 \u00b5A/cm\u00b2.',
+    procedure: ['Choose the method.', 'Find the threshold current at this duration.', 'Read the charge delivered.', 'Repeat at other durations and plot.'],
+    assumptions: ['The original Hodgkin\u2013Huxley parameters describe a squid axon at about 6 \u00b0C, not a mammalian neuron at 37 \u00b0C; the shape of the curve transfers but the numbers do not.', 'A spike is counted whenever the voltage crosses zero, which is a convention rather than a measurement.'],
+    component: StrengthDuration,
+  }),
+  P({
+    id: 'clearance-sampling-precision',
+    title: 'How Many Collections a Clearance Needs',
+    discipline: 'Biology',
+    emblem: 'helix',
+    summary: 'Run the same clearance study four hundred times with noisy samples and watch the spread of the answer fall as the square root of the number of collections.',
+    researchQuestion: 'How many urine collections does it take before a measured clearance is worth acting on?',
+    hypothesisPrompt: 'e.g. \u201cQuadrupling the number of collections will halve the spread of the reported clearance.\u201d',
+    independent: 'The number of collections averaged (1, 2, 4 and 8).',
+    dependent: 'The mean reported clearance, its coefficient of variation, and the width of the central 95 % of reports.',
+    controlled: 'A true clearance of 90 mL/min from a urine creatinine of 60 mg/dL, a urine flow of 1.5 mL/min and a plasma creatinine of 1.0 mg/dL, with coefficients of variation of 8 %, 10 % and 5 % on the three measurements, 400 repeated studies and a fixed seed.',
+    procedure: ['Choose the method.', 'Measure the spread of the reported clearance.', 'Read the width of the central 95 %.', 'Repeat at other numbers of collections and plot.'],
+    assumptions: ['The three measurement errors are independent and Gaussian, where a real incomplete collection biases the urine terms together and in one direction.', 'Biological variation in the true clearance between days is not modelled, so this is the best case rather than the realistic one.'],
+    component: ClearancePrecision,
+  }),
+  P({
+    id: 'shunt-oxygen-cascade',
+    title: 'What a Shunt Does to Arterial Oxygen',
+    discipline: 'Biology',
+    emblem: 'helix',
+    summary: 'Solve the oxygen cascade as a fixed point, since the shunted blood is the venous blood, and see why a modest shunt costs a disproportionate fall in arterial oxygen.',
+    researchQuestion: 'Why does a 15 % shunt lower arterial oxygen so much more than 15 %?',
+    hypothesisPrompt: 'e.g. \u201cBecause blood mixes by content and the binding curve is flat near full saturation, a small loss of content will cost a large fall in partial pressure.\u201d',
+    independent: 'The shunt fraction (0, 5, 15 and 30 % of cardiac output).',
+    dependent: 'Arterial oxygen partial pressure and saturation, arterial content, and the alveolar\u2013arterial gradient.',
+    controlled: 'Haemoglobin 15 g/dL binding 1.34 mL/g with a P50 of 26 mmHg and a Hill exponent of 2.7, dissolved oxygen at 0.003 mL/dL/mmHg, alveolar oxygen 100 mmHg, oxygen consumption 250 mL/min at a cardiac output of 5 L/min, and 200 fixed-point iterations.',
+    procedure: ['Choose the model.', 'Find the arterial oxygen at this shunt.', 'Read the alveolar\u2013arterial gradient.', 'Repeat at other shunt fractions and plot.'],
+    assumptions: ['A single shunt compartment replaces the continuous spread of ventilation\u2013perfusion ratios a real lung has, so the gradient at zero shunt comes out as zero where a healthy lung shows 5 to 10 mmHg.', 'Cardiac output and oxygen consumption are held fixed, where a falling arterial oxygen would in fact raise output.'],
+    component: ShuntCascade,
   }),
 ];
