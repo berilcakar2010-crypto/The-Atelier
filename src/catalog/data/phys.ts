@@ -180,12 +180,14 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'Crystals, electrons in solids, magnetism and superconductivity.',
     units: ['Crystal Structure', 'Lattice Vibrations and Phonons', 'Free-Electron Model', 'Band Theory', 'Semiconductors', 'Magnetism', 'Superconductivity'],
     rel: 'prerequisite:quantum-mechanics, prerequisite:statistical-mechanics, applies:materials-science',
+    subjectId: 'cmp',
   }),
   mod('plasma-physics', 'Plasma Physics', {
     lv: 'AG',
     sum: 'The fourth state of matter: single-particle motion, fluid and kinetic descriptions, and fusion.',
     units: ['What Is a Plasma?', 'Single-Particle Motion', 'Plasma as a Fluid', 'Waves in Plasmas', 'Kinetic Theory', 'Controlled Fusion'],
     rel: 'prerequisite:electromagnetism',
+    subjectId: 'pla',
   }),
   mod('quantum-field-theory', 'Quantum Field Theory', {
     kind: 'pathway',
@@ -193,6 +195,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'Quantised fields, Feynman diagrams and renormalisation.',
     units: ['Classical Field Theory', 'Canonical Quantisation', 'Interactions and Feynman Diagrams', 'Quantum Electrodynamics', 'Renormalisation'],
     rel: 'prerequisite:quantum-mechanics, prerequisite:special-relativity',
+    subjectId: 'qft',
   }),
   mod('quantum-information', 'Quantum Information', {
     kind: 'pathway',
@@ -200,6 +203,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'Qubits, entanglement, quantum circuits, algorithms and error correction.',
     units: ['Qubits and Quantum Gates', 'Entanglement', 'Quantum Circuits', 'Quantum Algorithms', 'Quantum Error Correction', 'Quantum Cryptography'],
     rel: 'prerequisite:quantum-mechanics, prerequisite:linear-algebra, related:information-theory',
+    subjectId: 'qin',
   }),
   mod('particle-physics', 'Particle Physics', {
     kind: 'pathway',
@@ -207,6 +211,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'The Standard Model in depth and its experimental tests.',
     units: ['Relativistic Kinematics', 'Quarks and Hadrons', 'Electroweak Theory', 'Quantum Chromodynamics', 'Detectors and Experiments', 'Beyond the Standard Model'],
     rel: 'prerequisite:nuclear-particle-physics, prerequisite:quantum-field-theory',
+    subjectId: 'pp',
   }),
   mod('computational-physics', 'Computational Physics', {
     kind: 'pathway',
@@ -214,12 +219,14 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'Solving physics problems numerically: integrators, Monte Carlo, PDE solvers and molecular dynamics.',
     units: ['Numerical Integration of Motion', 'Monte Carlo Methods', 'Solving PDEs Numerically', 'Molecular Dynamics', 'Quantum Systems on a Grid'],
     rel: 'prerequisite:numerical-analysis, prerequisite:classical-mechanics, related:scientific-computing',
+    subjectId: 'cph',
   }),
   astro('astronomy', 'Astronomy', {
     lv: 'IU',
     sum: 'The sky, the solar system, stars and galaxies, and how we observe them.',
     units: ['The Sky and Celestial Motions', 'Light and Telescopes', 'The Solar System', 'Stars: Properties and Spectra', 'Stellar Evolution', 'Galaxies', 'Exoplanets'],
     rel: 'extends:cosmology, extends:astrophysics',
+    subjectId: 'ast',
   }),
   astro('cosmology', 'Cosmology', {
     lv: 'AG',
@@ -232,6 +239,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
       'Structure Formation :: Growth of perturbations; Large-scale structure',
     ],
     rel: 'prerequisite:astronomy, prerequisite:general-relativity',
+    subjectId: 'cos',
   }),
   astro('general-relativity', 'General Relativity', {
     lv: 'GR',
@@ -244,6 +252,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
       'Gravitational Waves and Cosmology :: Linearised gravity; Gravitational waves; FRW metric',
     ],
     rel: 'prerequisite:special-relativity, prerequisite:differential-geometry, extends:gravitational-physics',
+    subjectId: 'gr',
   }),
   astro('astrophysics', 'Astrophysics', {
     kind: 'pathway',
@@ -251,6 +260,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'Physics of stars, compact objects, galaxies and high-energy phenomena.',
     units: ['Radiative Processes', 'Stellar Structure', 'Compact Objects', 'Interstellar Medium', 'Galactic Dynamics', 'High-Energy Astrophysics'],
     rel: 'prerequisite:astronomy, prerequisite:statistical-mechanics',
+    subjectId: 'aph',
   }),
   astro('gravitational-physics', 'Gravitational Physics', {
     kind: 'pathway',
@@ -258,5 +268,6 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'Advanced general relativity: gravitational-wave astronomy, black-hole physics and tests of gravity.',
     units: ['Gravitational-Wave Sources', 'Detection and Data Analysis', 'Black-Hole Thermodynamics', 'Tests of General Relativity'],
     rel: 'prerequisite:general-relativity',
+    subjectId: 'grp',
   }),
 ];

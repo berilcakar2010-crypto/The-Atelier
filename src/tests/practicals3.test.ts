@@ -4,6 +4,19 @@ import { PRACTICAL_LINKS_3 } from '../data/seed/links';
 import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
 import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/experiments/amp';
 import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
+import { drudeDrift, isingRun as cmpIsing, onsagerM, ringModes } from '../practicals/experiments/cmp';
+import { gradBDrift, mirrorRun, picRun } from '../practicals/experiments/pla';
+import { casimirSum, kgPacket, z0Run } from '../practicals/experiments/qft';
+import { bb84Run, chshRun, groverRun } from '../practicals/experiments/qin';
+import { muonRun, oscRun, zPeakRun } from '../practicals/experiments/pp';
+import { ftcsRun, omegaOpt, pendulumRun, sorRun } from '../practicals/experiments/cph';
+import { hubbleRun, parallaxRun, transitRun } from '../practicals/experiments/ast';
+import { bbnRun, cmbFitRun, friedmannRun } from '../practicals/experiments/cos';
+import { bendRun, chirpRun, precessRun } from '../practicals/experiments/gr';
+import { jetRun, laneRun, slabRun } from '../practicals/experiments/aph';
+import { bpRun, hawkRun, mfRun } from '../practicals/experiments/grp';
+import { driftRun, logisticRun, mmRun } from '../practicals/experiments/gbio';
+import { bindRun, stepRun, walkRun } from '../practicals/experiments/cbio';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1090,5 +1103,286 @@ describe('nuclear and particle practicals follow a decay chain, tunnel alphas an
     for (let i = 1; i < runs.length; i++) expect(runs[i].rms).toBeGreaterThan(runs[i - 1].rms);
     expect(runs[3].rms / runs[0].rms).toBeGreaterThan(7);
     expect(Math.abs(runs[3].ratio - 1)).toBeLessThan(0.15);
+  });
+});
+
+describe('condensed matter practicals drift electrons, diagonalise a chain and sample an Ising magnet', () => {
+  it('the simulated drift is proportional to τ and matches eτE/m within 3 errors of the start-up value', () => {
+    const runs = [10, 20, 30, 40].map(drudeDrift);
+    for (const g of runs) expect(Math.abs(g.ratio - g.expect)).toBeLessThan(3 * g.se);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].vd).toBeGreaterThan(runs[i - 1].vd);
+  });
+  it('the chain’s branch ends match the zone-edge and k = 0 formulas and the gap widens with M/m', () => {
+    const runs = [1, 2, 3, 5].map(ringModes);
+    for (const g of runs) {
+      expect(g.acTop).toBeCloseTo(g.acEdge, 9);
+      expect(g.opBottom).toBeCloseTo(g.opEdge, 9);
+      expect(g.opTop).toBeCloseTo(g.opZero, 9);
+    }
+    expect(runs[0].gap).toBeCloseTo(0, 9);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].gap).toBeGreaterThan(runs[i - 1].gap);
+  });
+  it('the Ising magnetisation follows Onsager below T_c and collapses above it', () => {
+    const runs = [1.5, 2, 2.5, 3].map(cmpIsing);
+    expect(Math.abs(runs[0].diff)).toBeLessThan(0.01);
+    expect(Math.abs(runs[1].diff)).toBeLessThan(0.02);
+    expect(runs[2].mOns).toBe(0);
+    expect(runs[3].mAbs).toBeLessThan(0.3);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].mAbs).toBeLessThan(runs[i - 1].mAbs);
+    expect(onsagerM(2.26)).toBeGreaterThan(0);
+  });
+});
+
+describe('plasma physics practicals', () => {
+  it('the grad-B drift approaches W⊥/(qBL) as the gradient lengthens', () => {
+    const runs = [5, 10, 20, 40].map(gradBDrift);
+    for (const r of runs) {
+      expect(Math.abs(r.ratio - 1)).toBeLessThan(0.01);
+      expect(Math.abs(r.energy - 1)).toBeLessThan(1e-9);
+    }
+    for (let i = 1; i < runs.length; i++) {
+      expect(runs[i].drift).toBeLessThan(runs[i - 1].drift);
+      expect(Math.abs(runs[i].ratio - 1)).toBeLessThan(Math.abs(runs[i - 1].ratio - 1));
+    }
+  });
+  it('mirror losses match the particles launched inside the loss cone', () => {
+    const runs = [2, 4, 8, 16].map(mirrorRun);
+    for (const r of runs) {
+      expect(Math.abs(r.frac - r.cone)).toBeLessThan(0.01);
+      expect(Math.abs(r.frac - r.theory)).toBeLessThan(3 * r.se);
+    }
+    for (let i = 1; i < runs.length; i++) expect(runs[i].frac).toBeLessThan(runs[i - 1].frac);
+  });
+  it('the particle-in-cell plasma oscillates at √n₀', () => {
+    const runs = [0.25, 1, 2.25, 4].map(picRun);
+    for (const r of runs) expect(Math.abs(r.ratio - 1)).toBeLessThan(0.002);
+    expect(runs[0].crossings).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('quantum field theory practicals', () => {
+  it('the lattice wave packet moves at the lattice group velocity', () => {
+    const runs = [0, 0.25, 0.5, 1].map(kgPacket);
+    for (const r of runs) expect(Math.abs(r.ratio - 1)).toBeLessThan(0.005);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].speed).toBeLessThan(runs[i - 1].speed);
+  });
+  it('the regulated mode sum leaves −π/24 once the bulk part is removed', () => {
+    const runs = [5, 10, 20, 40].map((L) => casimirSum(L));
+    for (const r of runs) expect(Math.abs(r.ratio - 1)).toBeLessThan(0.03);
+    expect(Math.abs(runs[3].ratio - 1)).toBeLessThan(0.001);
+  });
+  it('the diagram series is asymptotic, with the best order falling as λ grows', () => {
+    const runs = [0.1, 0.2, 0.3, 0.5].map(z0Run);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].best).toBeLessThan(runs[i - 1].best);
+    expect(runs[0].bestErr).toBeLessThan(1e-5);
+  });
+});
+
+describe('quantum information practicals', () => {
+  it('the sampled singlet pairs violate CHSH as quantum mechanics predicts', () => {
+    const runs = [15, 30, 45, 60].map(chshRun);
+    for (const r of runs) {
+      expect(Math.abs(r.absS - r.theory)).toBeLessThan(4 * r.se);
+      expect(r.z).toBeGreaterThan(3);
+    }
+    expect(runs[2].absS).toBeGreaterThan(runs[0].absS);
+  });
+  it('the Grover simulation peaks where the rotation formula says', () => {
+    const runs = [4, 6, 8, 10].map(groverRun);
+    for (const r of runs) {
+      expect(r.dev).toBeLessThan(1e-9);
+      expect(r.best).toBe(r.formula);
+      expect(r.pBest).toBeGreaterThan(0.95);
+    }
+  });
+  it('an intercept–resend eavesdropper leaves an error rate near f/4', () => {
+    const runs = [0, 0.25, 0.5, 1].map(bb84Run);
+    expect(runs[0].qber).toBe(0);
+    for (const r of runs.slice(1)) expect(Math.abs(r.qber - r.expected)).toBeLessThan(4 * Math.max(r.se, 0.002));
+  });
+});
+
+describe('particle physics practicals', () => {
+  it('the rebuilt Z mass spreads by about σ/√2', () => {
+    const runs = [0.5, 1, 2, 4].map(zPeakRun);
+    for (const r of runs) {
+      expect(Math.abs(r.meanM - 91.1876)).toBeLessThan(0.6);
+      expect(Math.abs(r.resPct / r.predicted - 1)).toBeLessThan(0.08);
+    }
+  });
+  it('muon neutrinos disappear most near the first oscillation maximum', () => {
+    const runs = [150, 295, 500, 810].map(oscRun);
+    for (const r of runs) expect(Math.abs(r.frac - r.expected)).toBeLessThan(4 * r.se + 1e-9);
+    expect(runs[1].frac).toBeLessThan(Math.min(runs[0].frac, runs[2].frac, runs[3].frac));
+  });
+  it('the windowed maximum-likelihood fit recovers the muon lifetime', () => {
+    const runs = [100, 400, 1600, 6400].map(muonRun);
+    for (const r of runs) expect(Math.abs(r.pull)).toBeLessThan(3.5);
+    expect(runs[3].err).toBeLessThan(runs[0].err / 7);
+  });
+});
+
+describe('computational physics practicals', () => {
+  it('the Verlet energy error is bounded and scales as h²', () => {
+    const runs = [0.4, 0.2, 0.1, 0.05].map(pendulumRun);
+    for (const r of runs) expect(Math.abs(r.scaled / runs[3].scaled - 1)).toBeLessThan(0.01);
+    for (let i = 1; i < runs.length; i++) expect(runs[i - 1].maxDev / runs[i].maxDev).toBeGreaterThan(3.9);
+  });
+  it('over-relaxation converges fastest near the optimal ω', () => {
+    const runs = [1, 1.5, 1.73, 1.9].map(sorRun);
+    for (const r of runs) expect(Math.abs(r.centre - 0.25)).toBeLessThan(1e-4);
+    expect(runs[2].sweeps).toBeLessThan(Math.min(runs[0].sweeps, runs[1].sweeps, runs[3].sweeps));
+    expect(runs[0].sweeps / runs[2].sweeps).toBeGreaterThan(5);
+    expect(omegaOpt(20)).toBeCloseTo(1.7295, 4);
+  });
+  it('FTCS blows up just past r = 1/2', () => {
+    const runs = [0.25, 0.45, 0.5, 0.55].map(ftcsRun);
+    for (const r of runs.slice(0, 3)) expect(r.err).toBeLessThan(0.005);
+    expect(runs[3].err).toBeGreaterThan(0.05);
+    expect(Math.abs(runs[3].G)).toBeGreaterThan(1);
+    expect(Math.abs(runs[2].G)).toBeLessThan(1);
+  });
+});
+
+describe('astronomy practicals', () => {
+  it('transit depths match (R_p/R⋆)² within 4 errors, and an Earth is only a weak detection', () => {
+    const runs = [1, 2.5, 4, 11.2].map(transitRun);
+    for (const r of runs) expect(Math.abs(r.depth - r.trueDepth)).toBeLessThan(4 * r.err);
+    expect(runs[0].signif).toBeLessThan(5);
+    expect(runs[3].signif).toBeGreaterThan(100);
+  });
+  it('parallax distances lose precision in proportion to distance', () => {
+    const runs = [10, 100, 300, 1000].map(parallaxRun);
+    for (const r of runs) expect(Math.abs(r.pHat - r.pTrue)).toBeLessThan(4 * r.err);
+    expect(runs[3].relErr).toBeGreaterThan(50 * runs[0].relErr);
+  });
+  it('distant galaxies pin down H₀ best', () => {
+    const runs = [10, 30, 100, 300].map(hubbleRun);
+    for (const r of runs) expect(Math.abs(r.H - 70)).toBeLessThan(4 * r.err + 1);
+    expect(runs[3].err).toBeLessThan(runs[0].err / 5);
+  });
+});
+
+describe('cosmology practicals', () => {
+  it('Runge–Kutta ages match the exact flat-universe formula', () => {
+    for (const l of [0, 0.5, 0.7, 0.9]) {
+      const r = friedmannRun(l);
+      expect(Math.abs(r.h0t0 - r.exact)).toBeLessThan(1e-5);
+    }
+    expect(friedmannRun(0.7).age).toBeCloseTo(13.47, 2);
+  });
+  it('a hotter freeze-out makes more helium, close to the expected fraction', () => {
+    const runs = [0.6, 0.7, 0.8, 0.9].map(bbnRun);
+    for (const r of runs) expect(Math.abs(r.Y - r.expected)).toBeLessThan(0.003);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].Y).toBeGreaterThan(runs[i - 1].Y);
+  });
+  it('fitted CMB temperatures lie within 4 errors and the error scales with the noise', () => {
+    const runs = [0.1, 1, 5, 10].map(cmbFitRun);
+    for (const r of runs) expect(Math.abs(r.pull)).toBeLessThan(4);
+    expect(runs[3].err / runs[0].err).toBeGreaterThan(80);
+  });
+});
+
+describe('general relativity practicals', () => {
+  it('perihelion shifts exceed 6π/p and approach it far out', () => {
+    const runs = [10, 20, 50, 100].map(precessRun);
+    for (const r of runs) expect(r.ratio).toBeGreaterThan(1);
+    expect(runs[3].ratio).toBeLessThan(1.06);
+    expect(runs[0].shift).toBeCloseTo(210.283, 2);
+  });
+  it('traced light bending matches 4GM/(c²b) to a few parts per million', () => {
+    for (const b of [1, 2, 5, 10]) expect(Math.abs(bendRun(b).ratio - 1)).toBeLessThan(1e-5);
+    expect(bendRun(1).defl).toBeCloseTo(1.7516, 3);
+  });
+  it('chirp-mass fits lie within 4 errors of the truth', () => {
+    for (const m of [1.2, 5, 15, 28.1]) expect(Math.abs(chirpRun(m).pull)).toBeLessThan(4);
+  });
+});
+
+describe('astrophysics practicals', () => {
+  it('finds the Lane–Emden surfaces, exactly π for n = 1', () => {
+    expect(laneRun(1).xi1).toBeCloseTo(Math.PI, 5);
+    expect(laneRun(1).ratio).toBeCloseTo(Math.PI ** 2 / 3, 4);
+    expect(laneRun(3).xi1).toBeCloseTo(6.89685, 4);
+    expect(laneRun(4).ratio).toBeGreaterThan(600);
+  });
+  it('lets far more photons through a scattering slab than e^(−τ)', () => {
+    for (const t of [0.5, 1, 2, 5]) {
+      const g = slabRun(t);
+      expect(g.trans).toBeGreaterThan(g.expDirect);
+      expect(g.trans + g.refl).toBeCloseTo(100, 6);
+    }
+  });
+  it('fits apparent jet speeds within 4 errors of the model', () => {
+    for (const t of [2, 5, 10, 30]) expect(Math.abs(jetRun(t).pull)).toBeLessThan(4);
+  });
+});
+
+describe('gravitational physics practicals', () => {
+  it('recovers matched-filter SNRs near A√(N/2), and noise alone stays small', () => {
+    for (const a of [0.05, 0.1, 0.2, 0.4]) {
+      const g = mfRun(a);
+      expect(Math.abs(g.snr - g.expected)).toBeLessThan(4);
+      expect(Math.abs(g.noiseOnly)).toBeLessThan(4);
+    }
+    expect(mfRun(0.1).expected).toBeCloseTo(4.4721, 3);
+  });
+  it('fits binary-pulsar decay within 4 errors of general relativity, more precisely with time', () => {
+    for (const t of [5, 10, 20, 40]) expect(Math.abs(bpRun(t).pull)).toBeLessThan(4);
+    expect(bpRun(40).err).toBeLessThan(bpRun(5).err / 50);
+    expect(bpRun(30 as number).shift).toBeCloseTo(38.6, 0);
+  });
+  it('integrates Hawking evaporation to the exact M₀³/(3K)', () => {
+    for (const m of [0.1, 1, 1.73, 10]) expect(Math.abs(hawkRun(m).relErr)).toBeLessThan(1e-6);
+    expect(hawkRun(1).exact).toBeCloseTo(2.6647, 3);
+  });
+});
+
+describe('general biology practicals', () => {
+  it('loses heterozygosity close to H₀(1 − 1/2N)ᵗ, faster in small populations', () => {
+    for (const n of [10, 25, 50, 100]) {
+      const g = driftRun(n);
+      expect(Math.abs(g.H - g.expected)).toBeLessThan(0.03);
+    }
+    expect(driftRun(10).fixed).toBeGreaterThan(driftRun(100).fixed);
+    expect(driftRun(50).expected).toBeCloseTo(0.33449, 4);
+  });
+  it('recovers K_m within 25 % and V_max within 10 % from noisy rates', () => {
+    for (const k of [0.5, 1, 2, 4]) {
+      const m = mmRun(k);
+      expect(Math.abs(m.km / k - 1)).toBeLessThan(0.25);
+      expect(Math.abs(m.vmax / 100 - 1)).toBeLessThan(0.1);
+    }
+    expect(mmRun(2).v2).toBeCloseTo(50, 6);
+  });
+  it('integrates logistic growth to the exact time to K/2', () => {
+    for (const r of [0.2, 0.5, 1, 2]) {
+      const g = logisticRun(r);
+      expect(Math.abs(g.half / g.exact - 1)).toBeLessThan(1e-6);
+    }
+    expect(logisticRun(1).exact).toBeCloseTo(4.59512, 4);
+  });
+});
+
+describe('cell biology practicals', () => {
+  it('recovers the diffusion coefficient from the mean-square displacement', () => {
+    for (const d of [0.1, 0.5, 1, 2]) expect(Math.abs(walkRun(d).Dfit / d - 1)).toBeLessThan(0.1);
+    expect(walkRun(1).expectedEnd).toBeCloseTo(8, 9);
+  });
+  it('steps at Michaelis–Menten speeds with Poisson randomness', () => {
+    for (const a of [10, 50, 200, 1000]) {
+      const g = stepRun(a);
+      expect(Math.abs(g.speed / g.expected - 1)).toBeLessThan(0.05);
+      expect(Math.abs(g.randomness - 1)).toBeLessThan(0.3);
+    }
+    expect(stepRun(50).expected).toBeCloseTo(0.4, 9);
+  });
+  it('fits K_d within 20 % and B_max within 5 % from noisy binding', () => {
+    for (const k of [0.5, 1, 2, 5]) {
+      const g = bindRun(k);
+      expect(Math.abs(g.kd / k - 1)).toBeLessThan(0.2);
+      expect(Math.abs(g.bmax / 10000 - 1)).toBeLessThan(0.05);
+    }
+    expect(bindRun(2).b2).toBeCloseTo(5000, 6);
   });
 });

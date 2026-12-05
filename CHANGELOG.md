@@ -2,6 +2,277 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m52 — 2026-12-05 (Cell Biology at the full standard)
+
+### Added
+- **Cell Biology** is now a built-in course, with 6 units and 19 topics, following the catalog’s units:
+  - prokaryotic and eukaryotic cells, microscopy and cell fractionation, and organelles;
+  - lipid bilayers, membrane proteins and membrane fluidity;
+  - channels and transporters, active transport and pumps, vesicular traffic, and endocytosis and exocytosis;
+  - actin filaments, microtubules and motor proteins;
+  - receptors, second messengers and signal integration;
+  - cell-cycle control, mitosis and cytokinesis, and apoptosis.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of OpenStax *Biology 2e* (CC BY-NC-SA 4.0, as its preface states); topics with no matching section title say so.
+- **19 lab games**. Among them: spin the rotor, fill a liposome, wander the membrane, pump the calcium, bud a vesicle, feed a filament, tame the catastrophes, fuel a motor, sharpen a switch, time the mitosis and halve a cell.
+- **Three hands-on experiments**:
+  - a seeded random walk of 400 membrane particles over 200 steps, fitting D from the mean-square displacement for D of 0.1 to 2 μm²/s;
+  - Poisson stepping of 200 kinesin motors at 10 to 1000 μM ATP, giving speed and the randomness parameter;
+  - a non-linear fit of noisy receptor binding at nine ligand concentrations, for K_d of 0.5 to 5 nM.
+- **Verified independently.** The checker recomputes all 95 numeric answers, 54 prose statements, the lab-game list items (68 by classification or stated data, the rest by computation), every slider and every experiment model; 325 of 325 checks agree (`docs/verification/cell_biology_check.py`; report `docs/verification/cell-biology.md`).
+
+## 2.0.0-m51 — 2026-12-05 (General Biology at the full standard)
+
+### Added
+- **General Biology** is now a built-in course, the first of the Life & Chemical Sciences faculty, with 8 units and 16 topics, following the catalog’s units:
+  - scientific inquiry and experimental design, and levels of organisation and scale;
+  - atoms, water and carbon, and biological macromolecules;
+  - cell size and structure, and membranes and transport;
+  - energy, ATP and enzymes, and cellular respiration and photosynthesis;
+  - Mendelian inheritance, and DNA replication and gene expression;
+  - population genetics, and speciation and phylogeny;
+  - plant form and water transport, and animal form and homeostasis;
+  - population ecology, and ecosystems and energy flow.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of OpenStax *Biology 2e* (CC BY-NC-SA 4.0, as its preface states); topics with no matching section title say so.
+- **16 lab games**. Among them: size an experiment, grow a cell, date a bone, build a protein, focus a lens, balance a cell, saturate an enzyme, race the forks, hide an allele, correct a distance, widen a vessel, scale a mammal and double a population.
+- **Three hands-on experiments**:
+  - a seeded Wright–Fisher simulation of genetic drift in 200 populations of 10 to 100 individuals over 40 generations;
+  - a Hanes–Woolf fit of noisy enzyme rates at seven substrate concentrations, for K_m of 0.5 to 4 mM;
+  - a Runge–Kutta integration of logistic growth to half the carrying capacity, for r of 0.2 to 2 per year.
+- **Verified independently.** The checker recomputes all 80 numeric answers, 53 prose statements, the lab-game list items (55 by classification or stated data, the rest by computation), every slider and every experiment model; 294 of 294 checks agree (`docs/verification/general_biology_check.py`; report `docs/verification/general-biology.md`).
+
+## 2.0.0-m50 — 2026-12-05 (Gravitational Physics at the full standard)
+
+### Added
+- **Gravitational Physics** is now a built-in course, with 4 units and 12 topics, following the catalog’s units:
+  - compact-binary inspirals, strain and radiated energy, and continuous-wave sources;
+  - laser interferometers, noise and sensitivity, and matched filtering and parameter estimation;
+  - horizon area and the area theorem, Bekenstein–Hawking entropy, and Hawking radiation and evaporation;
+  - solar-system tests, binary pulsars, and strong-field tests.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites chapters of Benjamin Crowell’s *General Relativity* (LibreTexts, CC BY-SA 4.0) or Sean Carroll’s *Lecture Notes on General Relativity* (arXiv, linked only), or sections of OpenStax *Astronomy 2e*; topics with no matching title say so.
+- **12 lab games**. Among them: tune a chirp, raise a mountain, stretch an arm, point the sky, spin off mass, match the sky, bend starlight, shrink an orbit and ring the bell.
+- **Three hands-on experiments**:
+  - a matched filter that recovers a sinusoid far weaker than the noise in 4000 seeded samples, for amplitudes 0.05 to 0.4;
+  - a least-squares fit of a binary pulsar’s growing periastron shift over 5 to 40 years of seeded timings;
+  - a Runge–Kutta integration of Hawking evaporation for black holes of 10¹⁰ to 10¹² kg, against M₀³/(3K).
+- **Verified independently.** The checker recomputes all 60 numeric answers, 62 prose statements, the lab-game list items (26 by classification or stated data, the rest by computation), every slider and every experiment model; 246 of 246 checks agree (`docs/verification/gravitational_physics_check.py`; report `docs/verification/gravitational-physics.md`).
+
+## 2.0.0-m49 — 2026-12-05 (Astrophysics at the full standard)
+
+### Added
+- **Astrophysics** is now a built-in course, with 6 units and 12 topics, following the catalog’s units:
+  - radiative transfer, and line formation and broadening;
+  - hydrostatic equilibrium, and energy generation and transport;
+  - white dwarfs and degeneracy, and neutron stars and pulsars;
+  - the phases of the interstellar medium, and the Jeans instability and star formation;
+  - rotation curves and galaxy mass, and stellar encounters and relaxation;
+  - accretion and the Eddington limit, and synchrotron radiation and jets.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter and section of OpenStax *Astronomy 2e* (CC BY-NC-SA 4.0, as its preface states) and, for Unit 1, chapters of Jeremy Tatum’s *Stellar Atmospheres* (LibreTexts, CC BY-NC 4.0); topics with no matching title say so.
+- **12 lab games**. Among them: thin a beam, heat a line, squeeze the Sun, brake a pulsar, grow an HII region, collapse a cloud, weigh the Galaxy, feed a black hole and chase a blob.
+- **Three hands-on experiments**:
+  - a Runge–Kutta integration of the Lane–Emden equation for polytropes of index 1 to 4, giving their surfaces and central concentrations;
+  - a seeded Monte Carlo of 5000 photons scattering through slabs of optical depth 0.5 to 5;
+  - a least-squares fit of the apparent speed of a jet blob with Lorentz factor 10, seen at 2° to 30°.
+- **Verified independently.** The checker recomputes all 60 numeric answers, 62 prose statements, the lab-game list items (17 by classification or stated data, the rest by computation), every slider and every experiment model; 233 of 233 checks agree (`docs/verification/astrophysics_check.py`; report `docs/verification/astrophysics.md`).
+
+## 2.0.0-m48 — 2026-12-05 (General Relativity at the full standard)
+
+### Added
+- **General Relativity** is now a built-in course, with 5 units and 15 topics:
+  - manifolds and coordinates, tensors and the covariant derivative;
+  - the metric and geodesics, the equivalence principle and Riemann curvature;
+  - the stress–energy tensor, the field equations and the Newtonian limit;
+  - the Schwarzschild solution, event horizons and rotating black holes;
+  - linearised gravity, gravitational waves and the FRW metric.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of Benjamin Crowell’s *General Relativity* (LibreTexts, CC BY-SA 4.0) and of Sean Carroll’s *Lecture Notes on General Relativity* (arXiv, linked only); topics with no matching title say so.
+- **15 lab games**. Among them: carry a vector round the globe, age the travelling twin, climb the tower, bend spacetime with matter, take a black hole’s temperature, spin up a black hole and tune into a merger.
+- **Three hands-on experiments**:
+  - a Runge–Kutta integration of orbits in the Schwarzschild metric at 10 to 100 GM/c², giving the perihelion shift;
+  - light bending past the Sun at 1 to 10 solar radii, traced through the exact deflection integral;
+  - a seeded, noisy gravitational-wave chirp fitted for the chirp mass, for binaries of 1.2 to 28.1 M☉.
+- **Verified independently.** The checker recomputes all 75 numeric answers, 57 prose statements, the lab-game list items (12 by classification or stated data, the rest by computation), every slider and every experiment model; 258 of 258 checks agree (`docs/verification/general_relativity_check.py`; report `docs/verification/general-relativity.md`).
+
+## 2.0.0-m47 — 2026-12-05 (Cosmology at the full standard)
+
+### Added
+- **Cosmology** is now a built-in course, with 5 units and 12 topics, following the catalog outline:
+  - Hubble’s law, the Friedmann equations and the scale factor;
+  - Big Bang nucleosynthesis and recombination;
+  - the discovery and spectrum of the CMB, and its anisotropies;
+  - the evidence for dark matter, the accelerating expansion and the ΛCDM model;
+  - the growth of perturbations and large-scale structure.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter and section of OpenStax *Astronomy 2e* (CC BY-NC-SA 4.0, as its preface states) and, where it fits, a chapter of Rishi Khatri’s *Lecture notes on cosmology* (all rights reserved, linked only); topics with no matching title say so.
+- **12 lab games**. Among them: ride the Hubble flow, freeze the neutrons, release the light, weigh a dark halo, start the acceleration, fit the age of the universe and measure with the BAO ruler.
+- **Three hands-on experiments**:
+  - a Runge–Kutta integration of the Friedmann equation for flat universes with 0 to 90 % dark energy, giving their ages;
+  - seeded neutron decay after freeze-out at 0.6 to 0.9 MeV, giving the primordial helium fraction;
+  - a χ² fit of the CMB temperature to a simulated 40-channel spectrum with 0.1 to 10 % noise.
+- **Verified independently.** The checker recomputes all 60 numeric answers, 56 prose statements, the lab-game list items (28 by classification or stated data, the rest by computation), every slider and every experiment model; 246 of 246 checks agree (`docs/verification/cosmology_check.py`; report `docs/verification/cosmology.md`).
+
+## 2.0.0-m46 — 2026-12-05 (Astronomy at the full standard)
+
+### Added
+- **Astronomy** is now a built-in course, with 7 units and 14 topics. It covers:
+  - Kepler’s laws and orbits, and the seasons, lunar phases and eclipses;
+  - blackbody radiation and the Doppler effect, and telescopes and resolution;
+  - planetary temperatures and densities, and small bodies with the origin of the solar system;
+  - distances and magnitudes, and spectra, radii and the H–R diagram;
+  - stellar energy and lifetimes, and white dwarfs, neutron stars and black holes;
+  - the Milky Way and its mass, and galaxies with the expanding universe;
+  - finding exoplanets, and habitable zones.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter and section of OpenStax *Astronomy 2e* (CC BY-NC-SA 4.0, as its preface states); topics with no matching title say so.
+- **14 lab games**. Among them: park a geostationary satellite, colour a star, sharpen the mirror, read the rock clock, size a red giant, squeeze a neutron star, weigh the Galaxy and find the habitable zone.
+- **Three hands-on experiments**:
+  - a noisy light curve of planets of 1 to 11 Earth radii transiting a Sun-like star;
+  - parallaxes of stars at 10 to 1000 pc, measured 25 times each;
+  - a Hubble diagram of 30 galaxies with random motions, for samples reaching 10 to 300 Mpc.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 45 prose statements, the lab-game list items (9 by classification or stated data, the rest by computation), every slider and every experiment model; 237 of 237 checks agree (`docs/verification/astronomy_check.py`; report `docs/verification/astronomy.md`).
+
+### Fixed while writing
+- The potassium-40 dating game now says that it treats the decay as having one daughter, while only about 11 % becomes argon-40.
+
+## 2.0.0-m45 — 2026-12-05 (Computational Physics at the full standard)
+
+### Added
+- **Computational Physics** is now a built-in course, with 5 units and 13 topics. It covers:
+  - Euler methods and truncation error, Verlet and symplectic integrators, and Runge–Kutta with adaptive steps;
+  - random numbers and Monte Carlo integration, importance sampling and the Metropolis algorithm, and the Ising model;
+  - finite differences for diffusion, Laplace’s equation by relaxation, and the wave equation with its stability limit;
+  - interatomic potentials with periodic boundaries, and thermostats with measured properties;
+  - bound states on a grid, and the time evolution of wave packets.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of Konstantinos Anagnostopoulos’s *Computational Physics* (Creative Commons Attribution-ShareAlike, per the Open Textbook Library) or of Gould, Tobochnik and Christian’s *Introduction to Computer Simulation Methods* (linked only); topics with no matching title say so.
+- **13 lab games**. Among them: tame the Euler drift, buy eight digits, pin down π, melt the magnet, over-relax the grid, resolve the wave, heat the argon and thicken the barrier.
+- **Three hands-on experiments**, each running the real computation in the browser:
+  - a pendulum integrated by velocity Verlet at four step sizes, testing the h² law of its energy error;
+  - Laplace’s equation in a box solved by over-relaxation at four values of ω, counting sweeps;
+  - the FTCS heat equation run either side of its stability limit r = 1/2.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 30 prose statements, every lab-game list item by computation, every slider and every experiment model; 223 of 223 checks agree (`docs/verification/computational_physics_check.py`; report `docs/verification/computational-physics.md`).
+
+### Fixed while writing
+- A transfer question said 0.04 % of particles tunnel through a width-4 barrier; the transmission is 0.13 %, and the question now says so.
+- The second experiment was first a Metropolis Ising simulation, which repeated the Statistical Mechanics experiment; it is now over-relaxation for Laplace’s equation.
+
+## 2.0.0-m44 — 2026-12-04 (Particle Physics at the full standard)
+
+### Added
+- **Particle Physics** is now a built-in course, with 6 units and 13 topics. It covers:
+  - four-vectors and invariant mass, and decays, thresholds and collisions;
+  - the quark model and hadron multiplets, and conservation laws and selection rules;
+  - weak interactions and parity violation, the W, Z and the Higgs mechanism, and quark mixing with CP violation;
+  - colour and asymptotic freedom, and jets, hadronisation and parton distributions;
+  - particles passing through matter, and detectors, triggers and discoveries;
+  - neutrino oscillations, and dark matter with the open questions.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter or section of Niels Walet’s *Nuclear and Particle Physics* (LibreTexts, CC BY-NC-SA 2.0) or a review of the Particle Data Group’s *Review of Particle Physics 2024* (linked only); topics with no matching title say so.
+- **13 lab games**. Among them: find the Higgs angle, predict the Omega, weigh the tau, mix a B meson, run the strong coupling, open the Cherenkov cone, reach five sigma and place the far detector.
+- **Three hands-on experiments**:
+  - rebuilding the Z peak from 2000 Z → μ⁺μ⁻ decays with a momentum resolution of 0.5 to 4 %;
+  - a muon-neutrino beam with a spread of energies sent to detectors at 150 to 810 km;
+  - the muon lifetime fitted by maximum likelihood from 100 to 6400 decays in a 10 μs window.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 43 prose statements, the lab-game list items (8 by classification, the rest by computation), every slider and every experiment model; 246 of 246 checks agree (`docs/verification/particle_physics_check.py`; report `docs/verification/particle-physics.md`).
+
+### Fixed while writing
+- The note first said the one-loop five-flavour coupling is about 0.3 at 2 GeV; it gives 0.26, and the note now says so.
+- A question called the measured R near 10 GeV “about 3.8”; with the QCD correction it is about 3.9.
+
+## 2.0.0-m43 — 2026-12-04 (Quantum Information at the full standard)
+
+### Added
+- **Quantum Information** is now a built-in course, with 6 units and 13 topics. It covers:
+  - qubits and the Bloch sphere, and single-qubit gates and measurement;
+  - composite systems and Bell states, Bell inequalities and CHSH, and density matrices with entanglement entropy;
+  - two-qubit gates and universality, and teleportation and superdense coding;
+  - oracle algorithms and Grover’s search, and the quantum Fourier transform with Shor’s algorithm;
+  - the bit-flip and Shor codes, and stabiliser codes with fault tolerance;
+  - no-cloning and BB84, and entanglement-based key distribution with privacy amplification.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of John Preskill’s Caltech *Quantum Computation* notes or a section of the Open University’s OpenLearn *Introduction to quantum computing* (CC BY-NC-SA 4.0); topics with no matching title say so.
+- **13 lab games**. Among them: tilt a qubit, beat the local bound, measure an ebit, teleport through noise, stop Grover in time, size a surface code, spot the eavesdropper and stretch the link.
+- **Three hands-on experiments**:
+  - a CHSH Bell test on 2500 sampled singlet pairs per setting, at four setting spacings;
+  - a state-vector simulation of Grover’s search on 4 to 10 qubits;
+  - 4000 rounds of BB84 with an intercept–resend eavesdropper, sifted and checked against f/4.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 42 prose statements, the lab-game list items (14 by classification, the rest by computation), every slider and every experiment model; 265 of 265 checks agree (`docs/verification/quantum_information_check.py`; report `docs/verification/quantum-information.md`).
+
+### Fixed while writing
+- The CHSH settings were first written with b′ = 3δ, which does not match the note’s formula; they are now b′ = −δ throughout.
+- A Grover question said 0.2 % where the simulation gives 0.02 %.
+
+## 2.0.0-m42 — 2026-12-04 (Quantum Field Theory at the full standard)
+
+### Added
+- **Quantum Field Theory** is now a built-in course, with 5 units and 13 topics. It covers:
+  - Lagrangian field theory and the Klein–Gordon equation, and symmetries with Noether’s theorem;
+  - the free scalar field as oscillators, particles and Fock space, and causality and the propagator;
+  - the interaction picture and the S-matrix, Feynman rules, and cross-sections and decay rates;
+  - the Dirac equation, quantising the Dirac field, and QED processes;
+  - loops, divergences and regularisation, and running couplings and the renormalisation group.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of David Tong’s *Quantum Field Theory* notes or John Collins’ *Renormalization*, or section 9.1 of Arovas’ LibreTexts notes; topics with no matching title say so.
+- **13 lab games**. Among them: weigh a force carrier, feel the vacuum push, count the contractions, tilt the scattering angle, make muon pairs, find the critical dimension and run the strong coupling.
+- **Three hands-on experiments**:
+  - a Klein–Gordon wave packet on a 480-site lattice, timed by its energy centroid and compared with the lattice group velocity;
+  - the regulated zero-point energy of a cavity’s modes, with the cutoff-dependent bulk removed, approaching −π/24a;
+  - zero-dimensional φ⁴ theory, where the exact integral is compared with the divergent diagram series order by order.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 38 prose statements, the lab-game list items (10 by classification, the rest by computation), every slider and every experiment model; 247 of 247 checks agree (`docs/verification/quantum_field_theory_check.py`; report `docs/verification/quantum-field-theory.md`).
+
+### Fixed while writing
+- The muon-pair cross-section was given as 86.8 nb/(s/GeV²); integrating dσ/dΩ gives 86.85, so the note and the lab game now say 86.9.
+
+## 2.0.0-m41 — 2026-12-04 (Plasma Physics at the full standard)
+
+### Added
+- **Plasma Physics** is now a built-in course, with 6 units and 13 topics. It covers:
+  - Debye shielding and the plasma parameter, and plasma oscillations and Coulomb collisions;
+  - gyration, guiding-centre drifts, and magnetic mirrors with adiabatic invariants;
+  - the two-fluid equations, and magnetohydrodynamics;
+  - electron waves and cutoffs, and ion-acoustic and Alfvén waves;
+  - the Vlasov equation and Maxwellian distributions, and Landau damping;
+  - fusion power and the Lawson criterion, and magnetic and inertial confinement.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of Richard Fitzpatrick’s *Plasma Physics* or Ian Hutchinson’s MIT OpenCourseWare notes, section 1.11 of Wevers’ *Physics Formulas*, or section 10.7 of OpenStax *University Physics Volume 3*; topics with no matching title say so.
+- **13 lab games**. Among them: shrink the Debye sphere, set the gyrotron field, close the loss cone, hold the pressure, pluck a field line, damp the Langmuir wave, reach the triple product and keep the tokamak safe.
+- **Three hands-on experiments**:
+  - a charged particle pushed by the Boris algorithm through a field gradient, with its guiding-centre drift compared with W⊥/(qBL);
+  - 400 seeded particles in a magnetic mirror, counted as they escape, compared with the loss cone;
+  - a one-dimensional particle-in-cell plasma of 2048 electrons, timed from the zero crossings of its field and compared with ω_pe.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 42 prose statements, the lab-game list items (10 by classification, the rest by computation), every slider and every experiment model; 244 of 244 checks agree (`docs/verification/plasma_physics_check.py`; report `docs/verification/plasma-physics.md`).
+
+### Fixed while writing
+- The Landau-damping note gave only the small-kλ_D formula. The checker solved the full Vlasov dispersion relation, which gives rates about a third lower at kλ_D = 0.3 and 0.4; the note now shows both, and the questions say they use the formula.
+- The energy of fusion fuel was compared with “about ten million” kilograms of oil; at 42 MJ/kg it is about eight million, and the note now says so.
+
+## 2.0.0-m40 — 2026-12-04 (Condensed Matter Physics at the full standard)
+
+### Added
+- **Condensed Matter Physics** is now a built-in course, with 7 units and 14 topics. It covers:
+  - lattices and unit cells, and the reciprocal lattice and X-ray diffraction;
+  - vibrations of a chain, and the Einstein and Debye heat capacities;
+  - the Drude model, and the Fermi gas;
+  - Bloch’s theorem and band gaps, and tight binding with effective masses and holes;
+  - carriers and doping, and the p–n junction;
+  - diamagnetism and paramagnetism, and ferromagnetism in mean field and Onsager’s exact solution;
+  - zero resistance and the Meissner effect, and BCS theory with the Josephson effects.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a section of chapter 9 of OpenStax *University Physics Volume 3*, section 12.8 of *Volume 2*, or a chapter of David Tong’s *Solid State Physics* lecture notes; topics with no matching title say so.
+- **14 lab games**. Among them: size a copper cell, index iron’s first peak, freeze out the modes, time copper’s collisions, fill the Fermi sphere, weigh a band electron, warm up silicon, raise the barrier, melt the magnet and clock a Josephson junction.
+- **Three hands-on experiments**:
+  - 2000 seeded Drude electrons accelerated by a field and stopped at random collisions, compared with eτE/m;
+  - the 48 normal modes of a ring with alternating masses, found by Jacobi diagonalisation, with the gap between acoustic and optical branches;
+  - a 24 × 24 Ising magnet sampled by the Metropolis algorithm and compared with Onsager’s exact magnetisation.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 69 prose statements, the lab-game list items (11 by classification, the rest by computation), every slider and every experiment model; 297 of 297 checks agree (`docs/verification/condensed_matter_physics_check.py`; report `docs/verification/condensed-matter-physics.md`).
+
+### Fixed while writing
+- A Curie susceptibility was stated as 2.6 × 10⁻⁵; the checker gave 2.6 × 10⁻⁴, and the note and question were corrected.
+- The dipole energy between iron moments was given as about 1 K; the checker gave 0.2 K, and the note now says so.
+
 ## 2.0.0-m39 — 2026-12-04 (Nuclear & Particle Physics at the full standard)
 
 ### Added

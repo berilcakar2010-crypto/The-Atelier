@@ -117,6 +117,32 @@ import { AMP_NOTES } from './ampAll';
 import { withAmpRefs } from './ampRefs';
 import { NP_NOTES } from './npAll';
 import { withNpRefs } from './npRefs';
+import { CMP_NOTES } from './cmpAll';
+import { withCmpRefs } from './cmpRefs';
+import { PLA_NOTES } from './plaAll';
+import { withPlaRefs } from './plaRefs';
+import { QFT_NOTES } from './qftAll';
+import { withQftRefs } from './qftRefs';
+import { QIN_NOTES } from './qinAll';
+import { withQinRefs } from './qinRefs';
+import { PP_NOTES } from './ppAll';
+import { withPpRefs } from './ppRefs';
+import { CPH_NOTES } from './cphAll';
+import { withCphRefs } from './cphRefs';
+import { AST_NOTES } from './astAll';
+import { withAstRefs } from './astRefs';
+import { COS_NOTES } from './cosAll';
+import { withCosRefs } from './cosRefs';
+import { GR_NOTES } from './grAll';
+import { withGrRefs } from './grRefs';
+import { APH_NOTES } from './aphAll';
+import { withAphRefs } from './aphRefs';
+import { GRP_NOTES } from './grpAll';
+import { withGrpRefs } from './grpRefs';
+import { GBIO_NOTES } from './gbioAll';
+import { withGbioRefs } from './gbioRefs';
+import { CBIO_NOTES } from './cbioAll';
+import { withCbioRefs } from './cbioRefs';
 import { withOptRefs } from './optRefs';
 
 const BIO_REFS = [{ id: 'ref-os-bio-ap', title: 'Biology for AP® Courses', author: 'OpenStax', url: 'https://openstax.org/details/books/biology-ap-courses' }];
@@ -175,7 +201,7 @@ const NEURO_REFS = [
 const STATS_REFS = [{ id: 'ref-os-stats', title: 'Introductory Statistics 2e', author: 'OpenStax', url: 'https://openstax.org/details/books/introductory-statistics-2e' }];
 
 /** Every note spec, exported for tests. */
-export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD, ...deA, ...deB, ...deC, ...deD, ...cmA, ...cmB, ...cmC, ...cmD, ...qmA, ...qmB, ...qmC, ...qmD, ...neuroA, ...neuroB, ...neuroC, ...neuroD, ...cnsA, ...cnsB, ...cnsC, ...cnsD, ...cnsE, ...PROG_NOTES, ...SCI_NOTES, ...ML_NOTES, ...RM_NOTES, ...WH_NOTES, ...HP_NOTES, ...PT_NOTES, ...FM_NOTES, ...AA_NOTES, ...NT_NOTES, ...TOP_NOTES, ...DG_NOTES, ...RA_NOTES, ...CA_NOTES, ...MT_NOTES, ...FA_NOTES, ...DM_NOTES, ...AGT_NOTES, ...MS_NOTES, ...SP_NOTES, ...NA_NOTES, ...OR_NOTES, ...MOD_NOTES, ...EM_NOTES, ...THERMO_NOTES, ...SM_NOTES, ...OPT_NOTES, ...SR_NOTES, ...AMP_NOTES, ...NP_NOTES];
+export const ALL_NOTE_SPECS = [...bioA, ...bioB, extinctionNote, ...calcA, ...calcB, ...calcC, ...statsA, ...statsB, ...botA, ...botB, ...botC, ...philA, ...philB, ...philC, ...philD, ...laA, ...laB, ...laC, ...laD, ...mvA, ...mvB, ...mvC, ...mvD, ...deA, ...deB, ...deC, ...deD, ...cmA, ...cmB, ...cmC, ...cmD, ...qmA, ...qmB, ...qmC, ...qmD, ...neuroA, ...neuroB, ...neuroC, ...neuroD, ...cnsA, ...cnsB, ...cnsC, ...cnsD, ...cnsE, ...PROG_NOTES, ...SCI_NOTES, ...ML_NOTES, ...RM_NOTES, ...WH_NOTES, ...HP_NOTES, ...PT_NOTES, ...FM_NOTES, ...AA_NOTES, ...NT_NOTES, ...TOP_NOTES, ...DG_NOTES, ...RA_NOTES, ...CA_NOTES, ...MT_NOTES, ...FA_NOTES, ...DM_NOTES, ...AGT_NOTES, ...MS_NOTES, ...SP_NOTES, ...NA_NOTES, ...OR_NOTES, ...MOD_NOTES, ...EM_NOTES, ...THERMO_NOTES, ...SM_NOTES, ...OPT_NOTES, ...SR_NOTES, ...AMP_NOTES, ...NP_NOTES, ...CMP_NOTES, ...PLA_NOTES, ...QFT_NOTES];
 
 const bio = buildNotes([...bioA, ...bioB, extinctionNote], BIO_REFS);
 /** Extra questions that bring every topic to at least four, with a transfer item. */
@@ -222,6 +248,19 @@ const opt = buildNotes(withOptRefs(OPT_NOTES), []);
 const sr = buildNotes(withSrRefs(SR_NOTES), []);
 const amp = buildNotes(withAmpRefs(AMP_NOTES), []);
 const np = buildNotes(withNpRefs(NP_NOTES), []);
+const cmp = buildNotes(withCmpRefs(CMP_NOTES), []);
+const pla = buildNotes(withPlaRefs(PLA_NOTES), []);
+const qft = buildNotes(withQftRefs(QFT_NOTES), []);
+const qin = buildNotes(withQinRefs(QIN_NOTES), []);
+const pp = buildNotes(withPpRefs(PP_NOTES), []);
+const cph = buildNotes(withCphRefs(CPH_NOTES), []);
+const ast = buildNotes(withAstRefs(AST_NOTES), []);
+const cos = buildNotes(withCosRefs(COS_NOTES), []);
+const gr = buildNotes(withGrRefs(GR_NOTES), []);
+const aph = buildNotes(withAphRefs(APH_NOTES), []);
+const grp = buildNotes(withGrpRefs(GRP_NOTES), []);
+const gbio = buildNotes(withGbioRefs(GBIO_NOTES), []);
+const cbio = buildNotes(withCbioRefs(CBIO_NOTES), []);
 
-export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons, ...de.lessons, ...cm.lessons, ...qm.lessons, ...neuro.lessons, ...cns.lessons, ...prog.lessons, ...sci.lessons, ...ml.lessons, ...rm.lessons, ...wh.lessons, ...hp.lessons, ...pt.lessons, ...fm.lessons, ...aa.lessons, ...nt.lessons, ...top.lessons, ...dg.lessons, ...ra.lessons, ...ca.lessons, ...mt.lessons, ...fa.lessons, ...dm.lessons, ...agt.lessons, ...ms.lessons, ...sp.lessons, ...na.lessons, ...or.lessons, ...mod.lessons, ...em.lessons, ...thermo.lessons, ...sm.lessons, ...opt.lessons, ...sr.lessons, ...amp.lessons, ...np.lessons];
-export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...de.questions, ...cm.questions, ...qm.questions, ...neuro.questions, ...cns.questions, ...prog.questions, ...sci.questions, ...ml.questions, ...rm.questions, ...wh.questions, ...hp.questions, ...pt.questions, ...fm.questions, ...aa.questions, ...nt.questions, ...top.questions, ...dg.questions, ...ra.questions, ...ca.questions, ...mt.questions, ...fa.questions, ...dm.questions, ...agt.questions, ...ms.questions, ...sp.questions, ...na.questions, ...or.questions, ...mod.questions, ...em.questions, ...thermo.questions, ...sm.questions, ...opt.questions, ...sr.questions, ...amp.questions, ...np.questions, ...extra];
+export const noteLessons = [...bio.lessons, ...calc.lessons, ...stats.lessons, ...bot.lessons, ...phil.lessons, ...la.lessons, ...mvc.lessons, ...de.lessons, ...cm.lessons, ...qm.lessons, ...neuro.lessons, ...cns.lessons, ...prog.lessons, ...sci.lessons, ...ml.lessons, ...rm.lessons, ...wh.lessons, ...hp.lessons, ...pt.lessons, ...fm.lessons, ...aa.lessons, ...nt.lessons, ...top.lessons, ...dg.lessons, ...ra.lessons, ...ca.lessons, ...mt.lessons, ...fa.lessons, ...dm.lessons, ...agt.lessons, ...ms.lessons, ...sp.lessons, ...na.lessons, ...or.lessons, ...mod.lessons, ...em.lessons, ...thermo.lessons, ...sm.lessons, ...opt.lessons, ...sr.lessons, ...amp.lessons, ...np.lessons, ...cmp.lessons, ...pla.lessons, ...qft.lessons, ...qin.lessons, ...pp.lessons, ...cph.lessons, ...ast.lessons, ...cos.lessons, ...gr.lessons, ...aph.lessons, ...grp.lessons, ...gbio.lessons, ...cbio.lessons];
+export const noteQuestions = [...bio.questions, ...calc.questions, ...stats.questions, ...bot.questions, ...phil.questions, ...la.questions, ...mvc.questions, ...de.questions, ...cm.questions, ...qm.questions, ...neuro.questions, ...cns.questions, ...prog.questions, ...sci.questions, ...ml.questions, ...rm.questions, ...wh.questions, ...hp.questions, ...pt.questions, ...fm.questions, ...aa.questions, ...nt.questions, ...top.questions, ...dg.questions, ...ra.questions, ...ca.questions, ...mt.questions, ...fa.questions, ...dm.questions, ...agt.questions, ...ms.questions, ...sp.questions, ...na.questions, ...or.questions, ...mod.questions, ...em.questions, ...thermo.questions, ...sm.questions, ...opt.questions, ...sr.questions, ...amp.questions, ...np.questions, ...cmp.questions, ...pla.questions, ...qft.questions, ...qin.questions, ...pp.questions, ...cph.questions, ...ast.questions, ...cos.questions, ...gr.questions, ...aph.questions, ...grp.questions, ...gbio.questions, ...cbio.questions, ...extra];
