@@ -2,6 +2,26 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m57 — 2026-12-05 (Microbiology at the full standard)
+
+### Added
+- **Microbiology** is now a built-in course, with 7 units and 15 topics; the catalog gives units only, so each has two topics and the unit on disease a third:
+  - the prokaryotic cell, and microscopy and staining;
+  - the growth curve and generation time, and controlling microbial growth;
+  - respiration and fermentation, and energy yields and growth;
+  - mutation and selection, and horizontal gene transfer;
+  - viruses and the viral life cycle, and counting viruses;
+  - pathogenicity and virulence, epidemiology and outbreaks, and antimicrobial drugs and resistance;
+  - habitats, microbiomes and diversity, and biogeochemical cycles.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of OpenStax *Microbiology* (CC BY-NC-SA 4.0, as its preface states); the one topic with no matching section title says so.
+- **15 lab games**. Among them: shrink the cell, sharpen the lens, time the doubling, hold the disinfectant, weigh the yields, run the chemostat, find the mutant, spread the plasmid, pack the capsid, choose the multiplicity, raise the dose, reach herd immunity, pay the fitness cost, even the community and time the nitrogen.
+- **Three hands-on experiments**:
+  - 200 replicate plates from a serial dilution, with every colony count drawn from the Poisson law, at dilutions of 10⁻⁵ to 10⁻⁸;
+  - a one-step growth experiment on 500 infected cells, each lysing at its own time and releasing its own burst, at burst sizes of 50 to 400;
+  - a Luria–Delbrück fluctuation test over 200 parallel cultures grown from one cell for 30 generations, at mutation rates of 0.25 to 2 × 10⁻⁹.
+- **Verified independently.** The checker recomputes all 75 numeric answers, 70 prose statements, the lab-game list items (61 by classification or stated data, the rest by computation), every slider and every experiment model; 308 of 308 checks agree (`docs/verification/microbiology_check.py`; report `docs/verification/microbiology.md`).
+
 ## 2.0.0-m56 — 2026-12-05 (clinical content added to the earlier Life-faculty courses)
 
 ### Added

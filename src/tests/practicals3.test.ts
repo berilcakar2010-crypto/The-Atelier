@@ -19,6 +19,7 @@ import { driftRun, logisticRun, mmRun } from '../practicals/experiments/gbio';
 import { bindRun, stepRun, walkRun } from '../practicals/experiments/cbio';
 import { driveRun, linkageRun, truncationRun } from '../practicals/experiments/ggen';
 import { clockRun, drifttRun, gradientRun } from '../practicals/experiments/dev';
+import { dilutionRun, fluctuationRun, oneStepRun } from '../practicals/experiments/micro';
 import { burstRun, qpcrRun, shotgunRun } from '../practicals/experiments/molb';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
@@ -1456,5 +1457,35 @@ describe('developmental biology practicals', () => {
     expect(gs[0].fixed).toBeGreaterThan(gs[3].fixed);
     expect(gs[3].fixed).toBeLessThan(1);
     for (const g of gs) expect(g.size).toBeGreaterThan(2);
+  });
+});
+
+describe('microbiology practicals', () => {
+  it('gives a plate count whose scatter follows the Poisson law', () => {
+    for (const d of [1e5, 1e6, 1e7]) {
+      const g = dilutionRun(d);
+      expect(Math.abs(g.cv / g.cvTheory - 1)).toBeLessThan(0.15);
+      expect(Math.abs(g.mean / 1.5e8 - 1)).toBeLessThan(0.25);
+    }
+    expect(dilutionRun(1e5).countable).toBe(100);
+    expect(dilutionRun(1e6).countable).toBe(0);
+  });
+  it('recovers the burst size from the plateau of a one-step curve', () => {
+    for (const b of [50, 100, 200, 400]) {
+      const g = oneStepRun(b);
+      expect(Math.abs(g.estBurst / b - 1)).toBeLessThan(0.02);
+      expect(g.latent).toBeGreaterThanOrEqual(15);
+      expect(g.latent).toBeLessThanOrEqual(30);
+    }
+  });
+  it('shows the variance far exceeding the mean in a fluctuation test', () => {
+    const gs = [0.25e-9, 0.5e-9, 1e-9, 2e-9].map((mu) => fluctuationRun(mu));
+    for (const g of gs) expect(g.ratio).toBeGreaterThan(5);
+    for (let i = 1; i < gs.length; i++) expect(gs[i].zero).toBeLessThan(gs[i - 1].zero);
+    const N = 2 ** 30;
+    for (const [i, mu] of [0.25e-9, 0.5e-9, 1e-9, 2e-9].entries()) {
+      expect(Math.abs(gs[i].p0Mu / mu - 1)).toBeLessThan(0.5);
+      expect(Math.abs(gs[i].zero / (100 * Math.exp(-mu * N)) - 1)).toBeLessThan(0.3);
+    }
   });
 });

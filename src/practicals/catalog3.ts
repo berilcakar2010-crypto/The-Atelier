@@ -54,6 +54,7 @@ import { BinaryPulsarDecay, HawkingEvaporation, MatchedFilter } from './experime
 import { EnzymeKinetics, GeneticDrift, LogisticGrowth } from './experiments/gbio';
 import { KinesinSteps, MembraneWalk, ReceptorBinding } from './experiments/cbio';
 import { ClockWavefront, MorphogenGradient, NicheDrift } from './experiments/dev';
+import { FluctuationTest, OneStepGrowth, PlateCounts } from './experiments/micro';
 import { GeneDriveSpread, LinkagePower, TruncationSelection } from './experiments/ggen';
 import { QpcrCurve, ShotgunCoverage, TelegraphBursting } from './experiments/molb';
 
@@ -2482,5 +2483,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Count the surviving clones.', 'Work out the mean clone size.', 'Repeat for other niche sizes and plot.'],
     assumptions: ['Strictly neutral competition: no clone divides faster or survives better.', 'The niche size is fixed, with one division and one loss per step.'],
     component: NicheDrift,
+  }),
+  P({
+    id: 'serial-dilution-counting',
+    title: 'Serial Dilution and Plate Counts',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Spread a diluted culture on two hundred plates, draw every colony count from the Poisson law, and see which dilution gives the usable estimate.',
+    researchQuestion: 'How does the dilution chosen for plating change the precision of a viable count?',
+    hypothesisPrompt: 'e.g. "The relative error will go as one over the square root of the colonies counted."',
+    independent: 'Dilution of the culture (10⁻⁵ to 10⁻⁸).',
+    dependent: 'Coefficient of variation of the estimated titre, and the share of plates in the countable range.',
+    controlled: 'A true titre of 1.5 × 10⁸ CFU/mL, 0.1 mL plated, 200 replicate plates, a fixed random seed.',
+    procedure: ['Choose the dilution to count.', 'Measure the scatter across the plates.', 'Predict it from 100/√n.', 'Repeat at other dilutions and plot.'],
+    assumptions: ['Every cell gives one colony and colonies never merge, so the count is exactly Poisson.', 'Dilution itself adds no error.'],
+    component: PlateCounts,
+  }),
+  P({
+    id: 'phage-one-step-growth',
+    title: 'One-Step Growth of a Phage',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Infect five hundred cells at once, let each lyse at its own time, and read the latent period and the burst size off the curve.',
+    researchQuestion: 'What does a one-step growth curve measure, and what does it not?',
+    hypothesisPrompt: 'e.g. "The plateau will scale with the burst size and the latent period will not move."',
+    independent: 'Burst size (50, 100, 200 and 400 per cell).',
+    dependent: 'Burst size read from the plateau, and the latent period.',
+    controlled: 'A lysis time of 25 ± 3 minutes, 500 infected cells, sampling every 5 minutes, a fixed random seed.',
+    procedure: ['Choose how to obtain the burst size.', 'Read the plateau.', 'Read the latent period.', 'Repeat for other burst sizes and plot.'],
+    assumptions: ['Every cell is infected by exactly one phage and none is reinfected.', 'Progeny per cell are Poisson and lysis times are normal and independent.'],
+    component: OneStepGrowth,
+  }),
+  P({
+    id: 'luria-delbruck-fluctuation',
+    title: 'Luria–Delbrück Fluctuation Test',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Grow a hundred parallel cultures from one cell each, let mutations arise at random during growth, and watch the variance outrun the mean.',
+    researchQuestion: 'Do mutations arise during growth, or in response to the selection that reveals them?',
+    hypothesisPrompt: 'e.g. "If mutation precedes selection, the variance will be far larger than the mean."',
+    independent: 'Mutation rate per division (1, 2, 5 and 10 × 10⁻⁹).',
+    dependent: 'Variance divided by mean, and the share of cultures with no mutant.',
+    controlled: '30 generations from a single cell, 100 parallel cultures, Poisson mutation within each generation, a fixed random seed.',
+    procedure: ['Choose the statistic that separates the hypotheses.', 'Measure the overdispersion.', 'Count the empty cultures.', 'Repeat at other rates and plot.'],
+    assumptions: ['Growth is synchronous and deterministic, with 2^(g−1) divisions in generation g.', 'Mutants grow at the same rate as everyone else and never revert.'],
+    component: FluctuationTest,
   }),
 ];

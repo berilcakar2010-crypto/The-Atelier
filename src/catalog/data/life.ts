@@ -79,6 +79,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
   }),
   bio('microbiology', 'Microbiology', {
     lv: 'UA',
+    subjectId: 'micro',
     sum: 'Bacteria, archaea, viruses and fungi: structure, metabolism, genetics and their roles in health and the environment.',
     units: ['Microbial Cell Structure', 'Microbial Growth', 'Microbial Metabolism', 'Microbial Genetics', 'Viruses', 'Microbes and Disease', 'Microbial Ecology'],
     rel: 'prerequisite:cell-biology, extends:immunology',
