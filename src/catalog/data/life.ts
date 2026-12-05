@@ -61,6 +61,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     sum: 'DNA, RNA and protein: replication, repair, transcription, translation and gene regulation.',
     units: ['DNA Structure and Replication', 'DNA Repair and Recombination', 'Transcription', 'RNA Processing', 'Translation', 'Gene Regulation in Prokaryotes', 'Gene Regulation in Eukaryotes', 'Molecular Techniques'],
     rel: 'prerequisite:cell-biology, extends:genetics-genomics, extends:structural-biology',
+    subjectId: 'molb',
   }),
   bio('genetics-genomics', 'Genetics & Genomics', {
     lv: 'UA',

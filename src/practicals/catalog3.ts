@@ -53,6 +53,7 @@ import { LaneEmden, PhotonSlab, SuperluminalJet } from './experiments/aph';
 import { BinaryPulsarDecay, HawkingEvaporation, MatchedFilter } from './experiments/grp';
 import { EnzymeKinetics, GeneticDrift, LogisticGrowth } from './experiments/gbio';
 import { KinesinSteps, MembraneWalk, ReceptorBinding } from './experiments/cbio';
+import { QpcrCurve, ShotgunCoverage, TelegraphBursting } from './experiments/molb';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -2344,5 +2345,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the fitted K_d.', 'Predict binding at 2 nM.', 'Repeat for other receptors and plot.'],
     assumptions: ['A single class of independent binding sites at equilibrium, with no non-specific binding.', 'Free ligand equals added ligand (no depletion).'],
     component: ReceptorBinding,
+  }),
+  P({
+    id: 'qpcr-standard-curve',
+    title: 'qPCR Standard Curve',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Amplify a tenfold dilution series cycle by cycle with random copying, read the threshold cycles, and recover the amplification efficiency from the standard curve.',
+    researchQuestion: 'How well does the slope of a qPCR standard curve recover the true amplification efficiency?',
+    hypothesisPrompt: 'e.g. "The fitted efficiency will be within one or two per cent of the true value."',
+    independent: 'True amplification efficiency (80, 90, 95 and 100 %).',
+    dependent: 'Slope of C_t against log₁₀ N₀, and the fitted efficiency.',
+    controlled: 'Five tenfold dilutions from 10⁶ to 10² copies in triplicate, a threshold of 10¹⁰ copies, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the fitted efficiency.', 'Predict the shift per dilution.', 'Repeat for other efficiencies and plot.'],
+    assumptions: ['The efficiency stays constant until the threshold, with no plateau or inhibition.', 'Molecules are counted exactly; real fluorescence adds measurement noise.'],
+    component: QpcrCurve,
+  }),
+  P({
+    id: 'telegraph-bursting',
+    title: 'Transcriptional Bursting',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Simulate a promoter that switches on and off in 300 cells, count their mRNA, and compare the mean and the Fano factor with the telegraph model.',
+    researchQuestion: 'How does the rate at which a promoter switches on change the cell-to-cell spread of its mRNA?',
+    hypothesisPrompt: 'e.g. "The Fano factor will fall as the promoter switches on more often."',
+    independent: 'Switching-on rate k_on (0.05, 0.1, 0.3 and 1 per minute).',
+    dependent: 'Mean mRNA per cell and the Fano factor.',
+    controlled: 'k_off 0.9, k 20 and γ 0.1 per minute, 300 cells for 150 minutes, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the Fano factor.', 'Predict the mean.', 'Repeat for other k_on and plot.'],
+    assumptions: ['A two-state promoter with constant rates and first-order mRNA decay.', 'Cells do not grow or divide; mRNA is counted exactly.'],
+    component: TelegraphBursting,
+  }),
+  P({
+    id: 'shotgun-coverage',
+    title: 'Sequencing Coverage',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Lay random 150 bp reads on a 100 kb genome at 1× to 8× coverage, count the uncovered bases and contigs, and compare them with the Lander–Waterman model.',
+    researchQuestion: 'How much of a genome stays unread at a given sequencing coverage?',
+    hypothesisPrompt: 'e.g. "The uncovered share will be close to e^(−c)."',
+    independent: 'Mean coverage c (1, 2, 4 and 8).',
+    dependent: 'Uncovered share of the genome and the number of contigs.',
+    controlled: 'A circular 100 000 bp genome, 150 bp reads, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the uncovered share.', 'Predict it from e^(−c).', 'Repeat for other coverages and plot.'],
+    assumptions: ['Reads start uniformly at random with no sequence bias.', 'Every read maps uniquely; repeats and errors are ignored.'],
+    component: ShotgunCoverage,
   }),
 ];

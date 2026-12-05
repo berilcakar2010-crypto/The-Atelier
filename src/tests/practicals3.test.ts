@@ -17,6 +17,7 @@ import { jetRun, laneRun, slabRun } from '../practicals/experiments/aph';
 import { bpRun, hawkRun, mfRun } from '../practicals/experiments/grp';
 import { driftRun, logisticRun, mmRun } from '../practicals/experiments/gbio';
 import { bindRun, stepRun, walkRun } from '../practicals/experiments/cbio';
+import { burstRun, qpcrRun, shotgunRun } from '../practicals/experiments/molb';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1384,5 +1385,25 @@ describe('cell biology practicals', () => {
       expect(Math.abs(g.bmax / 10000 - 1)).toBeLessThan(0.05);
     }
     expect(bindRun(2).b2).toBeCloseTo(5000, 6);
+  });
+});
+
+describe('molecular biology practicals', () => {
+  it('recovers the qPCR efficiency from the standard curve', () => {
+    for (const e of [0.8, 0.9, 0.95, 1]) expect(Math.abs(qpcrRun(e).Efit - 100 * e)).toBeLessThan(1);
+    expect(qpcrRun(1).shift).toBeCloseTo(3.3219, 4);
+  });
+  it('gives telegraph-model means and Fano factors for a bursting promoter', () => {
+    for (const k of [0.05, 0.1, 0.3, 1]) {
+      const g = burstRun(k);
+      expect(Math.abs(g.mean / g.meanTheory - 1)).toBeLessThan(0.15);
+      expect(Math.abs(g.fano / g.fanoTheory - 1)).toBeLessThan(0.2);
+    }
+    expect(burstRun(0.1).meanTheory).toBeCloseTo(20, 9);
+  });
+  it('leaves about e^(−c) of the genome uncovered', () => {
+    for (const c of [1, 2, 4]) expect(Math.abs(shotgunRun(c).uncovered / (100 * Math.exp(-c)) - 1)).toBeLessThan(0.1);
+    expect(shotgunRun(8).uncovered).toBeLessThan(0.1);
+    expect(shotgunRun(2).reads).toBe(1333);
   });
 });

@@ -2,6 +2,27 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m53 — 2026-12-05 (Molecular Biology at the full standard)
+
+### Added
+- **Molecular Biology** is now a built-in course, with 8 units and 16 topics; the catalog gives units only, so each has two topics:
+  - DNA structure, and the replication machinery;
+  - mismatch and excision repair, and homologous recombination;
+  - prokaryotic and eukaryotic transcription;
+  - capping and polyadenylation, and splicing;
+  - the genetic code and tRNA, and the ribosome and elongation;
+  - the lac operon, and attenuation and feedback;
+  - chromatin and epigenetics, and post-transcriptional regulation;
+  - PCR and quantitative PCR, and gels, restriction maps and sequencing.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of OpenStax *Biology 2e* (CC BY-NC-SA 4.0, as its preface states); topics with no matching section title say so.
+- **16 lab games**. Among them: melt the helix, race the forks, tune the proofreader, map the crossovers, switch a promoter, shorten the tail, mix the exons, hunt a reading frame, repress the operon, speed the response, keep the marks, calibrate the qPCR and cover the genome.
+- **Three hands-on experiments**:
+  - stochastic PCR of a tenfold dilution series in triplicate, read as a qPCR standard curve for efficiencies of 80 to 100 %;
+  - an exact Gillespie simulation of a bursting promoter in 300 cells, for k_on of 0.05 to 1 per minute, against the telegraph model;
+  - random 150 bp reads on a 100 kb genome at 1× to 8× coverage, against Lander–Waterman.
+- **Verified independently.** The checker recomputes all 80 numeric answers, 66 prose statements, the lab-game list items (54 by classification or stated data, the rest by computation), every slider and every experiment model; 306 of 306 checks agree (`docs/verification/molecular_biology_check.py`; report `docs/verification/molecular-biology.md`).
+
 ## 2.0.0-m52 — 2026-12-05 (Cell Biology at the full standard)
 
 ### Added

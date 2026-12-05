@@ -208,6 +208,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'membrane-random-walk': ['cbio-u2-2-3'],
   'kinesin-stepping': ['cbio-u4-4-3'],
   'receptor-binding-fit': ['cbio-u5-5-1'],
+  'qpcr-standard-curve': ['molb-u8-8-1'],
+  'telegraph-bursting': ['molb-u3-3-2'],
+  'shotgun-coverage': ['molb-u8-8-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {
