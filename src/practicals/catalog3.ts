@@ -48,6 +48,7 @@ import { InvariantMassPeak, MuonLifetime, NeutrinoOscillation } from './experime
 import { DiffusionStability, SorRelaxation, VerletPendulum } from './experiments/cph';
 import { ExoplanetTransit, HubbleDiagram, StellarParallax } from './experiments/ast';
 import { BbnFreezeout, CmbBlackbodyFit, FriedmannExpansion } from './experiments/cos';
+import { ChirpMassFit, LightBending, PerihelionShift } from './experiments/gr';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -2112,5 +2113,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the fitted temperature.', 'Locate the peak.', 'Repeat for other noise levels and plot.'],
     assumptions: ['The spectrum’s overall scale is known, so only T is fitted.', 'White noise with no foregrounds or calibration errors; real measurements must remove galactic dust and synchrotron emission.'],
     component: CmbBlackbodyFit,
+  }),
+  /* ---------------- Physics: General Relativity ---------------- */
+  P({
+    id: 'schwarzschild-precession',
+    title: 'The Perihelion Shift',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Integrate the relativistic orbit equation round a Schwarzschild mass for orbits from 10 to 100 GM/c², and measure how far each perihelion moves.',
+    researchQuestion: 'How does the perihelion shift grow as an orbit approaches a compact mass, and when does the first-order formula fail?',
+    hypothesisPrompt: 'e.g. "The shift will grow faster than 1/p for the closest orbits."',
+    independent: 'Semi-latus rectum p (10, 20, 50 and 100 GM/c²).',
+    dependent: 'Perihelion shift per orbit and its ratio to 6πGM/(c²p).',
+    controlled: 'Eccentricity 0.2, Runge–Kutta steps of 2π/20 000, a test particle (no radiation or self-force).',
+    procedure: ['Choose the method.', 'Read the shift.', 'Compare with the formula.', 'Repeat for other orbits and plot.'],
+    assumptions: ['A test particle in the exact Schwarzschild field: no gravitational radiation, spin or other bodies.', 'Geometric units with G = c = M = 1.'],
+    component: PerihelionShift,
+  }),
+  P({
+    id: 'light-bending-sun',
+    title: 'Light Bending by the Sun',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Trace light rays past the Sun at 1 to 10 solar radii with the null-geodesic equation and compare the bending with 4GM/(c²b).',
+    researchQuestion: 'How does the bending of light depend on how close it passes the Sun?',
+    hypothesisPrompt: 'e.g. "The deflection will fall as 1/b, starting from 1.75″ at the Sun’s edge."',
+    independent: 'Impact parameter (1, 2, 5 and 10 solar radii).',
+    dependent: 'Traced deflection and its ratio to 4GM/(c²b).',
+    controlled: 'The Sun’s mass and radius, 20 000 Runge–Kutta steps from closest approach.',
+    procedure: ['Choose the method.', 'Read the deflection.', 'Compare with the formula.', 'Repeat for other rays and plot.'],
+    assumptions: ['The Sun is a point mass outside its radius with the Schwarzschild metric; its rotation, oblateness and corona are ignored.', 'Rays start and end infinitely far away.'],
+    component: LightBending,
+  }),
+  P({
+    id: 'gw-chirp-fit',
+    title: 'Fitting a Chirp',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Fit the chirp mass of equal-mass binaries from 1.2 to 28 M☉ to forty noisy frequency readings of their inspiral.',
+    researchQuestion: 'How well does the frequency track of an inspiral fix the chirp mass, and how does the track change with mass?',
+    hypothesisPrompt: 'e.g. "Light binaries will give longer tracks and more precise chirp masses."',
+    independent: 'True chirp mass (1.2, 5, 15 and 28.1 M☉).',
+    dependent: 'Fitted chirp mass, its error and the length of the track.',
+    controlled: '40 readings at equal time steps from 20 Hz to the smaller of 250 Hz and 0.8 of the ISCO frequency, 2 % Gaussian noise on each, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the chirp mass.', 'Find the total mass.', 'Repeat for other binaries and plot.'],
+    assumptions: ['Leading-order (Newtonian) chirp only; real templates add post-Newtonian terms, spins and the merger.', 'Frequencies are read directly with independent noise; real detectors measure strain and fit whole waveforms. An unweighted fit of f^(−8/3) is biased by about 0.1 % at this noise level.'],
+    component: ChirpMassFit,
   }),
 ];

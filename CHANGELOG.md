@@ -2,6 +2,24 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m48 — 2026-12-05 (General Relativity at the full standard)
+
+### Added
+- **General Relativity** is now a built-in course, with 5 units and 15 topics:
+  - manifolds and coordinates, tensors and the covariant derivative;
+  - the metric and geodesics, the equivalence principle and Riemann curvature;
+  - the stress–energy tensor, the field equations and the Newtonian limit;
+  - the Schwarzschild solution, event horizons and rotating black holes;
+  - linearised gravity, gravitational waves and the FRW metric.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of Benjamin Crowell’s *General Relativity* (LibreTexts, CC BY-SA 4.0) and of Sean Carroll’s *Lecture Notes on General Relativity* (arXiv, linked only); topics with no matching title say so.
+- **15 lab games**. Among them: carry a vector round the globe, age the travelling twin, climb the tower, bend spacetime with matter, take a black hole’s temperature, spin up a black hole and tune into a merger.
+- **Three hands-on experiments**:
+  - a Runge–Kutta integration of orbits in the Schwarzschild metric at 10 to 100 GM/c², giving the perihelion shift;
+  - light bending past the Sun at 1 to 10 solar radii, traced through the exact deflection integral;
+  - a seeded, noisy gravitational-wave chirp fitted for the chirp mass, for binaries of 1.2 to 28.1 M☉.
+- **Verified independently.** The checker recomputes all 75 numeric answers, 57 prose statements, the lab-game list items (12 by classification or stated data, the rest by computation), every slider and every experiment model; 258 of 258 checks agree (`docs/verification/general_relativity_check.py`; report `docs/verification/general-relativity.md`).
+
 ## 2.0.0-m47 — 2026-12-05 (Cosmology at the full standard)
 
 ### Added

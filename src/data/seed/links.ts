@@ -193,6 +193,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'friedmann-expansion': ['cos-u1-1-2', 'cos-u4-4-3'],
   'bbn-freezeout': ['cos-u2-2-1'],
   'cmb-blackbody-fit': ['cos-u3-3-1'],
+  'schwarzschild-precession': ['gr-u3-3-3', 'gr-u4-4-1'],
+  'light-bending-sun': ['gr-u4-4-1', 'gr-u5-5-1'],
+  'gw-chirp-fit': ['gr-u5-5-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

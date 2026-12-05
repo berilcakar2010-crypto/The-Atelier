@@ -252,6 +252,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
       'Gravitational Waves and Cosmology :: Linearised gravity; Gravitational waves; FRW metric',
     ],
     rel: 'prerequisite:special-relativity, prerequisite:differential-geometry, extends:gravitational-physics',
+    subjectId: 'gr',
   }),
   astro('astrophysics', 'Astrophysics', {
     kind: 'pathway',

@@ -12,6 +12,7 @@ import { muonRun, oscRun, zPeakRun } from '../practicals/experiments/pp';
 import { ftcsRun, omegaOpt, pendulumRun, sorRun } from '../practicals/experiments/cph';
 import { hubbleRun, parallaxRun, transitRun } from '../practicals/experiments/ast';
 import { bbnRun, cmbFitRun, friedmannRun } from '../practicals/experiments/cos';
+import { bendRun, chirpRun, precessRun } from '../practicals/experiments/gr';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1275,5 +1276,21 @@ describe('cosmology practicals', () => {
     const runs = [0.1, 1, 5, 10].map(cmbFitRun);
     for (const r of runs) expect(Math.abs(r.pull)).toBeLessThan(4);
     expect(runs[3].err / runs[0].err).toBeGreaterThan(80);
+  });
+});
+
+describe('general relativity practicals', () => {
+  it('perihelion shifts exceed 6π/p and approach it far out', () => {
+    const runs = [10, 20, 50, 100].map(precessRun);
+    for (const r of runs) expect(r.ratio).toBeGreaterThan(1);
+    expect(runs[3].ratio).toBeLessThan(1.06);
+    expect(runs[0].shift).toBeCloseTo(210.283, 2);
+  });
+  it('traced light bending matches 4GM/(c²b) to a few parts per million', () => {
+    for (const b of [1, 2, 5, 10]) expect(Math.abs(bendRun(b).ratio - 1)).toBeLessThan(1e-5);
+    expect(bendRun(1).defl).toBeCloseTo(1.7516, 3);
+  });
+  it('chirp-mass fits lie within 4 errors of the truth', () => {
+    for (const m of [1.2, 5, 15, 28.1]) expect(Math.abs(chirpRun(m).pull)).toBeLessThan(4);
   });
 });
