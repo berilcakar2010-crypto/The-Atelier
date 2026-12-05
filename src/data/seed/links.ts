@@ -190,6 +190,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'exoplanet-transit': ['ast-u7-7-1'],
   'parallax-distance': ['ast-u4-4-1'],
   'hubble-diagram': ['ast-u6-6-2'],
+  'friedmann-expansion': ['cos-u1-1-2', 'cos-u4-4-3'],
+  'bbn-freezeout': ['cos-u2-2-1'],
+  'cmb-blackbody-fit': ['cos-u3-3-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

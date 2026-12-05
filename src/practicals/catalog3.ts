@@ -47,6 +47,7 @@ import { Bb84Eve, ChshTest, GroverSearch } from './experiments/qin';
 import { InvariantMassPeak, MuonLifetime, NeutrinoOscillation } from './experiments/pp';
 import { DiffusionStability, SorRelaxation, VerletPendulum } from './experiments/cph';
 import { ExoplanetTransit, HubbleDiagram, StellarParallax } from './experiments/ast';
+import { BbnFreezeout, CmbBlackbodyFit, FriedmannExpansion } from './experiments/cos';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -2065,5 +2066,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the fitted slope.', 'Find the Hubble time.', 'Repeat for other samples and plot.'],
     assumptions: ['Linear Hubble’s law with no cosmological corrections, valid only at small redshift.', 'Distance errors in a fit through the origin bias H₀ slightly low (by about 1 % for 10 % errors).'],
     component: HubbleDiagram,
+  }),
+  /* ---------------- Physics: Cosmology ---------------- */
+  P({
+    id: 'friedmann-expansion',
+    title: 'Integrating the Friedmann Equation',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Step the Friedmann equation forward with Runge–Kutta for flat universes with 0 to 90 % dark energy, and read off the age of each.',
+    researchQuestion: 'How does the amount of dark energy change the age of a universe with today’s expansion rate?',
+    hypothesisPrompt: 'e.g. "More dark energy will make the universe older, because the expansion was slower in the past."',
+    independent: 'Dark-energy fraction ΩΛ of a flat universe (0, 0.5, 0.7 and 0.9).',
+    dependent: 'Age in Hubble times and in Gyr, and the deceleration parameter.',
+    controlled: 'Flat geometry (Ωm = 1 − ΩΛ), radiation neglected, H₀ = 70 km/s/Mpc, Runge–Kutta steps of 10⁻⁴ Hubble times from a = 0.01.',
+    procedure: ['Choose the method.', 'Read the age in Hubble times.', 'Convert it to Gyr.', 'Repeat for other universes and plot.'],
+    assumptions: ['Radiation is left out, which changes the age by well under 0.1 %.', 'The start at a = 0.01 uses the matter-only solution; Λ is negligible there.'],
+    component: FriedmannExpansion,
+  }),
+  P({
+    id: 'bbn-freezeout',
+    title: 'Freeze-out and Primordial Helium',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Fix the neutron-to-proton ratio at freeze-out temperatures of 0.6 to 0.9 MeV, let free neutrons decay for 180 s, and weigh the helium that results.',
+    researchQuestion: 'How sensitive is the primordial helium fraction to the temperature at which the weak reactions stop?',
+    hypothesisPrompt: 'e.g. "A hotter freeze-out will leave more neutrons and so more helium."',
+    independent: 'Freeze-out temperature kT (0.6, 0.7, 0.8 and 0.9 MeV).',
+    dependent: 'Neutron-to-proton ratio, surviving neutrons and helium mass fraction Y.',
+    controlled: '100 000 nucleons, a 1.293 MeV mass difference, an 879.4 s neutron lifetime, 180 s until deuterium survives, a fixed random seed.',
+    procedure: ['Choose the model.', 'Set the frozen ratio.', 'Weigh the helium.', 'Repeat for other temperatures and plot.'],
+    assumptions: ['Sudden freeze-out with the equilibrium ratio, and a fixed 180 s delay; real calculations follow the reaction rates through time.', 'Every surviving neutron ends up in helium-4, ignoring the trace of deuterium, helium-3 and lithium.'],
+    component: BbnFreezeout,
+  }),
+  P({
+    id: 'cmb-blackbody-fit',
+    title: 'Fitting the CMB Temperature',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Fit a blackbody to a simulated 40-channel spectrum of the CMB from 60 to 600 GHz, with noise from 0.1 to 10 % per channel.',
+    researchQuestion: 'How does the noise in each channel limit the precision of the measured CMB temperature?',
+    hypothesisPrompt: 'e.g. "The error in T will grow in proportion to the noise per channel."',
+    independent: 'Noise per channel (0.1, 1, 5 and 10 % of the peak).',
+    dependent: 'Fitted temperature, its error, χ² and the peak frequency.',
+    controlled: '40 evenly spaced channels from 60 to 600 GHz, a true temperature of 2.7255 K, Gaussian noise, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the fitted temperature.', 'Locate the peak.', 'Repeat for other noise levels and plot.'],
+    assumptions: ['The spectrum’s overall scale is known, so only T is fitted.', 'White noise with no foregrounds or calibration errors; real measurements must remove galactic dust and synchrotron emission.'],
+    component: CmbBlackbodyFit,
   }),
 ];

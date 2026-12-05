@@ -11,6 +11,7 @@ import { bb84Run, chshRun, groverRun } from '../practicals/experiments/qin';
 import { muonRun, oscRun, zPeakRun } from '../practicals/experiments/pp';
 import { ftcsRun, omegaOpt, pendulumRun, sorRun } from '../practicals/experiments/cph';
 import { hubbleRun, parallaxRun, transitRun } from '../practicals/experiments/ast';
+import { bbnRun, cmbFitRun, friedmannRun } from '../practicals/experiments/cos';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1254,5 +1255,25 @@ describe('astronomy practicals', () => {
     const runs = [10, 30, 100, 300].map(hubbleRun);
     for (const r of runs) expect(Math.abs(r.H - 70)).toBeLessThan(4 * r.err + 1);
     expect(runs[3].err).toBeLessThan(runs[0].err / 5);
+  });
+});
+
+describe('cosmology practicals', () => {
+  it('Runge–Kutta ages match the exact flat-universe formula', () => {
+    for (const l of [0, 0.5, 0.7, 0.9]) {
+      const r = friedmannRun(l);
+      expect(Math.abs(r.h0t0 - r.exact)).toBeLessThan(1e-5);
+    }
+    expect(friedmannRun(0.7).age).toBeCloseTo(13.47, 2);
+  });
+  it('a hotter freeze-out makes more helium, close to the expected fraction', () => {
+    const runs = [0.6, 0.7, 0.8, 0.9].map(bbnRun);
+    for (const r of runs) expect(Math.abs(r.Y - r.expected)).toBeLessThan(0.003);
+    for (let i = 1; i < runs.length; i++) expect(runs[i].Y).toBeGreaterThan(runs[i - 1].Y);
+  });
+  it('fitted CMB temperatures lie within 4 errors and the error scales with the noise', () => {
+    const runs = [0.1, 1, 5, 10].map(cmbFitRun);
+    for (const r of runs) expect(Math.abs(r.pull)).toBeLessThan(4);
+    expect(runs[3].err / runs[0].err).toBeGreaterThan(80);
   });
 });

@@ -239,6 +239,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
       'Structure Formation :: Growth of perturbations; Large-scale structure',
     ],
     rel: 'prerequisite:astronomy, prerequisite:general-relativity',
+    subjectId: 'cos',
   }),
   astro('general-relativity', 'General Relativity', {
     lv: 'GR',

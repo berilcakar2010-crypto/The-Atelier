@@ -2,6 +2,24 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m47 — 2026-12-05 (Cosmology at the full standard)
+
+### Added
+- **Cosmology** is now a built-in course, with 5 units and 12 topics, following the catalog outline:
+  - Hubble’s law, the Friedmann equations and the scale factor;
+  - Big Bang nucleosynthesis and recombination;
+  - the discovery and spectrum of the CMB, and its anisotropies;
+  - the evidence for dark matter, the accelerating expansion and the ΛCDM model;
+  - the growth of perturbations and large-scale structure.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter and section of OpenStax *Astronomy 2e* (CC BY-NC-SA 4.0, as its preface states) and, where it fits, a chapter of Rishi Khatri’s *Lecture notes on cosmology* (all rights reserved, linked only); topics with no matching title say so.
+- **12 lab games**. Among them: ride the Hubble flow, freeze the neutrons, release the light, weigh a dark halo, start the acceleration, fit the age of the universe and measure with the BAO ruler.
+- **Three hands-on experiments**:
+  - a Runge–Kutta integration of the Friedmann equation for flat universes with 0 to 90 % dark energy, giving their ages;
+  - seeded neutron decay after freeze-out at 0.6 to 0.9 MeV, giving the primordial helium fraction;
+  - a χ² fit of the CMB temperature to a simulated 40-channel spectrum with 0.1 to 10 % noise.
+- **Verified independently.** The checker recomputes all 60 numeric answers, 56 prose statements, the lab-game list items (28 by classification or stated data, the rest by computation), every slider and every experiment model; 246 of 246 checks agree (`docs/verification/cosmology_check.py`; report `docs/verification/cosmology.md`).
+
 ## 2.0.0-m46 — 2026-12-05 (Astronomy at the full standard)
 
 ### Added
