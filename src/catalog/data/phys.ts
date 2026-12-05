@@ -219,6 +219,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'Solving physics problems numerically: integrators, Monte Carlo, PDE solvers and molecular dynamics.',
     units: ['Numerical Integration of Motion', 'Monte Carlo Methods', 'Solving PDEs Numerically', 'Molecular Dynamics', 'Quantum Systems on a Grid'],
     rel: 'prerequisite:numerical-analysis, prerequisite:classical-mechanics, related:scientific-computing',
+    subjectId: 'cph',
   }),
   astro('astronomy', 'Astronomy', {
     lv: 'IU',

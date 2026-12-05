@@ -2,6 +2,28 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m45 — 2026-12-05 (Computational Physics at the full standard)
+
+### Added
+- **Computational Physics** is now a built-in course, with 5 units and 13 topics. It covers:
+  - Euler methods and truncation error, Verlet and symplectic integrators, and Runge–Kutta with adaptive steps;
+  - random numbers and Monte Carlo integration, importance sampling and the Metropolis algorithm, and the Ising model;
+  - finite differences for diffusion, Laplace’s equation by relaxation, and the wave equation with its stability limit;
+  - interatomic potentials with periodic boundaries, and thermostats with measured properties;
+  - bound states on a grid, and the time evolution of wave packets.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter of Konstantinos Anagnostopoulos’s *Computational Physics* (Creative Commons Attribution-ShareAlike, per the Open Textbook Library) or of Gould, Tobochnik and Christian’s *Introduction to Computer Simulation Methods* (linked only); topics with no matching title say so.
+- **13 lab games**. Among them: tame the Euler drift, buy eight digits, pin down π, melt the magnet, over-relax the grid, resolve the wave, heat the argon and thicken the barrier.
+- **Three hands-on experiments**, each running the real computation in the browser:
+  - a pendulum integrated by velocity Verlet at four step sizes, testing the h² law of its energy error;
+  - Laplace’s equation in a box solved by over-relaxation at four values of ω, counting sweeps;
+  - the FTCS heat equation run either side of its stability limit r = 1/2.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 30 prose statements, every lab-game list item by computation, every slider and every experiment model; 223 of 223 checks agree (`docs/verification/computational_physics_check.py`; report `docs/verification/computational-physics.md`).
+
+### Fixed while writing
+- A transfer question said 0.04 % of particles tunnel through a width-4 barrier; the transmission is 0.13 %, and the question now says so.
+- The second experiment was first a Metropolis Ising simulation, which repeated the Statistical Mechanics experiment; it is now over-relaxation for Laplace’s equation.
+
 ## 2.0.0-m44 — 2026-12-04 (Particle Physics at the full standard)
 
 ### Added

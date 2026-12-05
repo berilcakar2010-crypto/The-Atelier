@@ -45,6 +45,7 @@ import { GradBDrift, MirrorLoss, PlasmaOscillation } from './experiments/pla';
 import { CasimirModes, KgPacket, ZeroDimPhi4 } from './experiments/qft';
 import { Bb84Eve, ChshTest, GroverSearch } from './experiments/qin';
 import { InvariantMassPeak, MuonLifetime, NeutrinoOscillation } from './experiments/pp';
+import { DiffusionStability, SorRelaxation, VerletPendulum } from './experiments/cph';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -1971,5 +1972,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the fitted lifetime.', 'Estimate its error.', 'Repeat for other sample sizes and plot.'],
     assumptions: ['Decay times are drawn from an exponential, not measured; real stopped-muon data have a flat background and, for μ⁻, capture on nuclei, which shortens the apparent lifetime.', 'The error τ̂/√N is the large-sample estimate; the window makes the true error slightly larger.'],
     component: MuonLifetime,
+  }),
+  /* ---------------- Physics: Computational Physics ---------------- */
+  P({
+    id: 'verlet-pendulum',
+    title: 'Energy in a Verlet Pendulum',
+    discipline: 'Physics',
+    emblem: 'gear',
+    summary: 'Integrate a pendulum released from 1 rad with velocity Verlet at four step sizes, track the energy over seven swings and test the h² law.',
+    researchQuestion: 'How does the energy error of a symplectic integrator depend on the step size, and does it grow over time?',
+    hypothesisPrompt: 'e.g. "Halving the step will cut the largest energy error to a quarter, and it will not grow."',
+    independent: 'Time step h (0.4, 0.2, 0.1 and 0.05).',
+    dependent: 'Largest relative energy error over the run, and that error divided by h².',
+    controlled: 'θ̈ = −sin θ, θ₀ = 1 rad at rest, run to t = 50.',
+    procedure: ['Choose the method.', 'Read the largest energy error.', 'Divide it by h².', 'Repeat for other steps and plot.'],
+    assumptions: ['A frictionless ideal pendulum; the true energy is exactly constant.', 'Errors come from the integrator alone; rounding error is far smaller at these steps.'],
+    component: VerletPendulum,
+  }),
+  P({
+    id: 'sor-relaxation',
+    title: 'Relaxation for Laplace’s Equation',
+    discipline: 'Physics',
+    emblem: 'gear',
+    summary: 'Solve Laplace’s equation in a square box by successive over-relaxation at four values of ω and count the sweeps each needs.',
+    researchQuestion: 'How much does over-relaxation speed up an iterative Laplace solver, and where is the best ω?',
+    hypothesisPrompt: 'e.g. "ω near 1.7 will need several times fewer sweeps than Gauss–Seidel."',
+    independent: 'Relaxation parameter ω (1, 1.5, 1.73 and 1.9).',
+    dependent: 'Sweeps until no point changes by more than 10⁻⁶, and the centre potential.',
+    controlled: 'A 20 × 20 grid, top edge at V = 1 and the others at 0, starting from zero inside, sweeps in reading order.',
+    procedure: ['Choose the method.', 'Count the sweeps.', 'Find the speed-up over Gauss–Seidel.', 'Repeat for other ω and plot.'],
+    assumptions: ['The stopping rule tests the change per sweep, not the true error; slowly converging runs stop further from the answer.', 'The optimum 2/(1 + sin(π/n)) is the theory for this square; other shapes have other optima.'],
+    component: SorRelaxation,
+  }),
+  P({
+    id: 'diffusion-stability',
+    title: 'FTCS Diffusion at the Stability Limit',
+    discipline: 'Physics',
+    emblem: 'gear',
+    summary: 'Solve the heat equation on a rod by FTCS at diffusion numbers either side of 1/2 and watch a tiny saw-tooth disturbance decay or explode.',
+    researchQuestion: 'Why does the explicit diffusion scheme fail abruptly past r = 1/2?',
+    hypothesisPrompt: 'e.g. "At r = 0.55 the error will be hundreds of times larger than at r = 0.5."',
+    independent: 'Diffusion number r = DΔt/Δx² (0.25, 0.45, 0.5 and 0.55).',
+    dependent: 'Largest error against the exact solution at t = 0.05, and the amplification factor of the shortest mode.',
+    controlled: '20 cells, ends held at zero, start sin πx plus a 10⁻³ saw-tooth, D = 1.',
+    procedure: ['Choose the method.', 'Read the error.', 'Compute the amplification factor.', 'Repeat for other r and plot.'],
+    assumptions: ['A uniform rod with constant diffusivity and an exact solution to compare with.', 'The saw-tooth stands in for rounding error, which seeds the same unstable mode more slowly.'],
+    component: DiffusionStability,
   }),
 ];

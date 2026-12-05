@@ -184,6 +184,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'invariant-mass-peak': ['pp-u1-1-1', 'pp-u5-5-2'],
   'neutrino-oscillation': ['pp-u6-6-1'],
   'muon-lifetime': ['pp-u3-3-1', 'pp-u1-1-1'],
+  'verlet-pendulum': ['cph-u1-1-2', 'cph-u1-1-1'],
+  'sor-relaxation': ['cph-u3-3-2'],
+  'diffusion-stability': ['cph-u3-3-1', 'cph-u3-3-3'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

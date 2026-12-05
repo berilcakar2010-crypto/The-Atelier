@@ -9,6 +9,7 @@ import { gradBDrift, mirrorRun, picRun } from '../practicals/experiments/pla';
 import { casimirSum, kgPacket, z0Run } from '../practicals/experiments/qft';
 import { bb84Run, chshRun, groverRun } from '../practicals/experiments/qin';
 import { muonRun, oscRun, zPeakRun } from '../practicals/experiments/pp';
+import { ftcsRun, omegaOpt, pendulumRun, sorRun } from '../practicals/experiments/cph';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1211,5 +1212,27 @@ describe('particle physics practicals', () => {
     const runs = [100, 400, 1600, 6400].map(muonRun);
     for (const r of runs) expect(Math.abs(r.pull)).toBeLessThan(3.5);
     expect(runs[3].err).toBeLessThan(runs[0].err / 7);
+  });
+});
+
+describe('computational physics practicals', () => {
+  it('the Verlet energy error is bounded and scales as h²', () => {
+    const runs = [0.4, 0.2, 0.1, 0.05].map(pendulumRun);
+    for (const r of runs) expect(Math.abs(r.scaled / runs[3].scaled - 1)).toBeLessThan(0.01);
+    for (let i = 1; i < runs.length; i++) expect(runs[i - 1].maxDev / runs[i].maxDev).toBeGreaterThan(3.9);
+  });
+  it('over-relaxation converges fastest near the optimal ω', () => {
+    const runs = [1, 1.5, 1.73, 1.9].map(sorRun);
+    for (const r of runs) expect(Math.abs(r.centre - 0.25)).toBeLessThan(1e-4);
+    expect(runs[2].sweeps).toBeLessThan(Math.min(runs[0].sweeps, runs[1].sweeps, runs[3].sweeps));
+    expect(runs[0].sweeps / runs[2].sweeps).toBeGreaterThan(5);
+    expect(omegaOpt(20)).toBeCloseTo(1.7295, 4);
+  });
+  it('FTCS blows up just past r = 1/2', () => {
+    const runs = [0.25, 0.45, 0.5, 0.55].map(ftcsRun);
+    for (const r of runs.slice(0, 3)) expect(r.err).toBeLessThan(0.005);
+    expect(runs[3].err).toBeGreaterThan(0.05);
+    expect(Math.abs(runs[3].G)).toBeGreaterThan(1);
+    expect(Math.abs(runs[2].G)).toBeLessThan(1);
   });
 });
