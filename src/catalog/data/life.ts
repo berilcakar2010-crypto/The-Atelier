@@ -72,6 +72,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
   }),
   bio('developmental-biology', 'Developmental Biology', {
     lv: 'AG',
+    subjectId: 'dev',
     sum: 'How a single cell becomes an organism: patterning, morphogenesis and differentiation.',
     units: ['Fertilisation and Early Development', 'Axis Formation', 'Morphogens and Patterning', 'Organogenesis', 'Stem Cells and Regeneration', 'Evo-Devo'],
     rel: 'prerequisite:molecular-biology',

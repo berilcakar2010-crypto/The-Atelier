@@ -53,6 +53,7 @@ import { LaneEmden, PhotonSlab, SuperluminalJet } from './experiments/aph';
 import { BinaryPulsarDecay, HawkingEvaporation, MatchedFilter } from './experiments/grp';
 import { EnzymeKinetics, GeneticDrift, LogisticGrowth } from './experiments/gbio';
 import { KinesinSteps, MembraneWalk, ReceptorBinding } from './experiments/cbio';
+import { ClockWavefront, MorphogenGradient, NicheDrift } from './experiments/dev';
 import { GeneDriveSpread, LinkagePower, TruncationSelection } from './experiments/ggen';
 import { QpcrCurve, ShotgunCoverage, TelegraphBursting } from './experiments/molb';
 
@@ -2436,5 +2437,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the mean final frequency.', 'Predict it without drift.', 'Repeat for other efficiencies and plot.'],
     assumptions: ['A laboratory model: no fitness cost, no resistance alleles and a single closed population.', 'Non-overlapping generations with random union of gametes.'],
     component: GeneDriveSpread,
+  }),
+  P({
+    id: 'morphogen-gradient-fit',
+    title: 'Morphogen Gradient',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Integrate a synthesis–diffusion–degradation gradient to steady state, sample it with error, and recover its length scale by fitting.',
+    researchQuestion: 'How well can the length scale of a morphogen gradient be recovered from noisy measurements?',
+    hypothesisPrompt: 'e.g. "The fitted λ will be within a few per cent of √(D/k)."',
+    independent: 'Diffusion coefficient (1, 5, 10 and 20 μm²/s).',
+    dependent: 'Fitted length scale and its difference from √(D/k).',
+    controlled: 'A 20-minute half-life, a source held at 100 units, 20 samples over 500 μm with 10 % error, a fixed random seed.',
+    procedure: ['Choose the method.', 'Fit the length scale.', 'Predict it from √(D/k).', 'Repeat for other diffusion coefficients and plot.'],
+    assumptions: ['One dimension, a constant source and first-order degradation everywhere.', 'Measurement error is lognormal and independent between points.'],
+    component: MorphogenGradient,
+  }),
+  P({
+    id: 'somite-clock-wavefront',
+    title: 'Clock and Wavefront',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Lay down twenty somites from a noisy segmentation clock read by a retreating wavefront, and measure their length and reproducibility.',
+    researchQuestion: 'How do the clock period and the noise in it set the size and the regularity of somites?',
+    hypothesisPrompt: 'e.g. "Somite length will be vT, and the relative variation will not depend on the period."',
+    independent: 'Clock period (30, 60, 90 and 150 minutes).',
+    dependent: 'Mean somite length and its coefficient of variation.',
+    controlled: 'A wavefront speed of 1.2 μm/min, 0.5 rad of clock noise per cell averaged over 16 cells, 20 somites, a fixed random seed.',
+    procedure: ['Choose the method.', 'Measure the mean somite length.', 'Predict it from vT.', 'Repeat for other periods and plot.'],
+    assumptions: ['A constant wavefront speed and a constant clock period, with independent Gaussian phase noise per cell.', 'Boundaries are read from a fixed window of cells.'],
+    component: ClockWavefront,
+  }),
+  P({
+    id: 'stem-cell-niche-drift',
+    title: 'Clone Drift in a Niche',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Follow neutral clones through a fixed-size stem-cell niche under a Moran model and count how many survive.',
+    researchQuestion: 'How fast are stem-cell clones lost from a niche when none of them has any advantage?',
+    hypothesisPrompt: 'e.g. "Clones will be lost steadily, and faster in a small niche."',
+    independent: 'Niche size (4, 8, 16 and 32 cells).',
+    dependent: 'Number of surviving clones and the mean clone size.',
+    controlled: 'Two generations of Moran steps, every cell starting as its own clone, 200 replicate niches, a fixed random seed.',
+    procedure: ['Choose the method.', 'Count the surviving clones.', 'Work out the mean clone size.', 'Repeat for other niche sizes and plot.'],
+    assumptions: ['Strictly neutral competition: no clone divides faster or survives better.', 'The niche size is fixed, with one division and one loss per step.'],
+    component: NicheDrift,
   }),
 ];

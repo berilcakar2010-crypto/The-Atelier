@@ -2,6 +2,26 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m55 — 2026-12-05 (Developmental Biology at the full standard, clinical topics included)
+
+### Added
+- **Developmental Biology** is now a built-in course, with 6 units and 14 topics; the catalog gives units only, so each has two topics and units 1 and 4 a third, where the clinical side of the subject belongs:
+  - fertilisation and egg activation, cleavage and gastrulation, and assisted reproduction and fertility;
+  - maternal determinants and cortical rotation, and the organizer and induction;
+  - morphogen gradients, and positional information and the French flag;
+  - somites and the segmentation clock, limb development, and human pregnancy and birth defects;
+  - potency and the stem cell niche, and regeneration and reprogramming;
+  - Hox genes and the genetic toolkit, and heterochrony, allometry and novelty.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered chapters of Ajna Rivera's *Evolutionary Developmental Biology* (CC BY-NC-SA 4.0, as its LibreTexts page states) or numbered sections of OpenStax *Biology 2e* (CC BY-NC-SA 4.0, as its preface states); topics with no matching chapter or section title say so.
+- **14 lab games**. Among them: sweep the egg, halve the cells, three cycles, turn the cortex, free the BMP, set the length scale, plant the flag, run the clock, read the Shh, time the window, hold the pool, reprogram a dish, combine the Hox genes and scale a body part.
+- **Three hands-on experiments**:
+  - a finite-difference morphogen gradient sampled with multiplicative noise, fitting the length scale at diffusion constants of 1 to 20 μm²/s;
+  - a clock and wavefront laying down 20 somites at clock periods of 30 to 150 minutes, measuring the mean somite length and its scatter;
+  - clone drift in a stem-cell niche of 4 to 32 cells over two generations, 200 replicates, measuring clone loss.
+- **Clinical content is in scope.** Assisted reproduction and the critical periods of human pregnancy are taught as developmental biology with the numbers attached; the notes say in the text that the point is the mechanism, not advice for any individual.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 73 prose statements, the lab-game list items (43 by classification or stated data, the rest by computation), every slider and every experiment model; 292 of 292 checks agree (`docs/verification/developmental_biology_check.py`; report `docs/verification/developmental-biology.md`).
+
 ## 2.0.0-m54 — 2026-12-05 (Genetics & Genomics at the full standard)
 
 ### Added

@@ -18,6 +18,7 @@ import { bpRun, hawkRun, mfRun } from '../practicals/experiments/grp';
 import { driftRun, logisticRun, mmRun } from '../practicals/experiments/gbio';
 import { bindRun, stepRun, walkRun } from '../practicals/experiments/cbio';
 import { driveRun, linkageRun, truncationRun } from '../practicals/experiments/ggen';
+import { clockRun, drifttRun, gradientRun } from '../practicals/experiments/dev';
 import { burstRun, qpcrRun, shotgunRun } from '../practicals/experiments/molb';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
@@ -1431,5 +1432,29 @@ describe('molecular biology practicals', () => {
     for (const c of [1, 2, 4]) expect(Math.abs(shotgunRun(c).uncovered / (100 * Math.exp(-c)) - 1)).toBeLessThan(0.1);
     expect(shotgunRun(8).uncovered).toBeLessThan(0.1);
     expect(shotgunRun(2).reads).toBe(1333);
+  });
+});
+
+describe('developmental biology practicals', () => {
+  it('recovers the gradient length scale, which grows with the diffusion constant', () => {
+    const ls = [1, 5, 10, 20].map((D) => gradientRun(D));
+    for (const g of ls) expect(Math.abs(g.lamFit / g.lamTheory - 1)).toBeLessThan(0.1);
+    for (let i = 1; i < ls.length; i++) expect(ls[i].lamFit).toBeGreaterThan(ls[i - 1].lamFit);
+    expect(gradientRun(10).lamTheory).toBeCloseTo(131.5764, 3);
+  });
+  it('lays down somites at the clock period, with only a few per cent of scatter', () => {
+    for (const T of [30, 60, 90, 150]) {
+      const g = clockRun(T);
+      expect(Math.abs(g.mean / g.meanTheory - 1)).toBeLessThan(0.02);
+      expect(g.cv).toBeLessThan(6);
+    }
+    expect(clockRun(90).meanTheory).toBeCloseTo(108, 9);
+  });
+  it('loses clones to drift faster in a small niche than in a large one', () => {
+    const gs = [4, 8, 16, 32].map((N) => drifttRun(N));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].clones).toBeGreaterThan(gs[i - 1].clones);
+    expect(gs[0].fixed).toBeGreaterThan(gs[3].fixed);
+    expect(gs[3].fixed).toBeLessThan(1);
+    for (const g of gs) expect(g.size).toBeGreaterThan(2);
   });
 });
