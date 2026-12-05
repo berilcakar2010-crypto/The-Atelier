@@ -53,6 +53,7 @@ import { cosmology } from './cosmology';
 import { generalRelativity } from './generalRelativity';
 import { astrophysics } from './astrophysics';
 import { gravitationalPhysics } from './gravitationalPhysics';
+import { generalBiology } from './generalBiology';
 import { seedLessons } from './lessons';
 import { seedQuestions } from './questions';
 import { SIM_LINKS } from './links';
@@ -64,7 +65,7 @@ import { applyEnrichment, BUILTIN_STAMPS, enrichmentQuestions } from './enrich/k
 
 export const SCHEMA_VERSION = 1;
 /** Bump whenever built-in lessons, questions or links are added. */
-export const CONTENT_PACK = 57;
+export const CONTENT_PACK = 58;
 
 export const DEFAULT_MASTERY: MasteryCriteria = {
   minIndependent: 4,
@@ -79,7 +80,7 @@ export function createSeedState(): AppState {
   const subjects: Record<ID, Subject> = {};
   const nodes: Record<ID, CurriculumNode> = {};
   const order: ID[] = [];
-  for (const spec of [apBiology, apCalculusBC, apStatistics, botanics, philosophy, linearAlgebra, multivariableCalculus, differentialEquations, classicalMechanics, quantumMechanics, neuroscience, computationalNeuroscience, programmingFundamentals, scientificComputing, machineLearning, researchMethodology, worldHistory, historyOfPhilosophy, probabilityTheory, foundationsOfMathematics, abstractAlgebra, numberTheory, topology, differentialGeometry, realAnalysis, complexAnalysis, measureTheory, functionalAnalysis, discreteMathematics, advancedGraphTheory, mathematicalStatistics, stochasticProcesses, numericalAnalysis, optimization, mathematicalModeling, electromagnetism, thermodynamics, statisticalMechanics, opticsPhotonics, specialRelativity, atomicMolecularPhysics, nuclearParticlePhysics, condensedMatterPhysics, plasmaPhysics, quantumFieldTheory, quantumInformation, particlePhysics, computationalPhysics, astronomy, cosmology, generalRelativity, astrophysics, gravitationalPhysics]) {
+  for (const spec of [apBiology, apCalculusBC, apStatistics, botanics, philosophy, linearAlgebra, multivariableCalculus, differentialEquations, classicalMechanics, quantumMechanics, neuroscience, computationalNeuroscience, programmingFundamentals, scientificComputing, machineLearning, researchMethodology, worldHistory, historyOfPhilosophy, probabilityTheory, foundationsOfMathematics, abstractAlgebra, numberTheory, topology, differentialGeometry, realAnalysis, complexAnalysis, measureTheory, functionalAnalysis, discreteMathematics, advancedGraphTheory, mathematicalStatistics, stochasticProcesses, numericalAnalysis, optimization, mathematicalModeling, electromagnetism, thermodynamics, statisticalMechanics, opticsPhotonics, specialRelativity, atomicMolecularPhysics, nuclearParticlePhysics, condensedMatterPhysics, plasmaPhysics, quantumFieldTheory, quantumInformation, particlePhysics, computationalPhysics, astronomy, cosmology, generalRelativity, astrophysics, gravitationalPhysics, generalBiology]) {
     const built = buildCourse(spec);
     subjects[built.subject.id] = built.subject;
     Object.assign(nodes, built.nodes);

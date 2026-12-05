@@ -2,6 +2,27 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m51 — 2026-12-05 (General Biology at the full standard)
+
+### Added
+- **General Biology** is now a built-in course, the first of the Life & Chemical Sciences faculty, with 8 units and 16 topics, following the catalog’s units:
+  - scientific inquiry and experimental design, and levels of organisation and scale;
+  - atoms, water and carbon, and biological macromolecules;
+  - cell size and structure, and membranes and transport;
+  - energy, ATP and enzymes, and cellular respiration and photosynthesis;
+  - Mendelian inheritance, and DNA replication and gene expression;
+  - population genetics, and speciation and phylogeny;
+  - plant form and water transport, and animal form and homeostasis;
+  - population ecology, and ecosystems and energy flow.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of OpenStax *Biology 2e* (CC BY-NC-SA 4.0, as its preface states); topics with no matching section title say so.
+- **16 lab games**. Among them: size an experiment, grow a cell, date a bone, build a protein, focus a lens, balance a cell, saturate an enzyme, race the forks, hide an allele, correct a distance, widen a vessel, scale a mammal and double a population.
+- **Three hands-on experiments**:
+  - a seeded Wright–Fisher simulation of genetic drift in 200 populations of 10 to 100 individuals over 40 generations;
+  - a Hanes–Woolf fit of noisy enzyme rates at seven substrate concentrations, for K_m of 0.5 to 4 mM;
+  - a Runge–Kutta integration of logistic growth to half the carrying capacity, for r of 0.2 to 2 per year.
+- **Verified independently.** The checker recomputes all 80 numeric answers, 53 prose statements, the lab-game list items (55 by classification or stated data, the rest by computation), every slider and every experiment model; 294 of 294 checks agree (`docs/verification/general_biology_check.py`; report `docs/verification/general-biology.md`).
+
 ## 2.0.0-m50 — 2026-12-05 (Gravitational Physics at the full standard)
 
 ### Added

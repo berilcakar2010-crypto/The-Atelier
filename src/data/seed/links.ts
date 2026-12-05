@@ -202,6 +202,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'matched-filter-snr': ['grp-u2-2-3', 'grp-u2-2-2'],
   'binary-pulsar-decay': ['grp-u4-4-2', 'grp-u1-1-2'],
   'hawking-evaporation': ['grp-u3-3-3'],
+  'wright-fisher-drift': ['gbio-u6-6-1'],
+  'michaelis-menten-fit': ['gbio-u4-4-1'],
+  'logistic-growth-rk4': ['gbio-u8-8-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

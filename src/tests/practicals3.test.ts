@@ -15,6 +15,7 @@ import { bbnRun, cmbFitRun, friedmannRun } from '../practicals/experiments/cos';
 import { bendRun, chirpRun, precessRun } from '../practicals/experiments/gr';
 import { jetRun, laneRun, slabRun } from '../practicals/experiments/aph';
 import { bpRun, hawkRun, mfRun } from '../practicals/experiments/grp';
+import { driftRun, logisticRun, mmRun } from '../practicals/experiments/gbio';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1333,5 +1334,31 @@ describe('gravitational physics practicals', () => {
   it('integrates Hawking evaporation to the exact M₀³/(3K)', () => {
     for (const m of [0.1, 1, 1.73, 10]) expect(Math.abs(hawkRun(m).relErr)).toBeLessThan(1e-6);
     expect(hawkRun(1).exact).toBeCloseTo(2.6647, 3);
+  });
+});
+
+describe('general biology practicals', () => {
+  it('loses heterozygosity close to H₀(1 − 1/2N)ᵗ, faster in small populations', () => {
+    for (const n of [10, 25, 50, 100]) {
+      const g = driftRun(n);
+      expect(Math.abs(g.H - g.expected)).toBeLessThan(0.03);
+    }
+    expect(driftRun(10).fixed).toBeGreaterThan(driftRun(100).fixed);
+    expect(driftRun(50).expected).toBeCloseTo(0.33449, 4);
+  });
+  it('recovers K_m within 25 % and V_max within 10 % from noisy rates', () => {
+    for (const k of [0.5, 1, 2, 4]) {
+      const m = mmRun(k);
+      expect(Math.abs(m.km / k - 1)).toBeLessThan(0.25);
+      expect(Math.abs(m.vmax / 100 - 1)).toBeLessThan(0.1);
+    }
+    expect(mmRun(2).v2).toBeCloseTo(50, 6);
+  });
+  it('integrates logistic growth to the exact time to K/2', () => {
+    for (const r of [0.2, 0.5, 1, 2]) {
+      const g = logisticRun(r);
+      expect(Math.abs(g.half / g.exact - 1)).toBeLessThan(1e-6);
+    }
+    expect(logisticRun(1).exact).toBeCloseTo(4.59512, 4);
   });
 });

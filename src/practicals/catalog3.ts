@@ -51,6 +51,7 @@ import { BbnFreezeout, CmbBlackbodyFit, FriedmannExpansion } from './experiments
 import { ChirpMassFit, LightBending, PerihelionShift } from './experiments/gr';
 import { LaneEmden, PhotonSlab, SuperluminalJet } from './experiments/aph';
 import { BinaryPulsarDecay, HawkingEvaporation, MatchedFilter } from './experiments/grp';
+import { EnzymeKinetics, GeneticDrift, LogisticGrowth } from './experiments/gbio';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -2252,5 +2253,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the lifetime.', 'Compare with the exact answer.', 'Repeat for other masses and plot.'],
     assumptions: ['Only photons are emitted, as a black body; real holes this hot also emit neutrinos, gravitons and other particles, which shortens their lives.', 'No matter or radiation falls in.'],
     component: HawkingEvaporation,
+  }),
+  P({
+    id: 'wright-fisher-drift',
+    title: 'Genetic Drift in Small Populations',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Simulate 200 Wright–Fisher populations of 10 to 100 individuals for 40 generations, and compare their heterozygosity with H₀(1 − 1/2N)ᵗ.',
+    researchQuestion: 'How fast does random drift erode genetic variation, and how does that depend on population size?',
+    hypothesisPrompt: 'e.g. "Populations ten times smaller will lose variation about ten times faster."',
+    independent: 'Population size N (10, 25, 50 and 100 diploid individuals).',
+    dependent: 'Mean heterozygosity after 40 generations, and the share of populations that lost an allele.',
+    controlled: 'Starting frequency 0.5, 200 replicate populations, 40 generations, no selection, mutation or migration, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the heterozygosity.', 'Compare with theory.', 'Repeat for other sizes and plot.'],
+    assumptions: ['An ideal Wright–Fisher population: random mating, non-overlapping generations, equal sexes and constant size.', 'The allele is neutral, so only chance changes its frequency.'],
+    component: GeneticDrift,
+  }),
+  P({
+    id: 'michaelis-menten-fit',
+    title: 'Fitting Enzyme Kinetics',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Measure noisy enzyme rates at seven substrate concentrations, fit a Hanes–Woolf line, and recover K_m and V_max.',
+    researchQuestion: 'How well can K_m and V_max be recovered from a handful of noisy rate measurements?',
+    hypothesisPrompt: 'e.g. "The fitted K_m will be within about 20 % of the true value."',
+    independent: 'True K_m (0.5, 1, 2 and 4 mM).',
+    dependent: 'Fitted K_m and V_max, and the rate at 2 mM.',
+    controlled: 'True V_max 100, substrate 0.25 to 16 mM, 3 % Gaussian rate error, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the fitted K_m.', 'Compare with the true value.', 'Repeat for other enzymes and plot.'],
+    assumptions: ['The enzyme follows Michaelis–Menten kinetics with no inhibition and initial rates are measured.', 'Errors are proportional to the rate and independent.'],
+    component: EnzymeKinetics,
+  }),
+  P({
+    id: 'logistic-growth-rk4',
+    title: 'Logistic Population Growth',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Integrate dN/dt = rN(1 − N/K) by Runge–Kutta from 10 individuals, find when the population reaches K/2, and compare with the exact formula.',
+    researchQuestion: 'How does the growth rate r set the time a population takes to reach half its carrying capacity?',
+    hypothesisPrompt: 'e.g. "Doubling r will halve the time to K/2."',
+    independent: 'Intrinsic growth rate r (0.2, 0.5, 1 and 2 per year).',
+    dependent: 'Time to K/2, the exact time, and the maximum growth rate rK/4.',
+    controlled: 'K = 1000, N₀ = 10, Runge–Kutta steps of 0.001 years.',
+    procedure: ['Choose the method.', 'Read the time to K/2.', 'Compare with the exact answer.', 'Repeat for other rates and plot.'],
+    assumptions: ['Continuous, deterministic growth with a fixed carrying capacity; real populations fluctuate and have age structure.', 'No time lag in how crowding acts.'],
+    component: LogisticGrowth,
   }),
 ];
