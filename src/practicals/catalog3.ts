@@ -52,6 +52,7 @@ import { ChirpMassFit, LightBending, PerihelionShift } from './experiments/gr';
 import { LaneEmden, PhotonSlab, SuperluminalJet } from './experiments/aph';
 import { BinaryPulsarDecay, HawkingEvaporation, MatchedFilter } from './experiments/grp';
 import { EnzymeKinetics, GeneticDrift, LogisticGrowth } from './experiments/gbio';
+import { KinesinSteps, MembraneWalk, ReceptorBinding } from './experiments/cbio';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -2298,5 +2299,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the time to K/2.', 'Compare with the exact answer.', 'Repeat for other rates and plot.'],
     assumptions: ['Continuous, deterministic growth with a fixed carrying capacity; real populations fluctuate and have age structure.', 'No time lag in how crowding acts.'],
     component: LogisticGrowth,
+  }),
+  P({
+    id: 'membrane-random-walk',
+    title: 'Diffusion in a Membrane',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Move 400 lipids by seeded random steps for 2 s, fit their mean-square displacement, and recover the diffusion coefficient.',
+    researchQuestion: 'How well does the mean-square displacement of many molecules reveal their diffusion coefficient?',
+    hypothesisPrompt: 'e.g. "The fitted D will be within a few per cent of the true value."',
+    independent: 'True diffusion coefficient D (0.1, 0.5, 1 and 2 μm²/s).',
+    dependent: 'Fitted D, and the mean-square displacement after 2 s.',
+    controlled: '400 particles, 200 steps of 0.01 s, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the fitted D.', 'Compare with 4Dt.', 'Repeat for other D and plot.'],
+    assumptions: ['Free two-dimensional Brownian motion with no obstacles, domains or cytoskeletal fences.', 'Positions are known exactly; real tracking adds localisation error.'],
+    component: MembraneWalk,
+  }),
+  P({
+    id: 'kinesin-stepping',
+    title: 'Kinesin Stepping',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Run 200 kinesin motors that take 8 nm steps after random waits for 2 s, and compare their speed and randomness with Michaelis–Menten and Poisson predictions.',
+    researchQuestion: 'How does ATP set the speed of a motor protein, and how random are its steps?',
+    hypothesisPrompt: 'e.g. "Speed will saturate above about 200 μM ATP, and the randomness will stay close to 1."',
+    independent: 'ATP concentration (10, 50, 200 and 1000 μM).',
+    dependent: 'Mean speed and the randomness parameter.',
+    controlled: '8 nm steps, k_cat = 100 per second, K_m = 50 μM, no load, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the speed.', 'Compare with Michaelis–Menten.', 'Repeat at other ATP levels and plot.'],
+    assumptions: ['One rate-limiting step per 8 nm step, with no backward steps or detachment.', 'No load on the motor.'],
+    component: KinesinSteps,
+  }),
+  P({
+    id: 'receptor-binding-fit',
+    title: 'Receptor Saturation Binding',
+    discipline: 'Biology',
+    emblem: 'microscope',
+    summary: 'Measure noisy receptor binding at nine ligand concentrations, fit the saturation curve, and recover K_d and B_max.',
+    researchQuestion: 'How precisely can a receptor’s affinity be measured from a saturation-binding experiment?',
+    hypothesisPrompt: 'e.g. "The fitted K_d will be within about 10 % of the true value."',
+    independent: 'True K_d (0.5, 1, 2 and 5 nM).',
+    dependent: 'Fitted K_d and B_max, and the bound count at 2 nM.',
+    controlled: 'B_max 10 000 receptors, ligand 0.1 to 50 nM, 4 % Gaussian error, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the fitted K_d.', 'Predict binding at 2 nM.', 'Repeat for other receptors and plot.'],
+    assumptions: ['A single class of independent binding sites at equilibrium, with no non-specific binding.', 'Free ligand equals added ligand (no depletion).'],
+    component: ReceptorBinding,
   }),
 ];

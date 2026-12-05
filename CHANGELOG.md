@@ -2,6 +2,25 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m52 — 2026-12-05 (Cell Biology at the full standard)
+
+### Added
+- **Cell Biology** is now a built-in course, with 6 units and 19 topics, following the catalog’s units:
+  - prokaryotic and eukaryotic cells, microscopy and cell fractionation, and organelles;
+  - lipid bilayers, membrane proteins and membrane fluidity;
+  - channels and transporters, active transport and pumps, vesicular traffic, and endocytosis and exocytosis;
+  - actin filaments, microtubules and motor proteins;
+  - receptors, second messengers and signal integration;
+  - cell-cycle control, mitosis and cytokinesis, and apoptosis.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of OpenStax *Biology 2e* (CC BY-NC-SA 4.0, as its preface states); topics with no matching section title say so.
+- **19 lab games**. Among them: spin the rotor, fill a liposome, wander the membrane, pump the calcium, bud a vesicle, feed a filament, tame the catastrophes, fuel a motor, sharpen a switch, time the mitosis and halve a cell.
+- **Three hands-on experiments**:
+  - a seeded random walk of 400 membrane particles over 200 steps, fitting D from the mean-square displacement for D of 0.1 to 2 μm²/s;
+  - Poisson stepping of 200 kinesin motors at 10 to 1000 μM ATP, giving speed and the randomness parameter;
+  - a non-linear fit of noisy receptor binding at nine ligand concentrations, for K_d of 0.5 to 5 nM.
+- **Verified independently.** The checker recomputes all 95 numeric answers, 54 prose statements, the lab-game list items (68 by classification or stated data, the rest by computation), every slider and every experiment model; 325 of 325 checks agree (`docs/verification/cell_biology_check.py`; report `docs/verification/cell-biology.md`).
+
 ## 2.0.0-m51 — 2026-12-05 (General Biology at the full standard)
 
 ### Added

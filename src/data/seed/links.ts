@@ -205,6 +205,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'wright-fisher-drift': ['gbio-u6-6-1'],
   'michaelis-menten-fit': ['gbio-u4-4-1'],
   'logistic-growth-rk4': ['gbio-u8-8-1'],
+  'membrane-random-walk': ['cbio-u2-2-3'],
+  'kinesin-stepping': ['cbio-u4-4-3'],
+  'receptor-binding-fit': ['cbio-u5-5-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

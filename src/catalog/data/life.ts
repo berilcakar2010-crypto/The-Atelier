@@ -54,6 +54,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
       'Cell Cycle and Death :: Cell-cycle control; Mitosis and cytokinesis; Apoptosis',
     ],
     rel: 'counterpart:ap-biology, prerequisite:general-biology, extends:molecular-biology, related:biochemistry',
+    subjectId: 'cbio',
   }),
   bio('molecular-biology', 'Molecular Biology', {
     lv: 'UA',

@@ -16,6 +16,7 @@ import { bendRun, chirpRun, precessRun } from '../practicals/experiments/gr';
 import { jetRun, laneRun, slabRun } from '../practicals/experiments/aph';
 import { bpRun, hawkRun, mfRun } from '../practicals/experiments/grp';
 import { driftRun, logisticRun, mmRun } from '../practicals/experiments/gbio';
+import { bindRun, stepRun, walkRun } from '../practicals/experiments/cbio';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1360,5 +1361,28 @@ describe('general biology practicals', () => {
       expect(Math.abs(g.half / g.exact - 1)).toBeLessThan(1e-6);
     }
     expect(logisticRun(1).exact).toBeCloseTo(4.59512, 4);
+  });
+});
+
+describe('cell biology practicals', () => {
+  it('recovers the diffusion coefficient from the mean-square displacement', () => {
+    for (const d of [0.1, 0.5, 1, 2]) expect(Math.abs(walkRun(d).Dfit / d - 1)).toBeLessThan(0.1);
+    expect(walkRun(1).expectedEnd).toBeCloseTo(8, 9);
+  });
+  it('steps at Michaelis–Menten speeds with Poisson randomness', () => {
+    for (const a of [10, 50, 200, 1000]) {
+      const g = stepRun(a);
+      expect(Math.abs(g.speed / g.expected - 1)).toBeLessThan(0.05);
+      expect(Math.abs(g.randomness - 1)).toBeLessThan(0.3);
+    }
+    expect(stepRun(50).expected).toBeCloseTo(0.4, 9);
+  });
+  it('fits K_d within 20 % and B_max within 5 % from noisy binding', () => {
+    for (const k of [0.5, 1, 2, 5]) {
+      const g = bindRun(k);
+      expect(Math.abs(g.kd / k - 1)).toBeLessThan(0.2);
+      expect(Math.abs(g.bmax / 10000 - 1)).toBeLessThan(0.05);
+    }
+    expect(bindRun(2).b2).toBeCloseTo(5000, 6);
   });
 });
