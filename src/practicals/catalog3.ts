@@ -50,6 +50,7 @@ import { ExoplanetTransit, HubbleDiagram, StellarParallax } from './experiments/
 import { BbnFreezeout, CmbBlackbodyFit, FriedmannExpansion } from './experiments/cos';
 import { ChirpMassFit, LightBending, PerihelionShift } from './experiments/gr';
 import { LaneEmden, PhotonSlab, SuperluminalJet } from './experiments/aph';
+import { BinaryPulsarDecay, HawkingEvaporation, MatchedFilter } from './experiments/grp';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -2206,5 +2207,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the apparent speed.', 'Compare with the formula.', 'Repeat for other angles and plot.'],
     assumptions: ['The blob moves in a straight line at constant speed, and its distance is known.', 'Positions have independent Gaussian errors; real data also have blending and changing brightness.'],
     component: SuperluminalJet,
+  }),
+  P({
+    id: 'matched-filter-snr',
+    title: 'Matched Filtering',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Hide a sinusoid far weaker than the noise in 4000 samples and recover it with a matched filter, for amplitudes 0.05 to 0.4.',
+    researchQuestion: 'How strong a signal can a matched filter find when each sample is dominated by noise?',
+    hypothesisPrompt: 'e.g. "The signal-to-noise ratio will grow in proportion to the amplitude, about 45 times it."',
+    independent: 'Signal amplitude A (0.05, 0.1, 0.2 and 0.4, with noise of unit width).',
+    dependent: 'Matched-filter signal-to-noise ratio, and the output on noise alone.',
+    controlled: '4000 samples, a known waveform at 0.05 cycles per sample, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the filter output.', 'Compare with the expectation.', 'Repeat for other amplitudes and plot.'],
+    assumptions: ['White Gaussian noise and a waveform known exactly; real searches scan banks of templates and coloured noise.', 'The signal’s phase and arrival time are known.'],
+    component: MatchedFilter,
+  }),
+  P({
+    id: 'binary-pulsar-decay',
+    title: 'A Binary Pulsar’s Shrinking Orbit',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Time a binary pulsar for 5 to 40 years, fit its growing periastron shift, and compare the decay rate with general relativity.',
+    researchQuestion: 'How long must a binary pulsar be timed to measure the orbital decay that gravitational waves cause?',
+    hypothesisPrompt: 'e.g. "The error will fall much faster than the timing span grows."',
+    independent: 'Years of timing (5, 10, 20 and 40).',
+    dependent: 'Fitted decay rate |Ṗb|, its error, and the cumulative shift.',
+    controlled: 'The Hulse–Taylor orbital period and predicted decay, four timings a year, 0.3 s of Gaussian noise, a fixed random seed.',
+    procedure: ['Choose the method.', 'Fit the decay.', 'Predict the shift.', 'Repeat for other spans and plot.'],
+    assumptions: ['The decay rate is constant and is the only effect; real timing also corrects for Galactic acceleration.', 'Timing errors are independent and Gaussian.'],
+    component: BinaryPulsarDecay,
+  }),
+  P({
+    id: 'hawking-evaporation',
+    title: 'Hawking Evaporation',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Integrate the mass loss of black holes from 10¹⁰ to 10¹² kg by Runge–Kutta, and compare their lifetimes with M₀³/(3K).',
+    researchQuestion: 'How does a black hole’s lifetime depend on its starting mass?',
+    hypothesisPrompt: 'e.g. "Ten times the mass will last a thousand times longer."',
+    independent: 'Starting mass (10¹⁰, 10¹¹, 1.73 × 10¹¹ and 10¹² kg).',
+    dependent: 'Integrated lifetime, the exact lifetime and the starting temperature.',
+    controlled: 'Photon emission only, Runge–Kutta steps of 0.1 % of M/|dM/dt|.',
+    procedure: ['Choose the method.', 'Read the lifetime.', 'Compare with the exact answer.', 'Repeat for other masses and plot.'],
+    assumptions: ['Only photons are emitted, as a black body; real holes this hot also emit neutrinos, gravitons and other particles, which shortens their lives.', 'No matter or radiation falls in.'],
+    component: HawkingEvaporation,
   }),
 ];

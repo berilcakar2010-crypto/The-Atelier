@@ -2,6 +2,23 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m50 — 2026-12-05 (Gravitational Physics at the full standard)
+
+### Added
+- **Gravitational Physics** is now a built-in course, with 4 units and 12 topics, following the catalog’s units:
+  - compact-binary inspirals, strain and radiated energy, and continuous-wave sources;
+  - laser interferometers, noise and sensitivity, and matched filtering and parameter estimation;
+  - horizon area and the area theorem, Bekenstein–Hawking entropy, and Hawking radiation and evaporation;
+  - solar-system tests, binary pulsars, and strong-field tests.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites chapters of Benjamin Crowell’s *General Relativity* (LibreTexts, CC BY-SA 4.0) or Sean Carroll’s *Lecture Notes on General Relativity* (arXiv, linked only), or sections of OpenStax *Astronomy 2e*; topics with no matching title say so.
+- **12 lab games**. Among them: tune a chirp, raise a mountain, stretch an arm, point the sky, spin off mass, match the sky, bend starlight, shrink an orbit and ring the bell.
+- **Three hands-on experiments**:
+  - a matched filter that recovers a sinusoid far weaker than the noise in 4000 seeded samples, for amplitudes 0.05 to 0.4;
+  - a least-squares fit of a binary pulsar’s growing periastron shift over 5 to 40 years of seeded timings;
+  - a Runge–Kutta integration of Hawking evaporation for black holes of 10¹⁰ to 10¹² kg, against M₀³/(3K).
+- **Verified independently.** The checker recomputes all 60 numeric answers, 62 prose statements, the lab-game list items (26 by classification or stated data, the rest by computation), every slider and every experiment model; 246 of 246 checks agree (`docs/verification/gravitational_physics_check.py`; report `docs/verification/gravitational-physics.md`).
+
 ## 2.0.0-m49 — 2026-12-05 (Astrophysics at the full standard)
 
 ### Added

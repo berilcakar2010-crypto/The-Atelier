@@ -14,6 +14,7 @@ import { hubbleRun, parallaxRun, transitRun } from '../practicals/experiments/as
 import { bbnRun, cmbFitRun, friedmannRun } from '../practicals/experiments/cos';
 import { bendRun, chirpRun, precessRun } from '../practicals/experiments/gr';
 import { jetRun, laneRun, slabRun } from '../practicals/experiments/aph';
+import { bpRun, hawkRun, mfRun } from '../practicals/experiments/grp';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1312,5 +1313,25 @@ describe('astrophysics practicals', () => {
   });
   it('fits apparent jet speeds within 4 errors of the model', () => {
     for (const t of [2, 5, 10, 30]) expect(Math.abs(jetRun(t).pull)).toBeLessThan(4);
+  });
+});
+
+describe('gravitational physics practicals', () => {
+  it('recovers matched-filter SNRs near A√(N/2), and noise alone stays small', () => {
+    for (const a of [0.05, 0.1, 0.2, 0.4]) {
+      const g = mfRun(a);
+      expect(Math.abs(g.snr - g.expected)).toBeLessThan(4);
+      expect(Math.abs(g.noiseOnly)).toBeLessThan(4);
+    }
+    expect(mfRun(0.1).expected).toBeCloseTo(4.4721, 3);
+  });
+  it('fits binary-pulsar decay within 4 errors of general relativity, more precisely with time', () => {
+    for (const t of [5, 10, 20, 40]) expect(Math.abs(bpRun(t).pull)).toBeLessThan(4);
+    expect(bpRun(40).err).toBeLessThan(bpRun(5).err / 50);
+    expect(bpRun(30 as number).shift).toBeCloseTo(38.6, 0);
+  });
+  it('integrates Hawking evaporation to the exact M₀³/(3K)', () => {
+    for (const m of [0.1, 1, 1.73, 10]) expect(Math.abs(hawkRun(m).relErr)).toBeLessThan(1e-6);
+    expect(hawkRun(1).exact).toBeCloseTo(2.6647, 3);
   });
 });

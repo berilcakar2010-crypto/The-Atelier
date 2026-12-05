@@ -199,6 +199,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'lane-emden-polytrope': ['aph-u2-2-1'],
   'photon-escape-slab': ['aph-u1-1-1', 'aph-u2-2-2'],
   'superluminal-jet': ['aph-u6-6-2'],
+  'matched-filter-snr': ['grp-u2-2-3', 'grp-u2-2-2'],
+  'binary-pulsar-decay': ['grp-u4-4-2', 'grp-u1-1-2'],
+  'hawking-evaporation': ['grp-u3-3-3'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

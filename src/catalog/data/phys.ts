@@ -268,5 +268,6 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'Advanced general relativity: gravitational-wave astronomy, black-hole physics and tests of gravity.',
     units: ['Gravitational-Wave Sources', 'Detection and Data Analysis', 'Black-Hole Thermodynamics', 'Tests of General Relativity'],
     rel: 'prerequisite:general-relativity',
+    subjectId: 'grp',
   }),
 ];
