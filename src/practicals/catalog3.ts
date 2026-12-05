@@ -46,6 +46,7 @@ import { CasimirModes, KgPacket, ZeroDimPhi4 } from './experiments/qft';
 import { Bb84Eve, ChshTest, GroverSearch } from './experiments/qin';
 import { InvariantMassPeak, MuonLifetime, NeutrinoOscillation } from './experiments/pp';
 import { DiffusionStability, SorRelaxation, VerletPendulum } from './experiments/cph';
+import { ExoplanetTransit, HubbleDiagram, StellarParallax } from './experiments/ast';
 
 const P = (m: Omit<SimulationMeta, 'handsOn'>): SimulationMeta => ({ ...m, handsOn: true });
 
@@ -2018,5 +2019,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Read the error.', 'Compute the amplification factor.', 'Repeat for other r and plot.'],
     assumptions: ['A uniform rod with constant diffusivity and an exact solution to compare with.', 'The saw-tooth stands in for rounding error, which seeds the same unstable mode more slowly.'],
     component: DiffusionStability,
+  }),
+  /* ---------------- Physics: Astronomy ---------------- */
+  P({
+    id: 'exoplanet-transit',
+    title: 'Measuring a Transiting Planet',
+    discipline: 'Physics',
+    emblem: 'compass',
+    summary: 'Record a noisy light curve of a Sun-like star as planets of 1 to 11 Earth radii cross it, measure each dip and turn it into a planet size.',
+    researchQuestion: 'How small a planet can a transit reveal through noisy measurements, and how well does the dip give its size?',
+    hypothesisPrompt: 'e.g. "An Earth-size planet will be detectable only weakly, while a Jupiter will stand out clearly."',
+    independent: 'Planet radius (1, 2.5, 4 and 11.2 Earth radii).',
+    dependent: 'Measured transit depth, its error and the inferred radius.',
+    controlled: '400 readings, 120 in transit, 300 ppm of noise per reading, a box-shaped transit across a star of 695 700 km, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the depth.', 'Turn it into a radius.', 'Repeat for other planets and plot.'],
+    assumptions: ['A box-shaped dip: no limb darkening, no ingress or egress, and a perfectly known star radius.', 'White noise only; real light curves also have stellar variability and instrument drifts.'],
+    component: ExoplanetTransit,
+  }),
+  P({
+    id: 'parallax-distance',
+    title: 'Distances from Parallax',
+    discipline: 'Physics',
+    emblem: 'compass',
+    summary: 'Measure the parallax of stars at 10 to 1000 pc twenty-five times each, with 1 milliarcsecond errors, and see how the distance error grows.',
+    researchQuestion: 'How does a fixed angular precision limit the distances parallax can reach?',
+    hypothesisPrompt: 'e.g. "The relative distance error will grow in proportion to the distance."',
+    independent: 'True distance (10, 100, 300 and 1000 pc).',
+    dependent: 'Mean parallax, distance and relative error.',
+    controlled: '25 measurements per star, Gaussian errors of 1 mas, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the mean parallax.', 'Turn it into a distance.', 'Repeat for other stars and plot.'],
+    assumptions: ['Random errors only, with no systematic zero-point offset.', 'The distance 1/p is used directly; when the error is a sizeable fraction of p, it is biased, and careful work uses a statistical model instead.'],
+    component: StellarParallax,
+  }),
+  P({
+    id: 'hubble-diagram',
+    title: 'A Hubble Diagram',
+    discipline: 'Physics',
+    emblem: 'compass',
+    summary: 'Fit Hubble’s law to 30 galaxies with random motions and distance errors, for samples reaching 10 to 300 Mpc, and see which gives the best H₀.',
+    researchQuestion: 'Why do measurements of the expansion rate need distant galaxies?',
+    hypothesisPrompt: 'e.g. "The sample out to 300 Mpc will give H₀ about ten times more precisely than the one out to 10 Mpc."',
+    independent: 'Distance reached by the sample (10, 30, 100 and 300 Mpc).',
+    dependent: 'Fitted H₀, its error and the Hubble time.',
+    controlled: '30 galaxies evenly spread from a tenth of the range to its end, true H₀ = 70 km/s/Mpc, random peculiar velocities of 300 km/s, 10 % distance errors, a fixed random seed.',
+    procedure: ['Choose the method.', 'Read the fitted slope.', 'Find the Hubble time.', 'Repeat for other samples and plot.'],
+    assumptions: ['Linear Hubble’s law with no cosmological corrections, valid only at small redshift.', 'Distance errors in a fit through the origin bias H₀ slightly low (by about 1 % for 10 % errors).'],
+    component: HubbleDiagram,
   }),
 ];

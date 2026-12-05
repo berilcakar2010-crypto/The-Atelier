@@ -187,6 +187,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'verlet-pendulum': ['cph-u1-1-2', 'cph-u1-1-1'],
   'sor-relaxation': ['cph-u3-3-2'],
   'diffusion-stability': ['cph-u3-3-1', 'cph-u3-3-3'],
+  'exoplanet-transit': ['ast-u7-7-1'],
+  'parallax-distance': ['ast-u4-4-1'],
+  'hubble-diagram': ['ast-u6-6-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

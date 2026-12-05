@@ -2,6 +2,29 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m46 — 2026-12-05 (Astronomy at the full standard)
+
+### Added
+- **Astronomy** is now a built-in course, with 7 units and 14 topics. It covers:
+  - Kepler’s laws and orbits, and the seasons, lunar phases and eclipses;
+  - blackbody radiation and the Doppler effect, and telescopes and resolution;
+  - planetary temperatures and densities, and small bodies with the origin of the solar system;
+  - distances and magnitudes, and spectra, radii and the H–R diagram;
+  - stellar energy and lifetimes, and white dwarfs, neutron stars and black holes;
+  - the Milky Way and its mass, and galaxies with the expanding universe;
+  - finding exoplanets, and habitable zones.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites a chapter and section of OpenStax *Astronomy 2e* (CC BY-NC-SA 4.0, as its preface states); topics with no matching title say so.
+- **14 lab games**. Among them: park a geostationary satellite, colour a star, sharpen the mirror, read the rock clock, size a red giant, squeeze a neutron star, weigh the Galaxy and find the habitable zone.
+- **Three hands-on experiments**:
+  - a noisy light curve of planets of 1 to 11 Earth radii transiting a Sun-like star;
+  - parallaxes of stars at 10 to 1000 pc, measured 25 times each;
+  - a Hubble diagram of 30 galaxies with random motions, for samples reaching 10 to 300 Mpc.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 45 prose statements, the lab-game list items (9 by classification or stated data, the rest by computation), every slider and every experiment model; 237 of 237 checks agree (`docs/verification/astronomy_check.py`; report `docs/verification/astronomy.md`).
+
+### Fixed while writing
+- The potassium-40 dating game now says that it treats the decay as having one daughter, while only about 11 % becomes argon-40.
+
 ## 2.0.0-m45 — 2026-12-05 (Computational Physics at the full standard)
 
 ### Added

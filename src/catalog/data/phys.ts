@@ -226,6 +226,7 @@ export const PHYS_COURSES: CatalogCourse[] = [
     sum: 'The sky, the solar system, stars and galaxies, and how we observe them.',
     units: ['The Sky and Celestial Motions', 'Light and Telescopes', 'The Solar System', 'Stars: Properties and Spectra', 'Stellar Evolution', 'Galaxies', 'Exoplanets'],
     rel: 'extends:cosmology, extends:astrophysics',
+    subjectId: 'ast',
   }),
   astro('cosmology', 'Cosmology', {
     lv: 'AG',

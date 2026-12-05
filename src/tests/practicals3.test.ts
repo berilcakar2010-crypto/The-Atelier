@@ -10,6 +10,7 @@ import { casimirSum, kgPacket, z0Run } from '../practicals/experiments/qft';
 import { bb84Run, chshRun, groverRun } from '../practicals/experiments/qin';
 import { muonRun, oscRun, zPeakRun } from '../practicals/experiments/pp';
 import { ftcsRun, omegaOpt, pendulumRun, sorRun } from '../practicals/experiments/cph';
+import { hubbleRun, parallaxRun, transitRun } from '../practicals/experiments/ast';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1234,5 +1235,24 @@ describe('computational physics practicals', () => {
     expect(runs[3].err).toBeGreaterThan(0.05);
     expect(Math.abs(runs[3].G)).toBeGreaterThan(1);
     expect(Math.abs(runs[2].G)).toBeLessThan(1);
+  });
+});
+
+describe('astronomy practicals', () => {
+  it('transit depths match (R_p/R⋆)² within 4 errors, and an Earth is only a weak detection', () => {
+    const runs = [1, 2.5, 4, 11.2].map(transitRun);
+    for (const r of runs) expect(Math.abs(r.depth - r.trueDepth)).toBeLessThan(4 * r.err);
+    expect(runs[0].signif).toBeLessThan(5);
+    expect(runs[3].signif).toBeGreaterThan(100);
+  });
+  it('parallax distances lose precision in proportion to distance', () => {
+    const runs = [10, 100, 300, 1000].map(parallaxRun);
+    for (const r of runs) expect(Math.abs(r.pHat - r.pTrue)).toBeLessThan(4 * r.err);
+    expect(runs[3].relErr).toBeGreaterThan(50 * runs[0].relErr);
+  });
+  it('distant galaxies pin down H₀ best', () => {
+    const runs = [10, 30, 100, 300].map(hubbleRun);
+    for (const r of runs) expect(Math.abs(r.H - 70)).toBeLessThan(4 * r.err + 1);
+    expect(runs[3].err).toBeLessThan(runs[0].err / 5);
   });
 });
