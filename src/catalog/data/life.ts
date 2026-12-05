@@ -96,6 +96,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     lv: 'GR',
     sum: 'Determining and interpreting the 3D structures of biological macromolecules.',
     units: ['Protein Structure Principles', 'X-ray Crystallography', 'NMR Spectroscopy', 'Cryo-Electron Microscopy', 'Structure Prediction'],
+    subjectId: 'strb',
     rel: 'prerequisite:biochemistry, prerequisite:molecular-biology',
   }),
   bio('synthetic-biology', 'Synthetic Biology', {

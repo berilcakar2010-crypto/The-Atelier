@@ -55,6 +55,7 @@ import { EnzymeKinetics, GeneticDrift, LogisticGrowth } from './experiments/gbio
 import { KinesinSteps, MembraneWalk, ReceptorBinding } from './experiments/cbio';
 import { ClockWavefront, MorphogenGradient, NicheDrift } from './experiments/dev';
 import { ElisaCurve, RepertoireSampling, VaccineTrial } from './experiments/imm';
+import { PhaseSwap, ParticleAveraging, HomologyAccuracy } from './experiments/strb';
 import { FluctuationTest, OneStepGrowth, PlateCounts } from './experiments/micro';
 import { GeneDriveSpread, LinkagePower, TruncationSelection } from './experiments/ggen';
 import { QpcrCurve, ShotgunCoverage, TelegraphBursting } from './experiments/molb';
@@ -2574,5 +2575,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the estimator.', 'Measure the scatter across trials.', 'Read how often zero was excluded.', 'Repeat at other efficacies and plot.'],
     assumptions: ['Every participant is independent, with no transmission between them and no indirect protection.', 'The confidence interval uses the log relative risk, which is approximate at small case counts.'],
     component: VaccineTrial,
+  }),
+  P({
+    id: 'phase-amplitude-swap',
+    title: 'Whose Map Is It?',
+    discipline: 'Biology',
+    emblem: 'lattice',
+    summary: 'Take the amplitudes of one structure and the phases of another, transform back, and see which of the two the map resembles.',
+    researchQuestion: 'Do the amplitudes or the phases carry the structure in a diffraction experiment?',
+    hypothesisPrompt: 'e.g. \u201cThe map will look like whichever structure supplied the phases, however good the amplitudes are.\u201d',
+    independent: 'Phase error added to the correct phases (15, 30, 45 and 60 degrees).',
+    dependent: 'Correlation of each recovered map with structure A and with structure B.',
+    controlled: 'A 128-point one-dimensional cell, five Gaussian atoms per structure, a hand-written discrete Fourier transform with Friedel symmetry enforced, forty noise realisations per condition, a fixed random seed.',
+    procedure: ['Choose which map the hybrid should resemble.', 'Read the two correlations.', 'Compare them with the noisy-phase map.', 'Repeat at other phase errors and plot.'],
+    assumptions: ['One dimension and five atoms stand in for a crystal, so the numbers are illustrative rather than experimental.', 'Phase error is Gaussian and independent at each reflection, with no systematic bias.'],
+    component: PhaseSwap,
+  }),
+  P({
+    id: 'particle-averaging-snr',
+    title: 'Averaging a Particle Out of Noise',
+    discipline: 'Biology',
+    emblem: 'lattice',
+    summary: 'Add hundreds of noisy projections of the same 16-by-16 particle and watch the signal-to-noise ratio climb as the square root of their number.',
+    researchQuestion: 'How many images does it take to recover a particle buried in noise?',
+    hypothesisPrompt: 'e.g. \u201cQuadrupling the images will only double the signal-to-noise ratio.\u201d',
+    independent: 'Particles averaged (100, 400, 1600 and 3200).',
+    dependent: 'Signal-to-noise ratio of the average, and its correlation with the noiseless projection.',
+    controlled: 'A fixed 16-by-16 projection, Gaussian noise of standard deviation 6 per pixel, perfect alignment, a fixed random seed.',
+    procedure: ['Choose the expected gain.', 'Read the signal-to-noise ratio at each count.', 'Divide one by another and compare with the square-root law.', 'Repeat and plot.'],
+    assumptions: ['Every image is perfectly aligned and of an identical particle, which removes the two hardest problems in real single-particle work.', 'Noise is Gaussian, independent between pixels and between images.'],
+    component: ParticleAveraging,
+  }),
+  P({
+    id: 'homology-model-accuracy',
+    title: 'How Good Is a Homology Model?',
+    discipline: 'Biology',
+    emblem: 'lattice',
+    summary: 'Displace four hundred atoms by the amount the empirical rule predicts for a given sequence identity, and count how many land within two \u00e5ngstr\u00f6ms of the truth.',
+    researchQuestion: 'How does the usable accuracy of a model fall as the template grows more distant?',
+    hypothesisPrompt: 'e.g. \u201cThe fraction of atoms placed within two \u00e5ngstr\u00f6ms will collapse much faster than the mean error grows.\u201d',
+    independent: 'Sequence identity to the template (20, 40, 60 and 80 per cent).',
+    dependent: 'Root-mean-square deviation, and the percentage of atoms within two \u00e5ngstr\u00f6ms.',
+    controlled: 'Four hundred atoms, isotropic Gaussian displacement with the per-axis width set by the empirical rule, a fixed random seed.',
+    procedure: ['Choose the expected shape of the fall.', 'Read the deviation at each identity.', 'Read the percentage within the cutoff.', 'Repeat and plot both against identity.'],
+    assumptions: ['Error is isotropic and independent per atom, where a real model is accurate in its core and wrong in its loops.', 'The RMSD rule is an empirical fit to observed pairs, not a law.'],
+    component: HomologyAccuracy,
   }),
 ];

@@ -2,6 +2,24 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m59 — 2026-12-05 (Structural Biology at the full standard)
+
+### Added
+- **Structural Biology** is now a built-in course, with 5 units and 10 topics; the catalog gives units only, so each has two:
+  - the backbone and Ramachandran space, and secondary structure, folds and stability;
+  - crystals, lattices and Bragg diffraction, and phases, maps and refinement;
+  - chemical shift, coupling and relaxation, and NOEs, restraints and structure calculation;
+  - electron imaging, contrast and the CTF, and single-particle averaging and resolution;
+  - homology modelling and coevolution, and deep learning prediction and model confidence.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of LibreTexts *Fundamentals of Biochemistry* (Jakubowski and Flatt) or *Physical Methods in Chemistry and Nano Science* (Barron); the four topics with no matching section title say so. The first book states conflicting licences on different pages, so the most restrictive, CC BY-NC-SA 4.0, is recorded and followed.
+- **10 lab games**: count the conformations, pay for the fold, satisfy Bragg, spread the atom, tune the field, read the NOE, set the defocus, average the noise, model from a template and weigh the confidence.
+- **Three hands-on experiments**:
+  - a one-dimensional Fourier experiment that swaps the amplitudes of one structure onto the phases of another, at phase errors of 15° to 60°, each averaged over forty noise realisations;
+  - averaging 100 to 3200 noisy projections of a 16 × 16 particle against the square-root law;
+  - displacing 400 atoms by the error the empirical RMSD rule predicts at 20 to 80 % sequence identity, read against the chi-squared law for the share inside a 2 Å cutoff.
+- **Verified independently.** The checker recomputes all 50 numeric answers, 59 prose statements, the 41 lab-game list items (by classification or stated data), every slider and every experiment model; 249 of 249 checks agree (`docs/verification/structural_biology_check.py`; report `docs/verification/structural-biology.md`).
+
 ## 2.0.0-m58 — 2026-12-05 (Immunology at the full standard)
 
 ### Added

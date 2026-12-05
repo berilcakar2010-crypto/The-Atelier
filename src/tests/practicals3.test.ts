@@ -21,6 +21,7 @@ import { driveRun, linkageRun, truncationRun } from '../practicals/experiments/g
 import { clockRun, drifttRun, gradientRun } from '../practicals/experiments/dev';
 import { dilutionRun, fluctuationRun, oneStepRun } from '../practicals/experiments/micro';
 import { elisaRun, repertoireRun, trialRun, RP, VT } from '../practicals/experiments/imm';
+import { phaseRun, averageRun, modelRun, AV, HM } from '../practicals/experiments/strb';
 import { burstRun, qpcrRun, shotgunRun } from '../practicals/experiments/molb';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
@@ -1524,5 +1525,48 @@ describe('immunology practicals', () => {
     expect(gs[0].power).toBeLessThan(10);
     expect(gs[3].power).toBe(100);
     expect(gs[3].sd).toBeLessThan(gs[0].sd);
+  });
+});
+
+describe('structural biology practicals', () => {
+  it('shows that the phases, not the amplitudes, carry the structure', () => {
+    const g = phaseRun(30);
+    // A's amplitudes with B's phases looks like B, not like A.
+    expect(g.hybridWithB).toBeGreaterThan(0.6);
+    expect(g.hybridWithA).toBeLessThan(g.hybridWithB);
+    // The hybrid is built without noise, so it does not depend on the condition.
+    expect(phaseRun(60).hybridWithB).toBeCloseTo(g.hybridWithB, 12);
+  });
+  it('loses the map steadily as the phase error grows', () => {
+    const cs = [15, 30, 45, 60].map((s) => phaseRun(s).noisyWithA);
+    for (let i = 1; i < cs.length; i++) expect(cs[i], `step ${i}`).toBeLessThan(cs[i - 1]);
+    expect(cs[0]).toBeGreaterThan(0.9);
+    expect(cs[3]).toBeLessThan(0.75);
+  });
+  it('raises the signal-to-noise ratio as the square root of the particle count', () => {
+    const ns = [100, 400, 1600, 3200];
+    const gs = ns.map((n) => averageRun(n));
+    for (const [i, g] of gs.entries()) {
+      expect(Math.abs(g.snr / g.snrTheory - 1), `n ${ns[i]}`).toBeLessThan(0.15);
+      expect(g.corr, `n ${ns[i]}`).toBeGreaterThan(0);
+    }
+    // Quadrupling the count roughly doubles the ratio.
+    expect(Math.abs(gs[1].snr / gs[0].snr - 2)).toBeLessThan(0.4);
+    expect(Math.abs(gs[2].snr / gs[1].snr - 2)).toBeLessThan(0.4);
+    expect(gs[3].corr).toBeGreaterThan(gs[0].corr);
+    expect(AV.side).toBe(16);
+  });
+  it('turns a sequence identity into a coordinate error along the empirical rule', () => {
+    const ps = [20, 40, 60, 80];
+    const gs = ps.map((p) => modelRun(p));
+    for (const [i, g] of gs.entries()) {
+      expect(g.target, `p ${ps[i]}`).toBeCloseTo(0.4 * Math.exp(1.87 * (1 - ps[i] / 100)), 12);
+      expect(Math.abs(g.rmsd / g.target - 1), `p ${ps[i]}`).toBeLessThan(0.1);
+    }
+    for (let i = 1; i < gs.length; i++) expect(gs[i].rmsd, `step ${i}`).toBeLessThan(gs[i - 1].rmsd);
+    for (let i = 1; i < gs.length; i++) expect(gs[i].within, `within ${i}`).toBeGreaterThanOrEqual(gs[i - 1].within);
+    expect(gs[0].within).toBeLessThan(90);
+    expect(gs[3].within).toBeGreaterThan(99);
+    expect(HM.atoms).toBe(400);
   });
 });
