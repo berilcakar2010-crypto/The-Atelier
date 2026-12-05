@@ -2,6 +2,152 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m60 — 2026-12-05 (Synthetic Biology at the full standard)
+
+### Added
+- **Synthetic Biology** is now a built-in course, with 4 units and 9 topics; the catalog gives units only, so each has two and the unit on circuits three:
+  - parts, devices and assembly standards, and promoters, ribosome binding sites and expression strength;
+  - repression, Hill functions and the toggle switch, oscillators, delay and period, and noise, bursting and logic gates;
+  - pathway flux and stoichiometric balance, and yield, titre and productivity;
+  - containment, kill switches and escape rates, and governance, dual use and responsible design.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Sources are LibreTexts *Computational Biology: Genomes, Networks, and Evolution* (Kellis et al.; the book page states CC BY-NC-SA 4.0, its chapter pages none) and OpenStax *Microbiology* and *Biology 2e* (CC BY-NC-SA 4.0), cited by numbered chapter or section. Seven of the nine topics say in their references that their subject is not named in a title; the report explains why no better open source exists.
+- **9 lab games**: stock the registry, set the expression, sharpen the repression, time the ring, measure the burst, balance the carbon, cost the batch, contain the strain and screen the orders.
+- **Three hands-on experiments**:
+  - the symmetric toggle integrated from a 21 × 21 grid of starting points at α from 1.5 to 30, finding where one attractor becomes two;
+  - four thousand cells receiving geometrically distributed bursts of mean size 5 to 100, read against the Fano law;
+  - a chain of 3 to 12 reversible enzymes, each raised 1 % in turn, measuring flux control coefficients against the summation theorem.
+- **Verified independently.** The checker recomputes all 45 numeric answers, 63 prose statements, the 40 lab-game list items (by classification or stated data), every slider and every experiment model; 253 of 253 checks agree (`docs/verification/synthetic_biology_check.py`; report `docs/verification/synthetic-biology.md`).
+
+## 2.0.0-m59 — 2026-12-05 (Structural Biology at the full standard)
+
+### Added
+- **Structural Biology** is now a built-in course, with 5 units and 10 topics; the catalog gives units only, so each has two:
+  - the backbone and Ramachandran space, and secondary structure, folds and stability;
+  - crystals, lattices and Bragg diffraction, and phases, maps and refinement;
+  - chemical shift, coupling and relaxation, and NOEs, restraints and structure calculation;
+  - electron imaging, contrast and the CTF, and single-particle averaging and resolution;
+  - homology modelling and coevolution, and deep learning prediction and model confidence.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of LibreTexts *Fundamentals of Biochemistry* (Jakubowski and Flatt) or *Physical Methods in Chemistry and Nano Science* (Barron); the four topics with no matching section title say so. The first book states conflicting licences on different pages, so the most restrictive, CC BY-NC-SA 4.0, is recorded and followed.
+- **10 lab games**: count the conformations, pay for the fold, satisfy Bragg, spread the atom, tune the field, read the NOE, set the defocus, average the noise, model from a template and weigh the confidence.
+- **Three hands-on experiments**:
+  - a one-dimensional Fourier experiment that swaps the amplitudes of one structure onto the phases of another, at phase errors of 15° to 60°, each averaged over forty noise realisations;
+  - averaging 100 to 3200 noisy projections of a 16 × 16 particle against the square-root law;
+  - displacing 400 atoms by the error the empirical RMSD rule predicts at 20 to 80 % sequence identity, read against the chi-squared law for the share inside a 2 Å cutoff.
+- **Verified independently.** The checker recomputes all 50 numeric answers, 59 prose statements, the 41 lab-game list items (by classification or stated data), every slider and every experiment model; 249 of 249 checks agree (`docs/verification/structural_biology_check.py`; report `docs/verification/structural-biology.md`).
+
+## 2.0.0-m58 — 2026-12-05 (Immunology at the full standard)
+
+### Added
+- **Immunology** is now a built-in course, with 6 units and 13 topics; the catalog gives units only, so each has two topics and the unit on disorders a third:
+  - barriers and chemical defenses, and phagocytes, recognition and inflammation;
+  - antigens, epitopes and antibody structure, and affinity, avidity and binding assays;
+  - B cell development and the repertoire, and affinity maturation and class switching;
+  - MHC and antigen presentation, and T cell activation and effector function;
+  - memory and the secondary response, and vaccines, efficacy and coverage;
+  - hypersensitivities, autoimmunity and immunodeficiency, and transplantation and tumour immunology.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of OpenStax *Microbiology* (CC BY-NC-SA 4.0, as its preface states), chapters 17 to 20; the four topics with no matching section title say so.
+  - The clinical material is taught as mechanism with the numbers attached, and each of the three disorder notes says in its own text that it is not advice for any individual.
+- **13 lab games**: clear the airway, raise the temperature, convert the titre, fill the sites, build the repertoire, mutate the V region, load the groove, expand the clone, watch the titre fall, reach the threshold, cross-link the receptors, delete in the thymus and find a donor.
+- **Three hands-on experiments**:
+  - an ELISA titration of ten threefold dilutions in triplicate against eight blanks, fitted by least squares over a grid, at dissociation constants of 0.1 to 100 nM;
+  - sampling a model repertoire of 200 000 rearrangements at depths of 20 000 to 200 000 cells, read against the occupancy law;
+  - 100 replicate two-arm vaccine trials of 5000 people per arm, at true efficacies of 0 to 90 %.
+- **Verified independently.** The checker recomputes all 65 numeric answers, 73 prose statements, the 53 lab-game list items (by classification or stated data), every slider and every experiment model; 302 of 302 checks agree (`docs/verification/immunology_check.py`; report `docs/verification/immunology.md`).
+
+## 2.0.0-m57 — 2026-12-05 (Microbiology at the full standard)
+
+### Added
+- **Microbiology** is now a built-in course, with 7 units and 15 topics; the catalog gives units only, so each has two topics and the unit on disease a third:
+  - the prokaryotic cell, and microscopy and staining;
+  - the growth curve and generation time, and controlling microbial growth;
+  - respiration and fermentation, and energy yields and growth;
+  - mutation and selection, and horizontal gene transfer;
+  - viruses and the viral life cycle, and counting viruses;
+  - pathogenicity and virulence, epidemiology and outbreaks, and antimicrobial drugs and resistance;
+  - habitats, microbiomes and diversity, and biogeochemical cycles.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of OpenStax *Microbiology* (CC BY-NC-SA 4.0, as its preface states); the one topic with no matching section title says so.
+- **15 lab games**. Among them: shrink the cell, sharpen the lens, time the doubling, hold the disinfectant, weigh the yields, run the chemostat, find the mutant, spread the plasmid, pack the capsid, choose the multiplicity, raise the dose, reach herd immunity, pay the fitness cost, even the community and time the nitrogen.
+- **Three hands-on experiments**:
+  - 200 replicate plates from a serial dilution, with every colony count drawn from the Poisson law, at dilutions of 10⁻⁵ to 10⁻⁸;
+  - a one-step growth experiment on 500 infected cells, each lysing at its own time and releasing its own burst, at burst sizes of 50 to 400;
+  - a Luria–Delbrück fluctuation test over 200 parallel cultures grown from one cell for 30 generations, at mutation rates of 0.25 to 2 × 10⁻⁹.
+- **Verified independently.** The checker recomputes all 75 numeric answers, 70 prose statements, the lab-game list items (61 by classification or stated data, the rest by computation), every slider and every experiment model; 308 of 308 checks agree (`docs/verification/microbiology_check.py`; report `docs/verification/microbiology.md`).
+
+## 2.0.0-m56 — 2026-12-05 (clinical content added to the earlier Life-faculty courses)
+
+### Added
+- **Cell Biology** gains a fourth topic in unit 6, **Cancer and the Cell Cycle** (Biology 2e section 10.4): proto-oncogenes against tumour suppressors, the doublings between one cell and a detectable tumour, the cell loss factor, and the multi-step exponent read off an incidence curve. With its note, two guided steps, six questions and the lab game *Count the Doublings*. Checker now **345/345**.
+- **Molecular Biology** gains a third topic in unit 7, **Cancer and Gene Regulation** (section 16.7): promoter hypermethylation and how fast silencing decays with maintenance fidelity, amplification and message stability multiplying into a 90-fold rise, fusion genes, and the arithmetic of losing both alleles across a tissue. With the lab game *Keep the Mark*. Checker now **324/324**.
+- **Genetics & Genomics** gains two topics, **Inherited Disorders and Pedigrees** in unit 2 (section 13.2) and **Clinical Genomics and Genetic Testing** in unit 6 (section 17.4): carrier frequencies and the square law behind rare recessive conditions, conditional probabilities in a pedigree, penetrance, positive predictive value at low prevalence, and the chance of an uninterpretable variant on a large panel. With the lab games *Square the Carriers* and *Weigh the Positives*. Checker now **317/317**.
+
+### Changed
+- **Clinical and disease content is in scope across the Life faculty.** The three courses above said disease and medicine were out of scope; that wording is gone from their scope text, their verification reports and LIMITATIONS. In every case the material is taught as mechanism with the numbers attached, and each note says in its text that it is not advice for any individual, which is a matter for a clinician.
+
+## 2.0.0-m55 — 2026-12-05 (Developmental Biology at the full standard, clinical topics included)
+
+### Added
+- **Developmental Biology** is now a built-in course, with 6 units and 14 topics; the catalog gives units only, so each has two topics and units 1 and 4 a third, where the clinical side of the subject belongs:
+  - fertilisation and egg activation, cleavage and gastrulation, and assisted reproduction and fertility;
+  - maternal determinants and cortical rotation, and the organizer and induction;
+  - morphogen gradients, and positional information and the French flag;
+  - somites and the segmentation clock, limb development, and human pregnancy and birth defects;
+  - potency and the stem cell niche, and regeneration and reprogramming;
+  - Hox genes and the genetic toolkit, and heterochrony, allometry and novelty.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered chapters of Ajna Rivera's *Evolutionary Developmental Biology* (CC BY-NC-SA 4.0, as its LibreTexts page states) or numbered sections of OpenStax *Biology 2e* (CC BY-NC-SA 4.0, as its preface states); topics with no matching chapter or section title say so.
+- **14 lab games**. Among them: sweep the egg, halve the cells, three cycles, turn the cortex, free the BMP, set the length scale, plant the flag, run the clock, read the Shh, time the window, hold the pool, reprogram a dish, combine the Hox genes and scale a body part.
+- **Three hands-on experiments**:
+  - a finite-difference morphogen gradient sampled with multiplicative noise, fitting the length scale at diffusion constants of 1 to 20 μm²/s;
+  - a clock and wavefront laying down 20 somites at clock periods of 30 to 150 minutes, measuring the mean somite length and its scatter;
+  - clone drift in a stem-cell niche of 4 to 32 cells over two generations, 200 replicates, measuring clone loss.
+- **Clinical content is in scope.** Assisted reproduction and the critical periods of human pregnancy are taught as developmental biology with the numbers attached; the notes say in the text that the point is the mechanism, not advice for any individual.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 73 prose statements, the lab-game list items (43 by classification or stated data, the rest by computation), every slider and every experiment model; 292 of 292 checks agree (`docs/verification/developmental_biology_check.py`; report `docs/verification/developmental-biology.md`).
+
+## 2.0.0-m54 — 2026-12-05 (Genetics & Genomics at the full standard)
+
+### Added
+- **Genetics & Genomics** is now a built-in course, with 7 units and 14 topics; the catalog gives units only, so each has two topics:
+  - segregation and probability, and independent assortment with chi-square tests;
+  - sex linkage, and three-point mapping with interference;
+  - polygenic traits, and heritability and the response to selection;
+  - Hardy–Weinberg equilibrium, and drift, selection and divergence;
+  - genome size and content, and gene families and transposons;
+  - assembly and alignment, and expression profiling with multiple testing;
+  - CRISPR–Cas9 targeting, and editing outcomes and gene drives.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of OpenStax *Biology 2e* (CC BY-NC-SA 4.0, as its preface states); topics with no matching section title say so.
+- **14 lab games**. Among them: count the children, reach the critical value, mind the hemizygotes, measure the interference, build a bell curve, predict the response, fill the equilibrium, drift a population down, pack the genome, read the clock, close the gaps, correct for many tests, aim a guide RNA and spread a drive.
+- **Three hands-on experiments**:
+  - 500 replicate test crosses of 200 offspring at recombination fractions of 0.5 to 0.3, scored for the power of a chi-square test;
+  - truncation selection on 2000 individuals for heritabilities of 0.2 to 0.8, recovering h² from R/S;
+  - 20 replicate Wright–Fisher populations carrying a homing drive at conversion efficiencies of 0 to 0.95.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 62 prose statements, the lab-game list items (49 by classification or stated data, the rest by computation), every slider and every experiment model; 282 of 282 checks agree (`docs/verification/genetics_genomics_check.py`; report `docs/verification/genetics-genomics.md`).
+
+## 2.0.0-m53 — 2026-12-05 (Molecular Biology at the full standard)
+
+### Added
+- **Molecular Biology** is now a built-in course, with 8 units and 16 topics; the catalog gives units only, so each has two topics:
+  - DNA structure, and the replication machinery;
+  - mismatch and excision repair, and homologous recombination;
+  - prokaryotic and eukaryotic transcription;
+  - capping and polyadenylation, and splicing;
+  - the genetic code and tRNA, and the ribosome and elongation;
+  - the lac operon, and attenuation and feedback;
+  - chromatin and epigenetics, and post-transcriptional regulation;
+  - PCR and quantitative PCR, and gels, restriction maps and sequencing.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Every topic cites numbered sections of OpenStax *Biology 2e* (CC BY-NC-SA 4.0, as its preface states); topics with no matching section title say so.
+- **16 lab games**. Among them: melt the helix, race the forks, tune the proofreader, map the crossovers, switch a promoter, shorten the tail, mix the exons, hunt a reading frame, repress the operon, speed the response, keep the marks, calibrate the qPCR and cover the genome.
+- **Three hands-on experiments**:
+  - stochastic PCR of a tenfold dilution series in triplicate, read as a qPCR standard curve for efficiencies of 80 to 100 %;
+  - an exact Gillespie simulation of a bursting promoter in 300 cells, for k_on of 0.05 to 1 per minute, against the telegraph model;
+  - random 150 bp reads on a 100 kb genome at 1× to 8× coverage, against Lander–Waterman.
+- **Verified independently.** The checker recomputes all 80 numeric answers, 66 prose statements, the lab-game list items (54 by classification or stated data, the rest by computation), every slider and every experiment model; 306 of 306 checks agree (`docs/verification/molecular_biology_check.py`; report `docs/verification/molecular-biology.md`).
+
 ## 2.0.0-m52 — 2026-12-05 (Cell Biology at the full standard)
 
 ### Added

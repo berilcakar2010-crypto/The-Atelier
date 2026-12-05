@@ -5,15 +5,15 @@ import { cbioTopicRefs } from '../data/seed/notes/cbioRefs';
 import { BENCH_SPECS } from '../bench/registry';
 import { COURSE_BY_ID } from '../catalog';
 import { caCost, capSteps, chanCurrent, ecoliConc, helixLength, nucleusShare, rcf, rmsDisp, vesArea, vesicleLipids } from '../bench/specs/cbio1';
-import { actinRate, apoptoticShare, campConc, daughterDiam, growLength, hillRatio, kinesinSpeed, mitoticFraction, occupancy } from '../bench/specs/cbio2';
+import { actinRate, apoptoticShare, campConc, daughterDiam, detectYears, growLength, hillRatio, kinesinSpeed, mitoticFraction, occupancy } from '../bench/specs/cbio2';
 
 const seed = createSeedState();
 const topics = Object.values(seed.curriculum.nodes).filter((n) => n.subjectId === 'cbio' && n.childIds.length === 0);
 
 describe('the Cell Biology subject', () => {
-  it('has 19 topics in six units, matching the catalog outline', () => {
-    expect(topics.length).toBe(19);
-    expect(CBIO_NOTES.length).toBe(19);
+  it('has 20 topics in six units, matching the catalog outline', () => {
+    expect(topics.length).toBe(20);
+    expect(CBIO_NOTES.length).toBe(20);
     const course = COURSE_BY_ID['cell-biology'];
     expect(course.subjectId).toBe('cbio');
     expect(course.outline).toHaveLength(6);
@@ -41,7 +41,7 @@ describe('the Cell Biology subject', () => {
 
   it('builds a lab game for every topic', () => {
     const ids = new Set(BENCH_SPECS.filter((b) => b.id.startsWith('cbio-')).map((b) => b.id));
-    expect(ids.size).toBe(19);
+    expect(ids.size).toBe(20);
     for (const t of topics) expect(ids.has(t.id), t.id).toBe(true);
   });
 
@@ -64,6 +64,7 @@ describe('the Cell Biology subject', () => {
     expect(hillRatio(2.7302)).toBeCloseTo(5, 2);
     expect(mitoticFraction(1.6893)).toBeCloseTo(5, 2);
     expect(daughterDiam(12.599)).toBeCloseTo(10, 3);
+    expect(detectYears(60.8751)).toBeCloseTo(5, 4);
     expect(apoptoticShare(2.4)).toBeCloseTo(0.1, 9);
   });
 });

@@ -196,6 +196,27 @@ A_CELL10 = sphere_area(10.0)
 ATP_PNNM = 50000 / NA / 1e-21
 RT310 = R * 310
 
+def doublings_to_cells(n_cells):
+    """Doublings needed to reach n_cells, by root-finding on 2**x."""
+    return optimize.brentq(lambda x: 2 ** x - n_cells, 0, 200)
+
+
+def unseen_years(doubling_days, doublings=30, year=365.25):
+    """Years for a number of doublings, by integrating a constant growth rate."""
+    rate = math.log(2) / doubling_days
+    days = integrate.quad(lambda _t: 1.0 / rate, 0, doublings * math.log(2))[0]
+    return days / year
+
+
+def multistep_exponent(fold, t1, t2):
+    """k from incidence proportional to t**(k-1), by root-finding."""
+    return 1 + optimize.brentq(lambda a: (t2 / t1) ** a - fold, 0.1, 50)
+
+
+def cell_loss(t_pot, t_double):
+    return 100 * (1 - t_pot / t_double)
+
+
 MANUAL = [
     ('cbio-u1-1-1', 'c0', V_ECOLI, 'integrated cylinder'),
     ('cbio-u1-1-1', 'c1', sphere_volume(20) / V_ECOLI, 'sphere by slices ÷ cylinder'),
@@ -292,9 +313,21 @@ MANUAL = [
     ('cbio-u6-6-3', 'q0', 50 * 50, 'caspase cascade'),
     ('cbio-u6-6-3', 'q1', 100 * 1e7 / 24 / 1e9, 'visible share'),
     ('cbio-u6-6-3', 'q2', 100 * integrate.solve_ivp(lambda t, y: [-math.log(2) / 2 * y[0]], [0, 6], [1.0], rtol=1e-12, atol=1e-14).y[0, -1], 'integrated removal'),
+    # 6.4 cancer and the cell cycle
+    ('cbio-u6-6-4', 'c0', doublings_to_cells(1e9), 'doublings by root-finding on 2**x'),
+    ('cbio-u6-6-4', 'c1', unseen_years(100), 'time to 10**9 cells by integrating the growth rate'),
+    ('cbio-u6-6-4', 'q0', doublings_to_cells(1e12) - doublings_to_cells(1e9), 'further doublings by root-finding'),
+    ('cbio-u6-6-4', 'q1', multistep_exponent(100, 40, 80), 'multi-step exponent by root-finding'),
+    ('cbio-u6-6-4', 'q2', cell_loss(2, 100), 'cell loss factor'),
 ]
 
 PROSE = [
+    ('6.4 about 30 doublings reach the 10**9 cells of a 1 cm3 tumour', 30, doublings_to_cells(1e9), 0.2),
+    ('6.4 30 doublings at 100 days take about 8.2 years', 8.2, unseen_years(100), 0.05),
+    ('6.4 3000 days from one cell to detection', 3000, unseen_years(100) * 365.25, 1),
+    ('6.4 ten more doublings reach 10**12 cells', 10, doublings_to_cells(1e12) - doublings_to_cells(1e9), 0.05),
+    ('6.4 a hundredfold rise over 40 to 80 implies about seven events', 7, multistep_exponent(100, 40, 80), 0.7),
+    ('6.4 the cell loss factor is 98 %', 98, cell_loss(2, 100), 1e-9),
     ('1.1 20 μm cell ≈ 4190 μm³ (3 s.f.)', 4190, sphere_volume(20), 5),
     ('1.1 about 2700 times the bacterium', 2700, sphere_volume(20) / V_ECOLI, 50),
     ('1.1 nearly 800 times the cell length', 800, 1.564e-3 / 2e-6, 25),
@@ -373,6 +406,7 @@ SOLVE = {
     ('cbio-u6-6-1', 0): (5.0, root(lambda t: 100 * phase_fraction_last(t, 24) - 5, 0.01, 6)),
     ('cbio-u6-6-2', 0): (10.0, root(lambda D: 2 * sphere_volume(10) - sphere_volume(D), 5, 30)),
     ('cbio-u6-6-3', 0): (0.1, root(lambda d: d / 100 * (1 / 24) * 100 - 0.1, 0, 10)),
+    ('cbio-u6-6-4', 0): (5.0, optimize.brentq(lambda d: 30 * d / 365.25 - 5, 10, 200)),
 }
 
 
@@ -452,6 +486,7 @@ def list_checks(benches):
     reason_list('cbio-u6-6-1', 'cell-cycle phases')
     reason_list('cbio-u6-6-2', 'stages of mitosis')
     reason_list('cbio-u6-6-3')
+    reason_list('cbio-u6-6-4')
 
 
 # ------------------------------------------------------------ practicals

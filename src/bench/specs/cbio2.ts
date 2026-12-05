@@ -16,6 +16,8 @@ export const occupancy = (L: number) => L / (2 + L);
 export const campConc = (n: number) => ((n * 1000) / (6.022e23 * 1e-12)) * 1e6;
 /** Fold rise in signal from 10 % to 90 % response for Hill coefficient n. */
 export const hillRatio = (n: number) => 81 ** (1 / n);
+/** Years for 30 doublings at a doubling time of d days. */
+export const detectYears = (d: number) => (30 * d) / 365.25;
 /** Percentage of an exponentially growing population in a final phase of t h (24 h cycle). */
 export const mitoticFraction = (t: number) => 100 * (2 ** (t / 24) - 1);
 /** Diameter (μm) of each of two equal daughters of a sphere of diameter D (μm). */
@@ -214,6 +216,29 @@ export const CBIO_BENCHES_2: BenchSpec[] = [
         ['The plasma membrane bursts', 1],
         ['Spilled contents provoke inflammation', 1],
       ], 'Apoptosis is orderly; necrosis is accidental.'),
+    ],
+  },
+  {
+    id: 'cbio-u6-6-4',
+    title: 'Count the Doublings',
+    intro: 'Thirty doublings take one cell to the 10⁹ cells of a tumour that can first be found.',
+    rounds: [
+      dial({
+        prompt: r`Slide the doubling time until those 30 doublings take **5 years**.`,
+        label: 'doubling time', unit: 'days', range: [10, 200], step: 0.01, start: 100,
+        value: detectYears, target: 5, tol: 0.02,
+        readout: (x) => `${detectYears(x).toFixed(2)} years to 10⁹ cells`,
+        reveal: (x) => `You chose ${x.toFixed(2)} days. The answer is about 60.88 days.`,
+        why: '30d/365.25 = 5 gives d = 60.9 days: even a tumour that doubles every two months spends five years below the size at which anything can be seen.',
+      }),
+      sort('Sort these changes by the kind of gene they affect.', ['Oncogene (a gain of function)', 'Tumour suppressor (a loss of function)'], [
+        ['A Ras protein locked in its GTP-bound form', 0],
+        ['A growth factor receptor that signals without its ligand', 0],
+        ['Extra copies of a cyclin gene', 0],
+        ['Rb no longer holding E2F back', 1],
+        ['p53 unable to arrest the cycle after DNA damage', 1],
+        ['A mismatch repair gene silenced in both copies', 1],
+      ], 'One altered allele is enough to gain an activity, but a brake is only gone once both copies are lost.'),
     ],
   },
 ];

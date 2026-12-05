@@ -17,6 +17,13 @@ import { jetRun, laneRun, slabRun } from '../practicals/experiments/aph';
 import { bpRun, hawkRun, mfRun } from '../practicals/experiments/grp';
 import { driftRun, logisticRun, mmRun } from '../practicals/experiments/gbio';
 import { bindRun, stepRun, walkRun } from '../practicals/experiments/cbio';
+import { driveRun, linkageRun, truncationRun } from '../practicals/experiments/ggen';
+import { clockRun, drifttRun, gradientRun } from '../practicals/experiments/dev';
+import { dilutionRun, fluctuationRun, oneStepRun } from '../practicals/experiments/micro';
+import { elisaRun, repertoireRun, trialRun, RP, VT } from '../practicals/experiments/imm';
+import { phaseRun, averageRun, modelRun, AV, HM } from '../practicals/experiments/strb';
+import { toggleScan, burstPopulation, controlRun, BU, FC } from '../practicals/experiments/synb';
+import { burstRun, qpcrRun, shotgunRun } from '../practicals/experiments/molb';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
 import type { PracticalDef } from '../practicals/PracticalLab';
@@ -1384,5 +1391,233 @@ describe('cell biology practicals', () => {
       expect(Math.abs(g.bmax / 10000 - 1)).toBeLessThan(0.05);
     }
     expect(bindRun(2).b2).toBeCloseTo(5000, 6);
+  });
+});
+
+describe('genetics and genomics practicals', () => {
+  it('detects linkage more often the further r is from 0.5', () => {
+    const ps = [0.5, 0.45, 0.4, 0.3].map((r) => linkageRun(r).power);
+    expect(ps[0]).toBeLessThan(10);
+    expect(ps[3]).toBeGreaterThan(95);
+    for (let i = 1; i < ps.length; i++) expect(ps[i]).toBeGreaterThan(ps[i - 1]);
+    expect(linkageRun(0.4).expChi).toBeCloseTo(8.96, 9);
+  });
+  it('recovers the heritability from the response to truncation selection', () => {
+    for (const h2 of [0.2, 0.4, 0.6, 0.8]) {
+      const g = truncationRun(h2);
+      expect(Math.abs(g.S - 1.4)).toBeLessThan(0.1);
+      expect(Math.abs(g.realised - h2)).toBeLessThan(0.05);
+    }
+  });
+  it('spreads a drive only when the construct converts the other allele', () => {
+    expect(Math.abs(driveRun(0).mean - 0.05)).toBeLessThan(0.02);
+    for (const e of [0.5, 0.8, 0.95]) {
+      const g = driveRun(e);
+      expect(Math.abs(g.mean - g.det)).toBeLessThan(0.03);
+    }
+    expect(driveRun(0.95).mean).toBeGreaterThan(0.99);
+  });
+});
+
+describe('molecular biology practicals', () => {
+  it('recovers the qPCR efficiency from the standard curve', () => {
+    for (const e of [0.8, 0.9, 0.95, 1]) expect(Math.abs(qpcrRun(e).Efit - 100 * e)).toBeLessThan(1);
+    expect(qpcrRun(1).shift).toBeCloseTo(3.3219, 4);
+  });
+  it('gives telegraph-model means and Fano factors for a bursting promoter', () => {
+    for (const k of [0.05, 0.1, 0.3, 1]) {
+      const g = burstRun(k);
+      expect(Math.abs(g.mean / g.meanTheory - 1)).toBeLessThan(0.15);
+      expect(Math.abs(g.fano / g.fanoTheory - 1)).toBeLessThan(0.2);
+    }
+    expect(burstRun(0.1).meanTheory).toBeCloseTo(20, 9);
+  });
+  it('leaves about e^(−c) of the genome uncovered', () => {
+    for (const c of [1, 2, 4]) expect(Math.abs(shotgunRun(c).uncovered / (100 * Math.exp(-c)) - 1)).toBeLessThan(0.1);
+    expect(shotgunRun(8).uncovered).toBeLessThan(0.1);
+    expect(shotgunRun(2).reads).toBe(1333);
+  });
+});
+
+describe('developmental biology practicals', () => {
+  it('recovers the gradient length scale, which grows with the diffusion constant', () => {
+    const ls = [1, 5, 10, 20].map((D) => gradientRun(D));
+    for (const g of ls) expect(Math.abs(g.lamFit / g.lamTheory - 1)).toBeLessThan(0.1);
+    for (let i = 1; i < ls.length; i++) expect(ls[i].lamFit).toBeGreaterThan(ls[i - 1].lamFit);
+    expect(gradientRun(10).lamTheory).toBeCloseTo(131.5764, 3);
+  });
+  it('lays down somites at the clock period, with only a few per cent of scatter', () => {
+    for (const T of [30, 60, 90, 150]) {
+      const g = clockRun(T);
+      expect(Math.abs(g.mean / g.meanTheory - 1)).toBeLessThan(0.02);
+      expect(g.cv).toBeLessThan(6);
+    }
+    expect(clockRun(90).meanTheory).toBeCloseTo(108, 9);
+  });
+  it('loses clones to drift faster in a small niche than in a large one', () => {
+    const gs = [4, 8, 16, 32].map((N) => drifttRun(N));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].clones).toBeGreaterThan(gs[i - 1].clones);
+    expect(gs[0].fixed).toBeGreaterThan(gs[3].fixed);
+    expect(gs[3].fixed).toBeLessThan(1);
+    for (const g of gs) expect(g.size).toBeGreaterThan(2);
+  });
+});
+
+describe('microbiology practicals', () => {
+  it('gives a plate count whose scatter follows the Poisson law', () => {
+    for (const d of [1e5, 1e6, 1e7]) {
+      const g = dilutionRun(d);
+      expect(Math.abs(g.cv / g.cvTheory - 1)).toBeLessThan(0.15);
+      expect(Math.abs(g.mean / 1.5e8 - 1)).toBeLessThan(0.25);
+    }
+    expect(dilutionRun(1e5).countable).toBe(100);
+    expect(dilutionRun(1e6).countable).toBe(0);
+  });
+  it('recovers the burst size from the plateau of a one-step curve', () => {
+    for (const b of [50, 100, 200, 400]) {
+      const g = oneStepRun(b);
+      expect(Math.abs(g.estBurst / b - 1)).toBeLessThan(0.02);
+      expect(g.latent).toBeGreaterThanOrEqual(15);
+      expect(g.latent).toBeLessThanOrEqual(30);
+    }
+  });
+  it('shows the variance far exceeding the mean in a fluctuation test', () => {
+    const gs = [0.25e-9, 0.5e-9, 1e-9, 2e-9].map((mu) => fluctuationRun(mu));
+    for (const g of gs) expect(g.ratio).toBeGreaterThan(5);
+    for (let i = 1; i < gs.length; i++) expect(gs[i].zero).toBeLessThan(gs[i - 1].zero);
+    const N = 2 ** 30;
+    for (const [i, mu] of [0.25e-9, 0.5e-9, 1e-9, 2e-9].entries()) {
+      expect(Math.abs(gs[i].p0Mu / mu - 1)).toBeLessThan(0.5);
+      expect(Math.abs(gs[i].zero / (100 * Math.exp(-mu * N)) - 1)).toBeLessThan(0.3);
+    }
+  });
+});
+
+describe('immunology practicals', () => {
+  it('recovers the dissociation constant from an ELISA titration', () => {
+    for (const kd of [0.1, 1, 10, 100]) {
+      const g = elisaRun(kd);
+      expect(Math.abs(g.fitKd / kd - 1), `kd ${kd}`).toBeLessThan(0.15);
+      expect(g.bSd).toBeGreaterThan(0);
+      expect(g.lodAbs).toBeGreaterThan(g.bMean);
+      expect(g.lodConc).toBeGreaterThan(0);
+      expect(g.lodConc).toBeLessThan(kd);
+    }
+  });
+  it('samples a repertoire along the occupancy law, with diminishing returns', () => {
+    const ns = [20000, 50000, 100000, 200000];
+    const gs = ns.map((n) => repertoireRun(n));
+    for (const [i, g] of gs.entries()) {
+      expect(Math.abs(g.distinct / g.expDistinct - 1), `n ${ns[i]}`).toBeLessThan(0.01);
+      expect(Math.abs(g.singles / g.expSingles - 1), `n ${ns[i]}`).toBeLessThan(0.02);
+      expect(g.distinct).toBeLessThanOrEqual(ns[i]);
+    }
+    expect(gs[3].distinct).toBeLessThan(2 * gs[2].distinct);
+    expect(gs[3].coverage).toBeLessThan(100 * (1 - Math.exp(-1)) + 1);
+    expect(RP.species).toBe(200000);
+  });
+  it('estimates vaccine efficacy with a scatter that grows with the efficacy', () => {
+    const ves = [0, 0.3, 0.6, 0.9];
+    const gs = ves.map((v) => trialRun(v));
+    for (const [i, g] of gs.entries()) {
+      expect(Math.abs(g.mean - 100 * ves[i]), `ve ${ves[i]}`).toBeLessThan(6);
+      expect(g.ests).toHaveLength(VT.trials);
+    }
+    expect(gs[0].power).toBeLessThan(10);
+    expect(gs[3].power).toBe(100);
+    expect(gs[3].sd).toBeLessThan(gs[0].sd);
+  });
+});
+
+describe('structural biology practicals', () => {
+  it('shows that the phases, not the amplitudes, carry the structure', () => {
+    const g = phaseRun(30);
+    // A's amplitudes with B's phases looks like B, not like A.
+    expect(g.hybridWithB).toBeGreaterThan(0.6);
+    expect(g.hybridWithA).toBeLessThan(g.hybridWithB);
+    // The hybrid is built without noise, so it does not depend on the condition.
+    expect(phaseRun(60).hybridWithB).toBeCloseTo(g.hybridWithB, 12);
+  });
+  it('loses the map steadily as the phase error grows', () => {
+    const cs = [15, 30, 45, 60].map((s) => phaseRun(s).noisyWithA);
+    for (let i = 1; i < cs.length; i++) expect(cs[i], `step ${i}`).toBeLessThan(cs[i - 1]);
+    expect(cs[0]).toBeGreaterThan(0.9);
+    expect(cs[3]).toBeLessThan(0.75);
+  });
+  it('raises the signal-to-noise ratio as the square root of the particle count', () => {
+    const ns = [100, 400, 1600, 3200];
+    const gs = ns.map((n) => averageRun(n));
+    for (const [i, g] of gs.entries()) {
+      expect(Math.abs(g.snr / g.snrTheory - 1), `n ${ns[i]}`).toBeLessThan(0.15);
+      expect(g.corr, `n ${ns[i]}`).toBeGreaterThan(0);
+    }
+    // Quadrupling the count roughly doubles the ratio.
+    expect(Math.abs(gs[1].snr / gs[0].snr - 2)).toBeLessThan(0.4);
+    expect(Math.abs(gs[2].snr / gs[1].snr - 2)).toBeLessThan(0.4);
+    expect(gs[3].corr).toBeGreaterThan(gs[0].corr);
+    expect(AV.side).toBe(16);
+  });
+  it('turns a sequence identity into a coordinate error along the empirical rule', () => {
+    const ps = [20, 40, 60, 80];
+    const gs = ps.map((p) => modelRun(p));
+    for (const [i, g] of gs.entries()) {
+      expect(g.target, `p ${ps[i]}`).toBeCloseTo(0.4 * Math.exp(1.87 * (1 - ps[i] / 100)), 12);
+      expect(Math.abs(g.rmsd / g.target - 1), `p ${ps[i]}`).toBeLessThan(0.1);
+    }
+    for (let i = 1; i < gs.length; i++) expect(gs[i].rmsd, `step ${i}`).toBeLessThan(gs[i - 1].rmsd);
+    for (let i = 1; i < gs.length; i++) expect(gs[i].within, `within ${i}`).toBeGreaterThanOrEqual(gs[i - 1].within);
+    expect(gs[0].within).toBeLessThan(90);
+    expect(gs[3].within).toBeGreaterThan(99);
+    expect(HM.atoms).toBe(400);
+  });
+});
+
+describe('synthetic biology practicals', () => {
+  it('finds one attractor below the critical alpha and two above it', () => {
+    const below = toggleScan(1.5);
+    expect(below.gap).toBeLessThan(1e-6);
+    expect(below.bistable).toBe(false);
+    for (const a of [2.5, 5, 30]) {
+      const g = toggleScan(a);
+      expect(g.bistable, `alpha ${a}`).toBe(true);
+      expect(g.gap, `alpha ${a}`).toBeGreaterThan(1);
+    }
+    // The gap widens with alpha.
+    expect(toggleScan(30).gap).toBeGreaterThan(toggleScan(5).gap);
+  });
+  it('places the symmetric fixed point where u + u^3 = alpha', () => {
+    for (const a of [1.5, 2.5, 5, 30]) {
+      const u = toggleScan(a).sym;
+      expect(u + u ** 3, `alpha ${a}`).toBeCloseTo(a, 8);
+    }
+    expect(toggleScan(30).sym).toBeCloseTo(3, 8);
+  });
+  it('gives a Fano factor of one plus the burst size', () => {
+    const bs = [5, 20, 50, 100];
+    const gs = bs.map((b) => burstPopulation(b));
+    for (const [i, g] of gs.entries()) {
+      expect(Math.abs(g.mean / g.meanTheory - 1), `b ${bs[i]}`).toBeLessThan(0.05);
+      expect(Math.abs(g.fano / g.fanoTheory - 1), `b ${bs[i]}`).toBeLessThan(0.1);
+      expect(g.cv, `b ${bs[i]}`).toBeGreaterThan(0);
+    }
+    // At a fixed burst count the mean grows with the burst size, and so does the Fano factor.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].fano, `step ${i}`).toBeGreaterThan(gs[i - 1].fano);
+    expect(BU.arrivals).toBe(5);
+  });
+  it('measures control coefficients that sum to one and match the resistance law', () => {
+    const ns = [3, 5, 8, 12];
+    for (const n of ns) {
+      const g = controlRun(n);
+      expect(g.measured).toHaveLength(n);
+      // The analytic shares sum to exactly one.
+      expect(g.predicted.reduce((s, x) => s + x, 0), `n ${n}`).toBeCloseTo(1, 10);
+      // The 1 % finite difference lands just under it.
+      expect(g.sum, `n ${n}`).toBeGreaterThan(0.98);
+      expect(g.sum, `n ${n}`).toBeLessThanOrEqual(1);
+      expect(g.worst, `n ${n}`).toBeLessThan(0.01);
+      expect(g.maxControl, `n ${n}`).toBeLessThan(1);
+      expect(g.flux, `n ${n}`).toBeGreaterThan(0);
+    }
+    expect(FC.spread).toBe(0.9);
   });
 });

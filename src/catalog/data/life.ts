@@ -61,21 +61,25 @@ export const LIFE_COURSES: CatalogCourse[] = [
     sum: 'DNA, RNA and protein: replication, repair, transcription, translation and gene regulation.',
     units: ['DNA Structure and Replication', 'DNA Repair and Recombination', 'Transcription', 'RNA Processing', 'Translation', 'Gene Regulation in Prokaryotes', 'Gene Regulation in Eukaryotes', 'Molecular Techniques'],
     rel: 'prerequisite:cell-biology, extends:genetics-genomics, extends:structural-biology',
+    subjectId: 'molb',
   }),
   bio('genetics-genomics', 'Genetics & Genomics', {
     lv: 'UA',
+    subjectId: 'ggen',
     sum: 'Inheritance from Mendel to genome sequencing, population genetics and functional genomics.',
     units: ['Mendelian Genetics', 'Chromosomes and Linkage', 'Quantitative Genetics', 'Population Genetics', 'Genome Structure', 'Sequencing and Genomics', 'Gene Editing'],
     rel: 'prerequisite:molecular-biology, counterpart:ap-biology, applies:bioinformatics, extends:neurogenetics',
   }),
   bio('developmental-biology', 'Developmental Biology', {
     lv: 'AG',
+    subjectId: 'dev',
     sum: 'How a single cell becomes an organism: patterning, morphogenesis and differentiation.',
     units: ['Fertilisation and Early Development', 'Axis Formation', 'Morphogens and Patterning', 'Organogenesis', 'Stem Cells and Regeneration', 'Evo-Devo'],
     rel: 'prerequisite:molecular-biology',
   }),
   bio('microbiology', 'Microbiology', {
     lv: 'UA',
+    subjectId: 'micro',
     sum: 'Bacteria, archaea, viruses and fungi: structure, metabolism, genetics and their roles in health and the environment.',
     units: ['Microbial Cell Structure', 'Microbial Growth', 'Microbial Metabolism', 'Microbial Genetics', 'Viruses', 'Microbes and Disease', 'Microbial Ecology'],
     rel: 'prerequisite:cell-biology, extends:immunology',
@@ -84,6 +88,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     lv: 'AG',
     sum: 'Innate and adaptive immunity, antibodies, T cells, vaccines and immune disorders.',
     units: ['Innate Immunity', 'Antigens and Antibodies', 'B Cells and Humoral Immunity', 'T Cells and Cell-Mediated Immunity', 'Immunological Memory and Vaccines', 'Immune Disorders'],
+    subjectId: 'imm',
     rel: 'prerequisite:cell-biology, prerequisite:microbiology',
   }),
   bio('structural-biology', 'Structural Biology', {
@@ -91,6 +96,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     lv: 'GR',
     sum: 'Determining and interpreting the 3D structures of biological macromolecules.',
     units: ['Protein Structure Principles', 'X-ray Crystallography', 'NMR Spectroscopy', 'Cryo-Electron Microscopy', 'Structure Prediction'],
+    subjectId: 'strb',
     rel: 'prerequisite:biochemistry, prerequisite:molecular-biology',
   }),
   bio('synthetic-biology', 'Synthetic Biology', {
@@ -98,6 +104,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     lv: 'GR',
     sum: 'Engineering biological systems: genetic parts, circuits and design principles.',
     units: ['Genetic Parts and Standards', 'Gene Circuits', 'Metabolic Engineering', 'Biosafety and Ethics'],
+    subjectId: 'synb',
     rel: 'prerequisite:molecular-biology, related:systems-biology',
   }),
   org('human-physiology', 'Human Physiology', {
