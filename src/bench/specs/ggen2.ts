@@ -21,6 +21,9 @@ export const drive5 = (e: number) => {
   return q;
 };
 
+/** Positive predictive value (%) at prevalence 1/1000, sensitivity 99 % and specificity s (%). */
+export const ppv = (s: number) => (100 * (0.001 * 0.99)) / (0.001 * 0.99 + 0.999 * (1 - s / 100));
+
 export const GGEN_BENCHES_2: BenchSpec[] = [
   /* ---------------- Unit 5 ---------------- */
   {
@@ -115,6 +118,28 @@ export const GGEN_BENCHES_2: BenchSpec[] = [
     ],
   },
   /* ---------------- Unit 7 ---------------- */
+  {
+    id: 'ggen-u6-6-3',
+    title: 'Weigh the Positives',
+    intro: 'At a prevalence of 1 in 1000 the false positives come from a group a thousand times larger.',
+    rounds: [
+      dial({
+        prompt: r`Slide the specificity until half of all positive results are true (**50 %**).`,
+        label: 'specificity', unit: '%', range: [95, 99.99], step: 0.0001, start: 99,
+        value: ppv, target: 50, tol: 0.2,
+        readout: (x) => `${ppv(x).toFixed(2)} % of positives are true`,
+        reveal: (x) => `You chose ${x.toFixed(4)} %. The answer is about 99.9010 %.`,
+        why: 'Half the positives are true only once the false positive rate falls to about the prevalence itself, 1 in 1000, which takes a specificity of 99.9 %.',
+      }),
+      order('Put these screening settings in order of predictive value, lowest first.', [
+        'Prevalence 0.01 %',
+        'Prevalence 0.1 %',
+        'Prevalence 1 %',
+        'Prevalence 10 %',
+        'Prevalence 50 %',
+      ], 'With sensitivity and specificity both at 99 %, the predictive value climbs from about 1 % to 99 % across this range: the prevalence does most of the work.'),
+    ],
+  },
   {
     id: 'ggen-u7-7-1',
     title: 'Aim a Guide RNA',

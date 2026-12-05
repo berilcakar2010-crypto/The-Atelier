@@ -4,16 +4,16 @@ import { GGEN_NOTES } from '../data/seed/notes/ggenAll';
 import { ggenTopicRefs } from '../data/seed/notes/ggenRefs';
 import { BENCH_SPECS } from '../bench/registry';
 import { COURSE_BY_ID } from '../catalog';
-import { atLeastOne, chiSplit, driftH, femaleShare, hetShare, interference, response, vGenetic } from '../bench/specs/ggen1';
-import { bonf, contigs, density, drive5, exactHits, seenDiff } from '../bench/specs/ggen2';
+import { affectedPerMillion, atLeastOne, chiSplit, driftH, femaleShare, hetShare, interference, response, vGenetic } from '../bench/specs/ggen1';
+import { bonf, ppv, contigs, density, drive5, exactHits, seenDiff } from '../bench/specs/ggen2';
 
 const seed = createSeedState();
 const topics = Object.values(seed.curriculum.nodes).filter((n) => n.subjectId === 'ggen' && n.childIds.length === 0);
 
 describe('the Genetics & Genomics subject', () => {
-  it('has 14 topics in seven units, matching the catalog outline', () => {
-    expect(topics.length).toBe(14);
-    expect(GGEN_NOTES.length).toBe(14);
+  it('has 16 topics in seven units, matching the catalog outline', () => {
+    expect(topics.length).toBe(16);
+    expect(GGEN_NOTES.length).toBe(16);
     const course = COURSE_BY_ID['genetics-genomics'];
     expect(course.subjectId).toBe('ggen');
     expect(course.outline).toHaveLength(7);
@@ -41,11 +41,13 @@ describe('the Genetics & Genomics subject', () => {
 
   it('builds a lab game for every topic', () => {
     const ids = new Set(BENCH_SPECS.filter((b) => b.id.startsWith('ggen-')).map((b) => b.id));
-    expect(ids.size).toBe(14);
+    expect(ids.size).toBe(16);
     for (const t of topics) expect(ids.has(t.id), t.id).toBe(true);
   });
 
   it('puts the bench targets where the textbook answers are', () => {
+    expect(affectedPerMillion(50)).toBeCloseTo(100, 9);
+    expect(ppv(99.901)).toBeCloseTo(50, 1);
     expect(atLeastOne(8)).toBeCloseTo(90, 1);
     expect(chiSplit(384)).toBeCloseTo(3.84, 9);
     expect(femaleShare(10)).toBeCloseTo(1, 9);

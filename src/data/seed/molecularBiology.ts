@@ -30,7 +30,7 @@ export const molecularBiology: CourseSpec = {
       'Model gene expression as synthesis and decay, with repression, bursting and feedback.',
       'Plan and interpret PCR, gels and sequencing coverage quantitatively.',
     ],
-    scope: 'Eight units for a second university course, following the catalog’s units with two topics each. Every topic pairs the core ideas with short calculations (lengths, rates, probabilities and steady states). Disease and medicine are out of scope.',
+    scope: 'Eight units for a second university course, following the catalog’s units with two topics each, and a third in unit 7 where the clinical side of the subject belongs. Every topic pairs the core ideas with short calculations (lengths, rates, probabilities and steady states). The clinical material is mechanism, not medical advice.',
     priorKnowledge: 'General Biology, Cell Biology, logarithms and simple probability.',
     targetProficiency: 'An undergraduate course in molecular biology.',
     weeklyHours: 5,
@@ -99,7 +99,7 @@ export const molecularBiology: CourseSpec = {
       rationale: 'Eukaryotes regulate at every level from chromatin to protein turnover.',
       objectives: ['Count nucleosomes and CpG sites and follow methylation over divisions.', 'Use the two-stage model of mRNA and protein levels.'],
       terms: ['nucleosome', 'histone modification', 'DNA methylation', 'microRNA', 'protein degradation'],
-      topics: T('7', ['Chromatin and Epigenetics', 'Post-transcriptional Regulation']),
+      topics: T('7', ['Chromatin and Epigenetics', 'Post-transcriptional Regulation', 'Cancer and Gene Regulation']),
     },
     {
       id: 'molb-u8', code: '8', title: 'Molecular Techniques', prereqs: ['molb-u1', 'molb-u5'],

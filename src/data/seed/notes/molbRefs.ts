@@ -20,7 +20,7 @@ const S: Record<string, string> = {
   '15.1': 'The Genetic Code', '15.2': 'Prokaryotic Transcription', '15.3': 'Eukaryotic Transcription',
   '15.4': 'RNA Processing in Eukaryotes', '15.5': 'Ribosomes and Protein Synthesis',
   '16.1': 'Regulation of Gene Expression', '16.2': 'Prokaryotic Gene Regulation', '16.3': 'Eukaryotic Epigenetic Gene Regulation',
-  '16.5': 'Eukaryotic Post-transcriptional Gene Regulation', '16.6': 'Eukaryotic Translational and Post-translational Gene Regulation',
+  '16.5': 'Eukaryotic Post-transcriptional Gene Regulation', '16.7': 'Cancer and Gene Regulation', '16.6': 'Eukaryotic Translational and Post-translational Gene Regulation',
   '17.1': 'Biotechnology', '17.3': 'Whole-Genome Sequencing',
 };
 
@@ -39,6 +39,7 @@ const MAP: Record<string, { s: string[]; note?: string }> = {
   'molb-u6-6-2': { s: ['16.2'], note: 'Attenuation and negative autoregulation are not named in a section title; this section treats prokaryotic gene regulation.' },
   'molb-u7-7-1': { s: ['16.3'] },
   'molb-u7-7-2': { s: ['16.5', '16.6'] },
+  'molb-u7-7-3': { s: ['16.3', '16.7'] },
   'molb-u8-8-1': { s: ['17.1'], note: 'Quantitative PCR is not named in a section title; this section treats biotechnology methods.' },
   'molb-u8-8-2': { s: ['17.1', '17.3'] },
 };

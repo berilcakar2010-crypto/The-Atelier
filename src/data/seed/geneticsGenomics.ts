@@ -29,7 +29,7 @@ export const geneticsGenomics: CourseSpec = {
       'Model allele frequencies under Hardy–Weinberg, drift and selection.',
       'Read genome statistics, assemblies and expression data, and reason about editing outcomes.',
     ],
-    scope: 'Seven units for a second university course, following the catalog’s units with two topics each. Every topic pairs the core ideas with short calculations (probabilities, maps, variances and frequencies). Disease and medicine are out of scope.',
+    scope: 'Seven units for a second university course, following the catalog’s units with two topics each, and a third in units 2 and 6 where the clinical side of the subject belongs. Every topic pairs the core ideas with short calculations (probabilities, maps, variances and frequencies). The clinical material is mechanism, not medical advice.',
     priorKnowledge: 'General Biology, Molecular Biology, logarithms and basic probability and statistics.',
     targetProficiency: 'An undergraduate course in genetics and genomics.',
     weeklyHours: 5,
@@ -58,7 +58,7 @@ export const geneticsGenomics: CourseSpec = {
       rationale: 'Genes sit on chromosomes, which explains linkage and sex-linked patterns.',
       objectives: ['Predict X-linked inheritance in crosses and populations.', 'Build three-point maps and measure interference.'],
       terms: ['sex chromosome', 'hemizygous', 'genetic map', 'double crossover', 'interference'],
-      topics: T('2', ['Sex Linkage', 'Three-Point Mapping']),
+      topics: T('2', ['Sex Linkage', 'Three-Point Mapping', 'Inherited Disorders and Pedigrees']),
     },
     {
       id: 'ggen-u3', code: '3', title: 'Quantitative Genetics', prereqs: ['ggen-u1'],
@@ -90,7 +90,7 @@ export const geneticsGenomics: CourseSpec = {
       rationale: 'Genomic data are only as good as their assembly and statistics.',
       objectives: ['Compute N50, k-mer counts and alignment scores.', 'Control false positives in genome-wide tests.'],
       terms: ['contig', 'N50', 'k-mer', 'fold change', 'false discovery rate'],
-      topics: T('6', ['Assembly and Alignment', 'Expression Profiling and Multiple Testing']),
+      topics: T('6', ['Assembly and Alignment', 'Expression Profiling and Multiple Testing', 'Clinical Genomics and Genetic Testing']),
     },
     {
       id: 'ggen-u7', code: '7', title: 'Gene Editing', prereqs: ['ggen-u5', 'ggen-u6'],

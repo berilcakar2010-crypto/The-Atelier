@@ -16,6 +16,8 @@ export const SS30 = (20 * 30) / Math.LN2;
 export const autoSS = (K: number) => (-K + Math.sqrt(K * K + 4 * K * SS30)) / 2;
 /** Percentage of methylation kept after 200 divisions at fidelity p %. */
 export const retained = (p: number) => 100 * (p / 100) ** 200;
+/** Percentage of silencing left after 50 divisions at maintenance fidelity p %. */
+export const silencingLeft = (p: number) => 100 * (p / 100) ** 50;
 /** Steady-state mRNA for k_m = 2 per hour and a 6-hour half-life. */
 export const M_SS = (2 * 6) / Math.LN2;
 /** Protein (thousands) at 100 per mRNA per hour for protein half-life t (h). */
@@ -208,6 +210,29 @@ export const MOLB_BENCHES_2: BenchSpec[] = [
         '4361 bp',
         '2322 bp',
       ], 'Larger fragments move more slowly and stay nearer the well.'),
+    ],
+  },
+  {
+    id: 'molb-u7-7-3',
+    title: 'Keep the Mark',
+    intro: 'Silencing survives only as well as maintenance methylation copies it at each division.',
+    rounds: [
+      dial({
+        prompt: r`Slide the maintenance fidelity until **10 %** of the silencing is left after 50 divisions.`,
+        label: 'fidelity', unit: '%', range: [80, 99.9], step: 0.001, start: 95,
+        value: silencingLeft, target: 10, tol: 0.1,
+        readout: (x) => `${silencingLeft(x).toFixed(2)} % left`,
+        reveal: (x) => `You chose ${x.toFixed(3)} %. The answer is about 95.499 %.`,
+        why: 'f⁵⁰ = 0.1 gives f = 0.1^(1/50) ≈ 0.955: half a per cent of extra fidelity is the difference between a mark that survives 50 divisions and one that does not.',
+      }),
+      sort('Sort these changes by what they do to a gene’s output.', ['Raises it', 'Lowers it'], [
+        ['Amplification of the gene to 30 copies', 0],
+        ['Loss of a microRNA that targets its mRNA', 0],
+        ['A stronger enhancer brought in by a translocation', 0],
+        ['Hypermethylation of its CpG island', 1],
+        ['Histone deacetylation across its promoter', 1],
+        ['Overexpression of a microRNA against its mRNA', 1],
+      ], 'Copy number, chromatin state and message stability all set the steady level, so a tumour can change any of them.'),
     ],
   },
 ];

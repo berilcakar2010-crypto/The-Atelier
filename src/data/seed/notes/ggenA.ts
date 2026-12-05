@@ -247,6 +247,64 @@ compared with the χ² distribution with **degrees of freedom** equal to the num
   },
   /* ---------------- Unit 3 ---------------- */
   {
+    id: 'ggen-u2-2-3',
+    title: 'Inherited Disorders and Pedigrees',
+    core: r`**Reading a family.** A pedigree is Mendel's arithmetic applied to one family instead of to a field of peas. An **autosomal recessive** condition appears in children of unaffected parents, strikes sons and daughters about equally, and becomes much more likely when the parents are related, because **consanguinity** raises the chance that both carry the same rare allele. An X-linked recessive condition instead shows up mostly in males, is never passed from father to son, and makes every daughter of an affected man a **carrier**.
+
+**Counting carriers and cases.** Under Hardy–Weinberg a disease allele at $q=0.02$ gives a carrier frequency of $2pq=2(0.98)(0.02)=3.92\,\%$, roughly one person in 25. Two carriers meet with probability $(1/25)^2=1/625$, and a quarter of their children are affected, so the condition appears in about 1 in 2500 births. The square is why rare recessive conditions are rare: halving the allele frequency quarters the incidence.
+
+**Conditional probabilities in a pedigree.** An unaffected sibling of an affected child born to two carriers is not simply a 50 % carrier. Of the four equally likely genotypes, one is affected and is ruled out by observation, leaving $AA$, $Aa$, $aA$: the sibling is a carrier with probability $2/3$. Almost every useful pedigree calculation is of this shape, a prior updated by what has been observed.
+
+**Penetrance.** A dominant allele with 80 % **penetrance** is carried by half the children of a heterozygote, but only $0.5\times0.8=40\,\%$ of them show the trait. Incomplete penetrance is why a dominant condition can appear to skip a generation without anything unusual happening at the level of the alleles.
+
+This is genetics rather than clinical practice: the point is how the probabilities are built. Nothing here is advice for any individual or family, which is a matter for a clinician or a genetic counsellor.`,
+    terms: [
+      ['Carrier', 'A heterozygote for a recessive allele who does not show the condition.'],
+      ['Autosomal recessive', 'A pattern in which only homozygotes are affected and both sexes equally.'],
+      ['Consanguinity', 'Parents who are related, which raises the chance both carry the same rare allele.'],
+      ['Pedigree', 'A family diagram used to infer genotypes from who is affected.'],
+      ['Penetrance', 'The share of people with a genotype who show the associated trait.'],
+    ],
+    math: [
+      [r`P(\text{affected})=\left(2pq\right)^2\times\tfrac14`, 'Incidence from the carrier frequency.'],
+      [r`P(Aa\mid\text{unaffected})=\tfrac23`, 'A sibling of an affected child, after ruling out aa.'],
+    ],
+    example: {
+      title: 'Two carriers',
+      q: 'Carriers are 1 in 25. How often is a child affected?',
+      a: r`$(1/25)^2\times\tfrac14=1/2500$.`,
+    },
+    pitfall: ['“An unaffected sibling has a 50 % chance of being a carrier.”', 'Observing that they are unaffected removes one of the four genotypes, which raises it to 2/3.'],
+    extension: ['Why consanguinity matters most for the rarest alleles', 'The chance two unrelated people carry the same allele goes as q², while for cousins it goes as q times a fixed coefficient of relationship, so the rarer the allele the larger the ratio.'],
+    checks: [
+      { p: 'Carriers are 1 in 25. One in how many couples are both carriers?', hint: 'Square the frequency.', num: 625, tol: 1, why: '25² = 625.' },
+      { p: 'Both parents are carriers of a recessive allele. What percentage of their children are affected?', hint: 'A quarter.', num: 25, tol: 0.1, why: 'Aa × Aa gives aa one time in four.' },
+    ],
+    qs: [
+      nq('application', 'A disease allele is at q = 0.02 under Hardy–Weinberg. What percentage of people are carriers? Two decimals.', 3.92, 0.01, r`$2pq=2(0.98)(0.02)=0.0392$.`, 'Carrier'),
+      nq('application', 'An unaffected sibling of a child affected by a recessive condition, both parents carriers. What is the chance they are a carrier, in %? One decimal.', 66.7, 0.1, r`Two of the three remaining genotypes: $2/3$.`, 'Pedigree'),
+      nq('application', 'A dominant allele shows 80 % penetrance. What percentage of a heterozygote’s children show the trait?', 40, 0.5, r`$0.5\times0.8=0.4$.`, 'Penetrance'),
+      mc('concept', 'Why does consanguinity raise the risk of a recessive condition much more for a rare allele than for a common one?', [
+        ['Relatives share alleles by descent, so the chance both carry the same rare allele falls off more slowly than q²', 'Correct.'],
+        ['Related parents have more children', 'Family size is not the mechanism.'],
+        ['Mutation rates rise in related couples', 'They do not.'],
+        ['Rare alleles are more harmful', 'Severity is a separate question.'],
+      ], 'Unrelated carriers meet as q²; relatives meet as q times a relationship coefficient.', 'Consanguinity'),
+      mc('transfer', 'A condition appears only in males across three generations and never passes from father to son. What does that pattern indicate?', [
+        ['X-linked recessive inheritance', 'Correct.'],
+        ['Autosomal recessive inheritance', 'That affects both sexes about equally.'],
+        ['Autosomal dominant inheritance', 'That would affect half of all children of either sex.'],
+        ['Incomplete penetrance of a dominant allele', 'That would not produce a sex bias.'],
+      ], 'Fathers give sons a Y, so no father-to-son transmission is the signature.', 'Autosomal recessive'),
+      mc('interpretation', 'A dominant condition appears to skip a generation. What is the simplest explanation?', [
+        ['Incomplete penetrance: the allele was carried but not expressed', 'Correct.'],
+        ['The allele mutated back and then forward again', 'Far less likely than incomplete penetrance.'],
+        ['The condition is recessive after all', 'Possible, but the pedigree pattern would differ.'],
+        ['A new mutation arose twice in one family', 'Far less likely.'],
+      ], 'Penetrance below one breaks the one-to-one link between genotype and phenotype.', 'Penetrance'),
+    ],
+  },
+  {
     id: 'ggen-u3-3-1',
     title: 'Polygenic Traits',
     core: r`**Many genes, one trait.** Height, seed weight or skin colour vary continuously because many genes contribute. In the simplest model each of $n$ loci has a “plus” and a “minus” allele with **additive effects**: each plus allele adds the same amount.

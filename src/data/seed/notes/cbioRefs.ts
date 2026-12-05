@@ -19,7 +19,7 @@ const S: Record<string, string> = {
   '4.5': 'The Cytoskeleton', '4.6': 'Connections between Cells and Cellular Activities',
   '5.1': 'Components and Structure', '5.2': 'Passive Transport', '5.3': 'Active Transport', '5.4': 'Bulk Transport',
   '9.1': 'Signaling Molecules and Cellular Receptors', '9.2': 'Propagation of the Signal', '9.3': 'Response to the Signal', '9.4': 'Signaling in Single-Celled Organisms',
-  '10.1': 'Cell Division', '10.2': 'The Cell Cycle', '10.3': 'Control of the Cell Cycle', '10.5': 'Prokaryotic Cell Division',
+  '10.1': 'Cell Division', '10.2': 'The Cell Cycle', '10.3': 'Control of the Cell Cycle', '10.4': 'Cancer and the Cell Cycle', '10.5': 'Prokaryotic Cell Division',
 };
 
 const MAP: Record<string, { s: string[]; note?: string }> = {
@@ -41,6 +41,7 @@ const MAP: Record<string, { s: string[]; note?: string }> = {
   'cbio-u5-5-3': { s: ['9.2', '9.3'], note: 'Signal integration is not named in a section title; these sections treat how signals spread and are answered.' },
   'cbio-u6-6-1': { s: ['10.2', '10.3'] },
   'cbio-u6-6-2': { s: ['10.1', '10.2', '10.5'] },
+  'cbio-u6-6-4': { s: ['10.3', '10.4'] },
   'cbio-u6-6-3': { s: ['9.3'], note: 'Apoptosis is not named in a section title; this section treats it under the heading “Cell Death”.' },
 };
 

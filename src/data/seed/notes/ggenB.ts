@@ -238,6 +238,64 @@ For $p=0.3$, $K\approx0.383$; by a Poisson law the share of sites never hit is $
   },
   /* ---------------- Unit 7 ---------------- */
   {
+    id: 'ggen-u6-6-3',
+    title: 'Clinical Genomics and Genetic Testing',
+    core: r`**What is actually sequenced.** The exome is the protein-coding part of the genome, about 1.5 % of 3100 Mb, so roughly 46.5 Mb. Sequencing it at 100× means about 4.65 Gb of raw sequence, a hundredth of what the same depth over the whole genome would take. That ratio is the whole argument for exome sequencing: most known coding variants for a fraction of the data.
+
+**A test is not a diagnosis.** Take a condition affecting 1 in 1000 people and a test with 99 % **sensitivity** and 99 % **specificity**. Among 100 000 people, 100 are affected and 99 of them test positive; 99 900 are unaffected and 999 of them test positive anyway. The **positive predictive value** is $99/(99+999)=9.0\,\%$: nine positives in ten are false. Nothing is wrong with the test. The arithmetic is driven by the rarity of the condition, and it is why screening a whole population is a different problem from testing someone with symptoms.
+
+**Where to spend the effort.** Raising specificity to 99.9 % at the same prevalence and sensitivity lifts the predictive value from 9.0 % to $99/(99+99.9)=49.8\,\%$. Raising sensitivity instead would barely move it. When a condition is rare, false positives dominate, so specificity is what matters.
+
+**Variants of uncertain significance.** The more genes a panel reads, the more often it returns something nobody can interpret. If each of 50 genes has a 2 % chance of yielding a **variant of uncertain significance**, the chance of at least one is $1-0.98^{50}\approx63.6\,\%$. Larger panels find more real answers and far more unanswerable ones.
+
+This is genomics rather than clinical practice: the subject is the arithmetic behind a test. Nothing here is advice about testing for any individual, which is a matter for a clinician or a genetic counsellor.`,
+    terms: [
+      ['Exome', 'The protein-coding part of the genome, about 1.5 % of its length.'],
+      ['Sensitivity', 'The share of affected people a test calls positive.'],
+      ['Specificity', 'The share of unaffected people a test calls negative.'],
+      ['Positive predictive value', 'The share of positive results that are true positives.'],
+      ['Variant of uncertain significance', 'A variant that cannot be classified as benign or disease-causing.'],
+    ],
+    math: [
+      [r`\text{PPV}=\frac{\pi\,\mathrm{Se}}{\pi\,\mathrm{Se}+(1-\pi)(1-\mathrm{Sp})}`, 'Bayes’ rule for a positive result.'],
+      [r`P(\ge 1)=1-(1-p)^{n}`, 'At least one uncertain variant across n genes.'],
+    ],
+    example: {
+      title: 'Nine in ten wrong',
+      q: 'Prevalence 1 in 1000, sensitivity and specificity both 99 %. What is the predictive value?',
+      a: r`$99/(99+999)=9.0\,\%$.`,
+    },
+    pitfall: ['“A 99 % accurate test means a positive is 99 % likely to be right.”', 'At a prevalence of 1 in 1000 it is about 9 % likely; the prevalence does most of the work.'],
+    extension: ['Why a second, different test helps', 'Confirming a positive with an independent test multiplies the two specificities, which is why screening programmes are built as a cheap first test followed by a precise second one.'],
+    checks: [
+      { p: 'The exome is 1.5 % of a 3100 Mb genome. How many Mb is that? One decimal.', hint: 'Take 1.5 %.', num: 46.5, tol: 0.1, why: '0.015 × 3100 = 46.5 Mb.' },
+      { p: 'Sequencing 46.5 Mb at 100× gives how many Gb of raw sequence? Two decimals.', hint: 'Multiply, then convert.', num: 4.65, tol: 0.02, why: '46.5 × 100 = 4650 Mb = 4.65 Gb.' },
+    ],
+    qs: [
+      nq('application', 'Prevalence 1 in 1000, sensitivity 99 %, specificity 99 %. What is the positive predictive value, in %? Two decimals.', 9.02, 0.02, r`$0.99(0.001)/[0.99(0.001)+0.01(0.999)]=0.0902$.`, 'Positive predictive value'),
+      nq('application', 'Raise the specificity to 99.9 % at the same prevalence and sensitivity. What is the new predictive value, in %? Two decimals.', 49.77, 0.05, r`$0.00099/(0.00099+0.000999)=0.4977$.`, 'Specificity'),
+      nq('application', 'A panel of 50 genes each returns an uninterpretable variant 2 % of the time. What is the chance of at least one, in %? Two decimals.', 63.58, 0.05, r`$1-0.98^{50}=0.6358$.`, 'Variant of uncertain significance'),
+      mc('concept', 'Why is the predictive value so low when the test itself is 99 % accurate both ways?', [
+        ['The unaffected group is a thousand times larger, so its 1 % of false positives outnumbers the true positives', 'Correct.'],
+        ['The test is badly calibrated', 'It performs exactly as stated.'],
+        ['Sensitivity is too low', 'It catches 99 of the 100 affected people.'],
+        ['The sample is too small', 'The ratio does not depend on sample size.'],
+      ], 'A small percentage of a very large group beats a large percentage of a tiny one.', 'Positive predictive value'),
+      mc('transfer', 'For a rare condition, which improvement raises the predictive value more: sensitivity from 99 % to 99.9 %, or specificity?', [
+        ['Specificity, because false positives come from the much larger unaffected group', 'Correct.'],
+        ['Sensitivity, because it catches more cases', 'It can add at most one more true positive here.'],
+        ['Both equally', 'The groups differ in size by a factor of a thousand.'],
+        ['Neither; only prevalence matters', 'Specificity moved it from 9 % to 50 %.'],
+      ], 'The denominator is dominated by false positives.', 'Sensitivity'),
+      mc('interpretation', 'What does a 64 % chance of at least one uninterpretable variant imply for large gene panels?', [
+        ['Breadth has a cost: most people will get a result nobody can act on', 'Correct.'],
+        ['Large panels should never be used', 'They also find more real answers.'],
+        ['Uncertain variants are usually harmful', 'Uncertain means unclassified.'],
+        ['The panel is faulty', 'This is what reading 50 genes implies.'],
+      ], 'The probability of at least one compounds across genes.', 'Variant of uncertain significance'),
+    ],
+  },
+  {
     id: 'ggen-u7-7-1',
     title: 'CRISPR–Cas9 Targeting',
     core: r`**A programmable cutter.** **Cas9** is a bacterial nuclease that cuts DNA where a **guide RNA** pairs with it. The guide carries 20 nucleotides that match the target, and Cas9 also needs a **PAM**, the short motif NGG next to the target on the DNA. Where both fit, Cas9 makes a blunt **double-strand break** about 3 bp from the PAM.

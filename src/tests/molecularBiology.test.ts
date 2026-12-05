@@ -5,15 +5,15 @@ import { molbTopicRefs } from '../data/seed/notes/molbRefs';
 import { BENCH_SPECS } from '../bench/registry';
 import { COURSE_BY_ID } from '../catalog';
 import { burstMean, errExp, haldane, isoforms, mrnaSS, replTime, tailTime, tmMD } from '../bench/specs/molb1';
-import { autoSS, ctShift, errorFree, foldRep, noStop, proteinSS, retained, uncovered } from '../bench/specs/molb2';
+import { silencingLeft, autoSS, ctShift, errorFree, foldRep, noStop, proteinSS, retained, uncovered } from '../bench/specs/molb2';
 
 const seed = createSeedState();
 const topics = Object.values(seed.curriculum.nodes).filter((n) => n.subjectId === 'molb' && n.childIds.length === 0);
 
 describe('the Molecular Biology subject', () => {
-  it('has 16 topics in eight units, matching the catalog outline', () => {
-    expect(topics.length).toBe(16);
-    expect(MOLB_NOTES.length).toBe(16);
+  it('has 17 topics in eight units, matching the catalog outline', () => {
+    expect(topics.length).toBe(17);
+    expect(MOLB_NOTES.length).toBe(17);
     const course = COURSE_BY_ID['molecular-biology'];
     expect(course.subjectId).toBe('molb');
     expect(course.outline).toHaveLength(8);
@@ -41,11 +41,12 @@ describe('the Molecular Biology subject', () => {
 
   it('builds a lab game for every topic', () => {
     const ids = new Set(BENCH_SPECS.filter((b) => b.id.startsWith('molb-')).map((b) => b.id));
-    expect(ids.size).toBe(16);
+    expect(ids.size).toBe(17);
     for (const t of topics) expect(ids.has(t.id), t.id).toBe(true);
   });
 
   it('puts the bench targets where the textbook answers are', () => {
+    expect(silencingLeft(95.4993)).toBeCloseTo(10, 2);
     expect(tmMD(50.49)).toBeCloseTo(90, 2);
     expect(replTime(958.3)).toBeCloseTo(40, 2);
     expect(errExp(99)).toBeCloseTo(9, 9);

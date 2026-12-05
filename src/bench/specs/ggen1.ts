@@ -21,6 +21,9 @@ export const hetShare = (q: number) => 200 * q * (1 - q);
 /** Heterozygosity after 100 generations of drift from 0.5 at effective size N. */
 export const driftH = (N: number) => 0.5 * (1 - 1 / (2 * N)) ** 100;
 
+/** Affected births per million when carriers are 1 in N and a quarter of their children are affected. */
+export const affectedPerMillion = (N: number) => 1e6 / (N * N) / 4;
+
 export const GGEN_BENCHES_1: BenchSpec[] = [
   /* ---------------- Unit 1 ---------------- */
   {
@@ -114,6 +117,29 @@ export const GGEN_BENCHES_1: BenchSpec[] = [
     ],
   },
   /* ---------------- Unit 3 ---------------- */
+  {
+    id: 'ggen-u2-2-3',
+    title: 'Square the Carriers',
+    intro: 'Two carriers meet with probability (1/N)², and a quarter of their children are affected.',
+    rounds: [
+      dial({
+        prompt: r`Slide the carrier frequency until the condition appears in **100 births per million**.`,
+        label: 'carriers are 1 in', range: [10, 200], step: 0.01, start: 25,
+        value: affectedPerMillion, target: 100, tol: 0.5,
+        readout: (x) => `${affectedPerMillion(x).toFixed(1)} per million`,
+        reveal: (x) => `You chose 1 in ${x.toFixed(2)}. The answer is 1 in 50.`,
+        why: 'The incidence goes as the square of the carrier frequency, so halving the carriers from 1 in 25 to 1 in 50 quarters the births affected.',
+      }),
+      sort('Sort these pedigree patterns by the kind of inheritance they indicate.', ['Autosomal recessive', 'X-linked recessive'], [
+        ['Affected children born to two unaffected parents', 0],
+        ['Sons and daughters affected about equally', 0],
+        ['Risk rises sharply when the parents are related', 0],
+        ['Far more affected males than females', 1],
+        ['Never passed from father to son', 1],
+        ['Every daughter of an affected man is a carrier', 1],
+      ], 'A sex bias and no father-to-son transmission are the signature of a gene on the X; an equal sex ratio with a jump under consanguinity is the signature of a rare autosomal allele.'),
+    ],
+  },
   {
     id: 'ggen-u3-3-1',
     title: 'Build a Bell Curve',

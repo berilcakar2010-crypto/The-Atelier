@@ -207,6 +207,31 @@ def gel_size(d, ladder):
 
 # ------------------------------------------------------------ numeric answers
 
+def cpg_sites(length, spacing):
+    """CpG sites by walking the island base by base."""
+    return len(range(0, length, spacing))
+
+
+def mrna_ss(km, half_life):
+    """Steady-state mRNA, by integrating dM/dt = km - gamma M to equilibrium."""
+    g = LN2 / half_life
+    sol = integrate.solve_ivp(lambda _t, y: [km - g * y[0]], [0, 2000], [0.0], rtol=1e-11, atol=1e-13, method='LSODA')
+    return sol.y[0, -1]
+
+
+def silencing_left(fidelity, divisions):
+    """Silencing left, by iterating division by division."""
+    x = 1.0
+    for _ in range(divisions):
+        x *= fidelity
+    return 100 * x
+
+
+def both_alleles(p, cells):
+    """Cells with both alleles silenced, from the binomial law for two trials."""
+    return cells * stats.binom.pmf(2, 2, p)
+
+
 MANUAL = [
     # 1.1 DNA structure
     ('molb-u1-1-1', 'c0', composition_sequence(42)['A'], 'A % in a duplex built to 42 % G + C'),
@@ -292,6 +317,12 @@ MANUAL = [
     ('molb-u7-7-2', 'q0', two_stage_ss(2, 3, 100, 24)[1] / 1e3, 'integrated with halved mRNA life'),
     ('molb-u7-7-2', 'q1', root(lambda t: first_order(LN2 / 6, 1, t) - 0.1, 1, 100), 'root on integrated decay'),
     ('molb-u7-7-2', 'q2', 100 * first_order(LN2 / 24, 1, 72), 'integrated decay'),
+    # 7.3 cancer and gene regulation
+    ('molb-u7-7-3', 'c0', cpg_sites(1500, 15), 'CpG sites by walking the island'),
+    ('molb-u7-7-3', 'c1', mrna_ss(0.1, 6), 'steady-state mRNA by integrating the ODE'),
+    ('molb-u7-7-3', 'q0', silencing_left(0.95, 50), 'silencing by iterating the divisions'),
+    ('molb-u7-7-3', 'q1', mrna_ss(30 * 2, 6) / mrna_ss(2, 2), 'fold rise from two integrated steady states'),
+    ('molb-u7-7-3', 'q2', both_alleles(0.004, 1e8), 'both alleles from the binomial law'),
     # 8.1 PCR
     ('molb-u8-8-1', 'c0', pcr(100, 0.95, 25) / 1e9, 'cycles iterated'),
     ('molb-u8-8-1', 'c1', ct_of(1e3, 1.0) - ct_of(1e4, 1.0), 'root-found C_t difference'),
@@ -309,6 +340,10 @@ MANUAL = [
 # ------------------------------------------------------------ prose statements
 
 PROSE = [
+    ('7.3 95 % fidelity leaves about 7.7 % after 50 divisions', 7.7, silencing_left(0.95, 50), 0.05),
+    ('7.3 amplification and stabilisation together give 90-fold', 90, mrna_ss(30 * 2, 6) / mrna_ss(2, 2), 0.1),
+    ('7.3 1600 of 10**8 cells lose both alleles', 1600, both_alleles(0.004, 1e8), 1),
+    ('7.3 a 1500 bp island with a CpG every 15 bp holds 100 sites', 100, cpg_sites(1500, 15), 1e-9),
     ('1.1 pitch about 3.6 nm', 3.6, 10.5 * 0.34, 0.05),
     ('1.1 42 % G + C gives 21 % G', 21, composition_sequence(42)['G'], 1e-9),
     ('1.1 plasmid 1.95 × 10⁶ g/mol', 1.95, 3000 * 650 / 1e6, 1e-9),
@@ -396,6 +431,7 @@ SOLVE = {
     ('molb-u6-6-2', 0): (300.0, root(lambda K: steady_from_ode(20, LN2 / 30, K) - 300, 10, 2000)),
     ('molb-u7-7-1', 0): (50.0, root(lambda p: 100 * stats.binom.pmf(200, 200, p / 100) - 50, 95, 99.999)),
     ('molb-u7-7-2', 0): (100.0, root(lambda t: two_stage_ss(2, 6, 100, t, T=6000)[1] / 1e3 - 100, 10, 100)),
+    ('molb-u7-7-3', 0): (10.0, root(lambda f: silencing_left(f / 100, 50) - 10, 80, 99.9)),
     ('molb-u8-8-1', 0): (3.5, 100 * root(lambda E: (ct_of(1e5, E) - ct_of(1e6, E)) - 3.5, 0.5, 1.2)),
     ('molb-u8-8-2', 0): (0.1, root(lambda c: 100 * stats.poisson.pmf(0, c) - 0.1, 0.1, 15)),
 }
@@ -479,6 +515,7 @@ def list_checks(benches):
     order_is('molb-u6-6-2', response, 'integrated half-time (min)')
     reason_list('molb-u7-7-1')
     reason_list('molb-u7-7-2')
+    reason_list('molb-u7-7-3')
     reason_list('molb-u8-8-1')
     order_is('molb-u8-8-2', lambda s: -nums(s)[0], 'minus fragment size (bp), largest nearest the well')
 

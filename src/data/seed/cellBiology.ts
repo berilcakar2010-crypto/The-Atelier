@@ -20,7 +20,7 @@ export const cellBiology: CourseSpec = {
     id: 'cbio',
     name: 'Cell Biology',
     shortName: 'Cell Bio',
-    description: 'How cells are organised and work: microscopy and organelles, lipid bilayers and membrane proteins, channels, pumps and vesicles, actin, microtubules and motors, receptors and second messengers, and the control of division and cell death, with the numbers that make each idea quantitative.',
+    description: 'How cells are organised and work: microscopy and organelles, lipid bilayers and membrane proteins, channels, pumps and vesicles, actin, microtubules and motors, receptors and second messengers, the control of division and cell death, and what cancer is when those controls fail, with the numbers that make each idea quantitative.',
     level: 'University (upper division)',
     category: 'Life sciences',
     objectives: [
@@ -29,7 +29,7 @@ export const cellBiology: CourseSpec = {
       'Describe cytoskeletal assembly and motors quantitatively.',
       'Model receptor binding, signal amplification and the timing of the cell cycle.',
     ],
-    scope: 'Six units for a second university course, following the catalog’s topics. Every topic pairs the core ideas with short calculations (concentrations, energies, rates and probabilities). Disease and medicine are out of scope.',
+    scope: 'Six units for a second university course, following the catalog’s topics, with a fourth topic in the last unit where the clinical side of the subject belongs. Every topic pairs the core ideas with short calculations (concentrations, energies, rates and probabilities). The clinical material is mechanism, not medical advice.',
     priorKnowledge: 'General Biology, introductory chemistry, logarithms and simple algebra.',
     targetProficiency: 'An undergraduate course in cell biology.',
     weeklyHours: 5,
@@ -90,7 +90,7 @@ export const cellBiology: CourseSpec = {
       rationale: 'Tissues stay the right size by balancing division against programmed death.',
       objectives: ['Estimate phase durations from cell counts.', 'Relate division and apoptosis rates to tissue size.'],
       terms: ['checkpoint', 'cyclin', 'mitosis', 'cytokinesis', 'apoptosis'],
-      topics: T('6', ['Cell-Cycle Control', 'Mitosis and Cytokinesis', 'Apoptosis']),
+      topics: T('6', ['Cell-Cycle Control', 'Mitosis and Cytokinesis', 'Apoptosis', 'Cancer and the Cell Cycle']),
     },
   ],
 };

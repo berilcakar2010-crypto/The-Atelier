@@ -543,4 +543,62 @@ $$f=2^{t_M/T}-1,$$
       ], 'Cytochrome c release marks the intrinsic route.', 'Intrinsic pathway'),
     ],
   },
+{
+    id: 'cbio-u6-6-4',
+    title: 'Cancer and the Cell Cycle',
+    core: r`**A disease of the controls.** Cancer is what happens when the machinery of the previous three topics fails: the checkpoints stop holding, the brakes come off, and a cell divides when it should not. Two kinds of gene are involved. A **proto-oncogene** normally drives division, and a single gain-of-function mutation turns it into an **oncogene** that drives it all the time. A **tumour suppressor** normally applies a brake, and it takes loss of both copies before the brake is gone. That asymmetry is why one mutated allele of *RAS* is enough and two damaged alleles of *RB* or *TP53* are needed.
+
+**Counting the doublings.** A tumour of about 1 cm³ weighs roughly a gram and holds about $10^9$ cells. From one cell that is $\log_2 10^9\approx30$ doublings, so most of a tumour's life is invisible: at a doubling time of 100 days it takes $30\times100=3000$ days, about 8.2 years, to reach the size at which it can first be found. Only ten further doublings take it to $10^{12}$ cells, about a kilogram, which is roughly the limit a body tolerates. Growth is slow for a long time and then appears sudden.
+
+**Why tumours grow slower than their cells divide.** Tumour cells often cycle in 2 days, yet the tumour doubles in 100. The difference is the **cell loss factor**: $1-\tfrac{2}{100}=98\,\%$ of the new cells die or leave. A treatment that raises cell loss from 98 % to 99 % halves the growth rate without touching the cell cycle at all.
+
+**Why age matters so much.** If a cancer needs $k$ independent events, its incidence rises roughly as $t^{k-1}$. Incidence rising a hundredfold between 40 and 80 means $2^{k-1}=100$, so $k-1=\log_2 100\approx6.6$ and about seven events are needed. That is the quantitative form of the argument that cancer is a multi-step process, and it is why it is overwhelmingly a disease of later life.
+
+This is cell biology rather than oncology: the aim here is to see the cell cycle through its failures. Nothing here is a statement about any individual's risk or treatment, which is a matter for a clinician.`,
+    terms: [
+      ['Proto-oncogene', 'A normal gene driving division, which one gain-of-function mutation turns into an oncogene.'],
+      ['Oncogene', 'A mutated, overactive form of a proto-oncogene that drives division continuously.'],
+      ['Tumour suppressor', 'A gene applying a brake on division; both copies must be lost before the brake is gone.'],
+      ['Checkpoint', 'A control point that halts the cycle until a condition is met, such as repaired DNA.'],
+      ['Cell loss factor', 'The share of newly made tumour cells that die or leave rather than add to the tumour.'],
+    ],
+    math: [
+      [r`n=\log_2 N`, 'Doublings needed to reach N cells from one.'],
+      [r`\phi=1-\frac{T_{\text{pot}}}{T_{\text{d}}}`, 'Cell loss factor from the potential and actual doubling times.'],
+    ],
+    example: {
+      title: 'How long unseen',
+      q: 'A tumour doubles every 100 days. How long to reach 10⁹ cells from one?',
+      a: r`$30\times100=3000$ days, about 8.2 years.`,
+    },
+    pitfall: ['“A tumour found today started growing recently.”', 'Thirty of its forty doublings happened before it could be detected at all.'],
+    extension: ['Why two hits are hard to see', 'Because a tumour suppressor needs both alleles lost, inherited cancer syndromes are those in which one allele is already missing in every cell, which turns a two-event problem into a one-event problem.'],
+    checks: [
+      { p: 'How many doublings take one cell to the 10⁹ cells of a 1 cm³ tumour? One decimal.', hint: 'Take a base-2 logarithm.', num: 29.9, tol: 0.1, why: 'log₂10⁹ = 29.9.' },
+      { p: 'At a doubling time of 100 days, how many years do 30 doublings take? Two decimals.', hint: '3000 days in years.', num: 8.21, tol: 0.02, why: '3000/365.25 = 8.21 years.' },
+    ],
+    qs: [
+      nq('application', 'How many further doublings take a tumour from 10⁹ to 10¹² cells? Two decimals.', 9.97, 0.02, r`$\log_2 1000=9.97$.`, 'Checkpoint'),
+      nq('application', 'Incidence rises a hundredfold between 40 and 80 and goes as t^(k−1). What is k? Two decimals.', 7.64, 0.02, r`$2^{k-1}=100$ gives $k=1+\log_2 100=7.64$.`, 'Tumour suppressor'),
+      nq('application', 'Tumour cells cycle in 2 days but the tumour doubles in 100. What percentage of new cells is lost?', 98, 0.5, r`$1-2/100=0.98$.`, 'Cell loss factor'),
+      mc('concept', 'Why does one mutated allele turn a proto-oncogene into a driver, while a tumour suppressor needs both alleles lost?', [
+        ['An oncogene gains an activity, which one allele can supply; a suppressor loses one, which the other allele still provides', 'Correct.'],
+        ['Proto-oncogenes are present in one copy', 'They are present in two, like other genes.'],
+        ['Tumour suppressors mutate more slowly', 'The rate is not the point.'],
+        ['Only oncogenes are expressed', 'Both kinds are.'],
+      ], 'A gain of function is dominant; a loss of function is recessive at the level of the cell.', 'Proto-oncogene'),
+      mc('transfer', 'A drug raises the cell loss factor from 98 % to 99 % and leaves the cell cycle untouched. What happens to the tumour?', [
+        ['Its doubling time doubles, from 100 to 200 days', 'Correct: the net gain per cycle halves.'],
+        ['Nothing, because the cells still divide as fast', 'Growth is the difference between division and loss.'],
+        ['It shrinks immediately', 'Loss still does not exceed production.'],
+        ['Its cells cycle twice as slowly', 'The cycle is untouched.'],
+      ], 'Net growth is production minus loss, so doubling the loss of the net halves the rate.', 'Cell loss factor'),
+      mc('interpretation', 'What does the estimate of about seven events imply about screening for a single mutation?', [
+        ['A single driver mutation is weak evidence on its own, because several more are needed', 'Correct.'],
+        ['One mutation is enough to predict cancer', 'The multi-step estimate says otherwise.'],
+        ['Screening cannot work at all', 'It can, but a single marker is a weak one.'],
+        ['The seven events must happen in a fixed order', 'The model assumes independence, not order.'],
+      ], 'The exponent counts how many independent events the incidence curve implies.', 'Oncogene'),
+    ],
+  },
 ];

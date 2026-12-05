@@ -2,6 +2,16 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m56 — 2026-12-05 (clinical content added to the earlier Life-faculty courses)
+
+### Added
+- **Cell Biology** gains a fourth topic in unit 6, **Cancer and the Cell Cycle** (Biology 2e section 10.4): proto-oncogenes against tumour suppressors, the doublings between one cell and a detectable tumour, the cell loss factor, and the multi-step exponent read off an incidence curve. With its note, two guided steps, six questions and the lab game *Count the Doublings*. Checker now **345/345**.
+- **Molecular Biology** gains a third topic in unit 7, **Cancer and Gene Regulation** (section 16.7): promoter hypermethylation and how fast silencing decays with maintenance fidelity, amplification and message stability multiplying into a 90-fold rise, fusion genes, and the arithmetic of losing both alleles across a tissue. With the lab game *Keep the Mark*. Checker now **324/324**.
+- **Genetics & Genomics** gains two topics, **Inherited Disorders and Pedigrees** in unit 2 (section 13.2) and **Clinical Genomics and Genetic Testing** in unit 6 (section 17.4): carrier frequencies and the square law behind rare recessive conditions, conditional probabilities in a pedigree, penetrance, positive predictive value at low prevalence, and the chance of an uninterpretable variant on a large panel. With the lab games *Square the Carriers* and *Weigh the Positives*. Checker now **317/317**.
+
+### Changed
+- **Clinical and disease content is in scope across the Life faculty.** The three courses above said disease and medicine were out of scope; that wording is gone from their scope text, their verification reports and LIMITATIONS. In every case the material is taught as mechanism with the numbers attached, and each note says in its text that it is not advice for any individual, which is a matter for a clinician.
+
 ## 2.0.0-m55 — 2026-12-05 (Developmental Biology at the full standard, clinical topics included)
 
 ### Added

@@ -258,6 +258,49 @@ _TRI4 = plus_allele_counts(4)
 _V10 = plus_allele_counts(10)
 RECESSIVE_P = sum(1 for k in cross_outcomes('Aa', 'Aa') if k == ('a', 'a')) / 4
 
+def carrier_pairs(one_in):
+    """Couples in which both are carriers, as 1 in N, from the product rule."""
+    return 1 / (1 / one_in) ** 2
+
+
+def affected_share(one_in):
+    """Affected births, from enumerating the Aa x Aa cross."""
+    quarter = sum(1 for k in cross_outcomes('Aa', 'Aa') if k == ('a', 'a')) / len(cross_outcomes('Aa', 'Aa'))
+    return (1 / one_in) ** 2 * quarter
+
+
+def carrier_freq(q):
+    """Carrier frequency, from the binomial law rather than from 2pq."""
+    return 100 * stats.binom.pmf(1, 2, q)
+
+
+def sib_carrier():
+    """P(carrier | unaffected sibling), by enumerating the cross and conditioning."""
+    kids = cross_outcomes('Aa', 'Aa')
+    left = [k for k in kids if k != ('a', 'a')]
+    return 100 * sum(1 for k in left if 'a' in k) / len(left)
+
+
+def penetrant_share(penetrance):
+    """Children showing a dominant trait, from the cross and the penetrance."""
+    kids = cross_outcomes('Aa', 'aa')
+    carry = sum(1 for k in kids if 'A' in k) / len(kids)
+    return 100 * carry * penetrance
+
+
+def ppv_pct(prev, sens, spec, n=10 ** 9):
+    """Positive predictive value, by counting a cohort of n people."""
+    affected = prev * n
+    tp = affected * sens
+    fp = (n - affected) * (1 - spec)
+    return 100 * tp / (tp + fp)
+
+
+def any_vus(n, p):
+    """At least one uncertain variant, from the binomial law."""
+    return 100 * stats.binom.sf(0, n, p)
+
+
 MANUAL = [
     # 1.1 segregation and probability
     ('ggen-u1-1-1', 'c0', 100 * sum(1 for x in _FOUR if x == 1) / len(_FOUR), 'exactly one recessive of four, by enumeration'),
@@ -283,6 +326,12 @@ MANUAL = [
     ('ggen-u2-2-2', 'q0', three_point(90, 190, 10, 1000), 'outer recombinants from the four crossover states'),
     ('ggen-u2-2-2', 'q1', 10 / stats.binom.mean(1000, 0.1 * 0.2), 'coefficient of coincidence'),
     ('ggen-u2-2-2', 'q2', sum([10, 20]), 'additive map distance'),
+    # 2.3 inherited disorders
+    ('ggen-u2-2-3', 'c0', carrier_pairs(25), 'carrier couples by the product rule'),
+    ('ggen-u2-2-3', 'c1', 100 * affected_share(1) , 'affected share by enumerating the cross'),
+    ('ggen-u2-2-3', 'q0', carrier_freq(0.02), 'carrier frequency from the binomial law'),
+    ('ggen-u2-2-3', 'q1', sib_carrier(), 'sibling carrier probability by conditioning on the enumeration'),
+    ('ggen-u2-2-3', 'q2', penetrant_share(0.8), 'penetrant share from the enumerated cross'),
     # 3.1 polygenic traits
     ('ggen-u3-3-1', 'c0', len(set(_TRI3)), 'phenotypic classes by enumerating allele configurations'),
     ('ggen-u3-3-1', 'c1', 100 * sum(1 for x in _TRI4 if x == 8) / len(_TRI4), 'one extreme class by enumeration'),
@@ -331,6 +380,12 @@ MANUAL = [
     ('ggen-u6-6-2', 'q0', stats.binom.mean(20000, 0.01), 'chance positives as a binomial mean'),
     ('ggen-u6-6-2', 'q1', 100 * stats.binom.sf(0, 20, 0.05), 'family-wise error from the binomial law'),
     ('ggen-u6-6-2', 'q2', 100 * stats.binom.mean(20000, 0.001) / 1000, 'false discovery rate'),
+    # 6.3 clinical genomics
+    ('ggen-u6-6-3', 'c0', 0.015 * 3100, 'exome size'),
+    ('ggen-u6-6-3', 'c1', 0.015 * 3100 * 100 / 1000, 'raw sequence in Gb'),
+    ('ggen-u6-6-3', 'q0', ppv_pct(0.001, 0.99, 0.99), 'predictive value by counting a cohort'),
+    ('ggen-u6-6-3', 'q1', ppv_pct(0.001, 0.99, 0.999), 'predictive value by counting a cohort'),
+    ('ggen-u6-6-3', 'q2', any_vus(50, 0.02), 'at least one uncertain variant from the binomial law'),
     # 7.1 CRISPR-Cas9 targeting
     ('ggen-u7-7-1', 'c0', 2 * 1000 * pam_fraction(), 'PAMs per kb from the enumerated 3-mers'),
     ('ggen-u7-7-1', 'c1', 1e4 * 2 * 3.1e9 * pam_fraction() / 4 ** 20, 'exact chance matches, in units of 1e-4'),
@@ -346,6 +401,18 @@ MANUAL = [
 ]
 
 PROSE = [
+    ('2.3 carriers 1 in 25 give 1 in 625 couples', 625, carrier_pairs(25), 1e-9),
+    ('2.3 the condition appears in about 1 in 2500 births', 2500, 1 / affected_share(25), 1),
+    ('2.3 q = 0.02 gives 3.92 % carriers', 3.92, carrier_freq(0.02), 0.01),
+    ('2.3 an unaffected sibling is a carrier two times in three', 66.7, sib_carrier(), 0.1),
+    ('2.3 80 % penetrance shows the trait in 40 % of children', 40, penetrant_share(0.8), 1e-9),
+    ('6.3 the exome is about 46.5 Mb', 46.5, 0.015 * 3100, 0.1),
+    ('6.3 100x over the exome is 4.65 Gb', 4.65, 0.015 * 3100 * 100 / 1000, 0.01),
+    ('6.3 the predictive value is about 9.0 %', 9.0, ppv_pct(0.001, 0.99, 0.99), 0.05),
+    ('6.3 99 of 100 affected people test positive', 99, 0.99 * 100, 1e-9),
+    ('6.3 999 of 99 900 unaffected people test positive', 999, 0.01 * 99900, 1e-9),
+    ('6.3 specificity 99.9 % lifts it to about 49.8 %', 49.8, ppv_pct(0.001, 0.99, 0.999), 0.05),
+    ('6.3 a 50-gene panel gives at least one uncertain variant 63.6 % of the time', 63.6, any_vus(50, 0.02), 0.05),
     ('1.1 one quarter of Aa x Aa offspring are aa', 25, 100 * sum(1 for k in cross_outcomes('Aa', 'Aa') if k == ('a', 'a')) / 4, 1e-9),
     ('1.1 three quarters show the dominant phenotype', 75, 100 * sum(1 for k in cross_outcomes('Aa', 'Aa') if k != ('a', 'a')) / 4, 1e-9),
     ('1.1 1/64 is about 1.56 %', 1.56, 100 * trihybrid_fraction('aabbcc'), 0.005),
@@ -415,6 +482,7 @@ SOLVE = {
     ('ggen-u1-1-2', 0): (3.84, root(lambda n: chi2([0.55 * n, 0.45 * n], [1, 1]) - stats.chi2.ppf(0.95, 1), 50, 800)),
     ('ggen-u2-2-1', 0): (1.0, 100 * root(lambda q: 100 * stats.binom.pmf(2, 2, q) - 1, 0.01, 0.3)),
     ('ggen-u2-2-2', 0): (0.25, root(lambda d: 1 - d / stats.binom.mean(1000, 0.1 * 0.2) - 0.25, 0, 30)),
+    ('ggen-u2-2-3', 0): (100.0, root(lambda N: 1e6 * affected_share(N) - 100, 10, 200)),
     ('ggen-u3-3-1', 0): (10.0, root(lambda a: float(np.var(plus_allele_counts(5))) * a * a - 10, 0.5, 5)),
     ('ggen-u3-3-2', 0): (6.0, root(lambda h: 15 * h - 6, 0, 1)),
     ('ggen-u4-4-1', 0): (40.0, root(lambda q: 100 * stats.binom.pmf(1, 2, q) - 40, 0.01, 0.5)),
@@ -423,6 +491,7 @@ SOLVE = {
     ('ggen-u5-5-2', 0): (20.0, root(lambda t: 100 * jc_seen(2 * 1e-9 * t * 1e6 / 3) - 20, 5, 400)),
     ('ggen-u6-6-1', 0): (100.0, root(lambda c: (c * 5e6 / 150) * stats.poisson.pmf(0, c) - 100, 1, 15)),
     ('ggen-u6-6-2', 0): (2.5, root(lambda m: 0.05 / m * 1e6 - 2.5, 5000, 50000)),
+    ('ggen-u6-6-3', 0): (50.0, root(lambda sp: ppv_pct(0.001, 0.99, sp / 100) - 50, 95, 99.99)),
     ('ggen-u7-7-1', 0): (0.001, root(lambda G: 2 * G * 1e6 * pam_fraction() / 4 ** 20 - 0.001, 100, 20000)),
     ('ggen-u7-7-2', 0): (0.5, root(lambda e: drive_after(0.05, e, 5) - 0.5, 0.01, 1)),
 }
@@ -485,6 +554,7 @@ def list_checks(benches):
     order_is('ggen-u1-1-2', lambda s: chi2(nums(s), [9, 3, 3, 1]), 'SciPy chi-square against 9 : 3 : 3 : 1')
     reason_list('ggen-u2-2-1')
     reason_list('ggen-u2-2-2', 'crossover classes')
+    reason_list('ggen-u2-2-3')
     reason_list('ggen-u3-3-1')
     order_is('ggen-u3-3-2', lambda s: nums(s)[0] * nums(s)[1], 'response R = h2 S')
     reason_list('ggen-u4-4-1')
@@ -497,6 +567,7 @@ def list_checks(benches):
     reason_list('ggen-u5-5-2')
     order_is('ggen-u6-6-1', lambda s: n50(nums(s)), 'N50 (kb) by the cumulative rule')
     reason_list('ggen-u6-6-2')
+    order_is('ggen-u6-6-3', lambda x: ppv_pct(nums(x)[0] / 100, 0.99, 0.99), 'predictive value (%) by counting a cohort')
     reason_list('ggen-u7-7-1', 'Cas9 steps')
     reason_list('ggen-u7-7-2')
 

@@ -470,4 +470,64 @@ A slope of −3.5 means $E\approx93\%$.
       ], 'Each extra unit of coverage multiplies the gap fraction by e⁻¹.', 'Lander–Waterman'),
     ],
   },
+  {
+    id: 'molb-u7-7-3',
+    title: 'Cancer and Gene Regulation',
+    core: r`**Regulation gone wrong.** Most of what the last two units described can fail, and when it does the result is a cell expressing the wrong genes at the wrong level. Three routes matter here, and all three are quantitative.
+
+**Epigenetic silencing.** A tumour suppressor is often switched off not by mutation but by **promoter hypermethylation**: a CpG island over its promoter is methylated, chromatin closes, and transcription falls. The silencing is heritable only as well as maintenance methylation is faithful. At 95 % fidelity per division, after 50 divisions $0.95^{50}\approx7.7\,\%$ of the silencing is left, which is why the methylation machinery itself is usually upregulated in a tumour rather than left to decay.
+
+**Amplification and stabilisation.** The steady-state level of an mRNA is $M=k_m/\gamma$, so it rises in proportion to the transcription rate and to the half-life. **Gene amplification** to 30 copies multiplies $k_m$ by 30; a change that lengthens the half-life from 2 to 6 hours multiplies the level by 3 again. The two together give a 90-fold rise without any change to the protein-coding sequence at all.
+
+**Rewiring by translocation.** A **fusion gene** puts the coding part of one gene under the promoter and enhancers of another. Nothing is amplified and nothing is methylated; the gene is simply read in a cell type, and at a rate, that it should never have seen.
+
+**Two alleles, counted.** If each allele of a suppressor is silenced independently with probability 0.004 per cell, a tissue of $10^8$ cells holds $0.004^2\times10^8=1600$ cells with both gone. Rare events become common when the population is large enough, which is the arithmetic behind the age dependence of cancer.
+
+This is molecular biology rather than oncology: the subject here is how regulation fails, not how any individual is diagnosed or treated, which is a matter for a clinician.`,
+    terms: [
+      ['Promoter hypermethylation', 'Methylation of a CpG island over a promoter, which closes chromatin and silences the gene.'],
+      ['Epigenetic silencing', 'Heritable loss of expression with no change to the DNA sequence.'],
+      ['Gene amplification', 'An increase in the copy number of a gene, which raises its transcription rate in proportion.'],
+      ['Fusion gene', 'A gene created by translocation, whose coding part is driven by another gene’s promoter.'],
+      ['Oncogenic microRNA', 'A microRNA whose overexpression lowers a tumour suppressor’s message.'],
+    ],
+    math: [
+      [r`M=\frac{k_m}{\gamma}=\frac{k_m\,t_{1/2}}{\ln 2}`, 'Steady-state mRNA from the transcription rate and half-life.'],
+      [r`f^{n}`, 'Silencing left after n divisions at maintenance fidelity f.'],
+    ],
+    example: {
+      title: 'Silencing decays',
+      q: 'Maintenance methylation is 95 % faithful. How much silencing is left after 50 divisions?',
+      a: r`$0.95^{50}\approx7.7\,\%$.`,
+    },
+    pitfall: ['“A silenced gene stays silenced for ever.”', 'Only if maintenance keeps up: at 95 % fidelity most of the mark is gone within 50 divisions.'],
+    extension: ['Why silencing is reversible in principle', 'Because no base is changed, a demethylating agent can restore expression of a hypermethylated gene in culture, which is not true of a deleted one.'],
+    checks: [
+      { p: 'A CpG island of 1500 bp has a CpG every 15 bp. How many CpG sites is that?', hint: 'Divide.', num: 100, tol: 0.5, why: '1500/15 = 100 sites.' },
+      { p: 'Methylation cuts transcription from 2 to 0.1 per hour. With a 6-hour mRNA half-life, what is the new steady-state mRNA? Two decimals.', hint: 'M = k·t½/ln2.', num: 0.87, tol: 0.01, why: '0.1 × 6/ln2 = 0.87 copies.' },
+    ],
+    qs: [
+      nq('application', 'Maintenance methylation is 95 % faithful per division. What percentage of the silencing is left after 50 divisions? Two decimals.', 7.69, 0.05, r`$0.95^{50}=0.0769$.`, 'Epigenetic silencing'),
+      nq('application', 'A gene is amplified 30-fold and its mRNA half-life rises from 2 to 6 hours. By what factor does the steady-state mRNA rise?', 90, 0.5, r`$30\times3=90$.`, 'Gene amplification'),
+      nq('application', 'Each allele is silenced independently with probability 0.004 per cell. How many of 10⁸ cells have both silenced?', 1600, 5, r`$0.004^2\times10^8=1600$.`, 'Promoter hypermethylation'),
+      mc('concept', 'Why can a tumour suppressor be switched off without any change to its DNA sequence?', [
+        ['Methylation of its promoter closes the chromatin and stops transcription', 'Correct.'],
+        ['The gene is deleted', 'That is a change to the sequence.'],
+        ['Its mRNA is never made in any cell', 'It is made in a normal cell.'],
+        ['Its protein is always unstable', 'Stability is not what silencing changes.'],
+      ], 'Silencing is a mark on the chromatin, not an edit to the gene.', 'Epigenetic silencing'),
+      mc('transfer', 'A translocation leaves a gene’s coding sequence untouched but puts it behind another gene’s enhancer. What is the expected effect?', [
+        ['It is transcribed in the wrong cells and at the wrong rate', 'Correct.'],
+        ['Its protein sequence changes', 'The coding part is untouched.'],
+        ['Its mRNA half-life falls', 'Not by this change alone.'],
+        ['Nothing, because the gene is intact', 'Where and how much a gene is read is what regulation is.'],
+      ], 'A fusion gene changes the control region, not the product.', 'Fusion gene'),
+      mc('interpretation', 'A 30-fold amplification and a threefold longer half-life together give a 90-fold rise. What does that show about where regulation can go wrong?', [
+        ['Production and removal both set the level, so a change in either is enough', 'Correct.'],
+        ['Only transcription rate matters', 'The half-life multiplied the effect by three.'],
+        ['Amplification is the only route', 'Stabilisation did a third of the work.'],
+        ['The two effects cancel', 'They multiply.'],
+      ], 'M = k/γ has two factors, and a tumour can change either.', 'Gene amplification'),
+    ],
+  },
 ];
