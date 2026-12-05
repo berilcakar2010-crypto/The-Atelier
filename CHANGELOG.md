@@ -2,6 +2,28 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m61 — 2026-12-05 (Human Physiology at the full standard)
+
+### Added
+- **Human Physiology** is now a built-in course, with 8 units and 16 topics; the catalog gives units only, so each unit has two:
+  - set points, feedback and loop gain, and body fluid compartments and osmolarity;
+  - the resting potential and the action potential, and synapses, summation and reflex timing;
+  - sarcomeres and the length–tension curve, and motor units, recruitment and fatigue;
+  - hormones, receptors and dose–response, and endocrine axes, feedback and clinical panels;
+  - the cardiac cycle, stroke volume and cardiac output, and pressure, flow and resistance in the circulation;
+  - ventilation, dead space and alveolar gas, and oxygen and carbon dioxide transport;
+  - filtration, clearance and glomerular filtration rate, and concentrating the urine and acid–base balance;
+  - motility, secretion and digestion, and absorption, metabolic rate and energy balance.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - Clinical material — diabetes, thyroid disease, hypertension, kidney failure and acid–base disturbance — is taught as mechanism with numbers, and every clinical note says in its own text that it is not advice for any individual.
+  - The source is OpenStax *Anatomy and Physiology 2e* (the preface states CC BY-NC-SA 4.0), cited by numbered chapter. The numbered section titles do not render on the pages this build could read, so no section-level citation is claimed; six of the sixteen topics say in their references that their subject is not named in a chapter title.
+- **16 lab games**: set the gain, dilute the body, find the equilibrium, time the reflex, slide the sarcomere, recruit the pool, occupy the receptor, read the axis, eject the volume, narrow the vessel, subtract the dead space, saturate the haemoglobin, clear the plasma, balance the books, acidify the stomach and measure the metabolism.
+- **Three hands-on experiments**:
+  - a Hodgkin–Huxley membrane stimulated for 0.2 to 5 ms, with the threshold current found by bisection, tracing a strength–duration curve;
+  - a clearance study repeated four hundred times with noisy samples at 1 to 8 collections, against the 1/√n law;
+  - the oxygen cascade solved as a fixed point at shunt fractions of 0 to 30 %, since the shunted blood is the venous blood.
+- **Verified independently.** The checker recomputes all 80 numeric answers, 93 prose statements, the 70 lab-game list items (by classification or stated data), every slider and every experiment model; 378 of 378 checks agree (`docs/verification/human_physiology_check.py`; report `docs/verification/human-physiology.md`). It found and fixed one error: the note on oxygen transport had a venous point giving up 5 mL/dL where the course's own Hill relation gives 4.57.
+
 ## 2.0.0-m60 — 2026-12-05 (Synthetic Biology at the full standard)
 
 ### Added

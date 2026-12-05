@@ -23,6 +23,7 @@ import { dilutionRun, fluctuationRun, oneStepRun } from '../practicals/experimen
 import { elisaRun, repertoireRun, trialRun, RP, VT } from '../practicals/experiments/imm';
 import { phaseRun, averageRun, modelRun, AV, HM } from '../practicals/experiments/strb';
 import { toggleScan, burstPopulation, controlRun, BU, FC } from '../practicals/experiments/synb';
+import { thresholdRun, clearanceRun, shuntRun, content, sat, CL, OX } from '../practicals/experiments/hphy';
 import { burstRun, qpcrRun, shotgunRun } from '../practicals/experiments/molb';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
@@ -1619,5 +1620,42 @@ describe('synthetic biology practicals', () => {
       expect(g.flux, `n ${n}`).toBeGreaterThan(0);
     }
     expect(FC.spread).toBe(0.9);
+  });
+});
+
+describe('human physiology practicals', () => {
+  it('traces a strength–duration curve whose threshold falls towards a floor', () => {
+    const ds = [0.2, 0.5, 1, 5];
+    const gs = ds.map((d) => thresholdRun(d));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].iThresh, `step ${i}`).toBeLessThan(gs[i - 1].iThresh);
+    // A 0.2 ms stimulus needs more than five times the current of a 5 ms one.
+    expect(gs[0].iThresh / gs[3].iThresh).toBeGreaterThan(5);
+    // The charge is roughly constant for brief stimuli and rises once the stimulus outlasts the membrane.
+    expect(gs[3].charge).toBeGreaterThan(gs[0].charge);
+    for (const g of gs) expect(g.peak, `${g.dur} ms`).toBeGreaterThan(0);
+  });
+  it('shrinks the spread of a clearance estimate as the square root of the collections', () => {
+    const ns = [1, 2, 4, 8];
+    const gs = ns.map((n) => clearanceRun(n));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].cv, `step ${i}`).toBeLessThan(gs[i - 1].cv);
+    // The single-collection coefficient of variation is the quadrature sum of the three measurement errors.
+    const single = 100 * Math.sqrt(CL.cvU ** 2 + CL.cvP ** 2 + CL.cvV ** 2);
+    expect(Math.abs(gs[0].cv / single - 1)).toBeLessThan(0.15);
+    expect(Math.abs(gs[0].cv / gs[3].cv - Math.sqrt(8))).toBeLessThan(0.5);
+    for (const g of gs) expect(Math.abs(g.mean - 90), `n ${g.n}`).toBeLessThan(1);
+  });
+  it('makes a shunt cost more arterial oxygen than its own fraction', () => {
+    const gs = [0, 5, 15, 30].map((s) => shuntRun(s));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].pArt, `step ${i}`).toBeLessThan(gs[i - 1].pArt);
+    expect(gs[0].pArt).toBeCloseTo(OX.pAlv, 6);
+    // A 15 % shunt loses under 6 % of the content but far more than 15 % of the partial pressure.
+    expect(100 * (1 - gs[2].cArt / gs[0].cArt)).toBeLessThan(6);
+    expect(100 * (1 - gs[2].pArt / gs[0].pArt)).toBeGreaterThan(15);
+    for (const g of gs) {
+      expect(g.cArt - g.cVen, `shunt ${g.sPct}`).toBeCloseTo(OX.vo2 / OX.co, 9);
+      expect(content(g.pArt), `shunt ${g.sPct}`).toBeCloseTo(g.cArt, 6);
+    }
+    // The curve the practical draws is the same Hill relation the course uses.
+    expect(100 * sat(OX.p50)).toBeCloseTo(50, 9);
   });
 });

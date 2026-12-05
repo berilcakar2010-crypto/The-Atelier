@@ -109,6 +109,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
   }),
   org('human-physiology', 'Human Physiology', {
     lv: 'UA',
+    subjectId: 'hphy',
     sum: 'How the human body works, from homeostasis to organ systems.',
     units: ['Homeostasis', 'Nervous System', 'Muscles', 'Endocrine System', 'Cardiovascular System', 'Respiratory System', 'Renal System', 'Digestive System'],
     rel: 'prerequisite:cell-biology, extends:pharmacology, related:neuroscience',
