@@ -168,6 +168,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     rel: 'counterpart:physical-chemistry, extends:organic-chemistry, extends:analytical-chemistry, related:ap-biology',
   }),
   chem('organic-chemistry', 'Organic Chemistry', {
+    subjectId: 'orgc',
     lv: 'UA',
     sum: 'Structure, reactivity and synthesis of carbon compounds.',
     units: ['Structure and Bonding', 'Stereochemistry', 'Substitution and Elimination', 'Alkenes and Alkynes', 'Aromatic Compounds', 'Carbonyl Chemistry', 'Spectroscopy for Structure Determination', 'Synthesis'],

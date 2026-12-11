@@ -60,6 +60,7 @@ import { ToggleBistability, BurstNoise, FluxControl } from './experiments/synb';
 import { StrengthDuration, ClearancePrecision, ShuntCascade } from './experiments/hphy';
 import { DriftDecay, BeneficialFixation, ClineTransect } from './experiments/evo';
 import { MarkRecapture, PredatorPreyPeriod, SpeciesAreaFit } from './experiments/eco';
+import { PkaBufferFit, SubstitutionOrder, AbFirstOrder } from './experiments/orgc';
 import { FluctuationTest, OneStepGrowth, PlateCounts } from './experiments/micro';
 import { GeneDriveSpread, LinkagePower, TruncationSelection } from './experiments/ggen';
 import { QpcrCurve, ShotgunCoverage, TelegraphBursting } from './experiments/molb';
@@ -2807,5 +2808,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Fit the exponent.', 'Read the richness at the smallest area.', 'Repeat at other spreads and plot.'],
     assumptions: ['The fitted exponents run 0.807, 0.562, 0.170 and 0.014, so only the intermediate spreads reproduce the 0.15 to 0.35 range usually reported from field data; the extremes are included to show what drives the exponent, not to match any survey.', 'Every species has the same abundance, so the curve reflects aggregation alone and not the abundance distribution that also shapes real curves.'],
     component: SpeciesAreaFit,
+  }),
+  /* ---------------- Chemistry: Organic Chemistry ---------------- */
+  P({
+    id: 'pka-buffer-fit',
+    title: 'How Well a pKa Can Be Measured',
+    discipline: 'Chemistry',
+    emblem: 'flasks',
+    summary: 'Titrate a weak acid four hundred times at each of four pH-meter noise levels, fit a pKa from the buffer region each time, and find the systematic offset that a better meter never removes.',
+    researchQuestion: 'What limits how precisely a pKa can be read out of a titration curve?',
+    hypothesisPrompt: 'e.g. \u201cAveraging seventeen buffer points should divide the random error by the square root of seventeen, but the Henderson-Hasselbalch fit should keep a fixed offset however quiet the meter is.\u201d',
+    independent: 'The standard deviation of the noise on every pH reading (0.20, 0.10, 0.05 and 0.02 pH units).',
+    dependent: 'The root mean square error of the fitted pKa over four hundred repeats, with the mean fit and the noise-free bias.',
+    controlled: 'Fifty millilitres of 0.1000 M acid of pKa 4.76 against 0.1000 M base, seventeen points from 10 % to 90 % neutralised, pH computed from the full charge balance by bisection, and a fixed seed.',
+    procedure: ['Choose the method.', 'Record the root mean square error.', 'Compare with the averaging prediction.', 'Repeat at other noise levels and plot.'],
+    assumptions: ['The fitted pKa reads 0.00125 units high with the noise switched off entirely, because Henderson-Hasselbalch takes the acid and conjugate-base concentrations to be exactly what the titrant delivers. That offset is the point of the experiment: at the quietest condition it is already a quarter of the random error.', 'Activity coefficients are ignored, so the true pKa here is a concentration constant. In real work at 0.1 M the ionic-strength correction is larger than every error measured in this practical.'],
+    component: PkaBufferFit,
+  }),
+  P({
+    id: 'substitution-order-kinetics',
+    title: 'What an Apparent Order Measures',
+    discipline: 'Chemistry',
+    emblem: 'flasks',
+    summary: 'Run a substrate through SN1 and SN2 pathways at the same time, measure the order in nucleophile from initial rates, and watch it slide from nearly zero to nearly one without any mechanism changing.',
+    researchQuestion: 'What does a fractional order in nucleophile tell you about a substitution mechanism?',
+    hypothesisPrompt: 'e.g. \u201cThe apparent order should equal the SN2 share of the flux at the concentrations used, so it should run smoothly from zero to one as k2 rises.\u201d',
+    independent: 'The second-order rate constant of the SN2 pathway (0.0005, 0.002, 0.01 and 0.05 L mol\u207b\u00b9 s\u207b\u00b9).',
+    dependent: 'The slope of log initial rate against log nucleophile concentration between 0.020 M and 0.200 M.',
+    controlled: 'A substrate at 0.050 M, an SN1 rate constant of 2.0 \u00d7 10\u207b\u2074 s\u207b\u00b9, and the same two nucleophile concentrations in every condition.',
+    procedure: ['Choose the method.', 'Record the apparent order.', 'Predict the stereochemistry.', 'Repeat at other rate constants and plot.'],
+    assumptions: ['The measured order (0.1549, 0.3979, 0.7404 and 0.9294) is a finite difference across a tenfold concentration range, so it averages the local order over that range rather than giving it at a point; the local order at the geometric-mean concentration is 0.1365, 0.3874, 0.7597 and 0.9405.', 'Both pathways are taken to be strictly first and second order with no ion pairing, no common-ion effect and no solvent participation, so this is a model of what the measurement returns rather than of any particular substrate.'],
+    component: SubstitutionOrder,
+  }),
+  P({
+    id: 'ab-system-first-order',
+    title: 'When a Splitting Cannot Be Read Off',
+    discipline: 'Chemistry',
+    emblem: 'flasks',
+    summary: 'Simulate the four-line spectrum of two coupled protons at four spectrometer frequencies, read the shift difference off it the first-order way, and repair it with the AB formula.',
+    researchQuestion: 'How wrong is a first-order reading of an NMR splitting, and when does it matter?',
+    hypothesisPrompt: 'e.g. \u201cThe error should depend on the ratio of J to the shift difference in hertz, so it should shrink as the field rises while the shift difference in ppm stays put.\u201d',
+    independent: 'The spectrometer frequency (60, 100, 300 and 600 MHz).',
+    dependent: 'The percentage error of the separation of the two apparent doublet centres against the shift difference that went in, with the AB formula\u2019s error and the outer-to-inner peak height ratio.',
+    controlled: 'Two protons 0.10 ppm apart with J = 7 Hz, Lorentzian lines of 0.6 Hz half-width, and the four maxima located on a 120 001-point grid.',
+    procedure: ['Choose the method.', 'Record the first-order error.', 'Apply the AB formula.', 'Repeat at other frequencies and plot.'],
+    assumptions: ['The AB formula is applied to peak positions found on the simulated spectrum rather than to the exact transition frequencies, so at 60 MHz it recovers the shift difference to 0.49 % rather than exactly: overlapping Lorentzians pull each maximum towards its neighbour. At 100 MHz and above that residual is under 0.03 %.', 'The simulation is the exact two-spin AB solution with equal line widths and no second-order effects from other protons, so the errors shown are the best case for a first-order reading.'],
+    component: AbFirstOrder,
   }),
 ];

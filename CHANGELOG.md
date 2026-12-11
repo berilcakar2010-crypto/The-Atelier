@@ -2,6 +2,16 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m64 — 2026-12-11 (Organic Chemistry at the full standard)
+
+Adds the Organic Chemistry course (`orgc`, content pack 71): 16 topics in eight units, at the full standard. It is the catalog's first chemistry course, so the Laboratory now lists Chemistry as a discipline.
+
+- **Notes.** `src/data/seed/notes/orgcA.ts`, `orgcB.ts`, `orgcC.ts` and `orgcAll.ts`, with references in `orgcRefs.ts`. Every topic has a note, two numeric guided checks and six questions (three numeric, then concept, transfer and interpretation). Units: Structure and Bonding; Stereochemistry; Substitution and Elimination; Alkenes and Alkynes; Aromatic Compounds; Carbonyl Chemistry; Spectroscopy for Structure Determination; Synthesis.
+- **Lab games.** 16 games in `src/bench/specs/orgc1.ts` and `orgc2.ts`, one per topic, each a slider round plus a sort, match or order round.
+- **Experiments.** Three in `src/practicals/experiments/orgc.tsx`: `pka-buffer-fit` (400 titrations per noise level, pH from the full charge balance, pKa fitted across the buffer region), `substitution-order-kinetics` (parallel SN1 and SN2 pathways, apparent order from initial rates) and `ab-system-first-order` (the four-line AB spectrum at four spectrometer frequencies, first-order reading against the AB formula).
+- **Source.** OpenStax *Organic Chemistry: A Tenth Edition* by John E. McMurry (CC BY-NC-SA 4.0), cited by numbered chapter. The book's pages do not render a section list to a fetch, so citation is at chapter level; five topics carry a note saying the subject is not named in a chapter title.
+- **Verification.** `docs/verification/organic_chemistry_check.py` → 326 of 326 checks passed; report in `docs/verification/organic-chemistry.md`. It corrected two reduced masses stated in the prose, and two practical designs were abandoned before shipping for failing their own premise.
+
 ## 2.0.0-m63 — 2026-12-11 (Ecology at the full standard)
 
 Adds the Ecology course (`eco`, content pack 70): 14 topics in seven units, at the full standard.

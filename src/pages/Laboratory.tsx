@@ -17,6 +17,7 @@ const MEDAL_LABEL = { gold: '★★★ best run', silver: '★★☆ best run', 
 const PLANNED: Record<Discipline, string[]> = {
   Biology: ['Population dynamics (predator–prey)', 'Signal transduction cascade', 'Full Hodgkin–Huxley action-potential simulator'],
   Botany: ['Phloem girdling model', 'Virtual herbarium sheets'],
+  Chemistry: ['A structure drawer that names what you draw', 'A spectrum simulator you can tune and then assign'],
   Mathematics: ['Function plotter with custom input', 'Series convergence explorer', 'Parametric and polar curve explorer'],
   Philosophy: ['Argument-map builder for your own essays', 'Truth tables for your own formulas', 'Debate simulator: defend a view against objections'],
   Statistics: ['Distribution explorer', 'Power and Type II error explorer'],
@@ -64,7 +65,7 @@ export function Laboratory({ route }: { route: Route }) {
     );
   }
 
-  const disciplines: Discipline[] = ['Biology', 'Botany', 'Mathematics', 'Statistics', 'Philosophy', 'Physics', 'Computing', 'Research', 'History'];
+  const disciplines: Discipline[] = ['Biology', 'Botany', 'Chemistry', 'Mathematics', 'Statistics', 'Philosophy', 'Physics', 'Computing', 'Research', 'History'];
   const card = (s: (typeof SIMULATIONS)[number]) => {
     const medal = s.handsOn ? bestMedal(s.id) : null;
     return (

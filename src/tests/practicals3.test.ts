@@ -26,6 +26,7 @@ import { toggleScan, burstPopulation, controlRun, BU, FC } from '../practicals/e
 import { thresholdRun, clearanceRun, shuntRun, content, sat, CL, OX } from '../practicals/experiments/hphy';
 import { driftDecayRun, fixRun, fixTheory, clineRun, DR, FX, CZ } from '../practicals/experiments/evo';
 import { markRecapture, cycleRun, speciesArea, MR, PP, SA } from '../practicals/experiments/eco';
+import { titrationFit, orderRun, abRun, exactPh, totalRate, TI, SB, AB } from '../practicals/experiments/orgc';
 import { burstRun, qpcrRun, shotgunRun } from '../practicals/experiments/molb';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
@@ -1753,5 +1754,68 @@ describe('ecology practicals', () => {
       // Richness never falls as the sampled area grows.
       for (let i = 1; i < g.counts.length; i++) expect(g.counts[i].s, `area ${i}`).toBeGreaterThanOrEqual(g.counts[i - 1].s);
     }
+  });
+});
+
+describe('organic chemistry practicals', () => {
+  it('fits a pKa to sigma over root n but keeps a bias the meter cannot remove', () => {
+    const gs = [0.2, 0.1, 0.05, 0.02].map((x) => titrationFit(x));
+    // A quieter meter gives a smaller error, every step of the way.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].rms, `step ${i}`).toBeLessThan(gs[i - 1].rms);
+    for (const g of gs) {
+      expect(g.points).toBe(TI.fracs.length);
+      expect(g.theory).toBeCloseTo(g.sigma / Math.sqrt(TI.fracs.length), 12);
+      // Four hundred repeats put the measured error within a fifth of the averaging prediction.
+      expect(Math.abs(g.rms / g.theory - 1), `sigma ${g.sigma}`).toBeLessThan(0.2);
+      // The systematic offset is the same at every noise level, because it is not noise.
+      expect(g.noiseFreeBias).toBeCloseTo(0.001254, 5);
+    }
+    // At the quietest condition the offset is already a quarter of the random error.
+    expect(gs[3].noiseFreeBias / gs[3].rms).toBeGreaterThan(0.2);
+    // The exact curve passes through the pKa a little above the half-equivalence reading.
+    expect(exactPh(0.5)).toBeGreaterThan(TI.pKa);
+    expect(exactPh(0.5) - TI.pKa).toBeLessThan(0.01);
+    // pH rises across the buffer region.
+    for (let i = 1; i < gs[0].exact.length; i++) expect(gs[0].exact[i], `point ${i}`).toBeGreaterThan(gs[0].exact[i - 1]);
+  });
+  it('slides the apparent order from nearly zero to nearly one with no change of mechanism', () => {
+    const gs = [0.0005, 0.002, 0.01, 0.05].map((k) => orderRun(k));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].order, `step ${i}`).toBeGreaterThan(gs[i - 1].order);
+    // Every order lies strictly between the two pure mechanisms.
+    for (const g of gs) {
+      expect(g.order).toBeGreaterThan(0);
+      expect(g.order).toBeLessThan(1);
+      expect(g.halfNu).toBeCloseTo(SB.k1 / g.k2, 12);
+      expect(g.rLo).toBeCloseTo(totalRate(g.k2, SB.nuLo), 15);
+      expect(g.invPct).toBeCloseTo(50 + 50 * g.f2, 12);
+    }
+    // At the second condition the pathways carry equal flux at the reference concentration, giving half order.
+    expect(gs[1].f2).toBeCloseTo(0.5, 12);
+    expect(gs[1].order).toBeCloseTo(0.39794, 4);
+    // The finite difference averages the local order over the range, so the two disagree in a known direction.
+    expect(gs[0].order).toBeGreaterThan(gs[0].exactLocal);
+    expect(gs[3].order).toBeLessThan(gs[3].exactLocal);
+  });
+  it('shrinks the first-order error with field and repairs it with the AB formula', () => {
+    const gs = [60, 100, 300, 600].map((f) => abRun(f));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].errPct, `step ${i}`).toBeLessThan(gs[i - 1].errPct);
+    for (const g of gs) {
+      // The spectrum really does show four lines, which is what makes the readings possible.
+      expect(g.found, `field ${g.fieldMhz}`).toBe(4);
+      expect(g.dNu).toBeCloseTo(AB.dDelta * g.fieldMhz, 12);
+      expect(g.c).toBeCloseTo(Math.sqrt(g.dNu ** 2 + AB.j ** 2), 12);
+      // The first-order reading is always too wide, and the AB formula beats it by a wide margin.
+      expect(g.naive, `field ${g.fieldMhz}`).toBeGreaterThan(g.dNu);
+      expect(g.abErrPct, `field ${g.fieldMhz}`).toBeLessThan(g.errPct / 50);
+      // The inner lines are always the taller pair.
+      expect(g.ratio).toBeLessThan(1);
+      // The adjacent-line spacing recovers J whatever the field.
+      expect(g.jMeasured).toBeCloseTo(AB.j, 1);
+    }
+    // At 60 MHz a 0.10 ppm difference reads more than half again too wide; at 600 MHz it is under a per cent out.
+    expect(gs[0].errPct).toBeGreaterThan(50);
+    expect(gs[3].errPct).toBeLessThan(1);
+    // The outer lines grow towards the inner ones as the coupling weakens.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].ratio, `ratio step ${i}`).toBeGreaterThan(gs[i - 1].ratio);
   });
 });
