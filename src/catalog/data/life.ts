@@ -123,12 +123,14 @@ export const LIFE_COURSES: CatalogCourse[] = [
     rel: 'related:ap-biology, related:pharmacology, related:ecology',
   }),
   org('evolutionary-biology', 'Evolutionary Biology', {
+    subjectId: 'evo',
     lv: 'UA',
     sum: 'Mechanisms of evolution, phylogenetics, speciation and the history of life.',
     units: ['Natural Selection', 'Genetic Drift and Gene Flow', 'Adaptation', 'Speciation', 'Phylogenetics', 'History of Life', 'Human Evolution'],
     rel: 'counterpart:ap-biology, prerequisite:genetics-genomics, related:philosophy-of-biology',
   }),
   org('ecology', 'Ecology', {
+    subjectId: 'eco',
     lv: 'UA',
     sum: 'Organisms and their environments: populations, communities, ecosystems and global change.',
     units: ['Organisms and Environment', 'Population Ecology', 'Species Interactions', 'Community Ecology', 'Ecosystems and Energy Flow', 'Biogeochemical Cycles', 'Conservation and Global Change'],
@@ -166,6 +168,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     rel: 'counterpart:physical-chemistry, extends:organic-chemistry, extends:analytical-chemistry, related:ap-biology',
   }),
   chem('organic-chemistry', 'Organic Chemistry', {
+    subjectId: 'orgc',
     lv: 'UA',
     sum: 'Structure, reactivity and synthesis of carbon compounds.',
     units: ['Structure and Bonding', 'Stereochemistry', 'Substitution and Elimination', 'Alkenes and Alkynes', 'Aromatic Compounds', 'Carbonyl Chemistry', 'Spectroscopy for Structure Determination', 'Synthesis'],

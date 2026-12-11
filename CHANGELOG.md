@@ -2,6 +2,48 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m64 — 2026-12-11 (Organic Chemistry at the full standard)
+
+Adds the Organic Chemistry course (`orgc`, content pack 71): 16 topics in eight units, at the full standard. It is the catalog's first chemistry course, so the Laboratory now lists Chemistry as a discipline.
+
+- **Notes.** `src/data/seed/notes/orgcA.ts`, `orgcB.ts`, `orgcC.ts` and `orgcAll.ts`, with references in `orgcRefs.ts`. Every topic has a note, two numeric guided checks and six questions (three numeric, then concept, transfer and interpretation). Units: Structure and Bonding; Stereochemistry; Substitution and Elimination; Alkenes and Alkynes; Aromatic Compounds; Carbonyl Chemistry; Spectroscopy for Structure Determination; Synthesis.
+- **Lab games.** 16 games in `src/bench/specs/orgc1.ts` and `orgc2.ts`, one per topic, each a slider round plus a sort, match or order round.
+- **Experiments.** Three in `src/practicals/experiments/orgc.tsx`: `pka-buffer-fit` (400 titrations per noise level, pH from the full charge balance, pKa fitted across the buffer region), `substitution-order-kinetics` (parallel SN1 and SN2 pathways, apparent order from initial rates) and `ab-system-first-order` (the four-line AB spectrum at four spectrometer frequencies, first-order reading against the AB formula).
+- **Source.** OpenStax *Organic Chemistry: A Tenth Edition* by John E. McMurry (CC BY-NC-SA 4.0), cited by numbered chapter. The book's pages do not render a section list to a fetch, so citation is at chapter level; five topics carry a note saying the subject is not named in a chapter title.
+- **Verification.** `docs/verification/organic_chemistry_check.py` → 326 of 326 checks passed; report in `docs/verification/organic-chemistry.md`. It corrected two reduced masses stated in the prose, and two practical designs were abandoned before shipping for failing their own premise.
+
+## 2.0.0-m63 — 2026-12-11 (Ecology at the full standard)
+
+Adds the Ecology course (`eco`, content pack 70): 14 topics in seven units, at the full standard.
+
+- **Notes.** `src/data/seed/notes/ecoA.ts`, `ecoB.ts`, `ecoC.ts` and `ecoAll.ts`, with references in `ecoRefs.ts`. Every topic has a note, two numeric guided checks and six questions (three numeric, then concept, transfer and interpretation). Units: Organisms and Environment; Population Ecology; Species Interactions; Community Ecology; Ecosystems and Energy Flow; Biogeochemical Cycles; Conservation and Global Change.
+- **Lab games.** 14 games in `src/bench/specs/eco1.ts` and `eco2.ts`, one per topic, each a slider round plus a sort, match or order round.
+- **Experiments.** Three in `src/practicals/experiments/eco.tsx`: `mark-recapture-precision` (2000 studies of a population of 500 at four numbers marked), `predator-prey-cycle-period` (RK4 on Lotka–Volterra, period measured from equilibrium crossings) and `species-area-aggregation` (nested quadrats on a clumped landscape, exponent fitted by least squares).
+- **Source.** OpenStax *Biology 2e* (CC BY-NC-SA 4.0), chapters 44–47, cited by numbered section. Nine topics carry a note saying the subject is not named in a section title.
+- **Verification.** `docs/verification/ecology_check.py` (328/328), with `dump_eco_notes.ts` and the report in `docs/verification/ecology.md`.
+- **Fixed.** The mark–recapture practical now reports the median absolute percentage error rather than the coefficient of variation, which is not monotone across its conditions because the Chapman estimator is biased low at one expected recapture. One lab-game slider target was corrected from 22.1783 to 22.168744.
+
+## 2.0.0-m62 — 2026-12-11 (Evolutionary Biology at the full standard)
+
+### Added
+- **Evolutionary Biology** is now a built-in course, with 7 units and 14 topics; the catalog gives units only, so each unit has two:
+  - variation, heritability and the breeder's equation, and fitness, selection coefficients and the rate of change;
+  - Hardy–Weinberg as a null model, and drift, effective population size and gene flow;
+  - demonstrating adaptation and the comparative method, and trade-offs, constraint and sexual selection;
+  - reproductive isolation and modes of speciation, and hybrid zones, reinforcement and rates;
+  - characters, parsimony and counting trees, and molecular clocks and corrected distances;
+  - fossils, dating and an incomplete record, and mass extinctions and diversification rates;
+  - the hominin record and brain size, and genomes, admixture and recent selection.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - The human-genomics topic says in its own text that its statements are about populations over thousands of years, not about any untested individual, and that nothing there is advice for any individual.
+  - The source is OpenStax *Biology 2e* (the preface states CC BY-NC-SA 4.0), cited by numbered section. It is a general introductory text, so ten of the fourteen topics say in their references that their subject is not named in a section title; the report explains what that citation does and does not claim.
+- **14 lab games**: predict the response, tune the advantage, count the carriers, drift the heterozygosity away, spread a trait by chance alone, measure the mating gradient, stack the barriers, read selection off a transect, score the conflict, correct for the hidden hits, date the sample, rebuild a clade, scale the brain and time a sweep.
+- **Three hands-on experiments**:
+  - six hundred Wright–Fisher replicates at effective sizes of 10 to 100, against the (1 − 1/2Ne)^t decay of heterozygosity;
+  - two thousand new beneficial alleles started from a single copy at advantages of 0 to 0.1, against Kimura's diffusion result;
+  - a 121-deme transect iterated to equilibrium at selection coefficients of 0.002 to 0.05, measuring how cline width falls as roughly the inverse square root of selection.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 71 prose statements, the 59 lab-game list items (by classification or stated data), every slider and every experiment model; 285 of 285 checks agree (`docs/verification/evolutionary_biology_check.py`; report `docs/verification/evolutionary-biology.md`). It corrected two overclaims in the practicals: the cline's ratio to σ/√s drifts from 1.78 to 2.01 with a fitted exponent of −0.46 rather than being constant at −0.50, and the drift study needed 600 rather than 200 replicates for its smallest population to say anything at all.
+
 ## 2.0.0-m61 — 2026-12-05 (Human Physiology at the full standard)
 
 ### Added
