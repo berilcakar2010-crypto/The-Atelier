@@ -241,6 +241,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'gene-drive-spread': ['ggen-u7-7-2'],
   'telegraph-bursting': ['molb-u3-3-2'],
   'shotgun-coverage': ['molb-u8-8-2'],
+  'vant-hoff-range-fit': ['pchem-u2-2-1'],
+  'diatomic-heat-capacity': ['pchem-u6-6-2'],
+  'franck-condon-progression': ['pchem-u5-5-2'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

@@ -4,6 +4,7 @@
  */
 import type { SimulationMeta } from '../sims/types';
 import { FrictionRamp, PendulumG, SpringK } from './experiments/phys';
+import { VantHoffFit, DiatomicHeatCapacity, FranckCondonProgression } from './experiments/pchem';
 import { ElectronDiffraction, PhotoelectricH, PhotonPolarisers } from './experiments/quantum';
 import { NerveConduction, RestingPotentialK, TwoPoint } from './experiments/neuro';
 import { LifFiCurve, SpikeThreshold, TmPairedPulse } from './experiments/cns';
@@ -2854,5 +2855,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Record the first-order error.', 'Apply the AB formula.', 'Repeat at other frequencies and plot.'],
     assumptions: ['The AB formula is applied to peak positions found on the simulated spectrum rather than to the exact transition frequencies, so at 60 MHz it recovers the shift difference to 0.49 % rather than exactly: overlapping Lorentzians pull each maximum towards its neighbour. At 100 MHz and above that residual is under 0.03 %.', 'The simulation is the exact two-spin AB solution with equal line widths and no second-order effects from other protons, so the errors shown are the best case for a first-order reading.'],
     component: AbFirstOrder,
+  }),
+  P({
+    id: 'vant-hoff-range-fit',
+    title: 'How Wide a van ’t Hoff Plot Should Be',
+    discipline: 'Chemistry',
+    emblem: 'atom',
+    summary: 'Fit a reaction enthalpy from the slope of ln K against 1/T over four temperature ranges, and watch a systematic offset grow as the random error shrinks.',
+    researchQuestion: 'Does widening the temperature range of a van ’t Hoff plot make the fitted enthalpy better?',
+    hypothesisPrompt: 'e.g. “A longer lever arm should cut the random error, but a non-zero ΔCp curves the plot, so a straight-line fit should drift further from ΔH°(298) the wider the range gets.”',
+    independent: 'The half-range of temperature about 298 K (±10, ±25, ±50 and ±100 K).',
+    dependent: 'The offset the fit leaves with the noise switched off, with the predicted random error and the total root mean square error over four hundred repeats.',
+    controlled: 'ΔH°(298) = 50 kJ/mol, ΔCp = −40 J K⁻¹ mol⁻¹, ln K(298) = 2, sixteen evenly spaced points, noise of 0.05 on every ln K, and a fixed seed.',
+    procedure: ['Choose the method.', 'Record the systematic offset.', 'Compare with the lever-arm prediction.', 'Repeat over other ranges and plot.'],
+    assumptions: ['The headline quantity is the noise-free bias (8.1, 50.5, 203.0 and 831.7 J/mol), which rises with the range. The total error does NOT: it is 1402, 555, 324 and 829 J/mol, lowest at ±50 K, because the random part falls faster than the bias grows until the two cross. Both numbers are in the table, and the U shape is the lesson.', 'The exact ln K curve is built by integrating d ln K/dT with the trapezoidal rule over four thousand steps, and ΔCp is taken as constant. A real reaction’s ΔCp varies too, so the curvature here is the simplest kind there is.'],
+    component: VantHoffFit,
+  }),
+  P({
+    id: 'diatomic-heat-capacity',
+    title: 'Watching a Degree of Freedom Wake Up',
+    discipline: 'Chemistry',
+    emblem: 'atom',
+    summary: 'Sum the partition function of a diatomic over its rotational and vibrational levels at four temperatures and see the heat capacity climb from 5R/2 towards 7R/2 without ever arriving.',
+    researchQuestion: 'When does equipartition hold for a diatomic gas, and how gradually does it switch on?',
+    hypothesisPrompt: 'e.g. “The vibrational contribution should switch on over a range of temperature comparable to θ_vib itself, so at 4000 K it should still be short of the classical R.”',
+    independent: 'The temperature (300, 1000, 2000 and 4000 K).',
+    dependent: 'The molar heat capacity as a multiple of R, with the vibrational part isolated by subtracting 5R/2.',
+    controlled: 'B̃ = 10.585 cm⁻¹ and ν̃ = 2990 cm⁻¹ (near HCl), 401 rotational and 61 vibrational levels, a rigid rotor and a harmonic oscillator throughout, and a numerical derivative of the mean energy.',
+    procedure: ['Choose the method.', 'Record the heat capacity.', 'Isolate the vibrational part.', 'Repeat at other temperatures and plot.'],
+    assumptions: ['The oscillator is strictly harmonic and the rotor strictly rigid, so at 4000 K this model is well past where it describes a real HCl molecule — anharmonicity, centrifugal stretching and dissociation all matter there. The point of the 4000 K condition is the shape of the switch-on, not the molecule.', 'The heat capacity is a central difference of the mean energy over ±T/2000, and the level sums are truncated; both are converged to better than the 0.004R tolerance used in the dial, but neither is exact.'],
+    component: DiatomicHeatCapacity,
+  }),
+  P({
+    id: 'franck-condon-progression',
+    title: 'What the Strongest Band Measures',
+    discipline: 'Chemistry',
+    emblem: 'atom',
+    summary: 'Integrate the vibrational overlaps of two displaced harmonic wells and read a bond-length change out of the shape of the progression it produces.',
+    researchQuestion: 'What does the shape of a vibrational progression tell you about the excited state’s geometry?',
+    hypothesisPrompt: 'e.g. “A larger bond-length change should move the strongest band to higher v′ and spread the intensity over more bands, so the strongest band’s share should fall.”',
+    independent: 'The change of bond length on excitation (10, 20, 35 and 50 pm).',
+    dependent: 'The share of the total intensity carried by the strongest band, with its v′ and the displacement parameter S.',
+    controlled: 'Two harmonic wells of the same frequency (2990 cm⁻¹) and the reduced mass of H³⁵Cl, 41 upper levels, and overlaps integrated on a 20 001-point grid spanning twelve ground-state widths.',
+    procedure: ['Choose the method.', 'Record the strongest band’s share.', 'Read off the displacement parameter.', 'Repeat at other displacements and plot.'],
+    assumptions: ['Both wells are harmonic and share one frequency, which is what makes the factors exactly the Poisson form e⁻ˢSᵛ/v!; the numerical overlaps here match it to better than 3 × 10⁻¹³. A real excited state has a different frequency, and then I(0→1)/I(0→0) is no longer S.', 'Only vibrational overlap is computed. Real band intensities also carry the electronic transition moment and its variation with geometry, so these are relative intensities within one progression, not absolute ones.'],
+    component: FranckCondonProgression,
   }),
 ];

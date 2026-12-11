@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createSeedState } from '../data/seed';
 import { PRACTICAL_LINKS_3 } from '../data/seed/links';
+import { CV, VH, exactLnK, franckCondon, heatCapacity, meanEnergy, vantHoffFit } from '../practicals/experiments/pchem';
 import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
 import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/experiments/amp';
 import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
@@ -1817,5 +1818,73 @@ describe('organic chemistry practicals', () => {
     expect(gs[3].errPct).toBeLessThan(1);
     // The outer lines grow towards the inner ones as the coupling weakens.
     for (let i = 1; i < gs.length; i++) expect(gs[i].ratio, `ratio step ${i}`).toBeGreaterThan(gs[i - 1].ratio);
+  });
+});
+
+describe('physical chemistry practicals', () => {
+  it('trades a van ’t Hoff plot’s random error against a bias that grows with the range', () => {
+    const gs = [10, 25, 50, 100].map((h) => vantHoffFit(h));
+    // The systematic offset grows at every step, because a straight line fits a curve.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].bias, `step ${i}`).toBeGreaterThan(gs[i - 1].bias);
+    expect(gs[0].bias).toBeCloseTo(8.06, 1);
+    expect(gs[3].bias).toBeCloseTo(831.68, 0);
+    // The predicted random error falls at every step, because the lever arm lengthens.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].theory, `theory ${i}`).toBeLessThan(gs[i - 1].theory);
+    // The total is therefore NOT monotone: it is smallest at ±50 K.
+    const rms = gs.map((g) => g.rms);
+    expect(Math.min(...rms)).toBe(rms[2]);
+    expect(rms[3]).toBeGreaterThan(rms[2]);
+    for (const g of gs) {
+      expect(g.ts.length).toBe(VH.points);
+      expect(g.fitted - VH.dh298).toBeCloseTo(g.bias, 9);
+      // Four hundred repeats put the measured scatter within a fifth of the prediction.
+      const scatter = Math.sqrt(Math.max(g.rms * g.rms - g.bias * g.bias, 0));
+      expect(Math.abs(scatter / g.theory - 1), `half ${g.half}`).toBeLessThan(0.25);
+    }
+    // The exact curve is the only thing that makes the bias knowable, and it is smooth.
+    expect(exactLnK(298)).toBeCloseTo(VH.lnK298, 12);
+    expect(exactLnK(248)).toBeLessThan(exactLnK(298));
+    expect(exactLnK(348)).toBeGreaterThan(exactLnK(298));
+  });
+  it('switches a vibration on gradually, and never all the way', () => {
+    const gs = [300, 1000, 2000, 4000].map((t) => heatCapacity(t));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].cvOverR, `step ${i}`).toBeGreaterThan(gs[i - 1].cvOverR);
+    expect(gs[0].cvOverR).toBeCloseTo(2.5002, 3);
+    expect(gs[3].cvOverR).toBeCloseTo(3.4089, 2);
+    for (const g of gs) {
+      // Never below the rigid-rotor 5R/2, never at the classical 7R/2.
+      expect(g.cvOverR).toBeGreaterThan(2.5);
+      expect(g.cvOverR).toBeLessThan(3.5);
+      expect(g.vibPart).toBeCloseTo(g.cvOverR - 2.5, 9);
+      expect(g.reachedPct).toBeCloseTo((100 * g.cvOverR) / 3.5, 9);
+    }
+    // At 300 K the vibration contributes essentially nothing at all.
+    expect(gs[0].vibPart).toBeLessThan(0.001);
+    // Mean energy rises with temperature.
+    expect(meanEnergy(1000)).toBeGreaterThan(meanEnergy(300));
+    expect(CV.nuWave).toBe(2990);
+  });
+  it('spreads a Franck–Condon progression as the geometry change grows, exactly as Poisson', () => {
+    const gs = [10, 20, 35, 50].map((d) => franckCondon(d));
+    // The displacement parameter rises and the strongest band moves up the well.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].s, `S ${i}`).toBeGreaterThan(gs[i - 1].s);
+    expect(gs.map((g) => g.peakV)).toEqual([0, 1, 5, 10]);
+    // The strongest band's share falls at every step: the intensity spreads.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].peakFraction, `peak ${i}`).toBeLessThan(gs[i - 1].peakFraction);
+    expect(gs[0].peakFraction).toBeCloseTo(0.64767, 4);
+    expect(gs[3].peakFraction).toBeCloseTo(0.12081, 3);
+    for (const g of gs) {
+      // For two wells of equal frequency the first intensity ratio IS S.
+      expect(g.ratio10).toBeCloseTo(g.s, 3);
+      // And every factor matches the exact Poisson form.
+      let fact = 1;
+      for (let v = 0; v <= 12; v++) {
+        if (v > 0) fact *= v;
+        const exact = (Math.exp(-g.s) * Math.pow(g.s, v)) / fact;
+        expect(g.factors[v], `dr ${g.drPm} v ${v}`).toBeCloseTo(exact, 8);
+      }
+      // A probability distribution: the factors sum to one.
+      expect(g.factors.reduce((a: number, b: number) => a + b, 0)).toBeCloseTo(1, 6);
+    }
   });
 });

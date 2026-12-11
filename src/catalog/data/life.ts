@@ -175,6 +175,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     rel: 'prerequisite:ap-chemistry, extends:biochemistry, applies:pharmacology',
   }),
   chem('physical-chemistry', 'Physical Chemistry', {
+    subjectId: 'pchem',
     lv: 'AG',
     sum: 'Thermodynamics, kinetics and quantum chemistry: the physics of chemical systems.',
     units: ['Chemical Thermodynamics', 'Chemical Equilibrium', 'Chemical Kinetics', 'Quantum Chemistry', 'Spectroscopy', 'Statistical Thermodynamics'],

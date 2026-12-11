@@ -2,6 +2,16 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m65 — 2026-12-11 (Physical Chemistry at the full standard)
+
+Adds the Physical Chemistry course (`pchem`, content pack 72): 12 topics in six units, at the full standard.
+
+- **Notes.** `src/data/seed/notes/pchemA.ts`, `pchemB.ts` and `pchemAll.ts`, with references in `pchemRefs.ts`. Every topic has a note, two numeric guided checks and six questions (three numeric, then concept, transfer and interpretation). Units: Chemical Thermodynamics; Chemical Equilibrium; Chemical Kinetics; Quantum Chemistry; Spectroscopy; Statistical Thermodynamics.
+- **Lab games.** 12 games in `src/bench/specs/pchem1.ts` and `pchem2.ts`, one per topic, each a slider round plus a sort, match or order round.
+- **Experiments.** Three in `src/practicals/experiments/pchem.tsx`: `vant-hoff-range-fit` (400 noisy fits per temperature range against an exactly integrated ln K curve, separating a ΔCp bias from the random error), `diatomic-heat-capacity` (a rotational and vibrational level sum differentiated for C_V at four temperatures) and `franck-condon-progression` (vibrational overlaps of two displaced harmonic wells on a 20 001-point grid).
+- **Source.** *Physical Chemistry (LibreTexts)* (CC BY-NC-SA 4.0), cited by numbered section; this book does render its section lists, so citation is at section level. Three topics carry a note saying the subject is not named in a section title. *Physical Chemistry (Fleming)* was read and rejected: it does not cover quantum chemistry, spectroscopy or statistical thermodynamics.
+- **Verification.** `docs/verification/physical_chemistry_check.py` → 304 of 304 checks passed; report in `docs/verification/physical-chemistry.md`. It corrected a wrong free-electron-model claim about conjugated dyes, tightened seven slider targets from rounded prose figures to computed ones, and one practical design was abandoned before shipping for failing its own premise.
+
 ## 2.0.0-m64 — 2026-12-11 (Organic Chemistry at the full standard)
 
 Adds the Organic Chemistry course (`orgc`, content pack 71): 16 topics in eight units, at the full standard. It is the catalog's first chemistry course, so the Laboratory now lists Chemistry as a discipline.
