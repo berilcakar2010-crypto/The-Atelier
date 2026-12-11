@@ -5,6 +5,7 @@
 import type { SimulationMeta } from '../sims/types';
 import { FrictionRamp, PendulumG, SpringK } from './experiments/phys';
 import { VantHoffFit, DiatomicHeatCapacity, FranckCondonProgression } from './experiments/pchem';
+import { CalibrationVsAddition, DetectionLimitRates, ResolutionOverlap } from './experiments/anch';
 import { ElectronDiffraction, PhotoelectricH, PhotonPolarisers } from './experiments/quantum';
 import { NerveConduction, RestingPotentialK, TwoPoint } from './experiments/neuro';
 import { LifFiCurve, SpikeThreshold, TmPairedPulse } from './experiments/cns';
@@ -2900,5 +2901,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Record the strongest band’s share.', 'Read off the displacement parameter.', 'Repeat at other displacements and plot.'],
     assumptions: ['Both wells are harmonic and share one frequency, which is what makes the factors exactly the Poisson form e⁻ˢSᵛ/v!; the numerical overlaps here match it to better than 3 × 10⁻¹³. A real excited state has a different frequency, and then I(0→1)/I(0→0) is no longer S.', 'Only vibrational overlap is computed. Real band intensities also carry the electronic transition moment and its variation with geometry, so these are relative intensities within one progression, not absolute ones.'],
     component: FranckCondonProgression,
+  }),
+  P({
+    id: 'matrix-calibration-choice',
+    title: 'Which Error Each Calibration Is Open To',
+    discipline: 'Chemistry',
+    emblem: 'flasks',
+    summary: 'Determine the same sample by an external calibration and by a standard addition in four matrices, and watch each method fail in a different way.',
+    researchQuestion: 'When is a standard addition worth its extra noise, and what error does it NOT fix?',
+    hypothesisPrompt: 'e.g. \u201cThe external calibration should read low in proportion to the suppression, while the standard addition should be unaffected by the matrix but biased by whatever blank is left uncorrected.\u201d',
+    independent: 'The percentage by which the matrix suppresses the instrument\u2019s sensitivity (0, 10, 25 and 40 %).',
+    dependent: 'The noise-free bias of the external calibration, with the standard addition\u2019s own bias and both methods\u2019 total errors over four hundred repeats.',
+    controlled: 'A 5.00 mg/L sample, an aqueous calibration of slope 0.098286 L/mg and intercept 0.018571, a 5.00 mg/L spike with negligible dilution, noise of 0.004 absorbance units, and a fixed seed.',
+    procedure: ['Choose the method.', 'Record the external calibration\u2019s bias.', 'Read off the standard addition\u2019s own bias.', 'Repeat in the other matrices and plot.'],
+    assumptions: ['The standard addition\u2019s 3.78 % bias is not an artefact: the single-point formula assumes the calibration passes through the origin, and this calibration has an intercept of 0.0186. That bias works out to exactly the intercept expressed in concentration units, so it is the SAME at every suppression \u2014 which is the point, and why a blank must be subtracted before a standard addition rather than after.', 'The matrix is modelled as a single multiplicative factor on the sensitivity, which is what ionisation suppression and viscosity effects do. A matrix that also contributes signal of its own, or that changes the analyte\u2019s speciation, is a different and harder problem that neither method solves.'],
+    component: CalibrationVsAddition,
+  }),
+  P({
+    id: 'detection-limit-error-rates',
+    title: 'What a Detection Limit Promises',
+    discipline: 'Chemistry',
+    emblem: 'flasks',
+    summary: 'Count the misclassifications of a k-sigma detection limit over two hundred thousand trials, and find that raising k fixes only half the problem.',
+    researchQuestion: 'What does a three-sigma detection limit actually guarantee?',
+    hypothesisPrompt: 'e.g. \u201cRaising k should drive the false-positive rate down steeply, but a sample sitting exactly at the limit should still be missed about half the time whatever k is.\u201d',
+    independent: 'The multiple of the blank standard deviation at which the critical value is set (2, 3, 5 and 10).',
+    dependent: 'The false-positive rate on pure blanks, with the false-negative rates for samples at the limit and at twice it.',
+    controlled: 'Two hundred thousand trials per condition, unit blank noise, normally distributed signals, and a fixed seed; the implied limit in mg/L uses the calibration of the first unit.',
+    procedure: ['Choose the method.', 'Record the false-positive rate.', 'Read off the false-negative rate at the limit.', 'Repeat at other multiples and plot.'],
+    assumptions: ['The false-positive rates here (2.27, 0.13, 0.001 and 0 %) assume the blank standard deviation is known exactly. In practice it is estimated from a handful of blanks, which fattens the tail considerably: the usual figure quoted for a three-sigma limit estimated from about ten blanks is nearer 7 % than 0.13 %.', 'Both distributions are taken as normal with the same variance at the blank and at the limit. Real blank distributions are often skewed by contamination and carry-over, which raises the false-positive rate above anything this model shows.'],
+    component: DetectionLimitRates,
+  }),
+  P({
+    id: 'resolution-integration-error',
+    title: 'Where the Resolution Target of 1.5 Comes From',
+    discipline: 'Chemistry',
+    emblem: 'flasks',
+    summary: 'Integrate two unequal overlapping peaks the way chromatography software does, and measure what incomplete resolution costs the smaller one.',
+    researchQuestion: 'What quantitative error does a resolution below 1.5 actually cause?',
+    hypothesisPrompt: 'e.g. \u201cThe perpendicular drop should put the valley on the wrong side of the true boundary, so the smaller peak should lose area to the larger one, and the loss should shrink steeply as the resolution rises.\u201d',
+    independent: 'The resolution between the two peaks (0.6, 1.0, 1.5 and 2.0).',
+    dependent: 'The percentage error on the smaller peak\u2019s area, with the position of the valley the integration drops its perpendicular at.',
+    controlled: 'Two Gaussian peaks of equal width and areas 1.000 and 0.100, a 200 001-point grid spanning twelve standard deviations either side, trapezoidal integration, and the perpendicular-drop method throughout.',
+    procedure: ['Choose the method.', 'Record the error on the smaller peak.', 'Read off where the valley sits.', 'Repeat at other resolutions and plot.'],
+    assumptions: ['The peaks are exact Gaussians of equal width with no tailing and no noise, which is the best case: real tailing peaks lose considerably more area at the same resolution, and the error then depends on the direction of the tail as well as on the resolution.', 'At R = 0.6 the smaller peak is no longer a peak at all but a shoulder on the larger one: the trace falls monotonically all the way to the smaller peak\u2019s own centre, so the \u201cvalley\u201d the drop is placed at is simply that centre. The 41.8 % figure is therefore the error of integrating a shoulder, which is the honest answer to what happens below R \u2248 0.8 rather than a defect of the simulation.', 'The errors reported (41.8, 8.5, 0.21 and 0.003 %) are for an area ratio of ten to one. A pair of equal peaks is integrated almost exactly by a perpendicular drop at any resolution, because the valley IS the true boundary by symmetry \u2014 so the error measured here is a property of the size ratio as much as of the resolution.'],
+    component: ResolutionOverlap,
   }),
 ];

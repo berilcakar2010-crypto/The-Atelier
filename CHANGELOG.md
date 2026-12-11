@@ -2,6 +2,16 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m66 — 2026-12-11 (Analytical Chemistry at the full standard)
+
+Adds the Analytical Chemistry course (`anch`, content pack 73): 13 topics in six units, at the full standard.
+
+- **Notes.** `src/data/seed/notes/anchA.ts`, `anchB.ts`, `anchC.ts` and `anchAll.ts`, with references in `anchRefs.ts`. Every topic has a note, two numeric guided checks and six questions (three numeric, then concept, transfer and interpretation). Units: Measurement, Error and Statistics (three topics); Equilibrium and Titrimetry; Spectroscopic Methods; Separations; Mass Spectrometry; Electroanalytical Methods.
+- **Lab games.** 13 games in `src/bench/specs/anch1.ts` and `anch2.ts`, one per topic, each a slider round plus a sort, match or order round.
+- **Experiments.** Three in `src/practicals/experiments/anch.tsx`: `matrix-calibration-choice` (400 determinations per matrix by external calibration and by standard addition, showing the addition's bias to be the uncorrected blank and independent of the matrix), `detection-limit-error-rates` (200 000 blanks and 200 000 samples per k, counting false positives and the false negatives at and above the limit) and `resolution-integration-error` (two unequal Gaussian peaks integrated by perpendicular drop on a 200 001-point grid at four resolutions).
+- **Source.** *Analytical Chemistry 2.1 (Harvey)* and *Instrumental Analysis (LibreTexts)*, both by David Harvey and both CC BY-NC-SA 4.0, cited by numbered section; both books render their section lists, so citation is at section level. Mass spectrometry comes from *Instrumental Analysis* because *Analytical Chemistry 2.1* has no such chapter. Three topics carry a note saying the subject is not named in a section title. *Physical Methods in Chemistry and Nano Science (Barron)* was checked and not used.
+- **Verification.** `docs/verification/analytical_chemistry_check.py` → 359 of 359 checks passed; report in `docs/verification/analytical-chemistry.md`. It corrected five stated numbers before shipping: a triplicate confidence half-width given as 1.24 s instead of 2.48 s, a buffer capacity two pH units out called a hundredth of the total concentration instead of a fortieth, a transmitted dip of 1.5 % instead of 3.4 %, a guided check that asked for a finite 1 % change and answered the logarithmic derivative, and dinitrogen's exact mass rounded hard enough to move a resolving power.
+
 ## 2.0.0-m65 — 2026-12-11 (Physical Chemistry at the full standard)
 
 Adds the Physical Chemistry course (`pchem`, content pack 72): 12 topics in six units, at the full standard.

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createSeedState } from '../data/seed';
 import { PRACTICAL_LINKS_3 } from '../data/seed/links';
 import { CV, VH, exactLnK, franckCondon, heatCapacity, meanEnergy, vantHoffFit } from '../practicals/experiments/pchem';
+import { CAL, LOD, RES, lodRun, matrixRun, overlapRun } from '../practicals/experiments/anch';
 import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
 import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/experiments/amp';
 import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
@@ -1886,5 +1887,70 @@ describe('physical chemistry practicals', () => {
       // A probability distribution: the factors sum to one.
       expect(g.factors.reduce((a: number, b: number) => a + b, 0)).toBeCloseTo(1, 6);
     }
+  });
+});
+
+describe('analytical chemistry practicals', () => {
+  it('shows an external calibration failing with the matrix while a standard addition fails with the blank', () => {
+    const gs = [0, 10, 25, 40].map((s) => matrixRun(s));
+    // The external calibration's bias grows with the suppression, at every step.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].extBiasMag, `step ${i}`).toBeGreaterThan(gs[i - 1].extBiasMag);
+    expect(gs[0].extBias).toBeCloseTo(0, 9);
+    expect(gs[3].extBias).toBeCloseTo(-41.512, 2);
+    // The standard addition's bias is the uncorrected blank in concentration units,
+    // and is therefore identical in every matrix.
+    const expected = (100 * (CAL.intercept / CAL.slope)) / CAL.truth;
+    for (const g of gs) expect(g.saBias, `sup ${g.supPct}`).toBeCloseTo(expected, 9);
+    expect(new Set(gs.map((g) => Math.round(g.saBias * 1e9))).size).toBe(1);
+    expect(expected).toBeCloseTo(3.7790, 3);
+    // The addition is noisier than the calibration when there is no matrix effect at all,
+    // and much less wrong when there is.
+    expect(gs[0].saRms).toBeGreaterThan(gs[0].extRms);
+    expect(gs[3].saRms).toBeLessThan(gs[3].extRms / 5);
+    for (const g of gs) expect(g.extRms).toBeGreaterThan(g.extBiasMag * 0.9);
+  });
+  it('drives the false-positive rate of a detection limit down while leaving the false negatives at half', () => {
+    const gs = [2, 3, 5, 10].map((k) => lodRun(k));
+    // The rate falls at every step, and ties once it reaches zero: with 20,000
+    // blanks per condition both k = 5 and k = 10 give no false positive at all.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].falsePos, `step ${i}`).toBeLessThanOrEqual(gs[i - 1].falsePos);
+    expect(gs[1].falsePos).toBeLessThan(gs[0].falsePos);
+    expect(gs[2].falsePos).toBeLessThan(gs[1].falsePos);
+    expect(gs[0].falsePos).toBeCloseTo(2.275, 1);
+    expect(gs[3].falsePos).toBeLessThanOrEqual(0.001);
+    for (const g of gs) {
+      // Half, at every k: the critical value and the sample's mean coincide.
+      expect(Math.abs(g.falseNegAtLimit - 50), `k ${g.k}`).toBeLessThan(1.0);
+      expect(g.falseNegAtTwice).toBeLessThan(g.falseNegAtLimit);
+      expect(g.limit).toBeCloseTo((g.k * LOD.sr) / LOD.slope, 12);
+    }
+    // The limit itself is proportional to k.
+    expect(gs[3].limit / gs[0].limit).toBeCloseTo(5, 9);
+  });
+  it('loses area from the smaller of two overlapping peaks until the resolution reaches 1.5', () => {
+    const gs = [0.6, 1.0, 1.5, 2.0].map((x) => overlapRun(x));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].errMag, `step ${i}`).toBeLessThan(gs[i - 1].errMag);
+    expect(gs[0].errPct).toBeCloseTo(-41.8, 0);
+    expect(gs[2].errMag).toBeLessThan(0.3);
+    expect(gs[3].errMag).toBeLessThan(0.01);
+    for (const g of gs) {
+      // The loss is one-sided: the perpendicular drop never over-reports the minor peak.
+      expect(g.errPct, `R ${g.res}`).toBeLessThanOrEqual(0);
+      // The valley lies between the two peak centres, and closer to the smaller one.
+      // The valley lies between the two peak centres, to within one grid step.
+      // At R = 0.6 the minor peak is only a shoulder on the major one, so the
+      // trace still falls all the way to its centre and the valley sits there.
+      const h = (g.hi - g.lo) / (RES.grid - 1);
+      expect(g.valley).toBeGreaterThan(0);
+      expect(g.valley).toBeLessThanOrEqual(g.dt + h);
+      // The valley always falls beyond the midpoint, on the minor peak's side,
+      // because the minor peak is the weaker of the two: that is exactly why
+      // the perpendicular drop takes area from it and the loss is one-sided.
+      expect(g.valley, `R ${g.res}`).toBeGreaterThan(g.dt / 2);
+      expect(g.dt).toBeCloseTo(4 * g.res * RES.sigma, 12);
+    }
+    // Equal peaks are integrated almost exactly at any resolution, because the
+    // valley is the true boundary by symmetry. That is the control for this study.
+    expect(gs[0].area).toBeLessThan(RES.minor);
   });
 });

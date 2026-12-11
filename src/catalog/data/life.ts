@@ -183,6 +183,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     tags: ['entropy'],
   }),
   chem('analytical-chemistry', 'Analytical Chemistry', {
+    subjectId: 'anch',
     lv: 'UA',
     sum: 'Measuring chemistry: statistics of measurement, titrations, spectroscopy, chromatography and electroanalysis.',
     units: ['Measurement and Error', 'Equilibrium Methods and Titration', 'Spectroscopic Methods', 'Chromatography', 'Mass Spectrometry', 'Electroanalytical Methods'],
