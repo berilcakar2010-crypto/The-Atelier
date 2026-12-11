@@ -123,6 +123,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     rel: 'related:ap-biology, related:pharmacology, related:ecology',
   }),
   org('evolutionary-biology', 'Evolutionary Biology', {
+    subjectId: 'evo',
     lv: 'UA',
     sum: 'Mechanisms of evolution, phylogenetics, speciation and the history of life.',
     units: ['Natural Selection', 'Genetic Drift and Gene Flow', 'Adaptation', 'Speciation', 'Phylogenetics', 'History of Life', 'Human Evolution'],

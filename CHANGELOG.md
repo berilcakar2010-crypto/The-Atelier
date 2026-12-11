@@ -2,6 +2,27 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m62 — 2026-12-11 (Evolutionary Biology at the full standard)
+
+### Added
+- **Evolutionary Biology** is now a built-in course, with 7 units and 14 topics; the catalog gives units only, so each unit has two:
+  - variation, heritability and the breeder's equation, and fitness, selection coefficients and the rate of change;
+  - Hardy–Weinberg as a null model, and drift, effective population size and gene flow;
+  - demonstrating adaptation and the comparative method, and trade-offs, constraint and sexual selection;
+  - reproductive isolation and modes of speciation, and hybrid zones, reinforcement and rates;
+  - characters, parsimony and counting trees, and molecular clocks and corrected distances;
+  - fossils, dating and an incomplete record, and mass extinctions and diversification rates;
+  - the hominin record and brain size, and genomes, admixture and recent selection.
+  - Every topic has a study note, a two-step guided activity, six questions (three numeric, then concept, transfer and interpretation) and a lab game.
+  - The human-genomics topic says in its own text that its statements are about populations over thousands of years, not about any untested individual, and that nothing there is advice for any individual.
+  - The source is OpenStax *Biology 2e* (the preface states CC BY-NC-SA 4.0), cited by numbered section. It is a general introductory text, so ten of the fourteen topics say in their references that their subject is not named in a section title; the report explains what that citation does and does not claim.
+- **14 lab games**: predict the response, tune the advantage, count the carriers, drift the heterozygosity away, spread a trait by chance alone, measure the mating gradient, stack the barriers, read selection off a transect, score the conflict, correct for the hidden hits, date the sample, rebuild a clade, scale the brain and time a sweep.
+- **Three hands-on experiments**:
+  - six hundred Wright–Fisher replicates at effective sizes of 10 to 100, against the (1 − 1/2Ne)^t decay of heterozygosity;
+  - two thousand new beneficial alleles started from a single copy at advantages of 0 to 0.1, against Kimura's diffusion result;
+  - a 121-deme transect iterated to equilibrium at selection coefficients of 0.002 to 0.05, measuring how cline width falls as roughly the inverse square root of selection.
+- **Verified independently.** The checker recomputes all 70 numeric answers, 71 prose statements, the 59 lab-game list items (by classification or stated data), every slider and every experiment model; 285 of 285 checks agree (`docs/verification/evolutionary_biology_check.py`; report `docs/verification/evolutionary-biology.md`). It corrected two overclaims in the practicals: the cline's ratio to σ/√s drifts from 1.78 to 2.01 with a fitted exponent of −0.46 rather than being constant at −0.50, and the drift study needed 600 rather than 200 replicates for its smallest population to say anything at all.
+
 ## 2.0.0-m61 — 2026-12-05 (Human Physiology at the full standard)
 
 ### Added

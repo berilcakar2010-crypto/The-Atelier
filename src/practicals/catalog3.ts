@@ -58,6 +58,7 @@ import { ElisaCurve, RepertoireSampling, VaccineTrial } from './experiments/imm'
 import { PhaseSwap, ParticleAveraging, HomologyAccuracy } from './experiments/strb';
 import { ToggleBistability, BurstNoise, FluxControl } from './experiments/synb';
 import { StrengthDuration, ClearancePrecision, ShuntCascade } from './experiments/hphy';
+import { DriftDecay, BeneficialFixation, ClineTransect } from './experiments/evo';
 import { FluctuationTest, OneStepGrowth, PlateCounts } from './experiments/micro';
 import { GeneDriveSpread, LinkagePower, TruncationSelection } from './experiments/ggen';
 import { QpcrCurve, ShotgunCoverage, TelegraphBursting } from './experiments/molb';
@@ -2713,5 +2714,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the model.', 'Find the arterial oxygen at this shunt.', 'Read the alveolar\u2013arterial gradient.', 'Repeat at other shunt fractions and plot.'],
     assumptions: ['A single shunt compartment replaces the continuous spread of ventilation\u2013perfusion ratios a real lung has, so the gradient at zero shunt comes out as zero where a healthy lung shows 5 to 10 mmHg.', 'Cardiac output and oxygen consumption are held fixed, where a falling arterial oxygen would in fact raise output.'],
     component: ShuntCascade,
+  }),
+  /* ---------------- Biology: Evolutionary Biology ---------------- */
+  P({
+    id: 'drift-heterozygosity-decay',
+    title: 'What Drift Costs a Small Population',
+    discipline: 'Biology',
+    emblem: 'leaf',
+    summary: 'Run six hundred Wright–Fisher replicates at four effective sizes and watch heterozygosity decay at the rate 1/(2Ne) per generation predicts.',
+    researchQuestion: 'How fast does a population lose its variation when nothing but sampling is acting?',
+    hypothesisPrompt: 'e.g. “Heterozygosity should fall geometrically, by a factor 1 − 1/(2Ne) each generation, so the smallest population loses it fastest.”',
+    independent: 'The effective population size (10, 25, 50 and 100).',
+    dependent: 'Mean heterozygosity remaining after 100 generations, and the proportion of replicates that have fixed or lost the allele.',
+    controlled: 'Six hundred independent replicates per size, 100 generations, a starting frequency of 0.5, all 2Ne gene copies redrawn each generation, and a fixed seed.',
+    procedure: ['Choose the method.', 'Record the heterozygosity left.', 'Compare it with the closed-form prediction.', 'Repeat at other sizes and plot.'],
+    assumptions: ['The model has no mutation, so heterozygosity decays to zero where a real population reaches a mutation–drift balance.', 'Effective size equals census size here, which no real population achieves.'],
+    component: DriftDecay,
+  }),
+  P({
+    id: 'beneficial-fixation-rate',
+    title: 'How Often a Good Allele Survives',
+    discipline: 'Biology',
+    emblem: 'leaf',
+    summary: 'Start two thousand new beneficial alleles from a single copy each and count how few of them ever reach fixation, against the diffusion prediction.',
+    researchQuestion: 'What fraction of beneficial mutations does a population actually get to use?',
+    hypothesisPrompt: 'e.g. “A new copy is at a frequency of 1/2N, so drift should remove most of them even when selection favours them, giving a fixation probability of order 2s.”',
+    independent: 'The selective advantage (0, 0.01, 0.05 and 0.1).',
+    dependent: 'The proportion of replicates reaching fixation, and the time taken when they did.',
+    controlled: 'Two thousand replicates per advantage, 100 diploids, one starting copy, genic selection followed by multinomial resampling of all 200 gene copies, and a fixed seed.',
+    procedure: ['Choose the method.', 'Record the fixation rate.', 'Check the count against the rate.', 'Repeat at other advantages and plot.'],
+    assumptions: ['Population size is constant and small, so the estimates carry a sampling error of a few tenths of a percentage point.', 'Only one locus segregates, so no interference between simultaneous sweeps is modelled.'],
+    component: BeneficialFixation,
+  }),
+  P({
+    id: 'cline-width-transect',
+    title: 'A Cline Finds Its Own Width',
+    discipline: 'Biology',
+    emblem: 'leaf',
+    summary: 'Iterate a stepping-stone transect to equilibrium under opposing selection and measure how the cline width falls as roughly the inverse square root of the selection coefficient.',
+    researchQuestion: 'What does the width of a hybrid zone measure?',
+    hypothesisPrompt: 'e.g. “Width should go as σ/√s, so quadrupling selection halves the cline rather than quartering it.”',
+    independent: 'The selection coefficient against the locally disfavoured allele (0.002, 0.008, 0.02 and 0.05).',
+    dependent: 'The steepest slope of the settled profile, and the width taken as its reciprocal.',
+    controlled: 'A hundred and twenty-one demes at 1 km spacing, half of each deme exchanged with its neighbours per generation, ends held at fixed frequencies, and 8000 generations of iteration.',
+    procedure: ['Choose the method.', 'Measure the width.', 'Read the dispersal distance.', 'Repeat at other selection coefficients and plot.'],
+    assumptions: ['Selection here is directional on either side rather than against hybrids, so the measured width tracks σ/√s with a constant of its own rather than matching it exactly — the inverse square root is the result, not the absolute number.', 'The model is deterministic, with no drift within demes.'],
+    component: ClineTransect,
   }),
 ];

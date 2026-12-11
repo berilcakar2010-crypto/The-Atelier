@@ -24,6 +24,7 @@ import { elisaRun, repertoireRun, trialRun, RP, VT } from '../practicals/experim
 import { phaseRun, averageRun, modelRun, AV, HM } from '../practicals/experiments/strb';
 import { toggleScan, burstPopulation, controlRun, BU, FC } from '../practicals/experiments/synb';
 import { thresholdRun, clearanceRun, shuntRun, content, sat, CL, OX } from '../practicals/experiments/hphy';
+import { driftDecayRun, fixRun, fixTheory, clineRun, DR, FX, CZ } from '../practicals/experiments/evo';
 import { burstRun, qpcrRun, shotgunRun } from '../practicals/experiments/molb';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
@@ -1657,5 +1658,51 @@ describe('human physiology practicals', () => {
     }
     // The curve the practical draws is the same Hill relation the course uses.
     expect(100 * sat(OX.p50)).toBeCloseTo(50, 9);
+  });
+});
+
+describe('evolutionary biology practicals', () => {
+  it('loses heterozygosity at the rate the effective size predicts', () => {
+    const gs = [10, 25, 50, 100].map((ne) => driftDecayRun(ne));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].hetPct, `step ${i}`).toBeGreaterThan(gs[i - 1].hetPct);
+    // Each simulated decay sits within three percentage points of (1 - 1/2Ne)^t.
+    for (const g of gs) expect(Math.abs(g.hetPct - g.theoryPct), `Ne ${g.ne}`).toBeLessThan(3);
+    // Fixation and loss run the other way: the smallest population has almost nothing left segregating.
+    expect(gs[0].fixedPct).toBeGreaterThan(95);
+    expect(gs[3].fixedPct).toBeLessThan(25);
+    expect(gs[0].path.length).toBe(DR.gens + 1);
+  });
+  it('fixes a new beneficial allele about as often as the diffusion says', () => {
+    const gs = [0, 0.01, 0.05, 0.1].map((s) => fixRun(s));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].pFixPct, `step ${i}`).toBeGreaterThan(gs[i - 1].pFixPct);
+    for (const g of gs) {
+      expect(Math.abs(g.pFixPct - g.theoryPct), `s ${g.s}`).toBeLessThan(1);
+      expect(g.fixedCount, `s ${g.s}`).toBe(Math.round((g.pFixPct / 100) * FX.reps));
+    }
+    // A neutral allele fixes with probability 1/2N, and stronger selection fixes faster when it fixes.
+    expect(fixTheory(0)).toBeCloseTo(1 / (2 * FX.n), 12);
+    expect(gs[3].meanGens).toBeLessThan(gs[1].meanGens);
+    // For 4Ns well above one the probability approaches the familiar 2s.
+    expect(gs[3].theoryPct / 100 / (2 * 0.1)).toBeGreaterThan(0.85);
+  });
+  it('settles a cline whose width falls as roughly the inverse square root of selection', () => {
+    const ss = [0.002, 0.008, 0.02, 0.05];
+    const gs = ss.map((s) => clineRun(s));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].width, `step ${i}`).toBeLessThan(gs[i - 1].width);
+    // The fitted exponent is near one half rather than one: selection must change fourfold to halve the cline.
+    const expo = Math.log(gs[0].width / gs[3].width) / Math.log(ss[3] / ss[0]);
+    expect(expo).toBeGreaterThan(0.42);
+    expect(expo).toBeLessThan(0.5);
+    // The measured width tracks sigma/sqrt(s) up to a constant of between 1.7 and 2.1.
+    for (const g of gs) {
+      expect(g.ratio, `s ${g.s}`).toBeGreaterThan(1.7);
+      expect(g.ratio, `s ${g.s}`).toBeLessThan(2.1);
+      expect(g.sigma).toBeCloseTo(Math.sqrt(CZ.m), 12);
+    }
+    // The profile is a monotone decline pinned at both ends.
+    const p = gs[2].profile;
+    expect(p[0]).toBe(1);
+    expect(p[p.length - 1]).toBe(0);
+    for (let i = 1; i < p.length; i++) expect(p[i], `deme ${i}`).toBeLessThanOrEqual(p[i - 1]);
   });
 });
