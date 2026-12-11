@@ -130,6 +130,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     rel: 'counterpart:ap-biology, prerequisite:genetics-genomics, related:philosophy-of-biology',
   }),
   org('ecology', 'Ecology', {
+    subjectId: 'eco',
     lv: 'UA',
     sum: 'Organisms and their environments: populations, communities, ecosystems and global change.',
     units: ['Organisms and Environment', 'Population Ecology', 'Species Interactions', 'Community Ecology', 'Ecosystems and Energy Flow', 'Biogeochemical Cycles', 'Conservation and Global Change'],

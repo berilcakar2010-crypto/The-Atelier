@@ -25,6 +25,7 @@ import { phaseRun, averageRun, modelRun, AV, HM } from '../practicals/experiment
 import { toggleScan, burstPopulation, controlRun, BU, FC } from '../practicals/experiments/synb';
 import { thresholdRun, clearanceRun, shuntRun, content, sat, CL, OX } from '../practicals/experiments/hphy';
 import { driftDecayRun, fixRun, fixTheory, clineRun, DR, FX, CZ } from '../practicals/experiments/evo';
+import { markRecapture, cycleRun, speciesArea, MR, PP, SA } from '../practicals/experiments/eco';
 import { burstRun, qpcrRun, shotgunRun } from '../practicals/experiments/molb';
 import { PRACTICALS_3 } from '../practicals/catalog3';
 import type { RunCtx, Step, StepResult } from '../practicals/kit';
@@ -1704,5 +1705,53 @@ describe('evolutionary biology practicals', () => {
     expect(p[0]).toBe(1);
     expect(p[p.length - 1]).toBe(0);
     for (let i = 1; i < p.length; i++) expect(p[i], `deme ${i}`).toBeLessThanOrEqual(p[i - 1]);
+  });
+});
+
+describe('ecology practicals', () => {
+  it('sharpens a mark-recapture estimate as the expected recaptures rise', () => {
+    const gs = [10, 25, 50, 100].map((m) => markRecapture(m));
+    // The median absolute error falls monotonically with the number marked.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].medErrPct, `step ${i}`).toBeLessThan(gs[i - 1].medErrPct);
+    // The expected number of recaptured marks is the design quantity that drives it.
+    for (const g of gs) expect(g.expectedK).toBeCloseTo((g.marked * MR.recap) / MR.pop, 12);
+    // At one expected recapture the Chapman estimator is badly biased low, and the bias vanishes by ten.
+    expect(gs[0].biasPct).toBeLessThan(-20);
+    expect(Math.abs(gs[3].biasPct)).toBeLessThan(2);
+    // The plain Lincoln-Petersen estimator fails outright in a third of the smallest studies and never in the largest.
+    expect(gs[0].zeroPct).toBeGreaterThan(30);
+    expect(gs[3].zeroPct).toBe(0);
+    // The coefficient of variation is NOT monotone here, which is why it is not the headline.
+    expect(gs[1].cv).toBeGreaterThan(gs[0].cv);
+  });
+  it('times a predator-prey cycle to the small-oscillation prediction', () => {
+    const gs = [0.25, 0.5, 1, 2].map((r) => cycleRun(r));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].period, `step ${i}`).toBeLessThan(gs[i - 1].period);
+    for (const g of gs) {
+      expect(g.theory).toBeCloseTo((2 * Math.PI) / Math.sqrt(g.rate * PP.m), 12);
+      // A five per cent displacement keeps the measured period within a tenth of a per cent of the linear theory.
+      expect(Math.abs(g.ratio - 1), `rate ${g.rate}`).toBeLessThan(0.001);
+      expect(g.cycles, `rate ${g.rate}`).toBeGreaterThan(18);
+      expect(g.nStar).toBeCloseTo(PP.m / (PP.c * PP.a), 12);
+      expect(g.pStar).toBeCloseTo(g.rate / PP.a, 12);
+    }
+    // Quadrupling the prey growth rate halves the period, because it enters under a square root.
+    expect(gs[0].period / gs[2].period).toBeCloseTo(2, 2);
+  });
+  it('raises the species-area exponent as the species clump more tightly', () => {
+    const gs = [0.02, 0.05, 0.15, 0.4].map((sp) => speciesArea(sp));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].z, `step ${i}`).toBeLessThan(gs[i - 1].z);
+    // A nearly uniform landscape gives almost no area effect, and a tightly clumped one gives a very steep curve.
+    expect(gs[3].z).toBeLessThan(0.05);
+    expect(gs[0].z).toBeGreaterThan(0.7);
+    // Only the intermediate spreads land in the range usually reported from field surveys.
+    expect(gs[1].z).toBeGreaterThan(0.15);
+    expect(gs[1].z).toBeLessThan(0.7);
+    for (const g of gs) {
+      expect(g.counts).toHaveLength(SA.areas.length);
+      expect(g.total).toBe(SA.species);
+      // Richness never falls as the sampled area grows.
+      for (let i = 1; i < g.counts.length; i++) expect(g.counts[i].s, `area ${i}`).toBeGreaterThanOrEqual(g.counts[i - 1].s);
+    }
   });
 });

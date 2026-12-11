@@ -2,6 +2,17 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m63 — 2026-12-11 (Ecology at the full standard)
+
+Adds the Ecology course (`eco`, content pack 70): 14 topics in seven units, at the full standard.
+
+- **Notes.** `src/data/seed/notes/ecoA.ts`, `ecoB.ts`, `ecoC.ts` and `ecoAll.ts`, with references in `ecoRefs.ts`. Every topic has a note, two numeric guided checks and six questions (three numeric, then concept, transfer and interpretation). Units: Organisms and Environment; Population Ecology; Species Interactions; Community Ecology; Ecosystems and Energy Flow; Biogeochemical Cycles; Conservation and Global Change.
+- **Lab games.** 14 games in `src/bench/specs/eco1.ts` and `eco2.ts`, one per topic, each a slider round plus a sort, match or order round.
+- **Experiments.** Three in `src/practicals/experiments/eco.tsx`: `mark-recapture-precision` (2000 studies of a population of 500 at four numbers marked), `predator-prey-cycle-period` (RK4 on Lotka–Volterra, period measured from equilibrium crossings) and `species-area-aggregation` (nested quadrats on a clumped landscape, exponent fitted by least squares).
+- **Source.** OpenStax *Biology 2e* (CC BY-NC-SA 4.0), chapters 44–47, cited by numbered section. Nine topics carry a note saying the subject is not named in a section title.
+- **Verification.** `docs/verification/ecology_check.py` (328/328), with `dump_eco_notes.ts` and the report in `docs/verification/ecology.md`.
+- **Fixed.** The mark–recapture practical now reports the median absolute percentage error rather than the coefficient of variation, which is not monotone across its conditions because the Chapman estimator is biased low at one expected recapture. One lab-game slider target was corrected from 22.1783 to 22.168744.
+
 ## 2.0.0-m62 — 2026-12-11 (Evolutionary Biology at the full standard)
 
 ### Added

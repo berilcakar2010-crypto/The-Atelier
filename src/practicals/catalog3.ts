@@ -59,6 +59,7 @@ import { PhaseSwap, ParticleAveraging, HomologyAccuracy } from './experiments/st
 import { ToggleBistability, BurstNoise, FluxControl } from './experiments/synb';
 import { StrengthDuration, ClearancePrecision, ShuntCascade } from './experiments/hphy';
 import { DriftDecay, BeneficialFixation, ClineTransect } from './experiments/evo';
+import { MarkRecapture, PredatorPreyPeriod, SpeciesAreaFit } from './experiments/eco';
 import { FluctuationTest, OneStepGrowth, PlateCounts } from './experiments/micro';
 import { GeneDriveSpread, LinkagePower, TruncationSelection } from './experiments/ggen';
 import { QpcrCurve, ShotgunCoverage, TelegraphBursting } from './experiments/molb';
@@ -2760,5 +2761,51 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Measure the width.', 'Read the dispersal distance.', 'Repeat at other selection coefficients and plot.'],
     assumptions: ['Selection here is directional on either side rather than against hybrids, so the measured width tracks σ/√s with a constant of its own rather than matching it exactly — the inverse square root is the result, not the absolute number.', 'The model is deterministic, with no drift within demes.'],
     component: ClineTransect,
+  }),
+  /* ---------------- Biology: Ecology ---------------- */
+  P({
+    id: 'mark-recapture-precision',
+    title: 'How Many Animals a Count Needs',
+    discipline: 'Biology',
+    emblem: 'leaf',
+    summary: 'Run two thousand mark-recapture studies on a population of five hundred and watch the typical error of the estimate fall as the expected number of recaptured marks rises.',
+    researchQuestion: 'How many animals must be marked before a mark-recapture estimate means anything?',
+    hypothesisPrompt: 'e.g. \u201cPrecision should follow the expected number of recaptured marks rather than the fraction marked, so it should improve roughly as the inverse square root of that number.\u201d',
+    independent: 'The number of animals marked (10, 25, 50 and 100 of 500).',
+    dependent: 'The median absolute error of the Chapman estimate, with its bias, its coefficient of variation and the share of studies that recapture no mark at all.',
+    controlled: 'Two thousand studies per condition, a true population of 500, fifty animals recaptured without replacement, and a fixed seed.',
+    procedure: ['Choose the method.', 'Record the typical error.', 'Work out the expected recaptures.', 'Repeat at other numbers marked and plot.'],
+    assumptions: ['The headline is the median absolute error, not the coefficient of variation: at one expected recapture the Chapman estimator is biased about 29 % low, which compresses its spread, so the coefficient of variation is not monotone across these conditions (45.4, 57.2, 46.9 and 29.3 %) while the median error is (44.1, 33.9, 25.9 and 14.4 %).', 'The population is closed, every animal is equally catchable, and marks are never lost, so these errors are a floor rather than a field expectation.'],
+    component: MarkRecapture,
+  }),
+  P({
+    id: 'predator-prey-cycle-period',
+    title: 'The Clock Inside a Predator-Prey Cycle',
+    discipline: 'Biology',
+    emblem: 'leaf',
+    summary: 'Displace a Lotka-Volterra equilibrium by five percent, integrate it for six hundred time units and measure the cycle period against the small-oscillation prediction.',
+    researchQuestion: 'What sets how long a predator-prey cycle takes to come round again?',
+    hypothesisPrompt: 'e.g. \u201cNear the equilibrium the period should be 2\u03c0 over the square root of the prey growth rate times the predator death rate, so raising prey growth should shorten the cycle.\u201d',
+    independent: 'The prey intrinsic growth rate (0.25, 0.5, 1 and 2 per unit time).',
+    dependent: 'The mean interval between successive upward crossings of the prey equilibrium.',
+    controlled: 'A fixed attack rate, conversion efficiency and predator death rate, a 5 % displacement of the prey equilibrium, and RK4 integration at a step of 0.002.',
+    procedure: ['Choose the method.', 'Measure the period.', 'Read the predicted period.', 'Repeat at other growth rates and plot.'],
+    assumptions: ['The displacement is small, so the measured periods sit within 0.04 % of the linear prediction (28.104 against 28.099, and so on); a large displacement would lengthen them.', 'The model has no prey self-limitation, so the orbits are neutrally stable and the period does not drift over the run.'],
+    component: PredatorPreyPeriod,
+  }),
+  P({
+    id: 'species-area-aggregation',
+    title: 'Why a Species-Area Curve Bends',
+    discipline: 'Biology',
+    emblem: 'leaf',
+    summary: 'Scatter sixty species across a square at a chosen degree of clumping, sample nested areas and fit the exponent of the species-area relationship.',
+    researchQuestion: 'What does the exponent of a species-area curve measure?',
+    hypothesisPrompt: 'e.g. \u201cThe exponent should rise with clumping, because a tightly clustered species is missed by a small plot however common it is overall.\u201d',
+    independent: 'The spatial spread of each species around its own centre (0.02, 0.05, 0.15 and 0.4 of the square\u2019s side).',
+    dependent: 'The slope of log species richness against log area, fitted by least squares over seven nested areas.',
+    controlled: 'Sixty species, two hundred individuals each, seven nested areas from 1 % to 100 % of the square, and a fixed seed.',
+    procedure: ['Choose the method.', 'Fit the exponent.', 'Read the richness at the smallest area.', 'Repeat at other spreads and plot.'],
+    assumptions: ['The fitted exponents run 0.807, 0.562, 0.170 and 0.014, so only the intermediate spreads reproduce the 0.15 to 0.35 range usually reported from field data; the extremes are included to show what drives the exponent, not to match any survey.', 'Every species has the same abundance, so the curve reflects aggregation alone and not the abundance distribution that also shapes real curves.'],
+    component: SpeciesAreaFit,
   }),
 ];
