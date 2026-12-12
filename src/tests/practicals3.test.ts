@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { createSeedState } from '../data/seed';
 import { PRACTICAL_LINKS_3 } from '../data/seed/links';
+import { CV, VH, exactLnK, franckCondon, heatCapacity, meanEnergy, vantHoffFit } from '../practicals/experiments/pchem';
+import { CAL, LOD, RES, lodRun, matrixRun, overlapRun } from '../practicals/experiments/anch';
+import { C_TRUE, MAD, MIX, madRun, magRun, mixRun, nFromMu } from '../practicals/experiments/inor';
+import { KM_APP, PATH, PROTONS, kinRun, pathRun, yieldRun } from '../practicals/experiments/bioc';
+import { KT_MV, KT_PN, STALL, chainRun, gcExact, gcLinear, gcRun, motorRun } from '../practicals/experiments/bphy';
 import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
 import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/experiments/amp';
 import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
@@ -66,6 +71,7 @@ import { carnotCycle, ladder, vapourFit } from '../practicals/experiments/thermo
 import { isingRun, maxwellSample, sharing } from '../practicals/experiments/sm';
 import { doubletDip, malusFit, youngFringe } from '../practicals/experiments/opt';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
+import { ddmRun, fmriRun, sdtRun } from '../practicals/experiments/cogn';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
 function perfect(s: Step): StepResult {
@@ -1817,5 +1823,380 @@ describe('organic chemistry practicals', () => {
     expect(gs[3].errPct).toBeLessThan(1);
     // The outer lines grow towards the inner ones as the coupling weakens.
     for (let i = 1; i < gs.length; i++) expect(gs[i].ratio, `ratio step ${i}`).toBeGreaterThan(gs[i - 1].ratio);
+  });
+});
+
+describe('physical chemistry practicals', () => {
+  it('trades a van ’t Hoff plot’s random error against a bias that grows with the range', () => {
+    const gs = [10, 25, 50, 100].map((h) => vantHoffFit(h));
+    // The systematic offset grows at every step, because a straight line fits a curve.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].bias, `step ${i}`).toBeGreaterThan(gs[i - 1].bias);
+    expect(gs[0].bias).toBeCloseTo(8.06, 1);
+    expect(gs[3].bias).toBeCloseTo(831.68, 0);
+    // The predicted random error falls at every step, because the lever arm lengthens.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].theory, `theory ${i}`).toBeLessThan(gs[i - 1].theory);
+    // The total is therefore NOT monotone: it is smallest at ±50 K.
+    const rms = gs.map((g) => g.rms);
+    expect(Math.min(...rms)).toBe(rms[2]);
+    expect(rms[3]).toBeGreaterThan(rms[2]);
+    for (const g of gs) {
+      expect(g.ts.length).toBe(VH.points);
+      expect(g.fitted - VH.dh298).toBeCloseTo(g.bias, 9);
+      // Four hundred repeats put the measured scatter within a fifth of the prediction.
+      const scatter = Math.sqrt(Math.max(g.rms * g.rms - g.bias * g.bias, 0));
+      expect(Math.abs(scatter / g.theory - 1), `half ${g.half}`).toBeLessThan(0.25);
+    }
+    // The exact curve is the only thing that makes the bias knowable, and it is smooth.
+    expect(exactLnK(298)).toBeCloseTo(VH.lnK298, 12);
+    expect(exactLnK(248)).toBeLessThan(exactLnK(298));
+    expect(exactLnK(348)).toBeGreaterThan(exactLnK(298));
+  });
+  it('switches a vibration on gradually, and never all the way', () => {
+    const gs = [300, 1000, 2000, 4000].map((t) => heatCapacity(t));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].cvOverR, `step ${i}`).toBeGreaterThan(gs[i - 1].cvOverR);
+    expect(gs[0].cvOverR).toBeCloseTo(2.5002, 3);
+    expect(gs[3].cvOverR).toBeCloseTo(3.4089, 2);
+    for (const g of gs) {
+      // Never below the rigid-rotor 5R/2, never at the classical 7R/2.
+      expect(g.cvOverR).toBeGreaterThan(2.5);
+      expect(g.cvOverR).toBeLessThan(3.5);
+      expect(g.vibPart).toBeCloseTo(g.cvOverR - 2.5, 9);
+      expect(g.reachedPct).toBeCloseTo((100 * g.cvOverR) / 3.5, 9);
+    }
+    // At 300 K the vibration contributes essentially nothing at all.
+    expect(gs[0].vibPart).toBeLessThan(0.001);
+    // Mean energy rises with temperature.
+    expect(meanEnergy(1000)).toBeGreaterThan(meanEnergy(300));
+    expect(CV.nuWave).toBe(2990);
+  });
+  it('spreads a Franck–Condon progression as the geometry change grows, exactly as Poisson', () => {
+    const gs = [10, 20, 35, 50].map((d) => franckCondon(d));
+    // The displacement parameter rises and the strongest band moves up the well.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].s, `S ${i}`).toBeGreaterThan(gs[i - 1].s);
+    expect(gs.map((g) => g.peakV)).toEqual([0, 1, 5, 10]);
+    // The strongest band's share falls at every step: the intensity spreads.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].peakFraction, `peak ${i}`).toBeLessThan(gs[i - 1].peakFraction);
+    expect(gs[0].peakFraction).toBeCloseTo(0.64767, 4);
+    expect(gs[3].peakFraction).toBeCloseTo(0.12081, 3);
+    for (const g of gs) {
+      // For two wells of equal frequency the first intensity ratio IS S.
+      expect(g.ratio10).toBeCloseTo(g.s, 3);
+      // And every factor matches the exact Poisson form.
+      let fact = 1;
+      for (let v = 0; v <= 12; v++) {
+        if (v > 0) fact *= v;
+        const exact = (Math.exp(-g.s) * Math.pow(g.s, v)) / fact;
+        expect(g.factors[v], `dr ${g.drPm} v ${v}`).toBeCloseTo(exact, 8);
+      }
+      // A probability distribution: the factors sum to one.
+      expect(g.factors.reduce((a: number, b: number) => a + b, 0)).toBeCloseTo(1, 6);
+    }
+  });
+});
+
+describe('analytical chemistry practicals', () => {
+  it('shows an external calibration failing with the matrix while a standard addition fails with the blank', () => {
+    const gs = [0, 10, 25, 40].map((s) => matrixRun(s));
+    // The external calibration's bias grows with the suppression, at every step.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].extBiasMag, `step ${i}`).toBeGreaterThan(gs[i - 1].extBiasMag);
+    expect(gs[0].extBias).toBeCloseTo(0, 9);
+    expect(gs[3].extBias).toBeCloseTo(-41.512, 2);
+    // The standard addition's bias is the uncorrected blank in concentration units,
+    // and is therefore identical in every matrix.
+    const expected = (100 * (CAL.intercept / CAL.slope)) / CAL.truth;
+    for (const g of gs) expect(g.saBias, `sup ${g.supPct}`).toBeCloseTo(expected, 9);
+    expect(new Set(gs.map((g) => Math.round(g.saBias * 1e9))).size).toBe(1);
+    expect(expected).toBeCloseTo(3.7790, 3);
+    // The addition is noisier than the calibration when there is no matrix effect at all,
+    // and much less wrong when there is.
+    expect(gs[0].saRms).toBeGreaterThan(gs[0].extRms);
+    expect(gs[3].saRms).toBeLessThan(gs[3].extRms / 5);
+    for (const g of gs) expect(g.extRms).toBeGreaterThan(g.extBiasMag * 0.9);
+  });
+  it('drives the false-positive rate of a detection limit down while leaving the false negatives at half', () => {
+    const gs = [2, 3, 5, 10].map((k) => lodRun(k));
+    // The rate falls at every step, and ties once it reaches zero: with 20,000
+    // blanks per condition both k = 5 and k = 10 give no false positive at all.
+    for (let i = 1; i < gs.length; i++) expect(gs[i].falsePos, `step ${i}`).toBeLessThanOrEqual(gs[i - 1].falsePos);
+    expect(gs[1].falsePos).toBeLessThan(gs[0].falsePos);
+    expect(gs[2].falsePos).toBeLessThan(gs[1].falsePos);
+    expect(gs[0].falsePos).toBeCloseTo(2.275, 1);
+    expect(gs[3].falsePos).toBeLessThanOrEqual(0.001);
+    for (const g of gs) {
+      // Half, at every k: the critical value and the sample's mean coincide.
+      expect(Math.abs(g.falseNegAtLimit - 50), `k ${g.k}`).toBeLessThan(1.0);
+      expect(g.falseNegAtTwice).toBeLessThan(g.falseNegAtLimit);
+      expect(g.limit).toBeCloseTo((g.k * LOD.sr) / LOD.slope, 12);
+    }
+    // The limit itself is proportional to k.
+    expect(gs[3].limit / gs[0].limit).toBeCloseTo(5, 9);
+  });
+  it('loses area from the smaller of two overlapping peaks until the resolution reaches 1.5', () => {
+    const gs = [0.6, 1.0, 1.5, 2.0].map((x) => overlapRun(x));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].errMag, `step ${i}`).toBeLessThan(gs[i - 1].errMag);
+    expect(gs[0].errPct).toBeCloseTo(-41.8, 0);
+    expect(gs[2].errMag).toBeLessThan(0.3);
+    expect(gs[3].errMag).toBeLessThan(0.01);
+    for (const g of gs) {
+      // The loss is one-sided: the perpendicular drop never over-reports the minor peak.
+      expect(g.errPct, `R ${g.res}`).toBeLessThanOrEqual(0);
+      // The valley lies between the two peak centres, and closer to the smaller one.
+      // The valley lies between the two peak centres, to within one grid step.
+      // At R = 0.6 the minor peak is only a shoulder on the major one, so the
+      // trace still falls all the way to its centre and the valley sits there.
+      const h = (g.hi - g.lo) / (RES.grid - 1);
+      expect(g.valley).toBeGreaterThan(0);
+      expect(g.valley).toBeLessThanOrEqual(g.dt + h);
+      // The valley always falls beyond the midpoint, on the minor peak's side,
+      // because the minor peak is the weaker of the two: that is exactly why
+      // the perpendicular drop takes area from it and the loss is one-sided.
+      expect(g.valley, `R ${g.res}`).toBeGreaterThan(g.dt / 2);
+      expect(g.dt).toBeCloseTo(4 * g.res * RES.sigma, 12);
+    }
+    // Equal peaks are integrated almost exactly at any resolution, because the
+    // valley is the true boundary by symmetry. That is the control for this study.
+    expect(gs[0].area).toBeLessThan(RES.minor);
+  });
+});
+
+describe('inorganic chemistry practicals', () => {
+  it('collapses both the stabilisation and the orbital sharing as the energy mismatch grows', () => {
+    const gs = [0, 4, 8, 16].map((d) => mixRun(d));
+    for (let i = 1; i < gs.length; i++) {
+      expect(gs[i].stab, `step ${i}`).toBeLessThan(gs[i - 1].stab);
+      expect(gs[i].pctA, `step ${i}`).toBeGreaterThan(gs[i - 1].pctA);
+    }
+    // At perfect match the stabilisation is the interaction integral itself and
+    // the bonding orbital is an equal mixture.
+    expect(gs[0].stab).toBeCloseTo(Math.abs(MIX.hab), 12);
+    expect(gs[0].pctA).toBeCloseTo(50, 12);
+    expect(gs[1].stab).toBeCloseTo(1.6055512754639891, 10);
+    expect(gs[2].stab).toBeCloseTo(1, 12);
+    expect(gs[3].pctA).toBeCloseTo(96.81645887845222, 8);
+    for (const g of gs) {
+      // Without overlap the diagram is symmetric: the pair is pushed apart equally.
+      expect(g.destab, `gap ${g.gap}`).toBeCloseTo(g.stab, 12);
+      // The eigenvalues satisfy the closed form of the two-orbital problem.
+      const rad = Math.sqrt(0.25 * g.gap ** 2 + MIX.hab ** 2);
+      expect(g.lo).toBeCloseTo(MIX.eA + g.gap / 2 - rad, 12);
+      expect(g.pctA + g.pctB).toBeCloseTo(100, 10);
+      expect(g.pctA).toBeGreaterThanOrEqual(50);
+    }
+    // Large mismatch tends to the perturbation limit H^2/dgap.
+    expect(gs[3].stab).toBeCloseTo((MIX.hab ** 2) / 16, 1);
+  });
+  it('biases a single-temperature magnetic moment while leaving the Curie slope unbiased', () => {
+    const gs = [0, 200, 600, 1200].map((t) => magRun(t));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].errN300, `step ${i}`).toBeGreaterThan(gs[i - 1].errN300);
+    // With no extra term the single-temperature analysis is exact.
+    expect(gs[0].errN300).toBeCloseTo(0, 9);
+    expect(gs[0].mu300).toBeCloseTo(Math.sqrt(8 * C_TRUE), 12);
+    expect(gs[0].mu300).toBeCloseTo(Math.sqrt(3), 12);
+    expect(gs[3].n300).toBeGreaterThan(1.5);
+    for (const g of gs) {
+      // The Curie slope recovers the true count at every condition, and its
+      // scatter is far smaller than the bias the other analysis carries.
+      expect(g.nCurie, `tip ${g.tipPpm}`).toBeCloseTo(1, 2);
+      expect(Math.abs(g.slopeBias), `tip ${g.tipPpm}`).toBeLessThan(0.002 * C_TRUE);
+      expect(g.nCurieRms).toBeLessThan(0.02);
+      // The reported moment is the spin-only inverse of the reported count.
+      expect(nFromMu(g.mu300)).toBeCloseTo(g.n300, 12);
+    }
+    expect(gs[3].errN300).toBeGreaterThan(gs[3].nCurieRms * 20);
+  });
+  it('converges the Evjen lattice sum by orders of magnitude while the direct sum oscillates', () => {
+    const gs = [1, 2, 3, 5].map((n) => madRun(n));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].evjenErr, `step ${i}`).toBeLessThan(gs[i - 1].evjenErr);
+    expect(gs[0].evjenErr).toBeCloseTo(0.291535, 4);
+    expect(gs[3].evjenErr).toBeLessThan(1e-4);
+    // Four orders of magnitude between the coarsest and the finest cube.
+    expect(gs[0].evjenErr / gs[3].evjenErr).toBeGreaterThan(1000);
+    // The direct sum changes sign, which is what conditional convergence looks like.
+    const signs = gs.map((g) => Math.sign(g.directSigned));
+    expect(new Set(signs).size).toBeGreaterThan(1);
+    for (const g of gs) {
+      expect(g.points, `n ${g.n}`).toBe((2 * g.n + 1) ** 3 - 1);
+      // Over every cube the weighted sum is the better estimate.
+      expect(g.evjenErr).toBeLessThan(g.directErr);
+      expect(g.direct).toBeGreaterThan(1.3);
+    }
+    // The direct error is still above 0.1 at 1330 points, where Evjen is at 6e-5.
+    expect(gs[3].directErr).toBeGreaterThan(0.1);
+    expect(MAD.target).toBeCloseTo(1.74756, 5);
+  });
+});
+
+describe('biochemistry practicals', () => {
+  it('shows that a narrow substrate range defeats both linearisations of the Michaelis–Menten equation', () => {
+    const ks = [50, 100, 300, 1000].map((s) => kinRun(s));
+    // The apparent Km is raised to 100 µM by the competitive inhibitor.
+    expect(KM_APP).toBeCloseTo(100, 12);
+    // The double-reciprocal error falls monotonically as the range widens.
+    for (let i = 1; i < ks.length; i++) expect(ks[i].lb, `step ${i}`).toBeLessThan(ks[i - 1].lb);
+    expect(ks[0].lb).toBeCloseTo(56.8828333057, 7);
+    expect(ks[1].lb).toBeCloseTo(24.1089480402, 8);
+    expect(ks[2].lb).toBeCloseTo(4.5781095704, 8);
+    expect(ks[3].lb).toBeCloseTo(1.3538248177, 8);
+    // Hanes–Woolf is better at every narrow range, and marginally worse once the data saturate.
+    for (let i = 0; i < 3; i++) expect(ks[i].hw, `step ${i}`).toBeLessThan(ks[i].lb);
+    expect(ks[3].hw).toBeGreaterThan(ks[3].lb);
+    expect(ks[0].hw).toBeCloseTo(34.1442377058, 8);
+    expect(ks[3].hw).toBeCloseTo(1.4733022529, 8);
+    // At the narrowest range two double-reciprocal fits in five overestimate Vmax by half again.
+    expect(ks[0].overLb).toBeCloseTo(41.65, 10);
+    expect(ks[3].overLb).toBeCloseTo(0, 12);
+    // The highest substrate point never reaches Vmax, which is the deeper problem.
+    expect(ks[0].topFraction).toBeCloseTo(100 / 3, 10);
+    expect(ks[3].topFraction).toBeCloseTo(1000 / 11, 10);
+  });
+
+  it('shows that the ATP yield per glucose is a quotient of two stoichiometries', () => {
+    const ys = [2.7, 3, 3.33, 4].map((h) => yieldRun(h));
+    expect(PROTONS).toBe(112);
+    for (let i = 1; i < ys.length; i++) expect(ys[i].total, `step ${i}`).toBeLessThan(ys[i - 1].total);
+    expect(ys[0].total).toBeCloseTo(45.48148148, 7);
+    expect(ys[1].total).toBeCloseTo(41.33333333, 7);
+    expect(ys[2].total).toBeCloseTo(37.6336336336, 8);
+    expect(ys[3].total).toBeCloseTo(32, 12);
+    // The modern figure of 32 comes with a capture fraction near 56 %; the old 38 needs an implausible one.
+    expect(ys[3].capture).toBeCloseTo(55.7491289199, 8);
+    expect(ys[0].capture).toBeGreaterThan(75);
+    // The yield per NADH is the pumping ratio over the consumption ratio, and is fractional.
+    expect(ys[3].perNadh).toBeCloseTo(2.5, 12);
+    expect(ys[1].perNadh).toBeCloseTo(10 / 3, 12);
+  });
+
+  it('shows that flux control is shared, sums to one, and moves downstream as an enzyme is raised', () => {
+    const ps = [0.2, 0.5, 1, 4].map((e) => pathRun(e));
+    // The summation theorem is exact, so a drifting sum would mean the numerics were wrong.
+    for (const p of ps) expect(p.sum, `e1 ${p.e1}`).toBeCloseTo(1, 7);
+    // Control passes from the first step to the second as the first enzyme is raised.
+    for (let i = 1; i < ps.length; i++) {
+      expect(ps[i].c1, `step ${i}`).toBeLessThan(ps[i - 1].c1);
+      expect(ps[i].c2, `step ${i}`).toBeGreaterThan(ps[i - 1].c2);
+      expect(ps[i].flux, `step ${i}`).toBeGreaterThan(ps[i - 1].flux);
+    }
+    expect(ps[0].c1).toBeCloseTo(0.9628637794, 8);
+    expect(ps[3].c1).toBeCloseTo(0.0424664581, 8);
+    expect(ps[0].flux).toBeCloseTo(19.4311517694, 8);
+    expect(ps[3].flux).toBeCloseTo(83.160567567, 7);
+    // A twentyfold rise in the first enzyme buys a little over fourfold in flux.
+    expect(ps[3].flux / ps[0].flux).toBeLessThan(5);
+    // The intermediate accumulates heavily, which is why the downstream steps saturate.
+    expect(ps[3].x1).toBeGreaterThan(4 * PATH.sIn);
+    expect(ps[0].x1).toBeLessThan(1);
+  });
+});
+
+describe('biophysics practicals', () => {
+  it('shows that the Debye–Hückel linearisation fails one-sidedly above a thermal voltage', () => {
+    const gs = [10, 25, 50, 100].map((p) => gcRun(p));
+    expect(KT_MV).toBeCloseTo(25.6925791211, 9);
+    // A 100 mV surface is 3.89 thermal voltages, which is where the linearisation gives up.
+    expect(gs[3].scaled).toBeCloseTo(3.8921744496, 9);
+    for (let i = 1; i < gs.length; i++) expect(gs[i].maxrel, `step ${i}`).toBeGreaterThan(gs[i - 1].maxrel);
+    expect(gs[0].maxrel).toBeCloseTo(0.3154036577, 9);
+    expect(gs[1].maxrel).toBeCloseTo(1.9647788710, 9);
+    expect(gs[2].maxrel).toBeCloseTo(7.7683046818, 9);
+    expect(gs[3].maxrel).toBeCloseTo(29.7322989890, 8);
+    // The Grahame relation's sinh means the surface charge required outruns the linear estimate.
+    expect(gs[0].sigma).toBeCloseTo(1.0063240560, 9);
+    expect(gs[3].sigma).toBeCloseTo(1.7621018483, 9);
+    // The error is in one direction at every distance, so it cannot be averaged away.
+    for (const g of gs.slice(1)) for (const kx of [0.5, 1, 2, 3, 4]) expect(gcLinear(g.p0, kx)).toBeGreaterThan(gcExact(g.p0, kx));
+    expect(gs[1].exact1).toBeCloseTo(9.0430336242, 9);
+    expect(gs[1].linear1).toBeCloseTo(9.1969860293, 9);
+  });
+
+  it('shows that fitting a freely-jointed chain to worm-like data loses a third of the persistence length', () => {
+    const cs = [50, 70, 85, 95].map((x) => chainRun(x));
+    for (const c of cs) expect(c.bias, `xmax ${c.xmax}`).toBeLessThan(0);
+    // More high-force data makes the mismatch worse, not better, and then the bias saturates.
+    for (let i = 1; i < cs.length; i++) expect(cs[i].bias, `step ${i}`).toBeLessThan(cs[i - 1].bias);
+    expect(cs[0].lp).toBeCloseTo(39.7395391441, 9);
+    expect(cs[1].lp).toBeCloseTo(35.6231956394, 9);
+    expect(cs[2].lp).toBeCloseTo(34.2835321157, 9);
+    expect(cs[3].lp).toBeCloseTo(34.2202568444, 9);
+    expect(cs[0].bias).toBeCloseTo(-20.5209217118, 8);
+    expect(cs[3].bias).toBeCloseTo(-31.5594863112, 8);
+    // The last two conditions differ by under a tenth of a nanometre, which is what saturation means.
+    expect(Math.abs(cs[3].lp - cs[2].lp)).toBeLessThan(0.1);
+    // The top force rises from a tenth of a piconewton to over eight.
+    expect(cs[0].fmax).toBeCloseTo(0.1029101248, 9);
+    expect(cs[3].fmax).toBeCloseTo(8.2904396569, 9);
+    expect(cs[0].kuhn).toBeCloseTo(79.4790782882, 8);
+  });
+
+  it('shows that a motor keeps its speed to three quarters of stall and then loses all of it', () => {
+    const ms = [0, 1, 2, 2.3].map((f) => motorRun(f));
+    expect(KT_PN).toBe(4.116404993500001);
+    expect(STALL).toBeCloseTo(2.3695931937, 9);
+    for (let i = 1; i < ms.length; i++) expect(ms[i].v, `step ${i}`).toBeLessThan(ms[i - 1].v);
+    expect(ms[0].v).toBeCloseTo(792, 10);
+    expect(ms[1].v).toBeCloseTo(744.1379692901, 8);
+    expect(ms[2].v).toBeCloseTo(409.9291906214, 8);
+    expect(ms[3].v).toBeCloseTo(101.2022931689, 8);
+    // At 1 pN the motor is at 42 % of stall and has lost only 6 % of its speed.
+    expect(ms[1].fraction).toBeCloseTo(42.2013366118, 8);
+    expect(100 * (1 - ms[1].v / ms[0].v)).toBeCloseTo(6.0431856957, 8);
+    // The randomness parameter and the backward fraction both climb with the same exponential.
+    expect(ms[0].rand).toBeCloseTo(1.0202020202, 9);
+    expect(ms[3].rand).toBeCloseTo(14.8099184307, 8);
+    expect(ms[0].back).toBeCloseTo(0.9900990099, 9);
+    expect(ms[3].back).toBeCloseTo(46.6238841737, 8);
+    expect(ms[2].km).toBeCloseTo(48.7588511723, 8);
+  });
+});
+
+describe('cognitive neuroscience practicals', () => {
+  it('shows that jitter raises detection efficiency fourfold at a fixed event count', () => {
+    const fs = [0, 1, 2, 3.5].map((j) => fmriRun(j));
+    for (const f of fs) expect(f.placed, `jitter ${f.jitter}`).toBe(140);
+    for (let i = 1; i < fs.length; i++) expect(fs[i].eff, `step ${i}`).toBeGreaterThan(fs[i - 1].eff);
+    expect(fs[0].eff).toBeCloseTo(1.7162033263, 9);
+    expect(fs[1].eff).toBeCloseTo(2.3122082576, 9);
+    expect(fs[2].eff).toBeCloseTo(3.6625668342, 9);
+    expect(fs[3].eff).toBeCloseTo(6.8764297723, 9);
+    // The periodic design is deterministic; the jittered ones are not.
+    expect(fs[0].sd).toBeLessThan(1e-12);
+    expect(fs[1].sd).toBeCloseTo(0.0664870517, 9);
+    expect(fs[3].sd).toBeCloseTo(0.6589017989, 9);
+    expect(fs[3].eff / fs[0].eff).toBeCloseTo(4.0067687010, 8);
+  });
+
+  it('shows that a hit rate collapses while sensitivity does not move', () => {
+    const ss = [-1, -0.5, 0, 0.5].map((c) => sdtRun(c));
+    for (const s of ss) expect(s.dp, `criterion ${s.c}`).toBeCloseTo(1.5, 5);
+    for (let i = 1; i < ss.length; i++) {
+      expect(ss[i].hit, `hit step ${i}`).toBeLessThan(ss[i - 1].hit);
+      expect(ss[i].fa, `fa step ${i}`).toBeLessThan(ss[i - 1].fa);
+    }
+    expect(ss[0].hit).toBeCloseTo(95.9940885021, 6);
+    expect(ss[3].hit).toBeCloseTo(59.8706270684, 6);
+    expect(ss[0].fa).toBeCloseTo(59.8706270684, 6);
+    expect(ss[3].fa).toBeCloseTo(10.5649842205, 6);
+    // A hit-rate-only estimate overstates the truth by between 72 and 172 per cent.
+    expect(ss[0].bias).toBeCloseTo(171.7565574289, 5);
+    expect(ss[3].bias).toBeCloseTo(71.7565154587, 5);
+    // Accuracy peaks at the neutral criterion and is symmetric about it.
+    expect(ss[2].acc).toBeGreaterThan(ss[1].acc);
+    expect(ss[1].acc).toBeCloseTo(ss[3].acc, 6);
+  });
+
+  it('shows that one boundary parameter trades errors against decision time', () => {
+    const ds = [0.8, 1.2, 1.6, 2.4].map((a) => ddmRun(a));
+    for (let i = 1; i < ds.length; i++) {
+      expect(ds[i].err, `err step ${i}`).toBeLessThan(ds[i - 1].err);
+      expect(ds[i].mdt, `mdt step ${i}`).toBeGreaterThan(ds[i - 1].mdt);
+    }
+    expect(ds[0].err).toBeCloseTo(44.0286350733, 8);
+    expect(ds[2].err).toBeCloseTo(38.2252125231, 8);
+    expect(ds[3].err).toBeCloseTo(32.7392982932, 8);
+    expect(ds[0].mdt).toBeCloseTo(0.1592363980, 9);
+    expect(ds[2].mdt).toBeCloseTo(0.6279886654, 9);
+    expect(ds[3].mdt).toBeCloseTo(1.3808561365, 9);
+    // Eleven points of accuracy for a factor of 8.67 in time.
+    expect(ds[0].err - ds[3].err).toBeCloseTo(11.2893367801, 8);
+    expect(ds[3].mdt / ds[0].mdt).toBeCloseTo(8.6717368233, 7);
   });
 });

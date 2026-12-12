@@ -241,6 +241,25 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'gene-drive-spread': ['ggen-u7-7-2'],
   'telegraph-bursting': ['molb-u3-3-2'],
   'shotgun-coverage': ['molb-u8-8-2'],
+  'vant-hoff-range-fit': ['pchem-u2-2-1'],
+  'matrix-calibration-choice': ['anch-u1-1-3'],
+  'detection-limit-error-rates': ['anch-u1-1-2'],
+  'resolution-integration-error': ['anch-u4-4-1'],
+  'orbital-mixing-energy-match': ['inor-u2-2-1'],
+  'magnetic-moment-tip-bias': ['inor-u3-3-2'],
+  'madelung-shell-convergence': ['inor-u6-6-1'],
+
+  'diatomic-heat-capacity': ['pchem-u6-6-2'],
+  'franck-condon-progression': ['pchem-u5-5-2'],
+  'inhibition-mode-misdiagnosis': ['bioc-u2-2-2'],
+  'atp-yield-proton-stoichiometry': ['bioc-u7-7-1'],
+  'pathway-flux-control-scan': ['bioc-u8-8-1'],
+  'gouy-chapman-linearisation': ['bphy-u1-1-2'],
+  'motor-load-velocity': ['bphy-u4-4-1'],
+  'fmri-design-jitter-efficiency': ['cogn-u1-1-2'],
+  'recognition-criterion-shift': ['cogn-u4-4-2'],
+  'drift-boundary-speed-accuracy': ['cogn-u6-6-2'],
+  'wlc-fjc-persistence-bias': ['bphy-u5-5-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

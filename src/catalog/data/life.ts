@@ -175,6 +175,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     rel: 'prerequisite:ap-chemistry, extends:biochemistry, applies:pharmacology',
   }),
   chem('physical-chemistry', 'Physical Chemistry', {
+    subjectId: 'pchem',
     lv: 'AG',
     sum: 'Thermodynamics, kinetics and quantum chemistry: the physics of chemical systems.',
     units: ['Chemical Thermodynamics', 'Chemical Equilibrium', 'Chemical Kinetics', 'Quantum Chemistry', 'Spectroscopy', 'Statistical Thermodynamics'],
@@ -182,18 +183,21 @@ export const LIFE_COURSES: CatalogCourse[] = [
     tags: ['entropy'],
   }),
   chem('analytical-chemistry', 'Analytical Chemistry', {
+    subjectId: 'anch',
     lv: 'UA',
     sum: 'Measuring chemistry: statistics of measurement, titrations, spectroscopy, chromatography and electroanalysis.',
     units: ['Measurement and Error', 'Equilibrium Methods and Titration', 'Spectroscopic Methods', 'Chromatography', 'Mass Spectrometry', 'Electroanalytical Methods'],
     rel: 'prerequisite:ap-chemistry, related:ap-statistics',
   }),
   chem('inorganic-chemistry', 'Inorganic Chemistry', {
+    subjectId: 'inor',
     lv: 'AG',
     sum: 'Bonding and structure across the periodic table, coordination chemistry and solid-state chemistry.',
     units: ['Symmetry and Group Theory', 'Molecular Orbital Theory', 'Coordination Chemistry', 'Main-Group Chemistry', 'Organometallics', 'Solid-State Chemistry'],
     rel: 'prerequisite:ap-chemistry, related:materials-science',
   }),
   chem('biochemistry', 'Biochemistry', {
+    subjectId: 'bioc',
     lv: 'UA',
     sum: 'The chemistry of life: proteins, enzymes, metabolism and bioenergetics.',
     units: ['Amino Acids and Proteins', 'Enzyme Kinetics and Mechanisms', 'Carbohydrates and Lipids', 'Nucleic Acids', 'Bioenergetics', 'Glycolysis and the Citric Acid Cycle', 'Oxidative Phosphorylation and Photosynthesis', 'Metabolic Regulation'],
@@ -201,6 +205,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
   }),
   chem('biophysics', 'Biophysics', {
     kind: 'pathway',
+    subjectId: 'bphy',
     lv: 'AG',
     sum: 'Physical principles of biological systems: molecular forces, membranes, motors and single-molecule methods.',
     units: ['Molecular Forces', 'Thermodynamics of Biomolecules', 'Membrane Biophysics', 'Molecular Motors', 'Single-Molecule Techniques'],
@@ -256,6 +261,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     tags: ['neural dynamics', 'Hodgkin–Huxley', 'Python'],
   }),
   neuro('cognitive-neuroscience', 'Cognitive Neuroscience', {
+    subjectId: 'cogn',
     lv: 'AG',
     sum: 'Neural bases of perception, attention, memory, language, emotion and consciousness, and the methods used to study them.',
     units: ['Methods: fMRI, EEG, MEG, Lesions', 'Perception', 'Attention', 'Memory', 'Language', 'Executive Function and Decision Making', 'Emotion and Social Cognition', 'Consciousness'],
