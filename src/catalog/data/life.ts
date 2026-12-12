@@ -190,6 +190,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     rel: 'prerequisite:ap-chemistry, related:ap-statistics',
   }),
   chem('inorganic-chemistry', 'Inorganic Chemistry', {
+    subjectId: 'inor',
     lv: 'AG',
     sum: 'Bonding and structure across the periodic table, coordination chemistry and solid-state chemistry.',
     units: ['Symmetry and Group Theory', 'Molecular Orbital Theory', 'Coordination Chemistry', 'Main-Group Chemistry', 'Organometallics', 'Solid-State Chemistry'],

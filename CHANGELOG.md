@@ -2,6 +2,16 @@
 
 All notable changes to The Atelier. Dates are in Europe/Istanbul time.
 
+## 2.0.0-m67 — 2026-12-12 (Inorganic Chemistry at the full standard)
+
+Adds the Inorganic Chemistry course (`inor`, content pack 74): 14 topics in six units, at the full standard.
+
+- **Notes.** `src/data/seed/notes/inorA.ts`, `inorB.ts`, `inorC.ts`, `inorD.ts` and `inorAll.ts`, with references in `inorRefs.ts`. Every topic has a note, two numeric guided checks and six questions (three numeric, then concept, transfer and interpretation). Units: Symmetry and Group Theory; Molecular Orbital Theory; Coordination Chemistry (four topics); Main-Group Chemistry; Organometallics; Solid-State Chemistry.
+- **Lab games.** 14 games in `src/bench/specs/inor1.ts` and `inor2.ts`, one per topic, each a slider round plus a sort, match or order round.
+- **Experiments.** Three in `src/practicals/experiments/inor.tsx`: `orbital-mixing-energy-match` (the 2 × 2 secular problem solved exactly at four energy mismatches, showing the stabilisation and the sharing of the electron pair collapse together), `magnetic-moment-tip-bias` (2000 simulated variable-temperature magnetic runs per condition, analysed once at a single temperature and once from a Curie plot, showing which analysis a temperature-independent term biases) and `madelung-shell-convergence` (direct and Evjen lattice sums over cubes of up to 1330 points against the accepted Madelung constant).
+- **Source.** *Inorganic Chemistry (LibreTexts)* by Kathryn Haas, cited by numbered section; this book renders its section lists, several to three levels, so citation is at section level. The book page declares CC BY 4.0 while its chapter pages declare no licence; the book-level declaration is followed and the conflict is recorded. Two of the fourteen topics carry a note saying the subject is not named in a section title.
+- **Verification.** `docs/verification/inorganic_chemistry_check.py` and `docs/verification/inorganic-chemistry.md`: **356 of 356 checks passed**, 70 of 70 numeric answers recomputed. Point groups are built as matrix groups and closed under multiplication rather than counted off a list, representations are reduced numerically from the character table, bond orders come from filling an explicit orbital ladder, mixing energies and Hückel levels from NumPy's eigensolver, isomer counts from enumerating orbits of the labelled octahedron, and the radius-ratio limits are root-found from the geometry. Five content errors were found and corrected: the Ma₂b₂c₂ isomer count and its breakdown (six stereoisomers and five diastereomers, one all-*trans*, three with one *trans* pair, and a chiral all-*cis* pair), the d⁶ spin-state LFSE difference (2.0Δ_o, not 2.4), water's Cartesian and SALC characters (which belonged to the opposite mirror-plane convention from the decomposition stated beside them), silicon's intrinsic carrier count (the exponential multiplies the effective density of states, not the atom density — a factor of two thousand) and the Born-exponent range over *n* = 8 to 10 (under 3 %, not 2 %).
+
 ## 2.0.0-m66 — 2026-12-11 (Analytical Chemistry at the full standard)
 
 Adds the Analytical Chemistry course (`anch`, content pack 73): 13 topics in six units, at the full standard.

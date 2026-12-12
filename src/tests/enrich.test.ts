@@ -6,7 +6,7 @@ import { BUILTIN_STAMPS, ENRICHED_AT } from '../data/seed/enrich/kit';
 import { isStudyNode } from '../engine/curriculum';
 
 const seed = createSeedState();
-const ENRICHED_SUBJECTS = ['bio', 'calc', 'stats', 'bot', 'phil', 'la', 'mvc', 'de', 'cm', 'qm', 'neuro', 'cns', 'prog', 'sci', 'ml', 'rm', 'wh', 'hp', 'pt', 'fm', 'aa', 'nt', 'top', 'dg', 'ra', 'ca', 'mt', 'fa', 'dm', 'agt', 'ms', 'sp', 'na', 'or', 'mod', 'em', 'thermo', 'sm', 'opt', 'sr', 'amp', 'np', 'cmp', 'pla', 'qft', 'qin', 'pp', 'cph', 'ast', 'cos', 'gr', 'aph', 'grp', 'gbio', 'cbio', 'molb', 'ggen', 'dev', 'micro', 'imm', 'strb', 'synb', 'hphy', 'evo', 'eco', 'orgc', 'pchem', 'anch'];
+const ENRICHED_SUBJECTS = ['bio', 'calc', 'stats', 'bot', 'phil', 'la', 'mvc', 'de', 'cm', 'qm', 'neuro', 'cns', 'prog', 'sci', 'ml', 'rm', 'wh', 'hp', 'pt', 'fm', 'aa', 'nt', 'top', 'dg', 'ra', 'ca', 'mt', 'fa', 'dm', 'agt', 'ms', 'sp', 'na', 'or', 'mod', 'em', 'thermo', 'sm', 'opt', 'sr', 'amp', 'np', 'cmp', 'pla', 'qft', 'qin', 'pp', 'cph', 'ast', 'cos', 'gr', 'aph', 'grp', 'gbio', 'cbio', 'molb', 'ggen', 'dev', 'micro', 'imm', 'strb', 'synb', 'hphy', 'evo', 'eco', 'orgc', 'pchem', 'anch', 'inor'];
 
 describe('every topic has the full set of parts needed to master it', () => {
   for (const sid of ENRICHED_SUBJECTS) {

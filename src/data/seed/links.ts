@@ -245,6 +245,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'matrix-calibration-choice': ['anch-u1-1-3'],
   'detection-limit-error-rates': ['anch-u1-1-2'],
   'resolution-integration-error': ['anch-u4-4-1'],
+  'orbital-mixing-energy-match': ['inor-u2-2-1'],
+  'magnetic-moment-tip-bias': ['inor-u3-3-2'],
+  'madelung-shell-convergence': ['inor-u6-6-1'],
 
   'diatomic-heat-capacity': ['pchem-u6-6-2'],
   'franck-condon-progression': ['pchem-u5-5-2'],

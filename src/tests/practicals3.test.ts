@@ -3,6 +3,7 @@ import { createSeedState } from '../data/seed';
 import { PRACTICAL_LINKS_3 } from '../data/seed/links';
 import { CV, VH, exactLnK, franckCondon, heatCapacity, meanEnergy, vantHoffFit } from '../practicals/experiments/pchem';
 import { CAL, LOD, RES, lodRun, matrixRun, overlapRun } from '../practicals/experiments/anch';
+import { C_TRUE, MAD, MIX, madRun, magRun, mixRun, nFromMu } from '../practicals/experiments/inor';
 import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
 import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/experiments/amp';
 import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
@@ -1952,5 +1953,72 @@ describe('analytical chemistry practicals', () => {
     // Equal peaks are integrated almost exactly at any resolution, because the
     // valley is the true boundary by symmetry. That is the control for this study.
     expect(gs[0].area).toBeLessThan(RES.minor);
+  });
+});
+
+describe('inorganic chemistry practicals', () => {
+  it('collapses both the stabilisation and the orbital sharing as the energy mismatch grows', () => {
+    const gs = [0, 4, 8, 16].map((d) => mixRun(d));
+    for (let i = 1; i < gs.length; i++) {
+      expect(gs[i].stab, `step ${i}`).toBeLessThan(gs[i - 1].stab);
+      expect(gs[i].pctA, `step ${i}`).toBeGreaterThan(gs[i - 1].pctA);
+    }
+    // At perfect match the stabilisation is the interaction integral itself and
+    // the bonding orbital is an equal mixture.
+    expect(gs[0].stab).toBeCloseTo(Math.abs(MIX.hab), 12);
+    expect(gs[0].pctA).toBeCloseTo(50, 12);
+    expect(gs[1].stab).toBeCloseTo(1.6055512754639891, 10);
+    expect(gs[2].stab).toBeCloseTo(1, 12);
+    expect(gs[3].pctA).toBeCloseTo(96.81645887845222, 8);
+    for (const g of gs) {
+      // Without overlap the diagram is symmetric: the pair is pushed apart equally.
+      expect(g.destab, `gap ${g.gap}`).toBeCloseTo(g.stab, 12);
+      // The eigenvalues satisfy the closed form of the two-orbital problem.
+      const rad = Math.sqrt(0.25 * g.gap ** 2 + MIX.hab ** 2);
+      expect(g.lo).toBeCloseTo(MIX.eA + g.gap / 2 - rad, 12);
+      expect(g.pctA + g.pctB).toBeCloseTo(100, 10);
+      expect(g.pctA).toBeGreaterThanOrEqual(50);
+    }
+    // Large mismatch tends to the perturbation limit H^2/dgap.
+    expect(gs[3].stab).toBeCloseTo((MIX.hab ** 2) / 16, 1);
+  });
+  it('biases a single-temperature magnetic moment while leaving the Curie slope unbiased', () => {
+    const gs = [0, 200, 600, 1200].map((t) => magRun(t));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].errN300, `step ${i}`).toBeGreaterThan(gs[i - 1].errN300);
+    // With no extra term the single-temperature analysis is exact.
+    expect(gs[0].errN300).toBeCloseTo(0, 9);
+    expect(gs[0].mu300).toBeCloseTo(Math.sqrt(8 * C_TRUE), 12);
+    expect(gs[0].mu300).toBeCloseTo(Math.sqrt(3), 12);
+    expect(gs[3].n300).toBeGreaterThan(1.5);
+    for (const g of gs) {
+      // The Curie slope recovers the true count at every condition, and its
+      // scatter is far smaller than the bias the other analysis carries.
+      expect(g.nCurie, `tip ${g.tipPpm}`).toBeCloseTo(1, 2);
+      expect(Math.abs(g.slopeBias), `tip ${g.tipPpm}`).toBeLessThan(0.002 * C_TRUE);
+      expect(g.nCurieRms).toBeLessThan(0.02);
+      // The reported moment is the spin-only inverse of the reported count.
+      expect(nFromMu(g.mu300)).toBeCloseTo(g.n300, 12);
+    }
+    expect(gs[3].errN300).toBeGreaterThan(gs[3].nCurieRms * 20);
+  });
+  it('converges the Evjen lattice sum by orders of magnitude while the direct sum oscillates', () => {
+    const gs = [1, 2, 3, 5].map((n) => madRun(n));
+    for (let i = 1; i < gs.length; i++) expect(gs[i].evjenErr, `step ${i}`).toBeLessThan(gs[i - 1].evjenErr);
+    expect(gs[0].evjenErr).toBeCloseTo(0.291535, 4);
+    expect(gs[3].evjenErr).toBeLessThan(1e-4);
+    // Four orders of magnitude between the coarsest and the finest cube.
+    expect(gs[0].evjenErr / gs[3].evjenErr).toBeGreaterThan(1000);
+    // The direct sum changes sign, which is what conditional convergence looks like.
+    const signs = gs.map((g) => Math.sign(g.directSigned));
+    expect(new Set(signs).size).toBeGreaterThan(1);
+    for (const g of gs) {
+      expect(g.points, `n ${g.n}`).toBe((2 * g.n + 1) ** 3 - 1);
+      // Over every cube the weighted sum is the better estimate.
+      expect(g.evjenErr).toBeLessThan(g.directErr);
+      expect(g.direct).toBeGreaterThan(1.3);
+    }
+    // The direct error is still above 0.1 at 1330 points, where Evjen is at 6e-5.
+    expect(gs[3].directErr).toBeGreaterThan(0.1);
+    expect(MAD.target).toBeCloseTo(1.74756, 5);
   });
 });

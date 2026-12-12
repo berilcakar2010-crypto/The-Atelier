@@ -6,6 +6,7 @@ import type { SimulationMeta } from '../sims/types';
 import { FrictionRamp, PendulumG, SpringK } from './experiments/phys';
 import { VantHoffFit, DiatomicHeatCapacity, FranckCondonProgression } from './experiments/pchem';
 import { CalibrationVsAddition, DetectionLimitRates, ResolutionOverlap } from './experiments/anch';
+import { OrbitalMixing, MagneticMoment, MadelungConvergence } from './experiments/inor';
 import { ElectronDiffraction, PhotoelectricH, PhotonPolarisers } from './experiments/quantum';
 import { NerveConduction, RestingPotentialK, TwoPoint } from './experiments/neuro';
 import { LifFiCurve, SpikeThreshold, TmPairedPulse } from './experiments/cns';
@@ -2946,5 +2947,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Record the error on the smaller peak.', 'Read off where the valley sits.', 'Repeat at other resolutions and plot.'],
     assumptions: ['The peaks are exact Gaussians of equal width with no tailing and no noise, which is the best case: real tailing peaks lose considerably more area at the same resolution, and the error then depends on the direction of the tail as well as on the resolution.', 'At R = 0.6 the smaller peak is no longer a peak at all but a shoulder on the larger one: the trace falls monotonically all the way to the smaller peak\u2019s own centre, so the \u201cvalley\u201d the drop is placed at is simply that centre. The 41.8 % figure is therefore the error of integrating a shoulder, which is the honest answer to what happens below R \u2248 0.8 rather than a defect of the simulation.', 'The errors reported (41.8, 8.5, 0.21 and 0.003 %) are for an area ratio of ten to one. A pair of equal peaks is integrated almost exactly by a perpendicular drop at any resolution, because the valley IS the true boundary by symmetry \u2014 so the error measured here is a property of the size ratio as much as of the resolution.'],
     component: ResolutionOverlap,
+  }),
+  P({
+    id: 'orbital-mixing-energy-match',
+    title: 'How Fast Orbital Mixing Collapses',
+    discipline: 'Chemistry',
+    emblem: 'lattice',
+    summary: 'Solve the two-orbital secular problem exactly at four energy mismatches, and watch both the stabilisation and the sharing of the electron pair die away together.',
+    researchQuestion: 'How quickly does the energy-match rule take hold, and what does a badly matched pair of orbitals actually give you?',
+    hypothesisPrompt: 'e.g. \u201cThe stabilisation should equal the interaction integral at perfect match and fall off roughly as its square over the mismatch, while the bonding orbital should tip towards the lower atom.\u201d',
+    independent: 'The energy mismatch between the two atomic orbitals (0, 4, 8 and 16 eV).',
+    dependent: 'The stabilisation of the bonding orbital below the lower atomic orbital, with the percentage weight of that atomic orbital in it.',
+    controlled: 'A lower orbital fixed at \u221210.0 eV, an interaction integral of \u22123.0 eV, and the exact 2 \u00d7 2 eigenvalue problem with overlap neglected.',
+    procedure: ['Choose the method.', 'Record the stabilisation.', 'Read off the bonding orbital\u2019s composition.', 'Repeat at the other mismatches and plot.'],
+    assumptions: ['Overlap is set to zero in the secular determinant, which is the H\u00fcckel convention. Including it would scale the splitting and make the antibonding destabilisation exceed the bonding stabilisation, which is why real antibonding orbitals are pushed up further than bonding ones are pushed down \u2014 an asymmetry this model deliberately leaves out.', 'The interaction integral is held constant as the mismatch changes. In a real pair of atoms it would also shrink, because orbitals of very different energy usually differ in size too, so the collapse measured here is if anything an underestimate.'],
+    component: OrbitalMixing,
+  }),
+  P({
+    id: 'magnetic-moment-tip-bias',
+    title: 'Counting Unpaired Electrons Two Ways',
+    discipline: 'Chemistry',
+    emblem: 'lattice',
+    summary: 'Simulate two thousand variable-temperature magnetic measurements per condition, and find that one standard analysis is biased by a term the other absorbs.',
+    researchQuestion: 'Does a magnetic moment measured at one temperature count unpaired electrons reliably?',
+    hypothesisPrompt: 'e.g. \u201cA temperature-independent contribution should inflate a single-temperature moment, while a Curie plot should push it into the intercept and leave the count unbiased.\u201d',
+    independent: 'The temperature-independent paramagnetism added to the susceptibility (0, 200, 600 and 1200 \u00d7 10\u207b\u2076 emu/mol).',
+    dependent: 'The error in the unpaired-electron count from the 300 K measurement alone, with the mean and scatter of the count from the Curie-plot slope.',
+    controlled: 'One unpaired electron, a spin-only Curie constant of 0.375 emu K/mol, twenty-six temperatures from 50 to 300 K, noise of 2 \u00d7 10\u207b\u2075 emu/mol on every point, two thousand repeats and a fixed seed.',
+    procedure: ['Choose the method.', 'Record the single-temperature error.', 'Read off the Curie-plot count.', 'Repeat at the other conditions and plot.'],
+    assumptions: ['The susceptibility is modelled as a Curie term plus a constant, with no Weiss correction and no spin\u2013orbit contribution. Real first-row complexes often need both, and a cobalt(II) moment can exceed the spin-only value by a full Bohr magneton for orbital reasons that have nothing to do with the bias measured here.', 'The Curie analysis is unbiased because the model it fits is the model that generated the data. That is the honest limit of this experiment: it shows that the extra term is recoverable, not that a straight line through real \u03c7 against 1/T data is always the right model.'],
+    component: MagneticMoment,
+  }),
+  P({
+    id: 'madelung-shell-convergence',
+    title: 'Why a Lattice Sum Needs Fractional Charges',
+    discipline: 'Chemistry',
+    emblem: 'lattice',
+    summary: 'Sum the rock-salt lattice over cubes of up to 1330 points, directly and with Evjen\u2019s surface weights, and watch one sum oscillate while the other closes in by orders of magnitude.',
+    researchQuestion: 'Why does the obvious way of computing a Madelung constant not work?',
+    hypothesisPrompt: 'e.g. \u201cThe direct sum should oscillate in sign around the accepted value because each cube has a charged surface, while neutralising that surface should give steady convergence.\u201d',
+    independent: 'The half-width of the cube of lattice points summed (1, 2, 3 and 5, that is 26 to 1330 points).',
+    dependent: 'The error of the Evjen sum against the accepted Madelung constant, with the direct sum\u2019s error over the same points.',
+    controlled: 'A rock-salt lattice with the sign of each charge set by the parity of its coordinates, distances in units of the nearest-neighbour separation, and the accepted constant 1.7475645946 taken from independent work.',
+    procedure: ['Choose the method.', 'Record the Evjen sum.', 'Read off the direct sum\u2019s error.', 'Repeat at the other sizes and plot.'],
+    assumptions: ['The accepted value 1.7475645946 is not computed here. It comes from Ewald-type methods that split the sum into a real-space and a reciprocal-space part, so it is genuinely independent of the cube sums being scored against it.', 'The direct sum\u2019s errors (0.386, 0.231, 0.165 and 0.105) alternate in sign as well as shrinking, and they shrink only about as fast as the inverse of the half-width. Quoting their magnitudes alone would make the direct sum look merely slow rather than conditionally convergent, which is why the signed value is recorded in the table too.'],
+    component: MadelungConvergence,
   }),
 ];
