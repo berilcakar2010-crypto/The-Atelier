@@ -8,6 +8,7 @@ import { VantHoffFit, DiatomicHeatCapacity, FranckCondonProgression } from './ex
 import { CalibrationVsAddition, DetectionLimitRates, ResolutionOverlap } from './experiments/anch';
 import { OrbitalMixing, MagneticMoment, MadelungConvergence } from './experiments/inor';
 import { AtpYieldStoichiometry, InhibitionMisdiagnosis, PathwayFluxControl } from './experiments/bioc';
+import { ChainModelBias, DoubleLayerLinearisation, MotorLoadVelocity } from './experiments/bphy';
 import { ElectronDiffraction, PhotoelectricH, PhotonPolarisers } from './experiments/quantum';
 import { NerveConduction, RestingPotentialK, TwoPoint } from './experiments/neuro';
 import { LifFiCurve, SpikeThreshold, TmPairedPulse } from './experiments/cns';
@@ -3038,5 +3039,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Record the first step\u2019s control coefficient.', 'Read off the steady-state flux.', 'Repeat at the other enzyme levels and plot.'],
     assumptions: ['The summation theorem comes out as 1.000000 at every condition, which is a check on the numerics rather than a discovery: the theorem is exact, so a sum that drifted would mean the Newton solve or the difference step was wrong. It is reported for that reason.', 'The kinetics here are reversible Michaelis\u2013Menten with no allosteric regulation and no feedback inhibition. Real pathways have both, and feedback can push a control coefficient negative or above one, which this model cannot show.'],
     component: PathwayFluxControl,
+  }),
+  P({
+    id: 'gouy-chapman-linearisation',
+    title: 'Where Linearising Poisson–Boltzmann Stops Being Honest',
+    discipline: 'Physics',
+    emblem: 'atom',
+    summary: 'Compare the exact Gouy–Chapman double layer with its Debye–Hückel linearisation at four surface potentials and watch the worst error climb from 0.3 % to 30 %.',
+    researchQuestion: 'At what surface potential does the linearised double layer stop being usable?',
+    hypothesisPrompt: 'e.g. “The linearisation should hold to within a few per cent up to about one thermal voltage and fail badly above three.”',
+    independent: 'The surface potential (10, 25, 50 and 100 mV).',
+    dependent: 'The largest relative error of the linearised potential over six Debye lengths, with the surface charge ratio from the Grahame relation and both potentials at one Debye length.',
+    controlled: 'A planar surface in a symmetric 1:1 electrolyte, both expressions evaluated at 601 points over six Debye lengths, with the thermal voltage kT/e taken as 25.69257912108585 mV at 298.15 K.',
+    procedure: ['Choose the method.', 'Record the worst relative error.', 'Read off the surface charge ratio.', 'Repeat at the other surface potentials and plot.'],
+    assumptions: ['Both expressions are mean-field: each ion moves in the average potential of the others, so ion–ion correlations, finite ion size and the discreteness of the surface charge are absent from the exact solution as well as from its linearisation. The error measured here is the error of linearising, not the error of Poisson–Boltzmann itself, which is larger and in a different direction for multivalent ions.', 'The geometry is planar, which is what makes the closed-form Gouy–Chapman solution available. For a sphere or a molecular surface the nonlinear equation has to be solved numerically and the errors of linearising are of comparable size but not identical.'],
+    component: DoubleLayerLinearisation,
+  }),
+  P({
+    id: 'motor-load-velocity',
+    title: 'Three Quarters of the Stall Force for Six Per Cent of the Speed',
+    discipline: 'Physics',
+    emblem: 'gear',
+    summary: 'Run a two-state stepper at four loads and watch the velocity hold almost flat to 1 pN, halve by 2 pN and vanish by 2.3 pN while the randomness parameter climbs from 1.02 to 14.8.',
+    researchQuestion: 'How does a molecular motor’s velocity depend on the load it works against?',
+    hypothesisPrompt: 'e.g. “Velocity should fall slowly at first and then collapse, because the load acts through an exponential on the backward rate.”',
+    independent: 'The load (0, 1, 2 and 2.3 pN).',
+    dependent: 'The velocity, with the loaded backward rate, the randomness parameter and the backward-step fraction.',
+    controlled: 'A two-state stepper with a load-independent forward rate of 100 per second, an unloaded backward rate of 1 per second and an 8 nm step, with kT taken as 4.116404993500001 pN·nm at 298.15 K, giving a stall force of 2.3695931936898385 pN.',
+    procedure: ['Choose the method.', 'Record the velocity.', 'Read off the randomness parameter.', 'Repeat at the other loads and plot.'],
+    assumptions: ['The whole load dependence is put on the backward rate, which is one of several possible couplings. Splitting it between the forward and backward rates, or distributing it over a set of distance parameters, changes the stall force and the shape of the curve; distinguishing those models is exactly what a single-molecule force clamp is built to do, and this model cannot settle it.', 'The model has one rate-limiting transition per step, so its unloaded randomness parameter is near one. A real motor with several comparable transitions per cycle has a randomness parameter below one at zero load, and the rise under load is then superimposed on that smaller starting value.'],
+    component: MotorLoadVelocity,
+  }),
+  P({
+    id: 'wlc-fjc-persistence-bias',
+    title: 'The Persistence Length the Wrong Chain Model Reports',
+    discipline: 'Physics',
+    emblem: 'curve',
+    summary: 'Fit noiseless worm-like-chain data with a freely-jointed chain over four extension ranges and watch the recovered persistence length come out a fifth to a third too small, with the bias saturating rather than improving.',
+    researchQuestion: 'What does fitting the wrong polymer model cost a persistence length measurement?',
+    hypothesisPrompt: 'e.g. “The freely-jointed fit should be biased low, and including more high-force data should make it worse rather than better.”',
+    independent: 'The highest extension included in the fit (50, 70, 85 and 95 % of the contour length).',
+    dependent: 'The fitted Kuhn length, the implied persistence length and its bias, with the force at the top of the range.',
+    controlled: 'Twelve noiseless Marko–Siggia points from 20 % of the contour length upward, with a true persistence length of 50 nm, a contour length of 1000 nm and kT of 4.116404993500001 pN·nm; fitted by golden-section search over 200 iterations on the bracket 5 to 500 nm.',
+    procedure: ['Choose the method.', 'Record the fitted persistence length.', 'Read off the top force.', 'Repeat over the other ranges and plot.'],
+    assumptions: ['The data are noiseless on purpose, so that every difference between the fitted and true persistence length is model error. With realistic noise the same bias is present but is partly hidden inside a wider confidence interval, which is how it survives in the literature.', 'The fit minimises squared residuals in extension at the given forces. Minimising in force instead gives a slightly different Kuhn length, because the two residuals weight the high-force points differently; the bias is of the same size and sign either way, and the exact figures quoted here belong to this choice.'],
+    component: ChainModelBias,
   }),
 ];

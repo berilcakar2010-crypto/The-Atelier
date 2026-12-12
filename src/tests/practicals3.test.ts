@@ -5,6 +5,7 @@ import { CV, VH, exactLnK, franckCondon, heatCapacity, meanEnergy, vantHoffFit }
 import { CAL, LOD, RES, lodRun, matrixRun, overlapRun } from '../practicals/experiments/anch';
 import { C_TRUE, MAD, MIX, madRun, magRun, mixRun, nFromMu } from '../practicals/experiments/inor';
 import { KM_APP, PATH, PROTONS, kinRun, pathRun, yieldRun } from '../practicals/experiments/bioc';
+import { KT_MV, KT_PN, STALL, chainRun, gcExact, gcLinear, gcRun, motorRun } from '../practicals/experiments/bphy';
 import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
 import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/experiments/amp';
 import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
@@ -2083,5 +2084,65 @@ describe('biochemistry practicals', () => {
     // The intermediate accumulates heavily, which is why the downstream steps saturate.
     expect(ps[3].x1).toBeGreaterThan(4 * PATH.sIn);
     expect(ps[0].x1).toBeLessThan(1);
+  });
+});
+
+describe('biophysics practicals', () => {
+  it('shows that the Debye–Hückel linearisation fails one-sidedly above a thermal voltage', () => {
+    const gs = [10, 25, 50, 100].map((p) => gcRun(p));
+    expect(KT_MV).toBeCloseTo(25.6925791211, 9);
+    // A 100 mV surface is 3.89 thermal voltages, which is where the linearisation gives up.
+    expect(gs[3].scaled).toBeCloseTo(3.8921744496, 9);
+    for (let i = 1; i < gs.length; i++) expect(gs[i].maxrel, `step ${i}`).toBeGreaterThan(gs[i - 1].maxrel);
+    expect(gs[0].maxrel).toBeCloseTo(0.3154036577, 9);
+    expect(gs[1].maxrel).toBeCloseTo(1.9647788710, 9);
+    expect(gs[2].maxrel).toBeCloseTo(7.7683046818, 9);
+    expect(gs[3].maxrel).toBeCloseTo(29.7322989890, 8);
+    // The Grahame relation's sinh means the surface charge required outruns the linear estimate.
+    expect(gs[0].sigma).toBeCloseTo(1.0063240560, 9);
+    expect(gs[3].sigma).toBeCloseTo(1.7621018483, 9);
+    // The error is in one direction at every distance, so it cannot be averaged away.
+    for (const g of gs.slice(1)) for (const kx of [0.5, 1, 2, 3, 4]) expect(gcLinear(g.p0, kx)).toBeGreaterThan(gcExact(g.p0, kx));
+    expect(gs[1].exact1).toBeCloseTo(9.0430336242, 9);
+    expect(gs[1].linear1).toBeCloseTo(9.1969860293, 9);
+  });
+
+  it('shows that fitting a freely-jointed chain to worm-like data loses a third of the persistence length', () => {
+    const cs = [50, 70, 85, 95].map((x) => chainRun(x));
+    for (const c of cs) expect(c.bias, `xmax ${c.xmax}`).toBeLessThan(0);
+    // More high-force data makes the mismatch worse, not better, and then the bias saturates.
+    for (let i = 1; i < cs.length; i++) expect(cs[i].bias, `step ${i}`).toBeLessThan(cs[i - 1].bias);
+    expect(cs[0].lp).toBeCloseTo(39.7395391441, 9);
+    expect(cs[1].lp).toBeCloseTo(35.6231956394, 9);
+    expect(cs[2].lp).toBeCloseTo(34.2835321157, 9);
+    expect(cs[3].lp).toBeCloseTo(34.2202568444, 9);
+    expect(cs[0].bias).toBeCloseTo(-20.5209217118, 8);
+    expect(cs[3].bias).toBeCloseTo(-31.5594863112, 8);
+    // The last two conditions differ by under a tenth of a nanometre, which is what saturation means.
+    expect(Math.abs(cs[3].lp - cs[2].lp)).toBeLessThan(0.1);
+    // The top force rises from a tenth of a piconewton to over eight.
+    expect(cs[0].fmax).toBeCloseTo(0.1029101248, 9);
+    expect(cs[3].fmax).toBeCloseTo(8.2904396569, 9);
+    expect(cs[0].kuhn).toBeCloseTo(79.4790782882, 8);
+  });
+
+  it('shows that a motor keeps its speed to three quarters of stall and then loses all of it', () => {
+    const ms = [0, 1, 2, 2.3].map((f) => motorRun(f));
+    expect(KT_PN).toBe(4.116404993500001);
+    expect(STALL).toBeCloseTo(2.3695931937, 9);
+    for (let i = 1; i < ms.length; i++) expect(ms[i].v, `step ${i}`).toBeLessThan(ms[i - 1].v);
+    expect(ms[0].v).toBeCloseTo(792, 10);
+    expect(ms[1].v).toBeCloseTo(744.1379692901, 8);
+    expect(ms[2].v).toBeCloseTo(409.9291906214, 8);
+    expect(ms[3].v).toBeCloseTo(101.2022931689, 8);
+    // At 1 pN the motor is at 42 % of stall and has lost only 6 % of its speed.
+    expect(ms[1].fraction).toBeCloseTo(42.2013366118, 8);
+    expect(100 * (1 - ms[1].v / ms[0].v)).toBeCloseTo(6.0431856957, 8);
+    // The randomness parameter and the backward fraction both climb with the same exponential.
+    expect(ms[0].rand).toBeCloseTo(1.0202020202, 9);
+    expect(ms[3].rand).toBeCloseTo(14.8099184307, 8);
+    expect(ms[0].back).toBeCloseTo(0.9900990099, 9);
+    expect(ms[3].back).toBeCloseTo(46.6238841737, 8);
+    expect(ms[2].km).toBeCloseTo(48.7588511723, 8);
   });
 });

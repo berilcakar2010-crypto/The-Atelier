@@ -254,6 +254,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'inhibition-mode-misdiagnosis': ['bioc-u2-2-2'],
   'atp-yield-proton-stoichiometry': ['bioc-u7-7-1'],
   'pathway-flux-control-scan': ['bioc-u8-8-1'],
+  'gouy-chapman-linearisation': ['bphy-u1-1-2'],
+  'motor-load-velocity': ['bphy-u4-4-1'],
+  'wlc-fjc-persistence-bias': ['bphy-u5-5-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

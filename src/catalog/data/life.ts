@@ -205,6 +205,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
   }),
   chem('biophysics', 'Biophysics', {
     kind: 'pathway',
+    subjectId: 'bphy',
     lv: 'AG',
     sum: 'Physical principles of biological systems: molecular forces, membranes, motors and single-molecule methods.',
     units: ['Molecular Forces', 'Thermodynamics of Biomolecules', 'Membrane Biophysics', 'Molecular Motors', 'Single-Molecule Techniques'],

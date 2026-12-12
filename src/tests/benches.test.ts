@@ -12,7 +12,7 @@ const seed = createSeedState();
 const nodes = seed.curriculum.nodes;
 
 /** Subjects whose topics have all been brought up to the full standard. */
-const COMPLETE = ['bio', 'calc', 'stats', 'bot', 'phil', 'la', 'mvc', 'de', 'cm', 'qm', 'neuro', 'cns', 'prog', 'sci', 'ml', 'rm', 'wh', 'hp', 'pt', 'fm', 'aa', 'nt', 'top', 'dg', 'ra', 'ca', 'mt', 'fa', 'dm', 'agt', 'ms', 'sp', 'na', 'or', 'mod', 'em', 'thermo', 'sm', 'opt', 'sr', 'amp', 'np', 'cmp', 'pla', 'qft', 'qin', 'pp', 'cph', 'ast', 'cos', 'gr', 'aph', 'grp', 'gbio', 'cbio', 'molb', 'ggen', 'dev', 'micro', 'imm', 'strb', 'synb', 'hphy', 'evo', 'eco', 'orgc', 'pchem', 'anch', 'inor', 'bioc'];
+const COMPLETE = ['bio', 'calc', 'stats', 'bot', 'phil', 'la', 'mvc', 'de', 'cm', 'qm', 'neuro', 'cns', 'prog', 'sci', 'ml', 'rm', 'wh', 'hp', 'pt', 'fm', 'aa', 'nt', 'top', 'dg', 'ra', 'ca', 'mt', 'fa', 'dm', 'agt', 'ms', 'sp', 'na', 'or', 'mod', 'em', 'thermo', 'sm', 'opt', 'sr', 'amp', 'np', 'cmp', 'pla', 'qft', 'qin', 'pp', 'cph', 'ast', 'cos', 'gr', 'aph', 'grp', 'gbio', 'cbio', 'molb', 'ggen', 'dev', 'micro', 'imm', 'strb', 'synb', 'hphy', 'evo', 'eco', 'orgc', 'pchem', 'anch', 'inor', 'bioc', 'bphy'];
 const leaves = Object.values(nodes).filter((n) => n.childIds.length === 0 && n.parentId && COMPLETE.some((p) => n.id.startsWith(`${p}-`)));
 
 describe('every topic is complete and masterable', () => {
