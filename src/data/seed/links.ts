@@ -256,6 +256,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
   'pathway-flux-control-scan': ['bioc-u8-8-1'],
   'gouy-chapman-linearisation': ['bphy-u1-1-2'],
   'motor-load-velocity': ['bphy-u4-4-1'],
+  'fmri-design-jitter-efficiency': ['cogn-u1-1-2'],
+  'recognition-criterion-shift': ['cogn-u4-4-2'],
+  'drift-boundary-speed-accuracy': ['cogn-u6-6-2'],
   'wlc-fjc-persistence-bias': ['bphy-u5-5-1'],
 };
 

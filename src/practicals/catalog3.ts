@@ -9,6 +9,7 @@ import { CalibrationVsAddition, DetectionLimitRates, ResolutionOverlap } from '.
 import { OrbitalMixing, MagneticMoment, MadelungConvergence } from './experiments/inor';
 import { AtpYieldStoichiometry, InhibitionMisdiagnosis, PathwayFluxControl } from './experiments/bioc';
 import { ChainModelBias, DoubleLayerLinearisation, MotorLoadVelocity } from './experiments/bphy';
+import { BoundarySpeedAccuracy, DesignJitterEfficiency, RecognitionCriterionShift } from './experiments/cogn';
 import { ElectronDiffraction, PhotoelectricH, PhotonPolarisers } from './experiments/quantum';
 import { NerveConduction, RestingPotentialK, TwoPoint } from './experiments/neuro';
 import { LifFiCurve, SpikeThreshold, TmPairedPulse } from './experiments/cns';
@@ -3084,5 +3085,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Record the fitted persistence length.', 'Read off the top force.', 'Repeat over the other ranges and plot.'],
     assumptions: ['The data are noiseless on purpose, so that every difference between the fitted and true persistence length is model error. With realistic noise the same bias is present but is partly hidden inside a wider confidence interval, which is how it survives in the literature.', 'The fit minimises squared residuals in extension at the given forces. Minimising in force instead gives a slightly different Kuhn length, because the two residuals weight the high-force points differently; the bias is of the same size and sign either way, and the exact figures quoted here belong to this choice.'],
     component: ChainModelBias,
+  }),
+  P({
+    id: 'fmri-design-jitter-efficiency',
+    title: 'Four Times the Efficiency for Nothing but Reordering',
+    discipline: 'Biology',
+    emblem: 'lattice',
+    summary: 'Convolve exactly 140 events with the canonical haemodynamic response at four levels of interval jitter and watch detection efficiency rise from 1.72 to 6.88 without one extra second of scanning.',
+    researchQuestion: 'How much detection efficiency does jittering the intervals of an event-related design buy, with the event count and the scan length held fixed?',
+    hypothesisPrompt: 'e.g. \u201cA periodic train should be close to useless, because overlapping responses leave the predicted signal almost flat.\u201d',
+    independent: 'The interval jitter (0, 1, 2 and 3.5 s around a 4 s mean).',
+    dependent: 'The detection efficiency of the demeaned convolved regressor, with its variability across realisations and the gain over the periodic design.',
+    controlled: 'Exactly 140 events over a 600 s scan at a 1 s repetition time, with intervals rescaled so the train always spans 560 s, the canonical double-gamma response sampled over a 32 s kernel, a first onset at 10 s, and 40 realisations from Park\u2013Miller seed 4242.',
+    procedure: ['Choose the method.', 'Record the detection efficiency.', 'Read off the gain over the periodic design.', 'Repeat at the other jitters and plot.'],
+    assumptions: ['Detection efficiency here is the sum of squares of the demeaned regressor, which is the correct relative measure for a single regressor with white noise. Real fMRI noise is strongly autocorrelated, so the absolute efficiencies are not interpretable as variances; the ratios between designs, which is what the experiment reports, are much more robust to that.', 'The haemodynamic response is taken as the fixed canonical shape and the response is assumed linear in the number of events. Both are approximations: the shape varies between regions and participants, and responses to events less than about 2 s apart add sublinearly, which would reduce the measured gain at the largest jitter somewhat.'],
+    component: DesignJitterEfficiency,
+  }),
+  P({
+    id: 'recognition-criterion-shift',
+    title: 'A Hit Rate That Moves Thirty-Six Points While Memory Does Not Move at All',
+    discipline: 'Biology',
+    emblem: 'bell',
+    summary: 'Move a signal detection criterion across four settings at a fixed true sensitivity of 1.5 and watch the hit rate fall from 96 % to 60 % while d prime stays put and a hit-rate-only estimate overstates memory by 72 to 172 %.',
+    researchQuestion: 'What does a hit rate report about memory when only the decision criterion changes?',
+    hypothesisPrompt: 'e.g. \u201cThe hit rate should fall steeply while the recovered sensitivity stays exactly constant, because the two are independent by construction.\u201d',
+    independent: 'The response criterion (\u22121.0, \u22120.5, 0.0 and +0.5).',
+    dependent: 'The hit and false alarm rates, the recovered sensitivity, the sensitivity a hit rate alone would imply, its percentage overstatement, and overall accuracy.',
+    controlled: 'An equal-variance observer with a true sensitivity of exactly 1.5, a balanced test of old and new items, and a hit-rate-only estimate that assumes a false alarm rate of 1 %.',
+    procedure: ['Choose the method.', 'Record the overestimate.', 'Read off the recovered sensitivity.', 'Repeat at the other criteria and plot.'],
+    assumptions: ['The two evidence distributions are normal with equal variance, which makes d prime the right summary. Measured recognition curves usually have a slope near 0.8 on normal deviate axes, implying unequal variances, and in that case d prime is slightly criterion-dependent and the area under the curve is the better measure; the demonstration here would be qualitatively unchanged and quantitatively a little weaker.', 'The hit-rate-only estimate is built by assuming a 1 % false alarm rate, which is a stand-in for the common practice of reporting hits alone. Any other assumed floor shifts all four overstatements by the same amount, so the pattern across criteria, which is what the experiment is about, does not depend on the choice.'],
+    component: RecognitionCriterionShift,
+  }),
+  P({
+    id: 'drift-boundary-speed-accuracy',
+    title: 'Eleven Points of Accuracy for a Factor of Nine in Time',
+    discipline: 'Biology',
+    emblem: 'curve',
+    summary: 'Widen the boundary of an unbiased two-boundary diffusion across four settings and watch the error rate fall from 44.0 % to 32.7 % while the mean decision time rises from 0.159 s to 1.381 s, both from one parameter.',
+    researchQuestion: 'Is the speed\u2013accuracy trade-off a strategy layered on a decision, or a parameter of the decision process itself?',
+    hypothesisPrompt: 'e.g. \u201cOne parameter should move errors and decision time in opposite directions, which is what makes a reaction time reported without an accuracy uninterpretable.\u201d',
+    independent: 'The boundary separation (0.8, 1.2, 1.6 and 2.4).',
+    dependent: 'The error rate and the mean decision time, with the dimensionless k = va/s\u00b2 that sets both.',
+    controlled: 'An unbiased Wiener diffusion with a drift rate of 0.3, unit noise, a starting point exactly midway between the boundaries, and no non-decision time, evaluated from the closed-form first-passage expressions rather than by simulation.',
+    procedure: ['Choose the method.', 'Record the error rate.', 'Read off the mean decision time.', 'Repeat at the other boundaries and plot.'],
+    assumptions: ['The drift rate is constant within a trial and across trials. Real fits require across-trial variability in drift, in starting point and in non-decision time to reproduce the relative speed of correct and error responses, and without it the model predicts correct and error reaction times to be identical in distribution, which they are not.', 'The expressions used are for an unbiased starting point. A biased start produces fast errors specifically and breaks the simple relation between the error rate and k, which is precisely why fitting the full reaction time distributions rather than the means is what separates a bias from a boundary change.'],
+    component: BoundarySpeedAccuracy,
   }),
 ];

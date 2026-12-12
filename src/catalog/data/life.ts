@@ -261,6 +261,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     tags: ['neural dynamics', 'Hodgkin–Huxley', 'Python'],
   }),
   neuro('cognitive-neuroscience', 'Cognitive Neuroscience', {
+    subjectId: 'cogn',
     lv: 'AG',
     sum: 'Neural bases of perception, attention, memory, language, emotion and consciousness, and the methods used to study them.',
     units: ['Methods: fMRI, EEG, MEG, Lesions', 'Perception', 'Attention', 'Memory', 'Language', 'Executive Function and Decision Making', 'Emotion and Social Cognition', 'Consciousness'],

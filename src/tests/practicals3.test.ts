@@ -71,6 +71,7 @@ import { carnotCycle, ladder, vapourFit } from '../practicals/experiments/thermo
 import { isingRun, maxwellSample, sharing } from '../practicals/experiments/sm';
 import { doubletDip, malusFit, youngFringe } from '../practicals/experiments/opt';
 import { G_LAB, pendT, slideAccel, springK, springT, SURFACES } from '../practicals/experiments/phys';
+import { ddmRun, fmriRun, sdtRun } from '../practicals/experiments/cogn';
 
 /** Plays a step perfectly, as an ideal experimenter would. */
 function perfect(s: Step): StepResult {
@@ -2144,5 +2145,58 @@ describe('biophysics practicals', () => {
     expect(ms[0].back).toBeCloseTo(0.9900990099, 9);
     expect(ms[3].back).toBeCloseTo(46.6238841737, 8);
     expect(ms[2].km).toBeCloseTo(48.7588511723, 8);
+  });
+});
+
+describe('cognitive neuroscience practicals', () => {
+  it('shows that jitter raises detection efficiency fourfold at a fixed event count', () => {
+    const fs = [0, 1, 2, 3.5].map((j) => fmriRun(j));
+    for (const f of fs) expect(f.placed, `jitter ${f.jitter}`).toBe(140);
+    for (let i = 1; i < fs.length; i++) expect(fs[i].eff, `step ${i}`).toBeGreaterThan(fs[i - 1].eff);
+    expect(fs[0].eff).toBeCloseTo(1.7162033263, 9);
+    expect(fs[1].eff).toBeCloseTo(2.3122082576, 9);
+    expect(fs[2].eff).toBeCloseTo(3.6625668342, 9);
+    expect(fs[3].eff).toBeCloseTo(6.8764297723, 9);
+    // The periodic design is deterministic; the jittered ones are not.
+    expect(fs[0].sd).toBeLessThan(1e-12);
+    expect(fs[1].sd).toBeCloseTo(0.0664870517, 9);
+    expect(fs[3].sd).toBeCloseTo(0.6589017989, 9);
+    expect(fs[3].eff / fs[0].eff).toBeCloseTo(4.0067687010, 8);
+  });
+
+  it('shows that a hit rate collapses while sensitivity does not move', () => {
+    const ss = [-1, -0.5, 0, 0.5].map((c) => sdtRun(c));
+    for (const s of ss) expect(s.dp, `criterion ${s.c}`).toBeCloseTo(1.5, 5);
+    for (let i = 1; i < ss.length; i++) {
+      expect(ss[i].hit, `hit step ${i}`).toBeLessThan(ss[i - 1].hit);
+      expect(ss[i].fa, `fa step ${i}`).toBeLessThan(ss[i - 1].fa);
+    }
+    expect(ss[0].hit).toBeCloseTo(95.9940885021, 6);
+    expect(ss[3].hit).toBeCloseTo(59.8706270684, 6);
+    expect(ss[0].fa).toBeCloseTo(59.8706270684, 6);
+    expect(ss[3].fa).toBeCloseTo(10.5649842205, 6);
+    // A hit-rate-only estimate overstates the truth by between 72 and 172 per cent.
+    expect(ss[0].bias).toBeCloseTo(171.7565574289, 5);
+    expect(ss[3].bias).toBeCloseTo(71.7565154587, 5);
+    // Accuracy peaks at the neutral criterion and is symmetric about it.
+    expect(ss[2].acc).toBeGreaterThan(ss[1].acc);
+    expect(ss[1].acc).toBeCloseTo(ss[3].acc, 6);
+  });
+
+  it('shows that one boundary parameter trades errors against decision time', () => {
+    const ds = [0.8, 1.2, 1.6, 2.4].map((a) => ddmRun(a));
+    for (let i = 1; i < ds.length; i++) {
+      expect(ds[i].err, `err step ${i}`).toBeLessThan(ds[i - 1].err);
+      expect(ds[i].mdt, `mdt step ${i}`).toBeGreaterThan(ds[i - 1].mdt);
+    }
+    expect(ds[0].err).toBeCloseTo(44.0286350733, 8);
+    expect(ds[2].err).toBeCloseTo(38.2252125231, 8);
+    expect(ds[3].err).toBeCloseTo(32.7392982932, 8);
+    expect(ds[0].mdt).toBeCloseTo(0.1592363980, 9);
+    expect(ds[2].mdt).toBeCloseTo(0.6279886654, 9);
+    expect(ds[3].mdt).toBeCloseTo(1.3808561365, 9);
+    // Eleven points of accuracy for a factor of 8.67 in time.
+    expect(ds[0].err - ds[3].err).toBeCloseTo(11.2893367801, 8);
+    expect(ds[3].mdt / ds[0].mdt).toBeCloseTo(8.6717368233, 7);
   });
 });
