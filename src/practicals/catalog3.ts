@@ -7,6 +7,7 @@ import { FrictionRamp, PendulumG, SpringK } from './experiments/phys';
 import { VantHoffFit, DiatomicHeatCapacity, FranckCondonProgression } from './experiments/pchem';
 import { CalibrationVsAddition, DetectionLimitRates, ResolutionOverlap } from './experiments/anch';
 import { OrbitalMixing, MagneticMoment, MadelungConvergence } from './experiments/inor';
+import { AtpYieldStoichiometry, InhibitionMisdiagnosis, PathwayFluxControl } from './experiments/bioc';
 import { ElectronDiffraction, PhotoelectricH, PhotonPolarisers } from './experiments/quantum';
 import { NerveConduction, RestingPotentialK, TwoPoint } from './experiments/neuro';
 import { LifFiCurve, SpikeThreshold, TmPairedPulse } from './experiments/cns';
@@ -2992,5 +2993,50 @@ export const PRACTICALS_3: SimulationMeta[] = [
     procedure: ['Choose the method.', 'Record the Evjen sum.', 'Read off the direct sum\u2019s error.', 'Repeat at the other sizes and plot.'],
     assumptions: ['The accepted value 1.7475645946 is not computed here. It comes from Ewald-type methods that split the sum into a real-space and a reciprocal-space part, so it is genuinely independent of the cube sums being scored against it.', 'The direct sum\u2019s errors (0.386, 0.231, 0.165 and 0.105) alternate in sign as well as shrinking, and they shrink only about as fast as the inverse of the half-width. Quoting their magnitudes alone would make the direct sum look merely slow rather than conditionally convergent, which is why the signed value is recorded in the table too.'],
     component: MadelungConvergence,
+  }),
+  P({
+    id: 'inhibition-mode-misdiagnosis',
+    title: 'What a Narrow Substrate Range Does to Vmax',
+    discipline: 'Chemistry',
+    emblem: 'flasks',
+    summary: 'Simulate two thousand kinetic experiments per substrate range, fit each one two ways, and watch both estimators fail where the range never approaches saturation.',
+    researchQuestion: 'Can Vmax be recovered from kinetic data that never approach saturation?',
+    hypothesisPrompt: 'e.g. \u201cThe fitted Vmax should be badly biased at a narrow range, and a better-conditioned linearisation should help without rescuing it.\u201d',
+    independent: 'The highest substrate point in the series (50, 100, 300 and 1000 \u00b5M, against an apparent Km of 100 \u00b5M).',
+    dependent: 'The median absolute percentage error in Vmax from the Lineweaver\u2013Burk fit, with the Hanes\u2013Woolf error and the fraction of double-reciprocal fits that overestimate Vmax by more than half again.',
+    controlled: 'Km 50 \u00b5M with a competitive inhibitor of Ki 25 \u00b5M at 25 \u00b5M, so an apparent Km of 100 \u00b5M; Vmax 100 rate units; eight evenly spaced substrate points; absolute noise of 2.0 rate units on every point; two thousand repeats and a fixed seed.',
+    procedure: ['Choose the method.', 'Record the double-reciprocal error.', 'Read off the Hanes\u2013Woolf error.', 'Repeat at the other ranges and plot.'],
+    assumptions: ['The noise is additive and of constant magnitude, which is the case that makes the double-reciprocal transformation worst, because taking reciprocals then inflates the error on the smallest rates most. Real assays often have error proportional to the rate, where the penalty is smaller though still present.', 'At the widest range the two linearisations come out almost equal, and Hanes\u2013Woolf is marginally the worse of the two (1.47 % against 1.35 %). That is recorded rather than smoothed over: the advantage of the better-conditioned plot is real at narrow ranges and vanishes once the data actually reach saturation, which is the experiment\u2019s real lesson.', 'Neither method is a nonlinear fit to the untransformed hyperbola, which is what should actually be used. The comparison here is between two linearisations because both are analytic and therefore reproducible to the last digit by the verification script.'],
+    component: InhibitionMisdiagnosis,
+  }),
+  P({
+    id: 'atp-yield-proton-stoichiometry',
+    title: 'What the ATP Yield Per Glucose Rests On',
+    discipline: 'Chemistry',
+    emblem: 'flasks',
+    summary: 'Recompute the ATP yield per glucose from the proton stoichiometry at four assumed ratios, and find the textbook number moving from 45 to 32.',
+    researchQuestion: 'Is the ATP yield per glucose a measurement or a consequence of an assumed stoichiometry?',
+    hypothesisPrompt: 'e.g. \u201cThe yield should be inversely proportional to the assumed protons-per-ATP ratio, so the familiar figures should all be recoverable by choosing a ratio.\u201d',
+    independent: 'The number of protons the synthase consumes per ATP (2.7, 3.0, 3.33 and 4.0).',
+    dependent: 'The total ATP per glucose, with the implied ATP per NADH and the implied fraction of glucose\u2019s energy captured.',
+    controlled: '10 NADH at 10 H\u207a each and 2 FADH\u2082 at 6 H\u207a each, giving 112 protons per glucose; four ATP from substrate-level phosphorylation; a cellular ATP cost of 50 kJ/mol against glucose\u2019s 2870 kJ/mol.',
+    procedure: ['Choose the method.', 'Record the total yield.', 'Read off the implied capture fraction.', 'Repeat at the other ratios and plot.'],
+    assumptions: ['The pumping stoichiometries of 10 H\u207a per NADH and 6 per FADH\u2082 are themselves taken as given rather than computed. They are measured values with their own uncertainty, so the experiment varies one assumption while holding another fixed \u2014 which is honest about what it shows and does not show.', 'The capture fractions at the lower ratios (79 % at 2.7 H\u207a per ATP) are implausibly high, and that is the point: a stoichiometry implying a capture that approaches the thermodynamic limit is telling you the stoichiometry is wrong, because a process at the limit would carry no flux.'],
+    component: AtpYieldStoichiometry,
+  }),
+  P({
+    id: 'pathway-flux-control-scan',
+    title: 'Where Control Over a Pathway Actually Sits',
+    discipline: 'Chemistry',
+    emblem: 'gear',
+    summary: 'Solve a three-step pathway to steady state at four enzyme levels and watch the first step\u2019s control coefficient fall from 0.96 to 0.04 while the three always sum to one.',
+    researchQuestion: 'Does one step of a pathway hold the control over its flux?',
+    hypothesisPrompt: 'e.g. \u201cControl should be shared, should sum to one, and should move downstream as the first enzyme is raised.\u201d',
+    independent: 'The level of the first enzyme relative to the other two (0.2, 0.5, 1.0 and 4.0).',
+    dependent: 'The flux control coefficient of the first step, with the other two coefficients, their sum, and the steady-state flux.',
+    controlled: 'Three reversible Michaelis\u2013Menten steps with Vmax 120, 90 and 150, Km 2 and product Km 5 at every step, equilibrium constants of 8, the input clamped at 10 and the output at 0.05; steady state by Newton iteration to a residual below 1e-12; coefficients by a central difference of 1e-4 in the logarithm of the enzyme.',
+    procedure: ['Choose the method.', 'Record the first step\u2019s control coefficient.', 'Read off the steady-state flux.', 'Repeat at the other enzyme levels and plot.'],
+    assumptions: ['The summation theorem comes out as 1.000000 at every condition, which is a check on the numerics rather than a discovery: the theorem is exact, so a sum that drifted would mean the Newton solve or the difference step was wrong. It is reported for that reason.', 'The kinetics here are reversible Michaelis\u2013Menten with no allosteric regulation and no feedback inhibition. Real pathways have both, and feedback can push a control coefficient negative or above one, which this model cannot show.'],
+    component: PathwayFluxControl,
   }),
 ];

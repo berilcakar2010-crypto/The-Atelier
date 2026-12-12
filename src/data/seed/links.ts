@@ -251,6 +251,9 @@ export const PRACTICAL_LINKS_3: Record<string, string[]> = {
 
   'diatomic-heat-capacity': ['pchem-u6-6-2'],
   'franck-condon-progression': ['pchem-u5-5-2'],
+  'inhibition-mode-misdiagnosis': ['bioc-u2-2-2'],
+  'atp-yield-proton-stoichiometry': ['bioc-u7-7-1'],
+  'pathway-flux-control-scan': ['bioc-u8-8-1'],
 };
 
 for (const [sim, nodes] of Object.entries(PRACTICAL_LINKS_3)) {

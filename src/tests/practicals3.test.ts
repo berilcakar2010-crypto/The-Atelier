@@ -4,6 +4,7 @@ import { PRACTICAL_LINKS_3 } from '../data/seed/links';
 import { CV, VH, exactLnK, franckCondon, heatCapacity, meanEnergy, vantHoffFit } from '../practicals/experiments/pchem';
 import { CAL, LOD, RES, lodRun, matrixRun, overlapRun } from '../practicals/experiments/anch';
 import { C_TRUE, MAD, MIX, madRun, magRun, mixRun, nFromMu } from '../practicals/experiments/inor';
+import { KM_APP, PATH, PROTONS, kinRun, pathRun, yieldRun } from '../practicals/experiments/bioc';
 import { muonSurvival, pionDecays, rocket } from '../practicals/experiments/sr';
 import { einsteinRates, morseExact, morseFD, rotThermo } from '../practicals/experiments/amp';
 import { alphaWkb, decayChain, trackFit } from '../practicals/experiments/np';
@@ -2020,5 +2021,67 @@ describe('inorganic chemistry practicals', () => {
     // The direct error is still above 0.1 at 1330 points, where Evjen is at 6e-5.
     expect(gs[3].directErr).toBeGreaterThan(0.1);
     expect(MAD.target).toBeCloseTo(1.74756, 5);
+  });
+});
+
+describe('biochemistry practicals', () => {
+  it('shows that a narrow substrate range defeats both linearisations of the Michaelis–Menten equation', () => {
+    const ks = [50, 100, 300, 1000].map((s) => kinRun(s));
+    // The apparent Km is raised to 100 µM by the competitive inhibitor.
+    expect(KM_APP).toBeCloseTo(100, 12);
+    // The double-reciprocal error falls monotonically as the range widens.
+    for (let i = 1; i < ks.length; i++) expect(ks[i].lb, `step ${i}`).toBeLessThan(ks[i - 1].lb);
+    expect(ks[0].lb).toBeCloseTo(56.8828333057, 7);
+    expect(ks[1].lb).toBeCloseTo(24.1089480402, 8);
+    expect(ks[2].lb).toBeCloseTo(4.5781095704, 8);
+    expect(ks[3].lb).toBeCloseTo(1.3538248177, 8);
+    // Hanes–Woolf is better at every narrow range, and marginally worse once the data saturate.
+    for (let i = 0; i < 3; i++) expect(ks[i].hw, `step ${i}`).toBeLessThan(ks[i].lb);
+    expect(ks[3].hw).toBeGreaterThan(ks[3].lb);
+    expect(ks[0].hw).toBeCloseTo(34.1442377058, 8);
+    expect(ks[3].hw).toBeCloseTo(1.4733022529, 8);
+    // At the narrowest range two double-reciprocal fits in five overestimate Vmax by half again.
+    expect(ks[0].overLb).toBeCloseTo(41.65, 10);
+    expect(ks[3].overLb).toBeCloseTo(0, 12);
+    // The highest substrate point never reaches Vmax, which is the deeper problem.
+    expect(ks[0].topFraction).toBeCloseTo(100 / 3, 10);
+    expect(ks[3].topFraction).toBeCloseTo(1000 / 11, 10);
+  });
+
+  it('shows that the ATP yield per glucose is a quotient of two stoichiometries', () => {
+    const ys = [2.7, 3, 3.33, 4].map((h) => yieldRun(h));
+    expect(PROTONS).toBe(112);
+    for (let i = 1; i < ys.length; i++) expect(ys[i].total, `step ${i}`).toBeLessThan(ys[i - 1].total);
+    expect(ys[0].total).toBeCloseTo(45.48148148, 7);
+    expect(ys[1].total).toBeCloseTo(41.33333333, 7);
+    expect(ys[2].total).toBeCloseTo(37.6336336336, 8);
+    expect(ys[3].total).toBeCloseTo(32, 12);
+    // The modern figure of 32 comes with a capture fraction near 56 %; the old 38 needs an implausible one.
+    expect(ys[3].capture).toBeCloseTo(55.7491289199, 8);
+    expect(ys[0].capture).toBeGreaterThan(75);
+    // The yield per NADH is the pumping ratio over the consumption ratio, and is fractional.
+    expect(ys[3].perNadh).toBeCloseTo(2.5, 12);
+    expect(ys[1].perNadh).toBeCloseTo(10 / 3, 12);
+  });
+
+  it('shows that flux control is shared, sums to one, and moves downstream as an enzyme is raised', () => {
+    const ps = [0.2, 0.5, 1, 4].map((e) => pathRun(e));
+    // The summation theorem is exact, so a drifting sum would mean the numerics were wrong.
+    for (const p of ps) expect(p.sum, `e1 ${p.e1}`).toBeCloseTo(1, 7);
+    // Control passes from the first step to the second as the first enzyme is raised.
+    for (let i = 1; i < ps.length; i++) {
+      expect(ps[i].c1, `step ${i}`).toBeLessThan(ps[i - 1].c1);
+      expect(ps[i].c2, `step ${i}`).toBeGreaterThan(ps[i - 1].c2);
+      expect(ps[i].flux, `step ${i}`).toBeGreaterThan(ps[i - 1].flux);
+    }
+    expect(ps[0].c1).toBeCloseTo(0.9628637794, 8);
+    expect(ps[3].c1).toBeCloseTo(0.0424664581, 8);
+    expect(ps[0].flux).toBeCloseTo(19.4311517694, 8);
+    expect(ps[3].flux).toBeCloseTo(83.160567567, 7);
+    // A twentyfold rise in the first enzyme buys a little over fourfold in flux.
+    expect(ps[3].flux / ps[0].flux).toBeLessThan(5);
+    // The intermediate accumulates heavily, which is why the downstream steps saturate.
+    expect(ps[3].x1).toBeGreaterThan(4 * PATH.sIn);
+    expect(ps[0].x1).toBeLessThan(1);
   });
 });

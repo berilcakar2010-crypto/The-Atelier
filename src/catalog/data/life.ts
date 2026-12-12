@@ -197,6 +197,7 @@ export const LIFE_COURSES: CatalogCourse[] = [
     rel: 'prerequisite:ap-chemistry, related:materials-science',
   }),
   chem('biochemistry', 'Biochemistry', {
+    subjectId: 'bioc',
     lv: 'UA',
     sum: 'The chemistry of life: proteins, enzymes, metabolism and bioenergetics.',
     units: ['Amino Acids and Proteins', 'Enzyme Kinetics and Mechanisms', 'Carbohydrates and Lipids', 'Nucleic Acids', 'Bioenergetics', 'Glycolysis and the Citric Acid Cycle', 'Oxidative Phosphorylation and Photosynthesis', 'Metabolic Regulation'],
